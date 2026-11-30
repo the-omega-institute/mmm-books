@@ -1,0 +1,53 @@
+# 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
+[book]
+version = "0.1.0"
+authors = ["Auric"]
+license = "CC-BY-4.0"
+editions = ["zh", "en"]
+# 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
+max_page_lines = 1000
+max_chapters = 6
+max_chapter_depth = 2
+# 封面与站点卡片上的赛博朋克代号，形如 CODE//NAME。
+code = "OMEGA//RELIG"
+# 出版日期（YYYY-MM-DD），进入 PDF/EPUB 元数据；留空则用构建当天（产物不能跨日复现）。
+date = "2026-12-01"
+# Stable publication DOI (usually the Zenodo concept DOI); omit until one is assigned.
+doi = ""
+
+[book.title]
+zh = "缘起、二谛、否定神学与盟约复原"
+en = "Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration"
+
+[book.subtitle]
+zh = "比较宗教学与神学结构的 Lean 4 形式化专著"
+en = "A Lean 4 Formalized Monograph on Comparative Religion and Theology"
+
+[book.description]
+zh = "本书以比较宗教学与形式神学为核心，考察早期佛教缘起与华严因陀罗网的亚历山德罗夫依赖拓扑、最小支集截断与局部粘合阻断，龙树中观二谛的依待施设与操作不可分辨性，奥义书醒梦四相与唯识种子熏习的轨迹移位与前驱周期链，伪狄奥尼修斯否定神学与四句离相的定义逃逸盲核，阿奎那誓愿与盟约的契约精化与见证信任复合，以及神义论中功能补偿与末世同一性复原的不对称性。全书严格区分宗教原典诠释与 Lean 4 内核验证定理。"
+en = "Focusing on comparative religion and formal theology, this monograph examines early Buddhist dependent origination and Huayan Indra's Net via Alexandrov dependency topology, minimal-support cutsets, and local gluing obstructions; Madhyamaka Two Truths via dependent designation and operational indistinguishability; the Mandukya four quarters and Yogacara seed perfuming via trajectory shifts and predecessor periodicity; Pseudo-Dionysian apophatic theology and the tetralemma via the blind kernel of definition escape; covenantal vows and testimonial faith via contract refinement and typed trust composition; and theodicy via the asymmetry between functional compensation and identity restoration. The book rigorously distinguishes scriptural interpretation from Lean 4 kernel-verified theorems."
+
+[outputs]
+html = true
+# PDF 版本：screen = 深色霓虹屏幕版；print = 白底印刷版；academic = A4 单栏学术预印本（可选）。
+pdf = ["screen", "print", "academic"]
+# EPUB 3（Apple Books 兼容，MathML 数学）。
+epub = true
+
+[html.fold]
+enable = true
+level = 0
+
+[pdf]
+# Typst 纸张名：a4、a5、us-letter、iso-b5 …
+paper = "a4"
+academic_paper = "a4"
+
+[epub]
+# 是否把 Chakra Petch / JetBrains Mono 嵌入 EPUB（中文正文始终使用阅读器自带字体）。
+embed_fonts = false
+
+[numbering.unnumbered]
+"coda.md" = "Coda"
+"appendix-a.md" = "A"
+"appendix-b.md" = "B"

@@ -1,163 +1,71 @@
-# trureturing-books-template
+# MMM 书库 · MMM Books
 
-提交 Issue、PR 和创建工作分支前，请阅读 [贡献与协作规范](CONTRIBUTING.md)。
+**显式区分 Lean 内核验证、文献与手工论证、模型诠释（`MODEL`）与开放问题（`OPEN`）的西方哲学、东西比较哲学、宗教学与传统玄学形式化双语专著书库。**\
+*Bilingual formalized monographs on Western Philosophy, Comparative Philosophy, Religion, and Classical Chinese Metaphysics that rigorously distinguish Lean kernel verification, literature and hand derivations, model interpretations (`MODEL`), and open problems (`OPEN`).*
 
-**出版显式区分 Lean 内核验证、书面证明与开放问题的专著。** 一个仓库容纳多本书、多种语言（默认中文与英文），一次编写，导出为在线 HTML、PDF（深色屏幕版 / 白底印刷版）与 Apple Books 兼容的 EPUB，配交互可视化、视频与演示文稿，经 GitHub Pages 与 Release 自动发布。
+本书库中的每一部专著均明确声明形式结论的证据：Lean 验证定理按全局标识符（GID）绑定至 [trureturing](https://github.com/the-omega-institute/trureturing) 的 `dev` 分支中已经 Lean 4 内核验证并冻结的声明（其中官方公理闭包为空集的零公理声明获授蓝色 `LEAN ✓ · 无公理` 徽章）；哲学、宗教学与古典玄学的跨学科概念建模显式标定为 `MODEL`；未解理论前沿标定为红色 `OPEN`。同一份中英双语源码同步导出为在线 HTML（构建期 KaTeX 渲染与源码永久链接）、PDF（深色屏幕版、白底印刷版与 A4 单栏学术预印本）及兼容 Apple Books 的 EPUB 3。
 
-*Publish monographs that distinguish kernel-verified Lean results, written proofs and open questions. Multiple books, multiple languages (Chinese and English by default), one source exported to HTML, PDF (screen and print) and EPUB for Apple Books, with interactive visualizations, films and slides, published automatically to GitHub Pages and Releases.*
+Every formal theorem in this library declares its evidence: Lean-verified results bind by global identifier (GID) to declarations checked by the Lean 4 kernel and frozen on the `dev` branch of [trureturing](https://github.com/the-omega-institute/trureturing) (with zero-axiom declarations receiving the blue `LEAN ✓ · Axiom-Free` badge); philosophical, religious, and metaphysical conceptual models are explicitly labeled `MODEL`; unresolved theoretical frontiers are marked as red `OPEN` problems. A single bilingual Chinese–English source exports to online HTML, screen/print/academic-preprint PDFs, and MathML-enabled EPUB 3.
 
-| 组成 | 方案 |
-| --- | --- |
-| 形式化验证 | [trureturing](https://github.com/the-omega-institute/trureturing)：Lean 代码写在那里；书按 GID 引用其已冻结的声明，提交钉在 `trureturing.lock.json` |
-| 在线阅读 | [trureturing-mdbook](https://github.com/the-omega-institute/trureturing-mdbook) 的 mdBook 方案（KaTeX 构建期渲染、永久链接） |
-| 交互可视化 | [trureturing-visualize](https://github.com/the-omega-institute/trureturing-visualize) 方案（纯 HTML/CSS/JS、双语、理论接口抽屉） |
-| 视频 | [trureturing-film](https://github.com/the-omega-institute/trureturing-film) 方案（确定性 Canvas、TTS 旁白、双语字幕） |
-| 演示文稿 | [chrono-company-slides](https://github.com/ChronoAIProject/chrono-company-slides) 方案（Slidev、中英逐页对应、PDF 导出） |
-| PDF / EPUB | Pandoc → Typst；Pandoc EPUB 3 + MathML |
-| 视觉 | trureturing 赛博朋克风，配色唯一来源 `theme/tokens.json` |
+提交 Issue、PR 和创建工作分支前，请阅读 [贡献与协作规范](CONTRIBUTING.md) 与 [项目规则](PROJECT.md)。
 
-源文有书面证明但没有匹配冻结声明时，保留形式结论种类，使用
-`status="written-proof" proof="<proof-id>"`，并填写 DOI 或源论文仓库、原文定位和 trureturing-requests issue；不得带 `lean`，每版要有对应的非空 proof 块。已有匹配 Lean 验证时必须优先使用 Lean。
-各端显示紫色“书面证明 / WRITTEN PROOF”，不带验证链接、不计入 Lean 数量，
-账本单列；真正开放才用 conjecture/problem。见 [写作手册](docs/AUTHORING.md) 与 [形式化请求规范](docs/FORMALIZATION-REQUESTS.md)。
+---
 
-每本书的出版 DOI 写在 `books/<slug>/book.toml` 的 `[book]` 表中：
+## 在编四部专著 · Featured Monographs
 
-```toml
-[book]
-doi = "10.5281/zenodo.12345678"
-```
+### 1. 西方哲学卷：《形式化西方哲学：逻辑、知识、语言、形而上学与实践理性》
+***Formalized Western Philosophy: Logic, Epistemology, Language, Metaphysics, and Practical Reason***
 
-Zenodo 通常为书库提供一个跨版本的概念 DOI；优先填写这个 DOI，模板会把它带入站点书目、PDF/EPUB 版权页与 EPUB 标识符。没有 DOI 时省略或留空 `doi`；模板不会把版本号或仓库地址冒充 DOI。
+- **代号 / Code**：`WESTERN//PHILOSOPHY`
+- **路径 / Path**：[`books/western-philosophy/`](books/western-philosophy/book.toml)（中文权威版 `zh/` · 英文版 `en/`）
+- **结构 / Structure**：两卷六章 + 终章 + 附录 A/B
+  - **第一卷 逻辑、知识与语言：形式基础与分析传统**：第一章《逻辑与基础：从亚里士多德三段论、弗雷格谓词演算到集合论与对角线否定》；第二章《知识论与信念修正：盖梯尔反例、模态知识算子、有界理性与公共宣告》；第三章《语言、指称与解释：命名图谱、诠释循环、定义逃逸与问答语用学》。
+  - **第二卷 形而上学、科学与实践理性：存在、因果与规范秩序**：第四章《形而上学、同一性与因果：不可分辨者同一、操作本体论、局部粘合与反事实干预》；第五章《科学哲学与实验：关键实验、非充分决定论、充分统计量与外部效度可迁移性》；第六章《伦理学、行动与政治哲学：实践推理、道德运气、角色对称、权利与制度可争辩性》。
 
-传统学术报告也可用 Beamer：`./tbook slides new <book> <deck> "<title>" --academic --editions en`。白底 4:3（可选 16:9）、定理与 Lean 链接由书和锁生成，输出听众 PDF 与演讲备注 PDF，可使用书库自有主题。见 [theme/beamer/README.md](theme/beamer/README.md)。Slidev 继续提供现有的在线演示。
+### 2. 比较哲学卷：《观察者、自指与东西比较哲学：从概念切分、道名边界、辩证修复到主体间互惠的形式化专著》
+***Observers, Self-Reference, and Comparative Philosophy: A Formalized Monograph from Conceptual Cuts, Dao-Name Boundaries, and Dialectical Repair to Intersubjective Reciprocity***
 
-## 承诺与检查
+- **代号 / Code**：`OMEGA//PHIL`
+- **路径 / Path**：[`books/omega-philosophy/`](books/omega-philosophy/book.toml)（中文权威版 `zh/` · 英文版 `en/`）
+- **结构 / Structure**：三卷六章 + 终章 + 附录 A/B
+  - **第一卷 视角、概念切分与道名边界**：第一章《参照、比较与概念切分：相对位置、四角色核与观察边界》；第二章《道可道与名可名：老子道名边界、庄子齐物视角与相对否定扩张》。
+  - **第二卷 自指、辩证综合与第一人称意识**：第三章《自指、不动点与辩证最小修复：从对角线逃逸到无进位下降与辩证综合》；第四章《第一人称、感受质与他心问题：现象附随性、公共因果判据与读出粗化》。
+  - **第三卷 记忆、经验时间与跨传统普遍价值**：第五章《记忆、遗忘与经验时间：最早未来见证、钟表时间与精化深度的分离》；第六章《恕道、墨家兼爱与跨传统普遍价值：角色置换轨道分解与比较元哲学》。
 
-书中的 `theorem / lemma / proposition / corollary` 默认引用匹配的冻结 Lean 声明：
+### 3. 宗教卷：《缘起、二谛、否定神学与盟约复原：比较宗教学与神学结构的 Lean 4 形式化专著》
+***Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration: A Lean 4 Formalized Monograph on Comparative Religion and Theology***
 
-```markdown
-::: {.theorem #thm-deficit-three-valued title="亏量只取三个值" lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued"}
-对所有自然数 $v_1, v_2$，$c(v_1, v_2) \in \{-1, 0, 1\}$。
-:::
-```
+- **代号 / Code**：`OMEGA//RELIG`
+- **路径 / Path**：[`books/omega-religion/`](books/omega-religion/book.toml)（中文权威版 `zh/` · 英文版 `en/`）
+- **结构 / Structure**：三卷六章 + 终章 + 附录 A/B
+  - **第一卷 缘起法界与中观二谛：依赖拓扑与依待施设**：第一章《缘起法界与华严因陀罗网：依赖拓扑、有限支集实现与局部粘合阻断》；第二章《中观二谛与依待施设：概念相对同一、操作不可分辨性与双层读出》。
+  - **第二卷 唯识熏习与否定神学：轨迹移位与言诠边界**：第三章《醒梦四相与唯识种子熏习：轨迹移位、前驱周期链与相干记录恢复》；第四章《否定神学与不可言说性：伪狄奥尼修斯、定义逃逸盲核与结构化否定链》。
+  - **第三卷 盟约信靠与末世复原：契约精化与神义论结构**：第五章《盟约、誓愿与见证信靠：契约精化、未来义务不完备性与认知信任复合》；第六章《神义论、补偿与末世复原：同一性复原与功能补偿的不对称、目标闭包与诠释多重性》。
 
-`./tbook check` 在所钉的 trureturing 提交上读取 `Golden/Frozen/state/<module>.lean.json`——trureturing 冻结律下“已被内核验证并冻结”的唯一判据——确认该声明存在且是 `theorem`；既无 Lean 引用又不满足书面证明要求的定理、引用了 Lean 的开放问题、过期或被手改的锁文件、中英版本不一致，都会让 CI 失败。`lean-verify` 工作流再生成一个依赖所钉 trureturing 的 Lake 工程，逐条检查公理闭包。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+### 4. 玄学卷：《阴阳对合、周易超立方、干支余数与知命立命：传统玄学与术数代数的 Lean 4 形式化专著》
+***Yin–Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency: A Lean 4 Formalized Monograph on Classical Chinese Metaphysics and Symbolic Algebra***
 
-渲染后，Lean 验证定理框带绿色 `LEAN ✓` 徽章与指向所钉提交上 Lean 源（含行号）的链接，书末自动生成“形式化验证账本”；未按规定声明书面证明、锁文件也不能确认的形式结论显示红色 `UNVERIFIED`，徽章不是链接，锁文件没有的声明也不给链接（`./tbook check` 会报错，不能发布）。
+- **代号 / Code**：`OMEGA//XUAN`
+- **路径 / Path**：[`books/omega-xuanxue/`](books/omega-xuanxue/book.toml)（中文权威版 `zh/` · 英文版 `en/`）
+- **结构 / Structure**：三卷六章 + 终章 + 附录 A/B
+  - **第一卷 太极、两仪与周易超立方：对合逻辑与布尔组合学**：第一章《太极与两仪：原子否定刚性、布尔对合可观测量与阴阳轨道横截》；第二章《四象、八卦与六十四卦：布尔超立方、变爻汉明壳层与异或三角形可逆映射》。
+  - **第二卷 五行生克与干支历法：有限循环群与中国剩余编码**：第三章《五行生克与循环群代数：五阶循环置换、群阶素因子剥离与幂映射分离》；第四章《天干地支与六十甲子历法：斜积最小周期定律、中国剩余双射与余数抹除恢复判据》。
+  - **第三卷 九宫洛书与知命立命：环面组合与控制边界下的能动性**：第五章《九宫洛书、环面铺砖与进位亏量：三阶幻方对称、矩形环面最大公约数下降与三值进位亏量》；第六章《命理窗口与知命立命：有限未来窗口最小充分性、同预测异最优决策与控制边界下的主体能动性》。
 
-## 模板维护工具
+---
 
-本模板采用 Chrono Harness v0.1.8 的全部默认组件。维护者在 Linux x64 或 macOS arm64 安装 mise 后，在仓库根目录运行：
-
-```sh
-mise trust
-mise run harness-setup
-mise exec -- chrono-pr pr-reminders
-```
-
-首次设置从本检出的 `origin` 读取仓库名和默认分支。书籍的结构检查、构建和发布沿用下文的 `./tbook` 命令。[上游版本](https://github.com/chrono-harness/chrono-harness-template/tree/v0.1.8) · [安装与选版](.chrono-harness/USAGE.md)
-
-## 快速开始
-
-1. 在 GitHub 上点 **Use this template** 新建书库并克隆。
-2. 安装工具链：
-
-   ```bash
-   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-   ```
-
-   ```bash
-   npm ci
-   ```
-
-   ```bash
-   cargo install mdbook --version 0.5.4 --locked
-   ```
-
-   ```bash
-   ./tbook doctor
-   ```
-
-3. 修改 `site.toml`（站点标题、语言），并在 `[books]` 中隐藏模板附带的示例书：
-
-   ```toml
-   [books]
-   order = ["my-book"]
-   hide = ["example-*"]
-   ```
-
-   示例书留在 `books/example-*/` 供参考，但检查、构建、站点与发版都当它不存在。不要删除它：以后用 git 合并模板改动时，被删除而模板又改过的示例书会冲突（[docs/UPGRADING.md](docs/UPGRADING.md) §6）。然后新建一本书：
-
-   ```bash
-   ./tbook new-book my-book --title zh="我的书" --title en="My Book"
-   ```
-
-4. 写作（见 [docs/AUTHORING.md](docs/AUTHORING.md)），引用新的 Lean 声明后：
-
-   ```bash
-   ./tbook pin --refresh
-   ```
-
-   ```bash
-   ./tbook check
-   ```
-
-5. 构建与预览：
-
-   ```bash
-   ./tbook build all && ./tbook serve
-   ```
-
-6. 在 GitHub：Settings → Pages → Source 选 **GitHub Actions**。推送到 `main` 即构建（含视频）并部署；打 tag `<slug>-v<version>` 并推送即发布 Release（PDF、EPUB、幻灯片 PDF 与构建缓存；tag 的原理与步骤见 [docs/PUBLISHING.md](docs/PUBLISHING.md) §6）。输入未变的产物不再重建：CI 从 Actions 缓存或最近的已发布 Release 恢复，PR 运行只从 Release 恢复；本地构建设置 `TBOOK_CACHE_REMOTE=1` 时也从 Release 恢复（[docs/PUBLISHING.md](docs/PUBLISHING.md) §5）。
-
-## 目录
-
-```
-site.toml  trureturing.lock.json  template.toml
-books/<slug>/{book.toml, zh/, en/, assets/, viz/, films/, slides/}
-theme/   tools/   templates/   skills/   docs/   .github/workflows/
-```
-
-完整说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
-
-## 命令
-
-| 命令 | 作用 |
-| --- | --- |
-| `./tbook doctor` | 工具链体检 |
-| `./tbook check` | 结构、多语言对齐、Lean 引用 |
-| `./tbook pin [<sha>\|<branch>\|<tag>\|--refresh]` | 钉 trureturing 提交（须在 `site.toml` 的分支上），解析引用 |
-| `./tbook new-book` / `new-chapter` | 新书、新章节 |
-| `./tbook books [--hidden]` | 列出书库中的书（`site.toml` 的 `[books] hide` 隐藏的书不算；`--hidden` 列出它们） |
-| `./tbook build [html\|pdf\|epub\|slides\|viz\|films\|site\|all]` | 构建（输入未变的单元从缓存恢复） |
-| `./tbook cache status\|key\|prune\|export` | 构建缓存：输入未变的单元不再构建；各单元状态、存储内容摘要（Actions 缓存键的内容部分）、清理旧条目、导出 Release 附件 |
-| `./tbook serve` | 本地预览站点 |
-| `./tbook viz\|slides\|film new …` | 新建可视化、演示文稿、视频 |
-| `./tbook lean-project` | 生成深度验证 Lake 工程 |
-| `./tbook template status\|update` | 模板版本与升级 |
-
-## Agent 与 skills
-
-`CLAUDE.md`（`AGENTS.md` 指向它）是 agent 工作守则；`skills/`（`.claude/skills` 指向它）内置写作、形式化往返、钉版、可视化、视频、演示文稿、导出、发版与模板升级等 skills。`skills/template-update` 负责把书库升级到模板新版本，以及把改进（包括 skills 自身的修订）回馈模板。
-
-## 升级模板
+## 本地校验与构建 · Local Verification & Build
 
 ```bash
-./tbook template update
+./tbook doctor
+./tbook pin --refresh
+./tbook check
+./tbook build html site
 ```
 
-模板托管的文件（工具、主题、工作流、skills、文档）会被同步，书的内容与配置永不被覆盖；本地改过的托管文件会以 `.template-new` 标出冲突。`template-sync` 工作流每周自动开升级 PR。详见 [docs/UPGRADING.md](docs/UPGRADING.md)。
+详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、[docs/AUTHORING.md](docs/AUTHORING.md) 与 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 
-## 示例
+## 许可协议 · License
 
-模板附带两本示例书：
-
-- `books/example-monograph/`《黄金整数与可观测性》：四章加一个附录，演示全部写法（各种定理环境、多个 Lean 引用、开放问题与猜想、交叉引用、表格、图、脚注、定义列表、引文）以及书内可视化、视频与演示文稿。内容从 Zeckendorf 进位亏量只取三个值出发，经有限证书与反驳、细化与记忆、黄金词，到齐肯多夫表示与进位的附录。
-- `books/example-primer/`《斐波那契与卢卡斯：一本可验证的入门小书》：两章的入门小书，没有媒体，演示一本书最少需要什么。
-
-模板附带的示例书都以 `example-` 开头；书库用 `site.toml` 的 `[books] hide = ["example-*"]` 隐藏它们（见快速开始第 3 步）。
-
-## 许可
-
-模板代码以 Apache-2.0 发布（见 `LICENSE`）。每本书的文本许可在其 `book.toml` 中声明（示例书为 CC-BY-4.0）。
+- 书库构建框架与工具代码采用 `Apache-2.0` 许可协议发布（见 [LICENSE](LICENSE)）。
+- 四部专著文本按 `CC-BY-4.0` 许可协议发布（声明于各书 `book.toml`）。

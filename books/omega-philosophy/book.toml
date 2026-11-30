@@ -1,0 +1,53 @@
+# 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
+[book]
+version = "0.1.0"
+authors = ["Auric"]
+license = "CC-BY-4.0"
+editions = ["zh", "en"]
+# 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
+max_page_lines = 1000
+max_chapters = 6
+max_chapter_depth = 2
+# 封面与站点卡片上的赛博朋克代号，形如 CODE//NAME。
+code = "OMEGA//PHIL"
+# 出版日期（YYYY-MM-DD），进入 PDF/EPUB 元数据；留空则用构建当天（产物不能跨日复现）。
+date = "2026-12-01"
+# Stable publication DOI (usually the Zenodo concept DOI); omit until one is assigned.
+doi = ""
+
+[book.title]
+zh = "观察者、自指与东西比较哲学"
+en = "Observers, Self-Reference, and Comparative Philosophy"
+
+[book.subtitle]
+zh = "从概念切分、道名边界、辩证修复到主体间互惠的形式化专著"
+en = "A Formalized Monograph from Conceptual Cuts, Dao-Name Boundaries, and Dialectical Repair to Intersubjective Reciprocity"
+
+[book.description]
+zh = "从不预设绝对原点的相对比较与概念读出切分出发，本书将老庄的道名边界与齐物视角、拉维尔对角线自指与黑格尔—易传式的辩证最小修复、内格尔与庄子濠梁之辩的第一人称感受质与他心问题、洛克与胡塞尔的记忆及坐忘遗忘熵，以及儒家恕道与墨家兼爱的角色置换轨道分解置于统一的类型论框架中。全书严格区分 Lean 4 内核验证定理、思想史文献与显式概念模型。"
+en = "Beginning with origin-free comparison and conceptual readout cuts, this monograph brings Laozi and Zhuangzi on the Dao-name boundary and perspectival equalization, Lawvere diagonal self-reference and minimal dialectical repair, Nagel and the Hao River dialogue on first-person qualia and other minds, Locke, Husserl, and Zhuangzi on memory and forgetting entropy, and Confucian and Mohist role-swap reciprocity into a unified type-theoretic framework. The book rigorously distinguishes Lean 4 kernel-verified theorems, historical scholarship, and explicit conceptual models."
+
+[outputs]
+html = true
+# PDF 版本：screen = 深色霓虹屏幕版；print = 白底印刷版；academic = A4 单栏学术预印本（可选）。
+pdf = ["screen", "print", "academic"]
+# EPUB 3（Apple Books 兼容，MathML 数学）。
+epub = true
+
+[html.fold]
+enable = true
+level = 0
+
+[pdf]
+# Typst 纸张名：a4、a5、us-letter、iso-b5 …
+paper = "a4"
+academic_paper = "a4"
+
+[epub]
+# 是否把 Chakra Petch / JetBrains Mono 嵌入 EPUB（中文正文始终使用阅读器自带字体）。
+embed_fonts = false
+
+[numbering.unnumbered]
+"coda.md" = "Coda"
+"appendix-a.md" = "A"
+"appendix-b.md" = "B"

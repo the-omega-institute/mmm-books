@@ -2,128 +2,80 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
-  "pinned_at": "2026-11-08T12:32:04Z",
+  "commit": "7bda1b7a827387f031aae176a3b4d65c5fed4eb3",
+  "pinned_at": "2026-11-30T19:52:25Z",
   "declarations": {
-    "D5/S0/Carrier/Conj.trace": {
-      "module": "D5/S0/Carrier/Conj",
-      "name": "D5.S0.Carrier.trace",
-      "kind": "def",
-      "statement_id": "sha256:1b736640a59f4ea235ec8dec41c7a383ae3810214e61bcfa23394cd5bd471cfe",
+    "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed": {
+      "module": "D5/S0/Diagonal/EscapeCount",
+      "name": "D5.S0.Diagonal.EscapeCount.diagonal_landing_fixed",
+      "kind": "theorem",
+      "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
+      "line": 28,
+      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀"
+    },
+    "D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree": {
+      "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
+      "name": "D5.S0.Diagonal.Lawvere.QualitativeEscape.escaped_of_fixedPointFree",
+      "kind": "theorem",
+      "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
+      "line": 24,
+      "signature": "theorem escaped_of_fixedPointFree (f : Y → Y) (hf : ∀ y, f y ≠ y) (g : A → A → Y) : IsEscaped f g"
+    },
+    "D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint": {
+      "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
+      "name": "D5.S0.Diagonal.Lawvere.QualitativeEscape.exists_captured_listing_of_fixedPoint",
+      "kind": "theorem",
+      "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
+      "line": 31,
+      "signature": "theorem exists_captured_listing_of_fixedPoint : ∃ (f : Bool → Bool) (g : Unit → Unit → Bool), ¬ IsEscaped f g"
+    },
+    "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint.consequenceClosure_isLeast_fixedPoint_above": {
+      "module": "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint",
+      "name": "D5.S0.Diagonal.Lawvere.TheoryIsConsequenceFixedPoint.consequenceClosure_isLeast_fixedPoint_above",
+      "kind": "theorem",
+      "statement_id": "sha256:6e85c8c05b498f93d3f514f9661d817693a03839c4ae769768bfa956917c073f",
+      "line": 64,
+      "signature": "theorem consequenceClosure_isLeast_fixedPoint_above {Formula : Type u} (Cn : ConsequenceOperator Formula) (S : Set Formula) : IsLeast {T : Set Formula | S ⊆ T ∧ T ∈ Function.fixedPoints Cn} (Cn S)"
+    },
+    "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint.theory_iff_consequence_fixedPoint": {
+      "module": "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint",
+      "name": "D5.S0.Diagonal.Lawvere.TheoryIsConsequenceFixedPoint.theory_iff_consequence_fixedPoint",
+      "kind": "theorem",
+      "statement_id": "sha256:6e85c8c05b498f93d3f514f9661d817693a03839c4ae769768bfa956917c073f",
+      "line": 52,
+      "signature": "theorem theory_iff_consequence_fixedPoint {Formula : Type u} (Cn : ConsequenceOperator Formula) (S : Set Formula) : IsTheory Cn S ↔ S ∈ Function.fixedPoints Cn"
+    },
+    "D5/S0/Naming/FirstHoleBound.firstHole_le_card_and_eq_iff": {
+      "module": "D5/S0/Naming/FirstHoleBound",
+      "name": "D5.S0.Naming.FirstHoleBound.firstHole_le_card_and_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:976e80a5cd7831b9421fbeb500d0e11efe9ab03b939e554189ef7dc0f9134ed2",
       "line": 42,
-      "signature": "def trace (x : GoldenInt) : ℤ"
+      "signature": "theorem firstHole_le_card_and_eq_iff (S : Finset ℕ) : firstHole S ≤ S.card ∧ (firstHole S = S.card ↔ S = Finset.range S.card)"
     },
-    "D5/S0/Carrier/Ring.GoldenInt": {
-      "module": "D5/S0/Carrier/Ring",
-      "name": "D5.S0.Carrier.GoldenInt",
-      "kind": "inductive",
-      "statement_id": "sha256:cf9edcb1b0afa3e79e62dbc00419cce07094df49bbc47cafd4e7a6158ac052e7",
-      "line": 13,
-      "signature": "@[ext] structure GoldenInt where a : ℤ b : ℤ deriving DecidableEq instance : Zero GoldenInt"
-    },
-    "D5/S0/Carrier/Ring.phi": {
-      "module": "D5/S0/Carrier/Ring",
-      "name": "D5.S0.Carrier.phi",
-      "kind": "def",
-      "statement_id": "sha256:cf9edcb1b0afa3e79e62dbc00419cce07094df49bbc47cafd4e7a6158ac052e7",
-      "line": 79,
-      "signature": "def phi : GoldenInt"
-    },
-    "D5/S0/Carrier/Ring.phi_sq": {
-      "module": "D5/S0/Carrier/Ring",
-      "name": "D5.S0.Carrier.phi_sq",
+    "D5/S0/Naming/GraphPairingCriterion.graph_pairing_separating_iff": {
+      "module": "D5/S0/Naming/GraphPairingCriterion",
+      "name": "D5.S0.Naming.GraphPairingCriterion.graph_pairing_separating_iff",
       "kind": "theorem",
-      "statement_id": "sha256:cf9edcb1b0afa3e79e62dbc00419cce07094df49bbc47cafd4e7a6158ac052e7",
-      "line": 85,
-      "signature": "theorem phi_sq : phi ^ 2 = phi + 1"
+      "statement_id": "sha256:5b46b90b637928d8d799fc3106f09d2abc677e3dda48009612d3cf257dcb533d",
+      "line": 19,
+      "signature": "theorem graph_pairing_separating_iff {A : Type u} {B : Type v} (f : A -> B) : Function.Injective (fun a => fun b => f a = b) /\\ Function.Injective (fun b => fun a => f a = b) <-> Function.Injective f /\\ (Set.range f)ᶜ.Subsingleton"
     },
-    "D5/S0/Certificates/DetlefsRoughResidueCharacterizationRefutation.result": {
-      "module": "D5/S0/Certificates/DetlefsRoughResidueCharacterizationRefutation",
-      "name": "D5.S0.Certificates.DetlefsRoughResidueCharacterizationRefutation.result",
+    "D5/S0/Naming/ToleranceNonGroup.tolerance_non_group": {
+      "module": "D5/S0/Naming/ToleranceNonGroup",
+      "name": "D5.S0.Naming.ToleranceNonGroup.tolerance_non_group",
       "kind": "theorem",
-      "statement_id": "sha256:da99565bba3127af0f5731e6fe748b58bcb211359ca3816d8c12fdb7559ae549",
-      "line": 42,
-      "signature": "theorem result : ¬ claim"
+      "statement_id": "sha256:3fbbece1f198d183f9bbda8b6d9e9ef8a4826475e141ceecdee434f46bd3a8c2",
+      "line": 175,
+      "signature": "theorem tolerance_non_group {P : Type u} {S : Type v} [Monoid P] {M : Type w} [PseudoMetricSpace M] (action : PartialAction P S) (meaning : S → M) {ε : ℝ} (s : S) (hε : 0 ≤ ε) : 1 ∈ toleranceSet action meaning ε s ∧ (∃ p₁ p₂ : Equiv.Perm (Fin 3), IsCompositionCounterexample (permutationAction (Fin 3)) sentenceMeaning 0 abc p₁ p₂) ∧ ∀ {p₁ p₂ : P} {s₁ s₂ : S}, p₁ ∈ toleranceSet action meaning ε s → p₂ ∈ toleranceSet action meaning ε s → action.act p₁ s = some s₁ → action.act p₂ s₁ = some s₂ → action.act (p₂ * p₁) s = some s₂ ∧ dist (meaning s₂) (meaning s) ≤ dist (meaning s₂) (meaning s₁) + ε ∧ "
     },
-    "D5/S0/Certificates/GreathouseLogTwoFloorRefutation.result": {
-      "module": "D5/S0/Certificates/GreathouseLogTwoFloorRefutation",
-      "name": "D5.S0.Certificates.GreathouseLogTwoFloorRefutation.result",
+    "D5/S0/Naming/TranslationComposition.translation_composition": {
+      "module": "D5/S0/Naming/TranslationComposition",
+      "name": "D5.S0.Naming.TranslationComposition.translation_composition",
       "kind": "theorem",
-      "statement_id": "sha256:feb0a692ff0b7728d70c666c100329f31d178733d7cab938432f7aecfb7edd6d",
-      "line": 37,
-      "signature": "theorem result : ¬ claim"
-    },
-    "D5/S0/Certificates/RationalFarkas.infeasible_of_certificate": {
-      "module": "D5/S0/Certificates/RationalFarkas",
-      "name": "D5.S0.Certificates.RationalFarkas.infeasible_of_certificate",
-      "kind": "theorem",
-      "statement_id": "sha256:546171e159c27165350a8a425b913728e57852b76e93306eda2c912f2483697d",
-      "line": 48,
-      "signature": "theorem infeasible_of_certificate {Constraint Variable : Type*} [Fintype Constraint] [Fintype Variable] (A : Constraint -> Variable -> ℚ) (b : Constraint -> ℚ) (certificate : Certificate A b) : ¬Exists fun x : Variable -> ℚ => LinearFeasible A b x"
-    },
-    "D5/S0/Computability/FiniteCounterexampleCertificate.finite_readout_counterexample_certificate": {
-      "module": "D5/S0/Computability/FiniteCounterexampleCertificate",
-      "name": "D5.S0.Computability.FiniteCounterexampleCertificate.finite_readout_counterexample_certificate",
-      "kind": "theorem",
-      "statement_id": "sha256:0200f27a4da331e8a3a8a1913b594d5520df774e4fd32f12acdd7a88244e7940",
-      "line": 22,
-      "signature": "theorem finite_readout_counterexample_certificate (D : MarkerHistory -> Bool) : (¬ ∀ h, D h = true) ↔ ∃ n h, findCounterexample D n = some h ∧ D h = false"
-    },
-    "D5/S0/Diagonal/PigeonholeFiber.finite_reading_has_fiber": {
-      "module": "D5/S0/Diagonal/PigeonholeFiber",
-      "name": "D5.S0.Diagonal.PigeonholeFiber.finite_reading_has_fiber",
-      "kind": "theorem",
-      "statement_id": "sha256:5f55169af7d89edac5921dbfefa1ae643783901e94726f4763079e1c068f4b6f",
-      "line": 16,
-      "signature": "theorem finite_reading_has_fiber {Objects Readings : Type u} (read : Objects → Readings) (hcard : Cardinal.mk Readings < Cardinal.mk Objects) : ∃ x y, x ≠ y ∧ read x = read y"
-    },
-    "D5/S1/Deficit/AlmostAdditivity.lambdaMinus_almost_additive": {
-      "module": "D5/S1/Deficit/AlmostAdditivity",
-      "name": "D5.S1.Deficit.AlmostAdditivity.lambdaMinus_almost_additive",
-      "kind": "theorem",
-      "statement_id": "sha256:dc74a1ae4c7e67fb4980b7dd55527c962334104bbc5c8bb53faac5fb498225a4",
-      "line": 114,
-      "signature": "theorem lambdaMinus_almost_additive {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) : |lambdaMinus (m * n) - lambdaMinus m - lambdaMinus n| ≤ Real.log (primeRadical (Nat.gcd m n))"
-    },
-    "D5/S1/Deficit/ChargedCarryPath.charged_normal_form_unique": {
-      "module": "D5/S1/Deficit/ChargedCarryPath",
-      "name": "D5.S1.Deficit.charged_normal_form_unique",
-      "kind": "theorem",
-      "statement_id": "sha256:ee0443c74cdb68b2ddb190088633e20b1e683bcd72ff5faabb6dafb19c9b0350",
-      "line": 152,
-      "signature": "theorem charged_normal_form_unique {r s t : RawDigits} {z w : ℤ} (hs : ChargedReduces r s z) (hsc : CanonicalRaw s) (ht : ChargedReduces r t w) (htc : CanonicalRaw t) : s = t ∧ z = w"
-    },
-    "D5/S1/Deficit/ChargedCarryPath.deficit_eq_beattyDeficit": {
-      "module": "D5/S1/Deficit/ChargedCarryPath",
-      "name": "D5.S1.Deficit.deficit_eq_beattyDeficit",
-      "kind": "theorem",
-      "statement_id": "sha256:ee0443c74cdb68b2ddb190088633e20b1e683bcd72ff5faabb6dafb19c9b0350",
-      "line": 269,
-      "signature": "theorem deficit_eq_beattyDeficit (v₁ v₂ : ℕ) : deficit v₁ v₂ = (beattyDeficit v₁ v₂ : ℝ)"
-    },
-    "D5/S1/Deficit/DeficitInteger.betaContraction": {
-      "module": "D5/S1/Deficit/DeficitInteger",
-      "name": "D5.S1.Deficit.betaContraction",
-      "kind": "def",
-      "statement_id": "sha256:65be18ff970d1515bc36bb21c3a1ccf3d20e9ab632605fad77806ffaeeef482c",
-      "line": 240,
-      "signature": "noncomputable def betaContraction (v : ℕ) : ℝ"
-    },
-    "D5/S1/Deficit/DeficitInteger.deficit": {
-      "module": "D5/S1/Deficit/DeficitInteger",
-      "name": "D5.S1.Deficit.deficit",
-      "kind": "def",
-      "statement_id": "sha256:65be18ff970d1515bc36bb21c3a1ccf3d20e9ab632605fad77806ffaeeef482c",
-      "line": 243,
-      "signature": "noncomputable def deficit (v₁ v₂ : ℕ) : ℝ"
-    },
-    "D5/S1/Deficit/DeficitInteger.deficit_integer": {
-      "module": "D5/S1/Deficit/DeficitInteger",
-      "name": "D5.S1.Deficit.deficit_integer",
-      "kind": "theorem",
-      "statement_id": "sha256:65be18ff970d1515bc36bb21c3a1ccf3d20e9ab632605fad77806ffaeeef482c",
-      "line": 291,
-      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)"
+      "statement_id": "sha256:979d0497cc1d9af7577e3e0aa9f446b7196d0c04b1e77c217d9d371cc1bd2388",
+      "line": 70,
+      "signature": "theorem translation_composition {X : Type u} [PseudoMetricSpace X] [MeasureSpace X] {Y : Type v} [PseudoMetricSpace Y] [MeasureSpace Y] {Z : Type w} [PseudoMetricSpace Z] [MeasureSpace Z] {source : NamingSystem X} {middle : NamingSystem Y} {target : NamingSystem Z} {epsilon₁ epsilon₂ : ℝ} {modulus₁ modulus₂ : ℕ → ℕ} (translation₁ : Translation source middle epsilon₁ modulus₁) (translation₂ : Translation middle target epsilon₂ modulus₂) (hsemantic : SemanticallyComposable translation₁ translation₂) : ∃ translation : Translation source target (epsilon₁ + epsilon₂) (modulus₂ ∘ modulus₁), translat"
     },
     "D5/S1/Deficit/DeficitThreeValued.deficit_three_valued": {
       "module": "D5/S1/Deficit/DeficitThreeValued",
@@ -133,245 +85,229 @@
       "line": 264,
       "signature": "theorem deficit_three_valued (v₁ v₂ : ℕ) : deficit v₁ v₂ = -1 ∨ deficit v₁ v₂ = 0 ∨ deficit v₁ v₂ = 1"
     },
-    "D5/S1/Deficit/DoubleFaceLength.betaReal_sub_betaContraction": {
-      "module": "D5/S1/Deficit/DoubleFaceLength",
-      "name": "D5.S1.Deficit.DoubleFaceLength.betaReal_sub_betaContraction",
+    "D5/S1/Dynamics/PeriodicOrbits/SkewZModOrder.skew_minimalPeriod_zmod": {
+      "module": "D5/S1/Dynamics/PeriodicOrbits/SkewZModOrder",
+      "name": "D5.S1.Dynamics.PeriodicOrbits.SkewZModOrder.skew_minimalPeriod_zmod",
       "kind": "theorem",
-      "statement_id": "sha256:5b208b67f8726b8f2d16f26114d0086f0704e346592f7f39a203e2c22451c29d",
-      "line": 64,
-      "signature": "theorem betaReal_sub_betaContraction (v : ℕ) : betaReal v - betaContraction v = Real.sqrt 5 * (v : ℝ)"
+      "statement_id": "sha256:2196a50d4c0036bbd4900b5505df605aceaad72b65fcd50d376d65cccf71d9d3",
+      "line": 25,
+      "signature": "theorem skew_minimalPeriod_zmod (f : X → X) (c : X → ZMod q) (x : X) (a : ZMod q) [NeZero q] : minimalPeriod (skewStep f c) (x, a) = minimalPeriod f x * (q / Nat.gcd q (birkhoffSum f c (minimalPeriod f x) x).val)"
     },
-    "D5/S1/Deficit/FixedModulusNoncongruence.deficit_not_determined_by_fixed_modulus": {
-      "module": "D5/S1/Deficit/FixedModulusNoncongruence",
-      "name": "D5.S1.Deficit.FixedModulusNoncongruence.deficit_not_determined_by_fixed_modulus",
+    "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective": {
+      "module": "D5/S3/Arith/ChineseRemainder",
+      "name": "D5.S3.Arith.ChineseRemainder.chinese_remainder_bijective",
       "kind": "theorem",
-      "statement_id": "sha256:5efcc868a12b65954af1f37bf9432dd3873b93c348903c6ffaf256f3bbe034ac",
-      "line": 183,
-      "signature": "theorem deficit_not_determined_by_fixed_modulus (m : ℕ) (hm : 2 ≤ m) : ∃ v₁ v₂ v₁' v₂' : ℕ, Nat.ModEq m v₁ v₁' ∧ Nat.ModEq m v₂ v₂' ∧ deficit v₁ v₂ ≠ deficit v₁' v₂'"
+      "statement_id": "sha256:046a0b8984ed57e930343d57f66270c94f40b1aef0ff725c6f0be7a03082bda4",
+      "line": 15,
+      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))"
     },
-    "D5/S1/Deficit/GoldenCarryLedger.carry_rewrite_face_invariant": {
-      "module": "D5/S1/Deficit/GoldenCarryLedger",
-      "name": "D5.S1.Deficit.GoldenCarryLedger.carry_rewrite_face_invariant",
+    "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant": {
+      "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
+      "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:db01fdb5e07a28f51f4971dc798f66ff2bc26946ab0385b02dbbcdcb4ebb4841",
-      "line": 33,
-      "signature": "theorem carry_rewrite_face_invariant (k : ℕ) : (goldenRatio ^ (k + 1) + goldenRatio ^ (k + 2) = goldenRatio ^ (k + 3) ∧ 2 * goldenRatio ^ (k + 2) = goldenRatio ^ (k + 3) + goldenRatio ^ k) ∧ (goldenConj ^ (k + 1) + goldenConj ^ (k + 2) = goldenConj ^ (k + 3) ∧ 2 * goldenConj ^ (k + 2) = goldenConj ^ (k + 3) + goldenConj ^ k)"
+      "statement_id": "sha256:5abc9a924c79bebaaa007bb67ce76a5f19dc06d6f32a6afd8e03bb1e61e6ef59",
+      "line": 39,
+      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p"
     },
-    "D5/S1/Deficit/GoldenPhaseDeficit.golden_phase_deficit": {
-      "module": "D5/S1/Deficit/GoldenPhaseDeficit",
-      "name": "D5.S1.Deficit.GoldenPhaseDeficit.golden_phase_deficit",
+    "D5/S3/Combinatorics/TorusTilings/KageyKeehnRectangularTorus.rectangular_torus_gcd_descent": {
+      "module": "D5/S3/Combinatorics/TorusTilings/KageyKeehnRectangularTorus",
+      "name": "D5.S3.Combinatorics.TorusTilings.KageyKeehnRectangularTorus.rectangular_torus_gcd_descent",
       "kind": "theorem",
-      "statement_id": "sha256:89044d9d411327f7bdb214549fbbe786033b39b6a8df839e15866bd23f8c10b9",
-      "line": 59,
-      "signature": "theorem golden_phase_deficit (v₁ v₂ : ℕ) : (beattyDeficit v₁ v₂ = 1 ↔ goldenPhase v₁ + goldenPhase v₂ < Real.goldenRatio⁻¹) ∧ (beattyDeficit v₁ v₂ = -1 ↔ Real.goldenRatio ≤ goldenPhase v₁ + goldenPhase v₂) ∧ (beattyDeficit v₁ v₂ = 0 ↔ Real.goldenRatio⁻¹ ≤ goldenPhase v₁ + goldenPhase v₂ ∧ goldenPhase v₁ + goldenPhase v₂ < Real.goldenRatio)"
+      "statement_id": "sha256:14fd01d85141b56119aecd5611d78f9b5e590306c69c36c021fe7b778eb81f04",
+      "line": 194,
+      "signature": "theorem rectangular_torus_gcd_descent {T : Type*} {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (f : ZMod n → ZMod m → T) (F : ℤ × ℤ → T) (lift_eq : ∀ x y, F (x, y) = f (x : ZMod n) (y : ZMod m)) (a : RightAction) (shift center : ℤ × ℤ) (rho : T → T) (fixed : ∀ z, F (linear a (z + shift) + center) = rho (F z)) : ∃ H : ZMod (Nat.gcd n m) → ZMod (Nat.gcd n m) → T, 0 < Nat.gcd n m ∧ PlaneEquivalent F (PlaneLift H)"
     },
-    "D5/S1/Deficit/GoldenPhaseDistribution.limiting_deficit_distribution": {
-      "module": "D5/S1/Deficit/GoldenPhaseDistribution",
-      "name": "D5.S1.Deficit.GoldenPhaseDistribution.limiting_deficit_distribution",
+    "D5/S3/Combinatorics/TwoColorPartition/AndrewsElBachraouiThree.result": {
+      "module": "D5/S3/Combinatorics/TwoColorPartition/AndrewsElBachraouiThree",
+      "name": "D5.S3.Combinatorics.TwoColorPartition.AndrewsElBachraouiThree.result",
       "kind": "theorem",
-      "statement_id": "sha256:92c2eddf8eff35e1b5e6058f2250c860049aef1ab615ab844f882af580e610a6",
-      "line": 29,
-      "signature": "theorem limiting_deficit_distribution : positiveFrequency = 1 / (2 * Real.goldenRatio ^ 2) ∧ negativeFrequency = 1 / (2 * Real.goldenRatio ^ 4) ∧ positiveFrequency - negativeFrequency = 1 / (2 * Real.goldenRatio ^ 3)"
+      "statement_id": "sha256:2f466d05ce879fcaf2e000554f88cd1e77e2e7b3d81fc2e48190a057d61adf0d",
+      "line": 27,
+      "signature": "theorem result : AndrewsElBachraouiDefs.conjectureThree"
     },
-    "D5/S1/Digit/Addition.rawValue_toRaw_Z": {
-      "module": "D5/S1/Digit/Addition",
-      "name": "D5.S1.Digit.rawValue_toRaw_Z",
+    "D5/S3/Combinatorics/XorTriangle/ReversibleSideMap.rightEdge_cube": {
+      "module": "D5/S3/Combinatorics/XorTriangle/ReversibleSideMap",
+      "name": "D5.S3.Combinatorics.XorTriangle.ReversibleSideMap.rightEdge_cube",
       "kind": "theorem",
-      "statement_id": "sha256:23896cc4145629a00f6c8db194ec19de3f8e6c859b0a4a224e0cc8d6f35199df",
-      "line": 32,
-      "signature": "@[simp] theorem rawValue_toRaw_Z (n : ℕ) : rawValue (toRaw (Z n)) = n"
+      "statement_id": "sha256:22fa83c7e389b2863867c3079cfa9f71f7069f003256372451fbb59946d30746",
+      "line": 139,
+      "signature": "theorem rightEdge_cube (xs : List Bool) : rightEdge (rightEdge (rightEdge xs)) = xs"
     },
-    "D5/S1/Digit/Addition.zeck_add": {
-      "module": "D5/S1/Digit/Addition",
-      "name": "D5.S1.Digit.zeck_add",
+    "D5/S3/Combinatorics/XorTriangle/ValueOne.result": {
+      "module": "D5/S3/Combinatorics/XorTriangle/ValueOne",
+      "name": "D5.S3.Combinatorics.XorTriangle.ValueOne.result",
       "kind": "theorem",
-      "statement_id": "sha256:23896cc4145629a00f6c8db194ec19de3f8e6c859b0a4a224e0cc8d6f35199df",
-      "line": 40,
-      "signature": "theorem zeck_add (m n : ℕ) : toRaw (Z (m + n)) = normalize (toRaw (Z m) + toRaw (Z n))"
-    },
-    "D5/S1/Digit/Carry.rawValue_carryStep": {
-      "module": "D5/S1/Digit/Carry",
-      "name": "D5.S1.Digit.rawValue_carryStep",
-      "kind": "theorem",
-      "statement_id": "sha256:297c9a8f073c8db599c6ea843f6c83ac5fb37950cc7747d3e703def323f1964c",
-      "line": 78,
-      "signature": "theorem rawValue_carryStep {before after : RawDigits} (step : CarryStep before after) : rawValue before = rawValue after"
-    },
-    "D5/S1/Digit/CarryStepConfluence.carryStep_confluent": {
-      "module": "D5/S1/Digit/CarryStepConfluence",
-      "name": "D5.S1.Digit.carryStep_confluent",
-      "kind": "theorem",
-      "statement_id": "sha256:6c103809a969f30a1bc5134d01262d21f525cc0fba7bcfcbe1c521590f532d5e",
-      "line": 54,
-      "signature": "theorem carryStep_confluent : ∀ ⦃r s t : RawDigits⦄, Relation.ReflTransGen CarryStep r s → Relation.ReflTransGen CarryStep r t → Relation.Join (Relation.ReflTransGen CarryStep) s t"
-    },
-    "D5/S1/Digit/Normalize.canonicalRaw_unique": {
-      "module": "D5/S1/Digit/Normalize",
-      "name": "D5.S1.Digit.canonicalRaw_unique",
-      "kind": "theorem",
-      "statement_id": "sha256:ddda28c85544306d105b5bfca2868fd2f8ffa840e354db46a376dfb5427c0168",
-      "line": 249,
-      "signature": "theorem canonicalRaw_unique {r s : RawDigits} (hr : CanonicalRaw r) (hs : CanonicalRaw s) (hvalue : rawValue r = rawValue s) : r = s"
-    },
-    "D5/S1/Digit/Raw.CanonicalRaw": {
-      "module": "D5/S1/Digit/Raw",
-      "name": "D5.S1.Digit.CanonicalRaw",
-      "kind": "def",
-      "statement_id": "sha256:172f8295b6d310914a75859a5c1ad916b52d55303490aa33c7a7aca9f3f45855",
-      "line": 38,
-      "signature": "def CanonicalRaw (r : RawDigits) : Prop"
-    },
-    "D5/S1/Digit/Raw.rawValue": {
-      "module": "D5/S1/Digit/Raw",
-      "name": "D5.S1.Digit.rawValue",
-      "kind": "def",
-      "statement_id": "sha256:172f8295b6d310914a75859a5c1ad916b52d55303490aa33c7a7aca9f3f45855",
-      "line": 23,
-      "signature": "def rawValue (r : RawDigits) : ℕ"
-    },
-    "D5/S1/Recurrence/FibVajda.fib_vajda": {
-      "module": "D5/S1/Recurrence/FibVajda",
-      "name": "D5.S1.Recurrence.FibVajda.fib_vajda",
-      "kind": "theorem",
-      "statement_id": "sha256:c6cee96a97c6dde04bdd0a8f2a75f491cc0565bfa0281983e20cdc36096eeab0",
-      "line": 17,
-      "signature": "theorem fib_vajda (n i j : ℕ) : (Nat.fib (n + i) : ℤ) * (Nat.fib (n + j) : ℤ) - (Nat.fib n : ℤ) * (Nat.fib (n + i + j) : ℤ) = (-1 : ℤ) ^ n * (Nat.fib i : ℤ) * (Nat.fib j : ℤ)"
-    },
-    "D5/S1/Recurrence/FibonacciPowerSumMod16Obstruction.fib_mod_sixteen_period": {
-      "module": "D5/S1/Recurrence/FibonacciPowerSumMod16Obstruction",
-      "name": "D5.S1.Recurrence.FibonacciPowerSumMod16Obstruction.fib_mod_sixteen_period",
-      "kind": "theorem",
-      "statement_id": "sha256:635aed974873dcc71f332bc4f7f3591095d30a64b0e01db2b10d5986c0390ed6",
+      "statement_id": "sha256:58a31e6988e11d1b93176a4baf851d4fb489c5325b799f17392e9f0ec3a74904",
       "line": 47,
-      "signature": "theorem fib_mod_sixteen_period : (∀ n : ℕ, Nat.fib (n + 24) % 16 = Nat.fib n % 16) ∧ (∀ n : ℕ, Nat.fib n % 16 = Nat.fib (n % 24) % 16)"
+      "signature": "theorem result (n : Nat) (hn : 1 ≤ n) : a n = 1 ↔ ∃ k : Nat, n = 2 ^ k"
     },
-    "D5/S1/Recurrence/GoldenFibDivisibility.fib_dvd_iff": {
-      "module": "D5/S1/Recurrence/GoldenFibDivisibility",
-      "name": "D5.S1.Recurrence.GoldenFibDivisibility.fib_dvd_iff",
+    "D5/S3/ConceptDynamics/Adjunction/ProcessConceptAdjunction.process_concept_adjunction": {
+      "module": "D5/S3/ConceptDynamics/Adjunction/ProcessConceptAdjunction",
+      "name": "D5.S3.ConceptDynamics.Adjunction.ProcessConceptAdjunction.process_concept_adjunction",
       "kind": "theorem",
-      "statement_id": "sha256:86eac9e34a86b32dcd3a1f9e36e651709fb923c45d704fe75615ecc713a13cf0",
-      "line": 19,
-      "signature": "theorem fib_dvd_iff (a b : ℕ) (ha : 3 ≤ a) : Nat.fib a ∣ Nat.fib b ↔ a ∣ b"
+      "statement_id": "sha256:c214b99a8acf018c0e158a6be14398aaa6734e985183840d6d835466a840e7b5",
+      "line": 80,
+      "signature": "theorem process_concept_adjunction {X Y : Type u} (process : X → Y) (D : ReadoutConcept Y) (C : ReadoutConcept X) : pullbackConcept process D ≤ C ↔ D ≤ pushforwardConcept process C"
     },
-    "D5/S1/Scale/FibLucasDouble.golden_fib_two_mul_eq_fib_mul_lucas": {
-      "module": "D5/S1/Scale/FibLucasDouble",
-      "name": "D5.S1.Scale.golden_fib_two_mul_eq_fib_mul_lucas",
+    "D5/S3/ConceptDynamics/Adjunction/ProcessConceptAdjunction.process_concept_galois_connection": {
+      "module": "D5/S3/ConceptDynamics/Adjunction/ProcessConceptAdjunction",
+      "name": "D5.S3.ConceptDynamics.Adjunction.ProcessConceptAdjunction.process_concept_galois_connection",
       "kind": "theorem",
-      "statement_id": "sha256:7b8492af3b5ec07e17526fee9039bdb6d4df28184e37fc89e80297beae5ad167",
-      "line": 15,
-      "signature": "theorem golden_fib_two_mul_eq_fib_mul_lucas (n : ℕ) : (Nat.fib (2 * n) : ℤ) = (Nat.fib n : ℤ) * goldenLucas n"
+      "statement_id": "sha256:c214b99a8acf018c0e158a6be14398aaa6734e985183840d6d835466a840e7b5",
+      "line": 111,
+      "signature": "theorem process_concept_galois_connection {X Y : Type u} (process : X → Y) : GaloisConnection (pullbackConcept process) (pushforwardConcept process)"
     },
-    "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm": {
-      "module": "D5/S1/Scale/Fibonacci",
-      "name": "D5.S1.Scale.fib_cassini_from_golden_norm",
+    "D5/S3/ConceptDynamics/Agency/BoundaryRelativeAgency.boundary_relative_agency": {
+      "module": "D5/S3/ConceptDynamics/Agency/BoundaryRelativeAgency",
+      "name": "D5.S3.ConceptDynamics.Agency.BoundaryRelativeAgency.boundary_relative_agency",
       "kind": "theorem",
-      "statement_id": "sha256:751177242ed35f6038442f34be0329f08c8b2dc1ddcc1dafc85cddc43dcf9266",
+      "statement_id": "sha256:4d391773f5e1475cb05cb62dd2b6adcbf8dcf1272fbd293b9ee48ca9c72cef0f",
+      "line": 32,
+      "signature": "theorem boundary_relative_agency {History ObserverState PastChoice Decision Action : Type*} (observer : History -> ObserverState) (pastChoice : History -> PastChoice) (update : PastChoice -> Decision) (action : History -> Action) (actionFromDecision : Decision -> Action) (decisionControlsAction : action = actionFromDecision ∘ (update ∘ pastChoice)) : (ControlPrinciple observer (update ∘ pastChoice) -> ControlPrinciple observer action) /\\ (MoralLuckWitness observer (update ∘ pastChoice) -> Function.Injective actionFromDecision -> Not (ControlPrinciple observer action))"
+    },
+    "D5/S3/ConceptDynamics/Agency/DeterministicSafePolicyExistence.deterministic_safe_policy_exists_iff": {
+      "module": "D5/S3/ConceptDynamics/Agency/DeterministicSafePolicyExistence",
+      "name": "D5.S3.ConceptDynamics.Agency.DeterministicSafePolicyExistence.deterministic_safe_policy_exists_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5a6cc70cea1408ff3148b79558d034e2552da443df34dae4861221824380f058",
+      "line": 27,
+      "signature": "theorem deterministic_safe_policy_exists_iff {X Q A : Type*} (q : X -> Q) (legal : X -> Set A) : (exists policy : Set.range q -> A, forall z x, q x = z.1 -> policy z ∈ legal x) ↔ forall z : Set.range q, ({action | forall x, q x = z.1 -> action ∈ legal x} : Set A).Nonempty"
+    },
+    "D5/S3/ConceptDynamics/Agency/ExternalPredictionReflectiveAutonomy.external_prediction_compatible_with_reflective_autonomy": {
+      "module": "D5/S3/ConceptDynamics/Agency/ExternalPredictionReflectiveAutonomy",
+      "name": "D5.S3.ConceptDynamics.Agency.ExternalPredictionReflectiveAutonomy.external_prediction_compatible_with_reflective_autonomy",
+      "kind": "theorem",
+      "statement_id": "sha256:e3862d67c0ca7684f722d74bacb5196ddfbe18baac2a711371b2ba3ad3eefc97",
+      "line": 32,
+      "signature": "theorem external_prediction_compatible_with_reflective_autonomy : (forall {State Reason External Action : Type*} (reason : Concept State Reason) (external : Concept State External) (policy : Reason -> Action), Refines reason external -> exists factor : External -> Reason, reason = factor ∘ external /\\ policy ∘ reason = (policy ∘ factor) ∘ external) /\\ exists (reason external : Concept Bool Bool) (factor policy action : Bool -> Bool) (available : Bool -> Set Bool) (approves : Bool -> Bool -> Prop) (reflect : Bool -> Bool) (actual : Bool), reason = factor ∘ external /\\ action = policy ∘ reason /"
+    },
+    "D5/S3/ConceptDynamics/Agency/SelfConstraintMonotonicity.appended_record_shrinks_consistent_actions": {
+      "module": "D5/S3/ConceptDynamics/Agency/SelfConstraintMonotonicity",
+      "name": "D5.S3.ConceptDynamics.Agency.SelfConstraintMonotonicity.appended_record_shrinks_consistent_actions",
+      "kind": "theorem",
+      "statement_id": "sha256:828c770e2b3d491228b9d8a87c0e37ab3b8b46dace4fb7213b86d1b0ebec88ee",
+      "line": 29,
+      "signature": "theorem appended_record_shrinks_consistent_actions {State Record Action : Type*} (consistent : State -> Record -> Action -> Prop) (state : State) (oldLedger : List Record) (newRecord : Record) : {action | forall record, record ∈ oldLedger ++ [newRecord] -> consistent state record action} ⊆ {action | forall record, record ∈ oldLedger -> consistent state record action}"
+    },
+    "D5/S3/ConceptDynamics/Answering/AnswerableTargetMonotonicity.answerable_target_monotone": {
+      "module": "D5/S3/ConceptDynamics/Answering/AnswerableTargetMonotonicity",
+      "name": "D5.S3.ConceptDynamics.Answering.AnswerableTargetMonotonicity.answerable_target_monotone",
+      "kind": "theorem",
+      "statement_id": "sha256:2189d0c3d849675b85f75133bbceae1d00788d322f9c86281c5191a54ecb8b48",
       "line": 37,
-      "signature": "theorem fib_cassini_from_golden_norm (n : ℕ) : (Nat.fib n : ℤ) * (Nat.fib (n + 2) : ℤ) - (Nat.fib (n + 1) : ℤ) ^ 2 = (-1 : ℤ) ^ (n + 1)"
+      "signature": "theorem answerable_target_monotone {X C D Y : Type _} (q_C : Concept X C) (q_D : Concept X D) (refinement : Refines q_C q_D) : AnswerableTargets (Y"
     },
-    "D5/S1/Scale/Fibonacci.golden_phi_pow_eq_fib_pair": {
-      "module": "D5/S1/Scale/Fibonacci",
-      "name": "D5.S1.Scale.golden_phi_pow_eq_fib_pair",
+    "D5/S3/ConceptDynamics/Answering/InformationRefinementShrinksAnswers.answer_set_antitone_in_information": {
+      "module": "D5/S3/ConceptDynamics/Answering/InformationRefinementShrinksAnswers",
+      "name": "D5.S3.ConceptDynamics.Answering.InformationRefinementShrinksAnswers.answer_set_antitone_in_information",
       "kind": "theorem",
-      "statement_id": "sha256:751177242ed35f6038442f34be0329f08c8b2dc1ddcc1dafc85cddc43dcf9266",
-      "line": 16,
-      "signature": "theorem golden_phi_pow_eq_fib_pair (n : ℕ) : phi ^ (n + 1) = ⟨(Nat.fib n : ℤ), (Nat.fib (n + 1) : ℤ)⟩"
+      "statement_id": "sha256:df5868597ff0183c811dce548df57d8e2ee7a89c3cbbdd92db125ef088c200ff",
+      "line": 35,
+      "signature": "theorem answer_set_antitone_in_information {World Answer : Type*} (T : World -> Answer) {S S' : Set World} (hRefinement : S' ⊆ S) : Ans T S' ⊆ Ans T S"
     },
-    "D5/S1/Scale/FibonacciErrorRatio.fibonacci_golden_residual": {
-      "module": "D5/S1/Scale/FibonacciErrorRatio",
-      "name": "D5.S1.Scale.fibonacci_golden_residual",
+    "D5/S3/ConceptDynamics/Appeal/ExplainableNotContestable.explainable_not_contestable": {
+      "module": "D5/S3/ConceptDynamics/Appeal/ExplainableNotContestable",
+      "name": "D5.S3.ConceptDynamics.Appeal.ExplainableNotContestable.explainable_not_contestable",
       "kind": "theorem",
-      "statement_id": "sha256:912937e9d34b68c3396f5d3ca5313d17a4d7b7a202e214e42118a10660e54f07",
-      "line": 21,
-      "signature": "theorem fibonacci_golden_residual (n : ℕ) : (Nat.fib n : ℝ) * Real.goldenRatio - Nat.fib (n + 1) = -((-1 / Real.goldenRatio) ^ n)"
+      "statement_id": "sha256:65fb10e0901fdadcc0b53ed406d8d6833aeb8de102cb9918af743eea6e805da0",
+      "line": 47,
+      "signature": "theorem explainable_not_contestable : ∃ (ruleReadout languageReadout caseReadout appealReadout : Concept (Bool × Bool) Bool) (target : Bool × Bool → Bool), Refines ruleReadout languageReadout ∧ (∀ x y, appealReadout x = appealReadout y) ∧ ¬Refines (canonicalTargetReadout target) (conceptJoin caseReadout appealReadout) ∧ ∃ x y : Bool × Bool, target x ≠ target y ∧ conceptJoin caseReadout appealReadout x = conceptJoin caseReadout appealReadout y"
     },
-    "D5/S1/Scale/Lucas.goldenLucas": {
-      "module": "D5/S1/Scale/Lucas",
-      "name": "D5.S1.Scale.goldenLucas",
-      "kind": "def",
-      "statement_id": "sha256:b5423e35beed41e6b14f88050429fd9678f562cbc414e16bf8d14c321b042785",
-      "line": 15,
-      "signature": "def goldenLucas (n : ℕ) : ℤ"
-    },
-    "D5/S1/Scale/Lucas.golden_lucas_discriminant": {
-      "module": "D5/S1/Scale/Lucas",
-      "name": "D5.S1.Scale.golden_lucas_discriminant",
+    "D5/S3/ConceptDynamics/BoundedKnowledge/ResourceMonotoneBoundedKnowledge.bounded_knowledge_implies_structural_knowledge": {
+      "module": "D5/S3/ConceptDynamics/BoundedKnowledge/ResourceMonotoneBoundedKnowledge",
+      "name": "D5.S3.ConceptDynamics.BoundedKnowledge.ResourceMonotoneBoundedKnowledge.bounded_knowledge_implies_structural_knowledge",
       "kind": "theorem",
-      "statement_id": "sha256:b5423e35beed41e6b14f88050429fd9678f562cbc414e16bf8d14c321b042785",
-      "line": 45,
-      "signature": "theorem golden_lucas_discriminant (n : ℕ) : goldenLucas n ^ 2 - 5 * (Nat.fib n : ℤ) ^ 2 = 4 * (-1 : ℤ) ^ n"
+      "statement_id": "sha256:36655a28f8efba15102e540eab5f1a28cf95f057d4a530e6fa61784dda30260a",
+      "line": 57,
+      "signature": "theorem bounded_knowledge_implies_structural_knowledge {X B R : Type*} (programs : R -> Set (B -> Prop)) (admissible : X -> Prop) (evidence : X -> B) (predicate : X -> Prop) (anchor : X) (budget : R) : boundedKnowledge programs admissible evidence predicate anchor budget -> structuralKnowledge admissible evidence predicate anchor"
     },
-    "D5/S1/Scale/Lucas.golden_lucas_succ_eq_fib_add_fib": {
-      "module": "D5/S1/Scale/Lucas",
-      "name": "D5.S1.Scale.golden_lucas_succ_eq_fib_add_fib",
+    "D5/S3/ConceptDynamics/BoundedKnowledge/ResourceMonotoneBoundedKnowledge.resource_monotone_bounded_knowledge": {
+      "module": "D5/S3/ConceptDynamics/BoundedKnowledge/ResourceMonotoneBoundedKnowledge",
+      "name": "D5.S3.ConceptDynamics.BoundedKnowledge.ResourceMonotoneBoundedKnowledge.resource_monotone_bounded_knowledge",
       "kind": "theorem",
-      "statement_id": "sha256:b5423e35beed41e6b14f88050429fd9678f562cbc414e16bf8d14c321b042785",
-      "line": 30,
-      "signature": "theorem golden_lucas_succ_eq_fib_add_fib (n : ℕ) : goldenLucas (n + 1) = (Nat.fib n : ℤ) + (Nat.fib (n + 2) : ℤ)"
+      "statement_id": "sha256:36655a28f8efba15102e540eab5f1a28cf95f057d4a530e6fa61784dda30260a",
+      "line": 46,
+      "signature": "theorem resource_monotone_bounded_knowledge {X B R : Type*} [Preorder R] (programs : R -> Set (B -> Prop)) (hprograms : Monotone programs) (admissible : X -> Prop) (evidence : X -> B) (predicate : X -> Prop) (anchor : X) {r s : R} (hrs : r ≤ s) : boundedKnowledge programs admissible evidence predicate anchor r -> boundedKnowledge programs admissible evidence predicate anchor s"
     },
-    "D5/S1/Words/Complexity/MorseHedlund.eventuallyPeriodic_of_factor_complexity_le": {
-      "module": "D5/S1/Words/Complexity/MorseHedlund",
-      "name": "D5.S1.Words.Complexity.eventuallyPeriodic_of_factor_complexity_le",
+    "D5/S3/ConceptDynamics/BoundedKnowledge/ResourceMonotoneBoundedKnowledge.structural_knowledge_not_bounded_counterexample": {
+      "module": "D5/S3/ConceptDynamics/BoundedKnowledge/ResourceMonotoneBoundedKnowledge",
+      "name": "D5.S3.ConceptDynamics.BoundedKnowledge.ResourceMonotoneBoundedKnowledge.structural_knowledge_not_bounded_counterexample",
       "kind": "theorem",
-      "statement_id": "sha256:4b42e9895328d98a8965519c571cd6d99e5ac8c298cdb776f1fe6cf29293c9d8",
-      "line": 136,
-      "signature": "theorem eventuallyPeriodic_of_factor_complexity_le (x : Nat -> A) (n : Nat) (hcomplexity : (wordFactorSet x n).card <= n) : EventuallyPeriodicWord x"
+      "statement_id": "sha256:36655a28f8efba15102e540eab5f1a28cf95f057d4a530e6fa61784dda30260a",
+      "line": 70,
+      "signature": "theorem structural_knowledge_not_bounded_counterexample : structuralKnowledge (fun _ : Bool => True) (fun _ : Bool => ()) (fun _ : Bool => True) true ∧ ¬boundedKnowledge (fun _ : Nat => (∅ : Set (Unit -> Prop))) (fun _ : Bool => True) (fun _ : Bool => ()) (fun _ : Bool => True) true 0"
     },
-    "D5/S1/Words/Expansions/BasePhiNegativeBridge.betaContraction_mem_window": {
-      "module": "D5/S1/Words/Expansions/BasePhiNegativeBridge",
-      "name": "D5.S1.Words.Expansions.BasePhiNegativeBridge.betaContraction_mem_window",
+    "D5/S3/ConceptDynamics/CIRPT/PrimitiveKernel.cutKernel_relation_iff": {
+      "module": "D5/S3/ConceptDynamics/CIRPT/PrimitiveKernel",
+      "name": "D5.S3.ConceptDynamics.CIRPT.cutKernel_relation_iff",
       "kind": "theorem",
-      "statement_id": "sha256:e02daa6ab8bef11153d22f23833d6ddf2a5db2b16c4ed13736193a74d0ab9c0a",
-      "line": 242,
-      "signature": "theorem betaContraction_mem_window (v : ℕ) : -(goldenConj ^ 2) ≤ betaContraction v ∧ betaContraction v ≤ -goldenConj"
+      "statement_id": "sha256:23c54aa2b03160e6100ca08f7518539bdc295064a9166d9b5daea08e87a59383",
+      "line": 84,
+      "signature": "@[simp] theorem cutKernel_relation_iff {X : Type u} {B : Type v} [DecidableEq B] (q : X -> B) (x y : X) : (cutKernel q).relation x y <-> q x = q y"
     },
-    "D5/S1/Words/GoldenFactorComplexity.golden_factor_complexity": {
-      "module": "D5/S1/Words/GoldenFactorComplexity",
-      "name": "D5.S1.Words.golden_factor_complexity",
+    "D5/S3/ConceptDynamics/CIRPT/QuotientCutNormalForm.quotient_cut_kernel_normal_form": {
+      "module": "D5/S3/ConceptDynamics/CIRPT/QuotientCutNormalForm",
+      "name": "D5.S3.ConceptDynamics.CIRPT.quotient_cut_kernel_normal_form",
       "kind": "theorem",
-      "statement_id": "sha256:df6050c1b101dcd4fec43d349d0113d19f3b79299ce649379ef3d12887619f3e",
-      "line": 341,
-      "signature": "theorem golden_factor_complexity (n : Nat) : (goldenFactorSet n).card = n + 1"
-    },
-    "D5/S1/Words/GoldenWord.goldenWord": {
-      "module": "D5/S1/Words/GoldenWord",
-      "name": "D5.S1.Words.goldenWord",
-      "kind": "def",
-      "statement_id": "sha256:5b627b7ad0e8bf353fc2f705e2a1b10313bd8a4217a1734f4074c6797bfc5c6a",
-      "line": 28,
-      "signature": "def goldenWord (i : Nat) : Bool"
-    },
-    "D5/S1/Words/GoldenWord.goldenWord_char_zeckendorf": {
-      "module": "D5/S1/Words/GoldenWord",
-      "name": "D5.S1.Words.goldenWord_char_zeckendorf",
-      "kind": "theorem",
-      "statement_id": "sha256:5b627b7ad0e8bf353fc2f705e2a1b10313bd8a4217a1734f4074c6797bfc5c6a",
+      "statement_id": "sha256:a8825a4c228e1215558417e2e809512e127f38ac683df8eda7e89c7f6fe62747",
       "line": 51,
-      "signature": "theorem goldenWord_char_zeckendorf (i : Nat) : goldenWord i = true ↔ 2 ∉ wdigits i"
+      "signature": "theorem quotient_cut_kernel_normal_form {X : Type u} (K : DecidableKernel X) (x y : X) : K.relation x y <-> K.quotientCut x = K.quotientCut y"
     },
-    "D5/S1/Words/ZeckendorfOrder.zeckendorf_lex_iff_lt": {
-      "module": "D5/S1/Words/ZeckendorfOrder",
-      "name": "D5.S1.Words.zeckendorf_lex_iff_lt",
+    "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_intervention_counterfactual_chain": {
+      "module": "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain",
+      "name": "D5.S3.ConceptDynamics.Causal.ObservationInterventionCounterfactualChain.observation_intervention_counterfactual_chain",
       "kind": "theorem",
-      "statement_id": "sha256:09aced2ff34acf798e826fee4397dba553bccca74d22607fff63bf3aaaa865c9",
-      "line": 68,
-      "signature": "theorem zeckendorf_lex_iff_lt (m n : ℕ) : List.Lex (· < ·) (Nat.zeckendorf m) (Nat.zeckendorf n) ↔ m < n"
+      "statement_id": "sha256:77876b5e1ce5f481f6cb6441d967601419aa2c01fb0137fc144ca30e1c179502",
+      "line": 82,
+      "signature": "theorem observation_intervention_counterfactual_chain : (∀ M N : DeterministicBoolSCM, CF M = CF N → Int M = Int N) ∧ (∀ M N : DeterministicBoolSCM, Int M = Int N → Obs M = Obs N) ∧ (∃ M N : DeterministicBoolSCM, Int M = Int N ∧ CF M ≠ CF N) ∧ (∃ M N : DeterministicBoolSCM, Obs M = Obs N ∧ Int M ≠ Int N)"
     },
-    "D5/S3/Arith/Robin/FibonacciRankEulerTail.fibonacci_lt_two_pow": {
-      "module": "D5/S3/Arith/Robin/FibonacciRankEulerTail",
-      "name": "D5.S3.Arith.Robin.FibonacciRankEulerTail.fibonacci_lt_two_pow",
+    "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_kernel_strictness_witness": {
+      "module": "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain",
+      "name": "D5.S3.ConceptDynamics.Causal.ObservationInterventionCounterfactualChain.observation_kernel_strictness_witness",
       "kind": "theorem",
-      "statement_id": "sha256:0fe597d21b816458d586394a18dcbdeb66126a5bf8b49f839f96155f19425d3f",
-      "line": 23,
-      "signature": "theorem fibonacci_lt_two_pow : ∀ n : ℕ, Nat.fib n < 2 ^ n"
+      "statement_id": "sha256:77876b5e1ce5f481f6cb6441d967601419aa2c01fb0137fc144ca30e1c179502",
+      "line": 52,
+      "signature": "theorem observation_kernel_strictness_witness : ∃ M N : DeterministicBoolSCM, Obs M = Obs N ∧ Int M ≠ Int N"
     },
-    "D5/S3/ConceptDynamics/ConceptJoinUniversal.Refines": {
-      "module": "D5/S3/ConceptDynamics/ConceptJoinUniversal",
-      "name": "D5.S3.ConceptDynamics.ConceptJoinUniversal.Refines",
-      "kind": "def",
-      "statement_id": "sha256:46dfcb4e0f994ccdbaff9a38e548f8f79ce92541a1946fce7fbf8f0781d54808",
-      "line": 28,
-      "signature": "def Refines {X C D : Type _} (q_C : Concept X C) (q_D : Concept X D) : Prop"
+    "D5/S3/ConceptDynamics/Causal/ParentOrderedStructuralEvaluationSemantics.parent_ordered_structure_evaluation_semantics": {
+      "module": "D5/S3/ConceptDynamics/Causal/ParentOrderedStructuralEvaluationSemantics",
+      "name": "D5.S3.ConceptDynamics.Causal.ParentOrderedStructuralEvaluationSemantics.parent_ordered_structure_evaluation_semantics",
+      "kind": "theorem",
+      "statement_id": "sha256:81e7209c78b15648964a580f1b828bbe3e2f723700469d2880fc8a6607a009f2",
+      "line": 92,
+      "signature": "theorem parent_ordered_structure_evaluation_semantics {n : Nat} {X U : Type _} (model : StructuralModel n X U) (topological : TopologicalOrder model) (intervention : Finset (Fin n)) (assigned : Fin n → X) (u : U) : ∃! result : Fin n → X, EvaluationWitness model intervention assigned u model.order (model.initial u) result"
+    },
+    "D5/S3/ConceptDynamics/CommonRuleInformationConvergence.common_rule_information_convergence": {
+      "module": "D5/S3/ConceptDynamics/CommonRuleInformationConvergence",
+      "name": "D5.S3.ConceptDynamics.CommonRuleInformationConvergence.common_rule_information_convergence",
+      "kind": "theorem",
+      "statement_id": "sha256:74d4db2f2af0a5836e963d63d24c404c37a3516266aa7ae11da07425362813ec",
+      "line": 32,
+      "signature": "theorem common_rule_information_convergence {X Z U : Type*} (target : Concept X Z) (sharedRule leftRule rightRule : Z -> U) : (forall (x : X) (leftFact rightFact : Z), leftFact = target x -> rightFact = target x -> sharedRule leftFact = sharedRule rightFact) ∧ (forall (x : X) (disclosedFact : Z), target x = disclosedFact -> leftRule disclosedFact ≠ rightRule disclosedFact -> leftRule (target x) ≠ rightRule (target x))"
+    },
+    "D5/S3/ConceptDynamics/Communication/TruthfulnessSufficiencyIndependence.truthfulness_sufficiency_independence": {
+      "module": "D5/S3/ConceptDynamics/Communication/TruthfulnessSufficiencyIndependence",
+      "name": "D5.S3.ConceptDynamics.Communication.TruthfulnessSufficiencyIndependence.truthfulness_sufficiency_independence",
+      "kind": "theorem",
+      "statement_id": "sha256:0d0ea6d427b269bb15bc04a8277c75c969c5631f4281ae16e1ffec02fde21642",
+      "line": 38,
+      "signature": "theorem truthfulness_sufficiency_independence : (forall {State Message Target : Type*} (profile : ReportProfile State Message Target), profile.sentReport = profile.trueReport -> profile.target = profile.decode ∘ profile.trueReport -> profile.target = profile.decode ∘ profile.sentReport) ∧ (exists profile : ReportProfile Bool Unit Bool, profile.sentReport = profile.trueReport ∧ profile.target ≠ profile.decode ∘ profile.trueReport) ∧ (exists profile : ReportProfile Bool Bool Bool, profile.sentReport ≠ profile.trueReport ∧ profile.target = profile.decode ∘ profile.trueReport) ∧ (exists profile : "
+    },
+    "D5/S3/ConceptDynamics/Completion/TargetClosureReflection.target_closure_reflection_universal": {
+      "module": "D5/S3/ConceptDynamics/Completion/TargetClosureReflection",
+      "name": "D5.S3.ConceptDynamics.Completion.TargetClosureReflection.target_closure_reflection_universal",
+      "kind": "theorem",
+      "statement_id": "sha256:a3224f1ae3d74f4e8cae7ae029b7e74fdb6f04e368f0c78a198b380a2ac27f45",
+      "line": 51,
+      "signature": "theorem target_closure_reflection_universal {X B D Y : Type*} (q_C : Concept X B) (q_D : Concept X D) (T : X -> Y) (hD : TargetSufficient q_D T) : Refines (targetClosure q_C T) q_D <-> Refines q_C q_D"
+    },
+    "D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition": {
+      "module": "D5/S3/ConceptDynamics/ConceptFiberDecomposition",
+      "name": "D5.S3.ConceptDynamics.ConceptFiberDecomposition.concept_fiber_decomposition",
+      "kind": "theorem",
+      "statement_id": "sha256:85c331b4c10db305346a102641ce62515386c16c7be2a5617f9623b37e3cc62d",
+      "line": 34,
+      "signature": "theorem concept_fiber_decomposition {X B : Type _} (q_C : Concept X B) : Nonempty (X ≃ Σ b : B, ConceptFiber q_C b)"
     },
     "D5/S3/ConceptDynamics/ConceptJoinUniversal.concept_join_universal": {
       "module": "D5/S3/ConceptDynamics/ConceptJoinUniversal",
@@ -381,21 +317,765 @@
       "line": 37,
       "signature": "theorem concept_join_universal {X C D E : Type _} (q_C : Concept X C) (q_D : Concept X D) (q_E : Concept X E) : Refines q_C (conceptJoin q_C q_D) ∧ Refines q_D (conceptJoin q_C q_D) ∧ (Refines q_C q_E → Refines q_D q_E → Refines (conceptJoin q_C q_D) q_E)"
     },
-    "D5/S3/ConceptDynamics/Information/EqualEntropyTargetValueContrast.equal_entropy_target_value_contrast": {
-      "module": "D5/S3/ConceptDynamics/Information/EqualEntropyTargetValueContrast",
-      "name": "D5.S3.ConceptDynamics.Information.EqualEntropyTargetValueContrast.equal_entropy_target_value_contrast",
+    "D5/S3/ConceptDynamics/Contestability/FullContestability.full_contestability_yields_correct_review": {
+      "module": "D5/S3/ConceptDynamics/Contestability/FullContestability",
+      "name": "D5.S3.ConceptDynamics.Contestability.FullContestability.full_contestability_yields_correct_review",
       "kind": "theorem",
-      "statement_id": "sha256:798a497f18ba7e3a3d2aa4b489a706ca66965d15eef15b633f1d8610c3027fb7",
-      "line": 41,
-      "signature": "theorem equal_entropy_target_value_contrast : let mass : Bool × Bool -> Real"
+      "statement_id": "sha256:864db757117c06226519b9a5a2230e3a5f41d0ad76bee070fdd200e7c641e276",
+      "line": 62,
+      "signature": "theorem full_contestability_yields_correct_review {State Challenge Outcome : Type*} (Erroneous : State -> Prop) (Applicable Valid : State -> Challenge -> Prop) (judgment : Challenge -> State -> Outcome) (target : State -> Outcome) (hFull : FullyContestable Erroneous Applicable Valid judgment target) : Exists fun selected : ErrorState State Erroneous -> Challenge => (forall x, Applicable x.1 (selected x) /\\ Valid x.1 (selected x) /\\ judgment (selected x) x.1 = target x.1) /\\ Exists fun review : ErrorState State Erroneous -> Outcome => ChallengeBlind (selectedChallengeAnswer judgment selected) r"
     },
-    "D5/S3/ConceptDynamics/Information/RefinementEntropyMonotonicity.refinement_information_residual_monotone": {
-      "module": "D5/S3/ConceptDynamics/Information/RefinementEntropyMonotonicity",
-      "name": "D5.S3.ConceptDynamics.Information.RefinementEntropyMonotonicity.refinement_information_residual_monotone",
+    "D5/S3/ConceptDynamics/Contestability/InvisibleDefectUnrepairable.correct_challenge_blind_review_exists_iff_coverage": {
+      "module": "D5/S3/ConceptDynamics/Contestability/InvisibleDefectUnrepairable",
+      "name": "D5.S3.ConceptDynamics.Contestability.InvisibleDefectUnrepairable.correct_challenge_blind_review_exists_iff_coverage",
       "kind": "theorem",
-      "statement_id": "sha256:ef59ad5d0f50086b3147c5ad5b0d41c68eb79aebcdd0544a8479d22e1a7c2c01",
-      "line": 146,
-      "signature": "theorem refinement_information_residual_monotone {X C D : Type*} [Fintype X] [Fintype C] [Fintype D] (mu : X -> Real) (hmu : (forall x, 0 <= mu x) ∧ (∑ x, mu x) = 1) (q_C : Concept X C) (q_D : Concept X D) (refinement : Refines q_C q_D) : conceptInformation mu q_C <= conceptInformation mu q_D ∧ conceptResidual mu q_D <= conceptResidual mu q_C"
+      "statement_id": "sha256:e99c038e6d68dad658f744f925e505fb041044517c462f2025426e6fbebe607c",
+      "line": 54,
+      "signature": "theorem correct_challenge_blind_review_exists_iff_coverage {State Challenge Response Outcome : Type*} (ask : Challenge -> State -> Response) (required : State -> Outcome) : (∃ review : State -> Outcome, ChallengeBlind ask review ∧ ∀ s, review s = required s) ↔ ∀ s t, (∀ c, ask c s = ask c t) -> required s = required t"
+    },
+    "D5/S3/ConceptDynamics/Contracts/ContractRefinement.strong_contract_refines_weak": {
+      "module": "D5/S3/ConceptDynamics/Contracts/ContractRefinement",
+      "name": "D5.S3.ConceptDynamics.Contracts.ContractRefinement.strong_contract_refines_weak",
+      "kind": "theorem",
+      "statement_id": "sha256:aacfe19ec9745daa3cce6b394bd8b34f96f9dac3415126dbfb497ff4b9c296da",
+      "line": 26,
+      "signature": "theorem strong_contract_refines_weak {I O : Type*} (A APrime : Set I) (G GPrime : Set O) (implementation : I → O) (h_assumptions : A ⊆ APrime) (h_guarantees : GPrime ⊆ G) (h_strong : ∀ i ∈ APrime, implementation i ∈ GPrime) : ∀ i ∈ A, implementation i ∈ G"
+    },
+    "D5/S3/ConceptDynamics/Contracts/FutureObligationIncompleteness.nonfaithful_interface_future_incomplete": {
+      "module": "D5/S3/ConceptDynamics/Contracts/FutureObligationIncompleteness",
+      "name": "D5.S3.ConceptDynamics.Contracts.FutureObligationIncompleteness.nonfaithful_interface_future_incomplete",
+      "kind": "theorem",
+      "statement_id": "sha256:b9e5ac9a73edf9ef83eec8a7463d8823b78268033c4ed80918a29e04c3a87248",
+      "line": 44,
+      "signature": "theorem nonfaithful_interface_future_incomplete {X B : Type*} (interface : Concept X B) : ((¬Function.Injective interface) -> ∃ x y : X, x ≠ y ∧ interface x = interface y ∧ collisionObligation x x ≠ collisionObligation x y ∧ ¬∃ factor : B -> Bool, collisionObligation x = factor ∘ interface) ∧ ((∀ obligation : Concept X Bool, ∃ factor : B -> Bool, obligation = factor ∘ interface) -> Function.Injective interface)"
+    },
+    "D5/S3/ConceptDynamics/Contracts/VerificationCollisionContractIncompleteness.verification_collision_contract_incomplete": {
+      "module": "D5/S3/ConceptDynamics/Contracts/VerificationCollisionContractIncompleteness",
+      "name": "D5.S3.ConceptDynamics.Contracts.VerificationCollisionContractIncompleteness.verification_collision_contract_incomplete",
+      "kind": "theorem",
+      "statement_id": "sha256:a90e93c9226ad45e63d649cabb3e29d2209608b36e6e4233e0d869d44ecba1b8",
+      "line": 34,
+      "signature": "theorem verification_collision_contract_incomplete {State Verification Obligation : Type*} (verification : State -> Verification) (obligation : State -> Obligation) {x y : State} (sameVerification : verification x = verification y) (differentObligation : obligation x ≠ obligation y) : ¬∃ contract : Verification -> Obligation, obligation = contract ∘ verification"
+    },
+    "D5/S3/ConceptDynamics/Control/FiniteHorizonReachability.finite_horizon_reachability": {
+      "module": "D5/S3/ConceptDynamics/Control/FiniteHorizonReachability",
+      "name": "D5.S3.ConceptDynamics.Control.FiniteHorizonReachability.finite_horizon_reachability",
+      "kind": "theorem",
+      "statement_id": "sha256:f6de5bf3bb1664e9e520447629280dee6604ff76f4ae5fee661cf154cac2bb44",
+      "line": 82,
+      "signature": "theorem finite_horizon_reachability {State : Type*} (system : ControlSystem State) (goal : Set State) (n : Nat) (state : State) : state ∈ winningRegion system goal n <-> BoundedReachStrategy system goal n state"
+    },
+    "D5/S3/ConceptDynamics/Decision/SamePredictionOppositeOptima.same_prediction_opposite_unique_optima": {
+      "module": "D5/S3/ConceptDynamics/Decision/SamePredictionOppositeOptima",
+      "name": "D5.S3.ConceptDynamics.Decision.SamePredictionOppositeOptima.same_prediction_opposite_unique_optima",
+      "kind": "theorem",
+      "statement_id": "sha256:66dd0d41df29ee5c67fb1e245b5276260d7bc208c6d37523f3d26de92a98dd78",
+      "line": 28,
+      "signature": "theorem same_prediction_opposite_unique_optima : ∃ (prediction : Bool -> PMF Unit) (lossFalse lossTrue : Bool -> Unit -> Real), let expectedLoss : (Bool -> Unit -> Real) -> Bool -> Bool -> Real"
+    },
+    "D5/S3/ConceptDynamics/DefinitionCapture/MeasureCapture.capture_weight_submodular": {
+      "module": "D5/S3/ConceptDynamics/DefinitionCapture/MeasureCapture",
+      "name": "D5.S3.ConceptDynamics.DefinitionCapture.MeasureCapture.capture_weight_submodular",
+      "kind": "theorem",
+      "statement_id": "sha256:4aa97db4814aa2856c9bd7d92cf3df49cd823d10ca91969b5c8f555e06ba332b",
+      "line": 311,
+      "signature": "theorem capture_weight_submodular {Edge Definition : Type*} (nu : CaptureWeight Edge) (residual : Set Edge) (cut : Definition → Set Edge) (A B : Set Definition) : let captured"
+    },
+    "D5/S3/ConceptDynamics/DefinitionEscape/BlindKernelObstruction.blind_kernel_obstruction": {
+      "module": "D5/S3/ConceptDynamics/DefinitionEscape/BlindKernelObstruction",
+      "name": "D5.S3.ConceptDynamics.DefinitionEscape.BlindKernelObstruction.blind_kernel_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:16b0a050e04538c401f5c7d4050ca472f1ab0be376f34ba0f5e042db5b38ff61",
+      "line": 85,
+      "signature": "theorem blind_kernel_obstruction {X C B Target : Type*} [Nonempty X] (Gamma : Set (Concept X B)) (q : Concept X C) (target : Concept X Target) : (blindResidual Gamma q target = ∅ → (∃ recover : (C × (Gamma → B)) → Target, target = recover ∘ languageExtension q (fun definition : Gamma => definition.1)) ∧ (finiteSelectionSufficient Gamma q target ∨ compactificationRequired Gamma q target)) ∧ ((blindResidual Gamma q target).Nonempty → (∀ (n : ℕ) (definitions : Fin n → Gamma), ¬∃ recover : (C × (Fin n → B)) → Target, target = recover ∘ languageExtension q (fun i => (definitions i).1)) ∧ (∀ Delta :"
+    },
+    "D5/S3/ConceptDynamics/DefinitionEscape/RelativeSemanticDiagonal.complete_catalog_diagonal_blindResidual_nonempty": {
+      "module": "D5/S3/ConceptDynamics/DefinitionEscape/RelativeSemanticDiagonal",
+      "name": "D5.S3.ConceptDynamics.DefinitionEscape.RelativeSemanticDiagonal.complete_catalog_diagonal_blindResidual_nonempty",
+      "kind": "theorem",
+      "statement_id": "sha256:957023a4124f6ab871743dc9586757c92c2b0b3ecaa419007d5a217b05742af4",
+      "line": 144,
+      "signature": "theorem complete_catalog_diagonal_blindResidual_nonempty {X Current InputOutput Output : Type*} [Nonempty X] (Gamma : Set (Concept X InputOutput)) (current : Concept X Current) (twist : Output → Output) (decoderCatalog : X → (Current × (Gamma → InputOutput)) → Output) (fixedPointFree : ∀ output, twist output ≠ output) (complete : Function.Surjective decoderCatalog) : (blindResidual Gamma current (relativeSemanticDiagonal twist (languageExtension current (fun definition : Gamma => definition.1)) decoderCatalog)).Nonempty"
+    },
+    "D5/S3/ConceptDynamics/DefinitionEscape/ResidualJoinLaw.residual_join_law": {
+      "module": "D5/S3/ConceptDynamics/DefinitionEscape/ResidualJoinLaw",
+      "name": "D5.S3.ConceptDynamics.DefinitionEscape.ResidualJoinLaw.residual_join_law",
+      "kind": "theorem",
+      "statement_id": "sha256:3f4428354187b655625790971fda87376ca5ca124d99f68bc58dd28dc72754ca",
+      "line": 46,
+      "signature": "theorem residual_join_law {X C D Target : Type*} (q : Concept X C) (d : Concept X D) (target : Concept X Target) : defectRelation (conceptJoin q d) target = defectRelation q target ∩ {pair : X × X | Setoid.ker d pair.1 pair.2}"
+    },
+    "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure": {
+      "module": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure",
+      "name": "D5.S3.ConceptDynamics.DefinitionEscape.Adjudication.lookup_copy_zero_loss_and_nonanticipating_failure",
+      "kind": "theorem",
+      "statement_id": "sha256:ae6abf019d365160f5e1509600b94a2adc5b67136407ba1b0d7a175c17ae913c",
+      "line": 73,
+      "signature": "theorem lookup_copy_zero_loss_and_nonanticipating_failure {Z Answer : Type u} [Fintype Z] [DecidableEq Z] (comparison : CopyComparison Z Answer) (commitment : CopyCommitment Z) (usesCopy : IncorporatesTableCopy commitment) : retrospectiveLoss comparison (tableCopy comparison) = 0 ∧ (∀ z, ¬ NonAnticipating commitment z) ∧ ¬ (retrospectiveLoss comparison (tableCopy comparison) = 0 → ∀ prospectiveGain : (Z → Answer) → Nat, PositiveProspectiveGain prospectiveGain (tableCopy comparison))"
+    },
+    "D5/S3/ConceptDynamics/Deliberation/InformationCompleteNormativeDivergence.complete_information_permits_normative_divergence": {
+      "module": "D5/S3/ConceptDynamics/Deliberation/InformationCompleteNormativeDivergence",
+      "name": "D5.S3.ConceptDynamics.Deliberation.InformationCompleteNormativeDivergence.complete_information_permits_normative_divergence",
+      "kind": "theorem",
+      "statement_id": "sha256:06ad3fd6912fbbd28f16f9b4a9d9f28b88d9a65b2d4a1ed63ca44be69bd92fc9",
+      "line": 39,
+      "signature": "theorem complete_information_permits_normative_divergence : (∀ {X I U : Type*} [Nonempty X] (concept : Concept X I) (leftValue rightValue : U), leftValue ≠ rightValue → Function.Injective concept → ∃ leftNorm rightNorm : Concept X U, ∃ witness : X, leftNorm witness ≠ rightNorm witness) ∧ (∀ {X I : Type*} (concept : Concept X I), (¬Function.Injective concept) → ∃ leftNorm rightNorm target : Concept X Bool, NormativeConsensus leftNorm rightNorm ∧ ¬∃ answer : I → Bool, target = answer ∘ concept)"
+    },
+    "D5/S3/ConceptDynamics/Dependency/BasicDependencyRules.basic_dependency_rules": {
+      "module": "D5/S3/ConceptDynamics/Dependency/BasicDependencyRules",
+      "name": "D5.S3.ConceptDynamics.Dependency.BasicDependencyRules.basic_dependency_rules",
+      "kind": "theorem",
+      "statement_id": "sha256:8d4ad4b813fb8b3528bba2a351400c998edc99318812ea57ae278f38ad4c605c",
+      "line": 34,
+      "signature": "theorem basic_dependency_rules {X A B C D : Type*} (q_A : Concept X A) (q_B : Concept X B) (q_C : Concept X C) (q_D : Concept X D) : Refines q_A q_A ∧ (Refines q_A (conceptJoin q_A q_B) ∧ Refines q_B (conceptJoin q_A q_B)) ∧ (Refines q_B q_A → Refines q_C q_B → Refines q_C q_A) ∧ (Refines q_B q_A → Refines (conceptJoin q_B q_C) (conceptJoin q_A q_C)) ∧ (Refines q_B q_A → Refines q_C q_A → Refines (conceptJoin q_B q_C) q_A) ∧ (Refines (conceptJoin q_B q_C) q_A → Refines q_B q_A ∧ Refines q_C q_A) ∧ (Refines q_B q_A → Refines q_D (conceptJoin q_B q_C) → Refines q_D (conceptJoin q_A q_C))"
+    },
+    "D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_isOpen": {
+      "module": "D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology",
+      "name": "D5.S3.ConceptDynamics.DependencyTopology.AlexandrovDependencyTopology.upset_isOpen",
+      "kind": "theorem",
+      "statement_id": "sha256:466d4330a9799bcc232f6acddbc8b9e9c39490c632218add26c410b04385ba24",
+      "line": 42,
+      "signature": "theorem upset_isOpen {V : Type*} (relation : V -> V -> Prop) [Std.Refl relation] [IsTrans V relation] (x : V) : @IsOpen V (upperSetTopology relation) (upset relation x)"
+    },
+    "D5/S3/ConceptDynamics/DependencyTopology/FiniteSupportPatternRealization.finite_support_pattern_realization": {
+      "module": "D5/S3/ConceptDynamics/DependencyTopology/FiniteSupportPatternRealization",
+      "name": "D5.S3.ConceptDynamics.DependencyTopology.FiniteSupportPatternRealization.finite_support_pattern_realization",
+      "kind": "theorem",
+      "statement_id": "sha256:81c809803e927e2682cf2fff7f76ab80623eca99e4ba217d8a39e69bdaa9661c",
+      "line": 226,
+      "signature": "theorem finite_support_pattern_realization {n : Nat} (F : Finset (Finset (Fin n))) (hF : Pattern F) : SourceLaws (kernel F) ∧ supportFamily (kernel F) = {Y | ∃ A ∈ F, Y = (↑(A.image e) : Set Formula)}"
+    },
+    "D5/S3/ConceptDynamics/Dialectics/ConstantObserverClosureContrast.constant_observer_closure_can_be_coarse": {
+      "module": "D5/S3/ConceptDynamics/Dialectics/ConstantObserverClosureContrast",
+      "name": "D5.S3.ConceptDynamics.Dialectics.ConstantObserverClosureContrast.constant_observer_closure_can_be_coarse",
+      "kind": "theorem",
+      "statement_id": "sha256:3ff91f69eb3b1f935523e118b095010bf30662db4398de0ac89360bd6a5d29f9",
+      "line": 33,
+      "signature": "theorem constant_observer_closure_can_be_coarse {X : Type*} [Nontrivial X] (dynamics : X → X) : EffectiveDescent (fun _ : X => ()) dynamics ∧ (∀ left right : X, ¬IsCarryWitness (fun _ : X => ()) dynamics (fun _ : X => ()) left right) ∧ ¬Function.Injective (fun _ : X => ()) ∧ (∀ {Target : Type*} (target : X → Target), (∃ left right, target left ≠ target right) → ¬Function.FactorsThrough target (fun _ : X => ()))"
+    },
+    "D5/S3/ConceptDynamics/Dialectics/ExactDescentNoCarry.exact_descent_has_no_carry": {
+      "module": "D5/S3/ConceptDynamics/Dialectics/ExactDescentNoCarry",
+      "name": "D5.S3.ConceptDynamics.Dialectics.ExactDescentNoCarry.exact_descent_has_no_carry",
+      "kind": "theorem",
+      "statement_id": "sha256:e642cc25ebb31d73e5d043386aac83b4c951bfdef7ce3f6cfb95a9a7bd8a5dc5",
+      "line": 40,
+      "signature": "theorem exact_descent_has_no_carry {X Y B C : Type*} (qX : X → B) (qY : Y → C) (flow : X → Y) (descended : B → C) (hDescent : qY ∘ flow = descended ∘ qX) : ∀ {left right : X}, ¬IsCarryWitness qX (id : X → X) (qY ∘ flow) left right"
+    },
+    "D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair.minimal_dialectical_repair": {
+      "module": "D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair",
+      "name": "D5.S3.ConceptDynamics.Dialectics.MinimalDialecticalRepair.minimal_dialectical_repair",
+      "kind": "theorem",
+      "statement_id": "sha256:04e5e1df2995c58f07c21245198c2e6e6360b132c0614ba775b029347cf1a395",
+      "line": 41,
+      "signature": "theorem minimal_dialectical_repair {X Current Target : Type _} (current : Concept X Current) (process : X → X) (target : Concept X Target) : Refines current (conceptJoin current (target ∘ process)) ∧ Refines (target ∘ process) (conceptJoin current (target ∘ process)) ∧ (∀ {Candidate : Type _} (candidate : Concept X Candidate), Refines current candidate → Refines (target ∘ process) candidate → Refines (conceptJoin current (target ∘ process)) candidate) ∧ ∀ {left right}, IsCarryWitness current process target left right → ¬Refines (target ∘ process) current"
+    },
+    "D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence": {
+      "module": "D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence",
+      "name": "D5.S3.ConceptDynamics.Dialectics.OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence",
+      "kind": "theorem",
+      "statement_id": "sha256:5dc836a01827845592d042d527bbb088d2b8c0d51779193140638cdd4c9615a5",
+      "line": 33,
+      "signature": "theorem one_step_closure_fivefold_equivalence {X B : Type*} (q : X → B) (F : X → X) : List.TFAE [ depthZeroKernel q = depthOneKernel q F, InterfaceCongruence q F, Setoid.ker q = Setoid.ker (completeItinerary F q), EffectiveDescent q F, ∀ x y, ¬IsCarryWitness q F q x y] ∧ ((∃ x y, IsCarryWitness q F q x y) ↔ depthOneKernel q F < depthZeroKernel q)"
+    },
+    "D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot": {
+      "module": "D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence",
+      "name": "D5.S3.ConceptDynamics.Discussion.BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot",
+      "kind": "theorem",
+      "statement_id": "sha256:964a382ccefa2cbabc3d865a001523a419f4dc9659ae78f1456e568e274b2232",
+      "line": 39,
+      "signature": "theorem bounded_discussion_cannot_remove_joint_blind_spot {Index State LeftValue RightValue TargetValue : Type*} {MessageValue : Index -> Type*} (left : State -> LeftValue) (right : State -> RightValue) (message : forall index, State -> MessageValue index) (target : State -> TargetValue) (initialBlindSpot : ¬Refines (canonicalTargetReadout target) (conceptJoin left right)) (messageBound : forall index, Refines (message index) (conceptJoin left right)) : ¬Refines (canonicalTargetReadout target) (conceptJoin (conceptJoin left right) (jointReadout message))"
+    },
+    "D5/S3/ConceptDynamics/Discussion/ForgottenDistinctionPrecludesRefinement.forgotten_distinction_precludes_refinement": {
+      "module": "D5/S3/ConceptDynamics/Discussion/ForgottenDistinctionPrecludesRefinement",
+      "name": "D5.S3.ConceptDynamics.Discussion.ForgottenDistinctionPrecludesRefinement.forgotten_distinction_precludes_refinement",
+      "kind": "theorem",
+      "statement_id": "sha256:c4e298308d5af491f699eecf7afec134664b47bd38578ae9b1ababfd807ad91d",
+      "line": 34,
+      "signature": "theorem forgotten_distinction_precludes_refinement {X C D : Type*} (past : Concept X C) (future : Concept X D) {x y : X} (oldDistinction : past x ≠ past y) (forgotten : future x = future y) : ¬ Refines past future"
+    },
+    "D5/S3/ConceptDynamics/Epistemic/FiberInteriorEquivalence.fiber_interior_equivalence": {
+      "module": "D5/S3/ConceptDynamics/Epistemic/FiberInteriorEquivalence",
+      "name": "D5.S3.ConceptDynamics.Epistemic.FiberInteriorEquivalence.fiber_interior_equivalence",
+      "kind": "theorem",
+      "statement_id": "sha256:19cf626fc508609469b1c8bd12af90ea63611cb353863dce6928d0d706331886",
+      "line": 31,
+      "signature": "theorem fiber_interior_equivalence {X B : Type*} (readout : Concept X B) (predicate : Set X) (x : X) : x ∈ @interior X (partitionTopology readout) predicate ↔ forall y, readout y = readout x -> y ∈ predicate"
+    },
+    "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_concrete_examples": {
+      "module": "D5/S3/ConceptDynamics/Epistemic/GettierWitness",
+      "name": "D5.S3.ConceptDynamics.Epistemic.GettierWitness.gettier_concrete_examples",
+      "kind": "theorem",
+      "statement_id": "sha256:54f2a3d193c3b7b6455cbb9a22fb34804769de80f9f75bb3fa778c241fe9df0b",
+      "line": 63,
+      "signature": "theorem gettier_concrete_examples : let predicate : Nat -> Prop"
+    },
+    "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_iff": {
+      "module": "D5/S3/ConceptDynamics/Epistemic/GettierWitness",
+      "name": "D5.S3.ConceptDynamics.Epistemic.GettierWitness.gettier_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:54f2a3d193c3b7b6455cbb9a22fb34804769de80f9f75bb3fa778c241fe9df0b",
+      "line": 44,
+      "signature": "theorem gettier_iff {X B : Type*} (predicate : X -> Prop) (evidence : X -> B) (belief : (X -> B) -> (X -> Prop) -> X -> Prop) (justified : B -> (X -> Prop) -> Prop) (admissible : X -> Prop) (anchor : X) : Iff (gettier predicate evidence belief justified admissible anchor) (predicate anchor /\\ belief evidence predicate anchor /\\ justified (evidence anchor) predicate /\\ Exists fun witness => admissible witness /\\ evidence witness = evidence anchor /\\ Not (predicate witness))"
+    },
+    "D5/S3/ConceptDynamics/Epistemic/PartitionAndGeneralNegativeIntrospectionContrast.partition_and_general_negative_introspection_contrast": {
+      "module": "D5/S3/ConceptDynamics/Epistemic/PartitionAndGeneralNegativeIntrospectionContrast",
+      "name": "D5.S3.ConceptDynamics.Epistemic.PartitionAndGeneralNegativeIntrospectionContrast.partition_and_general_negative_introspection_contrast",
+      "kind": "theorem",
+      "statement_id": "sha256:3c6022dadb43604e199abc4990aba1bc1d38ad96aab0fc90a6088cbe767b16b7",
+      "line": 31,
+      "signature": "theorem partition_and_general_negative_introspection_contrast : (∀ {X B : Type _} (readout : Concept X B) (predicate : Set X), @IsOpen X (partitionTopology readout) ((fiberKnowledge readout predicate)ᶜ) ∧ ∀ x, x ∉ fiberKnowledge readout predicate → x ∈ fiberKnowledge readout ((fiberKnowledge readout predicate)ᶜ)) ∧ ¬ (∀ x : Prop, x ∉ interior ({True} : Set Prop) → x ∈ interior ((interior ({True} : Set Prop))ᶜ))"
+    },
+    "D5/S3/ConceptDynamics/Epistemic/PartitionKnowledgeNegativeIntrospection.partition_knowledge_negative_introspection": {
+      "module": "D5/S3/ConceptDynamics/Epistemic/PartitionKnowledgeNegativeIntrospection",
+      "name": "D5.S3.ConceptDynamics.Epistemic.PartitionKnowledgeNegativeIntrospection.partition_knowledge_negative_introspection",
+      "kind": "theorem",
+      "statement_id": "sha256:c034b51365c5a0278a8aa99d7429bcb9b7f0eb6d7eb5304f46bbe9bbc7ffb2d5",
+      "line": 40,
+      "signature": "theorem partition_knowledge_negative_introspection {X B : Type _} (readout : Concept X B) (predicate : Set X) : @IsOpen X (partitionTopology readout) ((fiberKnowledge readout predicate)ᶜ) ∧ ∀ x, x ∉ fiberKnowledge readout predicate → x ∈ fiberKnowledge readout ((fiberKnowledge readout predicate)ᶜ)"
+    },
+    "D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws": {
+      "module": "D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws",
+      "name": "D5.S3.ConceptDynamics.EpistemicOperators.FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:a0074c6e27c26d69340c474308e52686d28349280ae762819e42c63ac74510ee",
+      "line": 37,
+      "signature": "theorem fiber_knowledge_and_possibility_operator_laws {X B : Type*} (readout : Concept X B) : (forall P : Set X, fiberKnowledge readout P ⊆ P) ∧ (forall {P Q : Set X}, P ⊆ Q -> fiberKnowledge readout P ⊆ fiberKnowledge readout Q) ∧ (forall P : Set X, fiberKnowledge readout (fiberKnowledge readout P) = fiberKnowledge readout P) ∧ (forall P Q : Set X, fiberKnowledge readout (P ∩ Q) = fiberKnowledge readout P ∩ fiberKnowledge readout Q) ∧ (let possibility : Set X -> Set X"
+    },
+    "D5/S3/ConceptDynamics/EscapeSpectrum/BudgetEnvelopeCompletion.budget_envelope_infimum_and_limit": {
+      "module": "D5/S3/ConceptDynamics/EscapeSpectrum/BudgetEnvelopeCompletion",
+      "name": "D5.S3.ConceptDynamics.EscapeSpectrum.BudgetEnvelopeCompletion.budget_envelope_infimum_and_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:413cee374323d47d8c6d75b13c913a8a587f8df20d1951558b66b3f501c4aa14",
+      "line": 95,
+      "signature": "theorem budget_envelope_infimum_and_limit {I X C Target : Type*} {V : I -> Type*} (Gamma : Set I) (definitions : forall i, Concept X (V i)) (q : Concept X C) (target : Concept X Target) (candidateCost : I -> Real) (weight : EscapeWeight (X × X)) (baselineMassPositive : 0 < weight.mass (defectRelation q target)) (massMonotone : Monotone weight.mass) : Antitone (finiteBudgetEnvelope Gamma definitions q target candidateCost weight) /\\ (forall budget, 0 <= finiteBudgetEnvelope Gamma definitions q target candidateCost weight budget /\\ finiteBudgetEnvelope Gamma definitions q target candidateCost we"
+    },
+    "D5/S3/ConceptDynamics/EscapeSpectrum/CompactResidualFiniteCompletion.compact_residual_finite_completion": {
+      "module": "D5/S3/ConceptDynamics/EscapeSpectrum/CompactResidualFiniteCompletion",
+      "name": "D5.S3.ConceptDynamics.EscapeSpectrum.CompactResidualFiniteCompletion.compact_residual_finite_completion",
+      "kind": "theorem",
+      "statement_id": "sha256:6e8d592efdedb5d22cfd9037a8c1e1c75fd25cb3567dfc577f65aebc3c960fcc",
+      "line": 48,
+      "signature": "theorem compact_residual_finite_completion {I X C Target : Type*} {V : I -> Type*} [TopologicalSpace (X × X)] (Gamma : Set I) (definitions : forall i, Concept X (V i)) (q : Concept X C) (target : Concept X Target) (candidateCost : I -> Real) (weight : EscapeWeight (X × X)) (residualCompact : IsCompact (defectRelation q target)) (blindKernelEmpty : defectRelation q target ∩ jointKernel (fun item : Gamma => definitions item.1) = ∅) (separationOpen : forall definition : Gamma, IsOpen {pair : {pair // pair ∈ defectRelation q target} | pair.1 ∉ conceptKernel (fun item : Gamma => definitions item.1)"
+    },
+    "D5/S3/ConceptDynamics/Evidence/ActualEvidenceRefinementStability.actual_evidence_refinement_stability": {
+      "module": "D5/S3/ConceptDynamics/Evidence/ActualEvidenceRefinementStability",
+      "name": "D5.S3.ConceptDynamics.Evidence.ActualEvidenceRefinementStability.actual_evidence_refinement_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:e7e3ee437a8a6c6ca0cb4a56823d4378cea9e717e3214962cd008c9cd3ec7f98",
+      "line": 39,
+      "signature": "theorem actual_evidence_refinement_stability {X B B' : Type*} (admissible : X -> Prop) (coarseEvidence : Concept X B) (refinedEvidence : Concept X B') (predicate : X -> Prop) (anchor : X) (anchorAdmissible : admissible anchor) (refinement : Refines coarseEvidence refinedEvidence) : (∃ state, admissible state ∧ coarseEvidence state = coarseEvidence anchor) ∧ (∃ state, admissible state ∧ refinedEvidence state = refinedEvidence anchor) ∧ ((∀ state, admissible state ∧ coarseEvidence state = coarseEvidence anchor -> predicate state) -> ∀ state, admissible state ∧ refinedEvidence state = refinedEvid"
+    },
+    "D5/S3/ConceptDynamics/Evidence/EvidenceFourPhaseLaw.finite_classical_four_phase_law": {
+      "module": "D5/S3/ConceptDynamics/Evidence/EvidenceFourPhaseLaw",
+      "name": "D5.S3.ConceptDynamics.Evidence.EvidenceFourPhaseLaw.finite_classical_four_phase_law",
+      "kind": "theorem",
+      "statement_id": "sha256:10d484b9f5b34a1371ad1d4a1e56f0ac562685244749cf262a93e8c7e20f7a19",
+      "line": 45,
+      "signature": "theorem finite_classical_four_phase_law {X : Type*} [DecidableEq X] (fiber : Finset X) (P : X -> Prop) [DecidablePred P] : ∃! phase, PhaseHolds fiber P phase"
+    },
+    "D5/S3/ConceptDynamics/Experiment/ExperimentIdentifiability.identifiable_tfae": {
+      "module": "D5/S3/ConceptDynamics/Experiment/ExperimentIdentifiability",
+      "name": "D5.S3.ConceptDynamics.Experiment.ExperimentIdentifiability.identifiable_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:924b6cad8b21d0978319e3c99ae70711d597bf19768c3104062302f6c15246ff",
+      "line": 42,
+      "signature": "theorem identifiable_tfae {S : Type u} {X : Type v} {Response : S -> Type w} {Y : Type z} [Nonempty X] (experiment : forall u, X -> Response u) (target : X -> Y) : List.TFAE [Exists fun factor : (forall u, Response u) -> Y => target = factor ∘ jointReadout experiment, jointKernel experiment ⊆ targetKernel target, forall x y, (forall u, experiment u x = experiment u y) -> target x = target y]"
+    },
+    "D5/S3/ConceptDynamics/Experiment/FiniteExperimentCoverCriterion.finite_experiment_cover_criterion": {
+      "module": "D5/S3/ConceptDynamics/Experiment/FiniteExperimentCoverCriterion",
+      "name": "D5.S3.ConceptDynamics.Experiment.FiniteExperimentCoverCriterion.finite_experiment_cover_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:1ce654aca8735ff1ede9777a5c43caf1fb8d5a11d94a7ff13b950aa739b50145",
+      "line": 36,
+      "signature": "theorem finite_experiment_cover_criterion {n : Nat} {Experiment : Type u} {Evidence : Type v} {Response : Experiment -> Type w} {Target : Type z} (selected : Finset Experiment) (baseline : Fin n -> Evidence) (readout : (experiment : Experiment) -> Fin n -> Response experiment) (target : Fin n -> Target) : (∀ i j, (baseline i, jointReadout (fun experiment : {candidate // candidate ∈ selected} => readout experiment.1) i) = (baseline j, jointReadout (fun experiment : {candidate // candidate ∈ selected} => readout experiment.1) j) -> target i = target j) ↔ Sym2.fromRel (r"
+    },
+    "D5/S3/ConceptDynamics/ExperimentBoundary/FinitePrefixInfiniteCompletionSeparation.finite_prefix_infinite_completion_separation": {
+      "module": "D5/S3/ConceptDynamics/ExperimentBoundary/FinitePrefixInfiniteCompletionSeparation",
+      "name": "D5.S3.ConceptDynamics.ExperimentBoundary.FinitePrefixInfiniteCompletionSeparation.finite_prefix_infinite_completion_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:c2d5671bf52d790aafb617003319bf666bd746f40ce8d57a3d8d0fb1ad733fc7",
+      "line": 91,
+      "signature": "theorem finite_prefix_infinite_completion_separation : (∀ m : Nat, Measure.map (finiteTranscript m) (stateLaw false) ≪ Measure.map (finiteTranscript m) (stateLaw true) ∧ Measure.map (finiteTranscript m) (stateLaw true) ≪ Measure.map (finiteTranscript m) (stateLaw false)) ∧ stateLaw false ⟂ₘ stateLaw true"
+    },
+    "D5/S3/ConceptDynamics/ExperimentBoundary/ProtocolInnovationCriterion.protocol_innovation_iff_separates_current_fiber": {
+      "module": "D5/S3/ConceptDynamics/ExperimentBoundary/ProtocolInnovationCriterion",
+      "name": "D5.S3.ConceptDynamics.ExperimentBoundary.ProtocolInnovationCriterion.protocol_innovation_iff_separates_current_fiber",
+      "kind": "theorem",
+      "statement_id": "sha256:7d0ef0f37e34b377d7e14893dcd50c7911de621a77ce90982877621635aa8dbb",
+      "line": 32,
+      "signature": "theorem protocol_innovation_iff_separates_current_fiber {X Current Law : Type*} (current : Concept X Current) (protocolLaw : Concept X Law) : {pair : X × X | Setoid.ker (conceptJoin current protocolLaw) pair.1 pair.2} ⊂ {pair : X × X | Setoid.ker current pair.1 pair.2} ↔ ∃ x y, current x = current y ∧ protocolLaw x ≠ protocolLaw y"
+    },
+    "D5/S3/ConceptDynamics/ExperimentDesign/StaticExactExperimentDesign.static_exact_design": {
+      "module": "D5/S3/ConceptDynamics/ExperimentDesign/StaticExactExperimentDesign",
+      "name": "D5.S3.ConceptDynamics.ExperimentDesign.StaticExactExperimentDesign.static_exact_design",
+      "kind": "theorem",
+      "statement_id": "sha256:7d5eee785295f75b0620d7748c022d237f385ef1bb64194883a122dda965d15f",
+      "line": 30,
+      "signature": "theorem static_exact_design : let changeX : Fin 3 -> Bool"
+    },
+    "D5/S3/ConceptDynamics/ExperimentDesign/ThreeStateAdaptiveEarlyStopping.three_state_adaptive_early_stopping_strict_advantage": {
+      "module": "D5/S3/ConceptDynamics/ExperimentDesign/ThreeStateAdaptiveEarlyStopping",
+      "name": "D5.S3.ConceptDynamics.ExperimentDesign.ThreeStateAdaptiveEarlyStopping.three_state_adaptive_early_stopping_strict_advantage",
+      "kind": "theorem",
+      "statement_id": "sha256:d695c7d152d102cce08fd6f432b280c1d7a1c5bb0522e12179a49a30b3f959ab",
+      "line": 34,
+      "signature": "theorem three_state_adaptive_early_stopping_strict_advantage (epsilon : Real) (epsilonPositive : 0 < epsilon) (epsilonUpper : epsilon < 1 / 2) : let State"
+    },
+    "D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence.whole_dependent_fiber_form": {
+      "module": "D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence",
+      "name": "D5.S3.ConceptDynamics.Fibers.CanonicalDependentFiberEquivalence.whole_dependent_fiber_form",
+      "kind": "theorem",
+      "statement_id": "sha256:ac9f13f4f741c179902f655f2e0cdde324ce9c146f55fc8151274c8991d6edee",
+      "line": 45,
+      "signature": "theorem whole_dependent_fiber_form {X B : Type _} (q : Concept X B) : (∀ x : X, canonicalDependentFiberEquiv q x = ⟨q x, ⟨x, rfl⟩⟩) ∧ (∀ z : Σ b : B, ConceptFiber q b, (canonicalDependentFiberEquiv q).symm z = z.2.1)"
+    },
+    "D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency": {
+      "module": "D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency",
+      "name": "D5.S3.ConceptDynamics.FutureWindows.FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency",
+      "kind": "theorem",
+      "statement_id": "sha256:2faf4afc0fd6c2c7e9768fbd8d5a6366d7c8448742265572f9f033ffab2643f2",
+      "line": 42,
+      "signature": "theorem finite_future_window_minimal_sufficiency {X O : Type _} (q : Concept X O) (F : X -> X) (n : Nat) : (forall i : Fin (n + 1), Refines (canonicalTargetReadout (orbitTarget q F i.1)) (canonicalTargetReadout (finiteWindow q F n))) /\\ (forall {C : Type _} (r : Concept X C), (forall i : Fin (n + 1), Refines (canonicalTargetReadout (orbitTarget q F i.1)) (canonicalTargetReadout r)) -> Refines (canonicalTargetReadout (finiteWindow q F n)) (canonicalTargetReadout r))"
+    },
+    "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state": {
+      "module": "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction",
+      "name": "D5.S3.ConceptDynamics.Gluing.LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state",
+      "kind": "theorem",
+      "statement_id": "sha256:7123aed7e74f15670604b087e56759439b746e50dfa42b83e36aca164fd76226",
+      "line": 28,
+      "signature": "theorem compatible_local_laws_can_lack_global_state : let sameLaw : Set (Bool × Bool)"
+    },
+    "D5/S3/ConceptDynamics/GovernanceFixedPoint/BooleanFlipNoFixedPoint.bool_flip_has_no_fixed_point": {
+      "module": "D5/S3/ConceptDynamics/GovernanceFixedPoint/BooleanFlipNoFixedPoint",
+      "name": "D5.S3.ConceptDynamics.GovernanceFixedPoint.bool_flip_has_no_fixed_point",
+      "kind": "theorem",
+      "statement_id": "sha256:c86ab174e105c85ec1ffd35fdb2c6d25ab52b37f16fbc5e9430c8adcc00957fa",
+      "line": 23,
+      "signature": "theorem bool_flip_has_no_fixed_point : ¬ ∃ status : Bool, status = boolFlip status"
+    },
+    "D5/S3/ConceptDynamics/GovernanceFixedPoint/DualRuleDeadlockCriterion.deadlocked_iff_empty_joint_allowance": {
+      "module": "D5/S3/ConceptDynamics/GovernanceFixedPoint/DualRuleDeadlockCriterion",
+      "name": "D5.S3.ConceptDynamics.GovernanceFixedPoint.deadlocked_iff_empty_joint_allowance",
+      "kind": "theorem",
+      "statement_id": "sha256:9fcac00f75d0c0b77987f74c5a7f993ac2d7b2b33cd70970aeb064c9a631fc52",
+      "line": 25,
+      "signature": "theorem deadlocked_iff_empty_joint_allowance {Repair : Type u} (repairClass allow₁ allow₂ : Set Repair) : Deadlocked repairClass allow₁ allow₂ ↔ repairClass ∩ JointAllowed allow₁ allow₂ = ∅"
+    },
+    "D5/S3/ConceptDynamics/Identifiability/IdentifiabilityEstimabilityComputation.identifiable_not_finite_sample_accurate": {
+      "module": "D5/S3/ConceptDynamics/Identifiability/IdentifiabilityEstimabilityComputation",
+      "name": "D5.S3.ConceptDynamics.Identifiability.IdentifiabilityEstimabilityComputation.identifiable_not_finite_sample_accurate",
+      "kind": "theorem",
+      "statement_id": "sha256:f90f0ab836c0061eb64bda4d893ceeae7e3276fbeaeb9d59cb295cd170514ea1",
+      "line": 142,
+      "signature": "theorem identifiable_not_finite_sample_accurate : Identifiable stateLaw (id : Bool -> Bool) /\\ Not (Estimable (fun n => Fin n -> Bool) stateLaw finiteTranscript (id : Bool -> Bool))"
+    },
+    "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_equivalence": {
+      "module": "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity",
+      "name": "D5.S3.ConceptDynamics.Identity.ConceptRelativeIdentity.concept_identity_equivalence",
+      "kind": "theorem",
+      "statement_id": "sha256:c4ea0769896ffd01306e570ba362cce27b4b9da5e7c9dd92dc74c5c0e0dc2b64",
+      "line": 39,
+      "signature": "theorem concept_identity_equivalence {X : Type u} {C : Type v} (q : X -> C) : Equivalence (ConceptIdentity q)"
+    },
+    "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_strictly_coarser_than_equality": {
+      "module": "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity",
+      "name": "D5.S3.ConceptDynamics.Identity.ConceptRelativeIdentity.concept_identity_strictly_coarser_than_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:c4ea0769896ffd01306e570ba362cce27b4b9da5e7c9dd92dc74c5c0e0dc2b64",
+      "line": 45,
+      "signature": "theorem concept_identity_strictly_coarser_than_equality : (forall {X : Type u} {C : Type v} (q : X -> C) {x y : X}, x = y -> ConceptIdentity q x y) ∧ exists (q : Bool -> Unit) (x y : Bool), ConceptIdentity q x y ∧ x ≠ y"
+    },
+    "D5/S3/ConceptDynamics/Identity/MultilayerIdentityInsufficiency.noninjective_layer_cannot_recover": {
+      "module": "D5/S3/ConceptDynamics/Identity/MultilayerIdentityInsufficiency",
+      "name": "D5.S3.ConceptDynamics.Identity.MultilayerIdentityInsufficiency.noninjective_layer_cannot_recover",
+      "kind": "theorem",
+      "statement_id": "sha256:42cb6a44d6a9aaeedfb5749e020a34918cbb6ed5b5685171fc968bbf83f1e098",
+      "line": 95,
+      "signature": "theorem noninjective_layer_cannot_recover {Sj : Type u} {Si : Type v} {Norm : Type w} (p : Sj -> Si) (hp : Not (Function.Injective p)) (n1 n2 : Norm) (hne : Not (n1 = n2)) : (Not (exists r : Si -> Sj, Function.LeftInverse r p)) /\\ exists q1 q2 : Sj -> Norm, FiberConstant p q1 /\\ FiberConstant p q2 /\\ Not (q1 = q2)"
+    },
+    "D5/S3/ConceptDynamics/Identity/StrictIdentityBranchImpossibility.strict_identity_branch_impossible": {
+      "module": "D5/S3/ConceptDynamics/Identity/StrictIdentityBranchImpossibility",
+      "name": "D5.S3.ConceptDynamics.Identity.StrictIdentityBranchImpossibility.strict_identity_branch_impossible",
+      "kind": "theorem",
+      "statement_id": "sha256:fc1864d9d0f2716067d77ec0cf6e204ac500c39ce20c5ee7dec9acc12479bac9",
+      "line": 26,
+      "signature": "theorem strict_identity_branch_impossible {Carrier : Type*} {x y z : Carrier} (hyz : y ≠ z) : ¬ (y = x ∧ z = x)"
+    },
+    "D5/S3/ConceptDynamics/InstitutionalCapture/CommonSourceCaptureCollapse.common_source_capture_number_eq_one": {
+      "module": "D5/S3/ConceptDynamics/InstitutionalCapture/CommonSourceCaptureCollapse",
+      "name": "D5.S3.ConceptDynamics.InstitutionalCapture.CommonSourceCaptureCollapse.common_source_capture_number_eq_one",
+      "kind": "theorem",
+      "statement_id": "sha256:93860470d77def9b1310046ea1bcbdf65be78bbdd49a07ff42b39d9beec2e8e8",
+      "line": 62,
+      "signature": "theorem common_source_capture_number_eq_one {Source State Signal Branch Result : Type*} [Nonempty Branch] (channel : Source -> Concept State Signal) (output : Branch -> Concept State Result) (source : Source) (commonSource : forall branch, (output branch).FactorsThrough (channel source)) : captureNumber channel output = 1"
+    },
+    "D5/S3/ConceptDynamics/InstitutionalCapture/IndependentSourceCaptureLowerBound.independent_source_capture_lower_bound": {
+      "module": "D5/S3/ConceptDynamics/InstitutionalCapture/IndependentSourceCaptureLowerBound",
+      "name": "D5.S3.ConceptDynamics.InstitutionalCapture.IndependentSourceCaptureLowerBound.independent_source_capture_lower_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:03a6d2cf31cf76881a5076911bbd754596e138102b6d06153df076268b011a1b",
+      "line": 43,
+      "signature": "theorem independent_source_capture_lower_bound {Source State Signal Branch Result : Type*} [Fintype Branch] (channel : Source -> Concept State Signal) (output : Branch -> Concept State Result) (source : Branch -> Source) (independent : independentNecessarySources channel output source) : Fintype.card Branch <= captureNumber channel output"
+    },
+    "D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap": {
+      "module": "D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity",
+      "name": "D5.S3.ConceptDynamics.Interpretation.FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:27533d4b74ead94b724e8f11a390d358aacbdbafb2b164f4f7d60efa9bbc9199",
+      "line": 40,
+      "signature": "theorem fixed_point_multiplicity_and_actuality_gap : (¬ ∃ state : Set Unit, Function.IsFixedPt (fun current : Set Unit => currentᶜ) state) ∧ (∃! state : Set Unit, Function.IsFixedPt (fun _current : Set Unit => (∅ : Set Unit)) state) ∧ (∃ first second : Set Bool, first ≠ second ∧ Function.IsFixedPt (fun current : Set Bool => current ∩ {false}) first ∧ Function.IsFixedPt (fun current : Set Bool => current ∩ {false}) second) ∧ (∀ state : Set Unit, Function.IsFixedPt (fun current : Set Unit => current ∪ ∅) state) ∧ ((∃ state : Set Bool, Function.IsFixedPt (fun current : Set Bool => current ∩ {fals"
+    },
+    "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.conceptual_equivalence_and_stability_reach_fixed_point": {
+      "module": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint",
+      "name": "D5.S3.ConceptDynamics.Interpretation.InterpretationFixedPoint.conceptual_equivalence_and_stability_reach_fixed_point",
+      "kind": "theorem",
+      "statement_id": "sha256:96404644a157ae0e6767f94a5b4471a9f36f34faecf47647b6527ba909ce0240",
+      "line": 62,
+      "signature": "theorem conceptual_equivalence_and_stability_reach_fixed_point {Text ReaderAdmission Background EvaluationGoal Rule Concept Meaning : Type*} (conceptuallyEquivalent : Concept -> Concept -> Prop) (interpret : InterpretationContext Text ReaderAdmission Background EvaluationGoal Rule -> Concept -> Meaning) (concepts : Nat -> Concept) (context : InterpretationContext Text ReaderAdmission Background EvaluationGoal Rule) (n : Nat) (hConcept : conceptuallyEquivalent (concepts (n + 1)) (concepts n)) (hStable : interpret context (concepts (n + 1)) = interpret context (concepts n)) : IsRelativeInterpret"
+    },
+    "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points": {
+      "module": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint",
+      "name": "D5.S3.ConceptDynamics.Interpretation.InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points",
+      "kind": "theorem",
+      "statement_id": "sha256:96404644a157ae0e6767f94a5b4471a9f36f34faecf47647b6527ba909ce0240",
+      "line": 108,
+      "signature": "theorem context_parameters_can_select_distinct_fixed_points : baselineContext.text = alternateContext.text ∧ baselineContext.interpretationRule = alternateContext.interpretationRule ∧ baselineContext.readerAdmission ≠ alternateContext.readerAdmission ∧ baselineContext.background ≠ alternateContext.background ∧ baselineContext.evaluationGoal ≠ alternateContext.evaluationGoal ∧ IsBinaryFixedMeaning baselineContext (false, false, false) ∧ IsBinaryFixedMeaning alternateContext (true, true, true) ∧ (false, false, false) ≠ (true, true, true)"
+    },
+    "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor": {
+      "module": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint",
+      "name": "D5.S3.ConceptDynamics.Interpretation.InterpretationFixedPoint.objective_claim_requires_invariant_common_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:96404644a157ae0e6767f94a5b4471a9f36f34faecf47647b6527ba909ce0240",
+      "line": 133,
+      "signature": "theorem objective_claim_requires_invariant_common_factor {Context Meaning Factor : Type*} (isFixedMeaning : Context -> Meaning -> Prop) (factor : Meaning -> Factor) (claim : ObjectiveInterpretationClaim isFixedMeaning factor) : ∃ commonFactor, ∀ context meaning, isFixedMeaning context meaning -> factor meaning = commonFactor"
+    },
+    "D5/S3/ConceptDynamics/Interventions/CounterfactualIdentifiabilityCriterion.counterfactual_identifiable_iff_constant_on_fiber": {
+      "module": "D5/S3/ConceptDynamics/Interventions/CounterfactualIdentifiabilityCriterion",
+      "name": "D5.S3.ConceptDynamics.Interventions.CounterfactualIdentifiabilityCriterion.counterfactual_identifiable_iff_constant_on_fiber",
+      "kind": "theorem",
+      "statement_id": "sha256:982530fe097bde6b6e591459583a91a4fec3d180e3803d094328e1e55c17f39e",
+      "line": 41,
+      "signature": "theorem counterfactual_identifiable_iff_constant_on_fiber {Coupling Data Value : Type*} [Nonempty Value] (marginals : Coupling -> Data) (Q : Coupling -> Value) : (Exists fun f : Data -> Value => Q = f ∘ marginals) <-> forall c c', marginals c = marginals c' -> Q c = Q c'"
+    },
+    "D5/S3/ConceptDynamics/Interventions/ExperimentalQuotientUniversality.experimental_quotient_universality": {
+      "module": "D5/S3/ConceptDynamics/Interventions/ExperimentalQuotientUniversality",
+      "name": "D5.S3.ConceptDynamics.Interventions.ExperimentalQuotientUniversality.experimental_quotient_universality",
+      "kind": "theorem",
+      "statement_id": "sha256:9df155f3b06792f76ad603614432350b2a37653e872e939ba2032b7f0064164c",
+      "line": 42,
+      "signature": "theorem experimental_quotient_universality {Action State Observation Target : Type _} (intervene : Action -> State -> State) (observe : State -> Observation) (target : State -> Target) : (∀ actions : List Action, ∃! descend : EmpiricalQuotient (experimentTrace intervene observe) -> List Observation, experimentTrace intervene observe actions = descend ∘ empiricalClass (experimentTrace intervene observe)) ∧ ((∀ ⦃x y : State⦄, (∀ actions : List Action, experimentTrace intervene observe actions x = experimentTrace intervene observe actions y) -> target x = target y) -> ∃! descend : EmpiricalQuotie"
+    },
+    "D5/S3/ConceptDynamics/Interventions/InterventionCounterfactualSeparation.intervention_strictly_weaker_than_counterfactual": {
+      "module": "D5/S3/ConceptDynamics/Interventions/InterventionCounterfactualSeparation",
+      "name": "D5.S3.ConceptDynamics.Interventions.InterventionCounterfactualSeparation.intervention_strictly_weaker_than_counterfactual",
+      "kind": "theorem",
+      "statement_id": "sha256:22e9f28a573b27d45de9f3c3f6e0905f3ace857419ae3301895b8df6f39c6363",
+      "line": 53,
+      "signature": "theorem intervention_strictly_weaker_than_counterfactual : ∃ M N : DeterministicBoolSCM, Int M = Int N ∧ CF M ≠ CF N"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.involutive": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.AtomicNegationRigidity.AtomicNegation.involutive",
+      "kind": "theorem",
+      "statement_id": "sha256:c62806e915f17a475039e901d9943dd505b1a2920c558db5c6d410eba9c47e52",
+      "line": 38,
+      "signature": "theorem involutive (negation : AtomicNegation X) : Function.Involutive negation.neg"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.neg_ne": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.AtomicNegationRigidity.AtomicNegation.neg_ne",
+      "kind": "theorem",
+      "statement_id": "sha256:c62806e915f17a475039e901d9943dd505b1a2920c558db5c6d410eba9c47e52",
+      "line": 33,
+      "signature": "theorem neg_ne (negation : AtomicNegation X) (x : X) : negation.neg x ≠ x"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.AtomicNegationRigidity.AtomicNegation.nonempty_iff_equiv_bool",
+      "kind": "theorem",
+      "statement_id": "sha256:c62806e915f17a475039e901d9943dd505b1a2920c558db5c6d410eba9c47e52",
+      "line": 100,
+      "signature": "theorem nonempty_iff_equiv_bool [Nonempty X] : Nonempty (AtomicNegation X) ↔ Nonempty (X ≃ Bool)"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.BooleanInvolutionObservables.propFlip_iff_orbitTransversal",
+      "kind": "theorem",
+      "statement_id": "sha256:e733d2aba42472720af361b33337667a1a0e51751c691bda1c914ddd9f1c2273",
+      "line": 38,
+      "signature": "theorem propFlip_iff_orbitTransversal {X : Type*} (involution : X → X) (observable : X → Prop) : PropFlip involution observable ↔ OrbitTransversal involution {x | observable x}"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.BooleanInvolutionObservables.xor_invariant_of_flips",
+      "kind": "theorem",
+      "statement_id": "sha256:e733d2aba42472720af361b33337667a1a0e51751c691bda1c914ddd9f1c2273",
+      "line": 64,
+      "signature": "theorem xor_invariant_of_flips {X : Type*} {involution : X → X} {first second : X → Prop} (firstFlip : PropFlip involution first) (secondFlip : PropFlip involution second) : PropInvariant involution (xorObservable first second)"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl",
+      "kind": "theorem",
+      "statement_id": "sha256:65af0f176f7f9bf45a501861c3a6579769d4e0fb6576bd15c5e6f325584b7dcd",
+      "line": 28,
+      "signature": "theorem orbitTransversal_iff_preimage_eq_compl {X : Type*} (involution : X → X) (set : Set X) : OrbitTransversal involution set ↔ involution ⁻¹' set = setᶜ"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.RelativeNegation.relative_complement_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:e86e59c5257bc8681ef663770012ba711d0a70dfcf7ea07b3cf925bc754261f4",
+      "line": 28,
+      "signature": "theorem relative_complement_expansion {X : Type*} {proposition oldUniverse newUniverse : Set X} (propositionInOld : proposition ⊆ oldUniverse) (oldInNew : oldUniverse ⊆ newUniverse) : relativeNegation newUniverse proposition = relativeNegation oldUniverse proposition ∪ (newUniverse \\ oldUniverse)"
+    },
+    "D5/S3/ConceptDynamics/LinearSufficiency/BinaryRoleMinimumCardinality.binary_role_minimum_cardinality": {
+      "module": "D5/S3/ConceptDynamics/LinearSufficiency/BinaryRoleMinimumCardinality",
+      "name": "D5.S3.ConceptDynamics.LinearSufficiency.BinaryRoleMinimumCardinality.binary_role_minimum_cardinality",
+      "kind": "theorem",
+      "statement_id": "sha256:9da525b7ab3a3f6df612c8783074cc0b16abd913f312b4931f6078f9e93910f7",
+      "line": 29,
+      "signature": "theorem binary_role_minimum_cardinality {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (candidates : Set V) : IsLeast {cardinality : Cardinal | exists chosen : Set V, chosen ⊆ candidates /\\ Submodule.span (ZMod 2) chosen = Submodule.span (ZMod 2) candidates /\\ Cardinal.mk chosen = cardinality} (Module.rank (ZMod 2) (Submodule.span (ZMod 2) candidates))"
+    },
+    "D5/S3/ConceptDynamics/MoralLuck/MaximalControlCompatibleEvaluation.maximal_control_compatible_evaluation": {
+      "module": "D5/S3/ConceptDynamics/MoralLuck/MaximalControlCompatibleEvaluation",
+      "name": "D5.S3.ConceptDynamics.MoralLuck.MaximalControlCompatibleEvaluation.maximal_control_compatible_evaluation",
+      "kind": "theorem",
+      "statement_id": "sha256:412b848af2194360669e8d10f4deea256cf9b81210a6e7ef3463cd6b4a157346",
+      "line": 96,
+      "signature": "theorem maximal_control_compatible_evaluation {X Evaluation Control Candidate : Type _} [Nonempty X] (evaluation : Concept X Evaluation) (control : Concept X Control) (candidate : Concept X Candidate) : Refines (fairEvaluation evaluation control) evaluation ∧ Refines (fairEvaluation evaluation control) control ∧ (Refines candidate evaluation → Refines candidate control → Refines candidate (fairEvaluation evaluation control))"
+    },
+    "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff": {
+      "module": "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent",
+      "name": "D5.S3.ConceptDynamics.MoralLuck.MoralLuckDescent.moral_luck_descent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:683f0cef77b39dec84b61a760a03e011d2c36949a8deab9c0cfbf62bad0eab07",
+      "line": 37,
+      "signature": "theorem moral_luck_descent_iff {X B L : Type*} [Fintype X] [Fintype B] [Fintype L] [Nonempty X] (control : X → B) (evaluation : X → L) : ControlPrinciple control evaluation ↔ ¬ MoralLuckWitness control evaluation"
+    },
+    "D5/S3/ConceptDynamics/Negation/ComplementSelectorDiagonal.avoidanceSelector_diagonal_escape": {
+      "module": "D5/S3/ConceptDynamics/Negation/ComplementSelectorDiagonal",
+      "name": "D5.S3.ConceptDynamics.Negation.ComplementSelectorDiagonal.avoidanceSelector_diagonal_escape",
+      "kind": "theorem",
+      "statement_id": "sha256:9ff6d251f1c11c98abf7a51484257cfeefee2f52c9e3af96a8feceb3ee581283",
+      "line": 23,
+      "signature": "theorem avoidanceSelector_diagonal_escape {Address : Type u} {Output : Type v} (selector : AvoidanceSelector Output) (catalog : Address → Address → Output) : IsEscaped selector.choose catalog"
+    },
+    "D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder": {
+      "module": "D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization",
+      "name": "D5.S3.ConceptDynamics.Negation.DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder",
+      "kind": "theorem",
+      "statement_id": "sha256:3025a3419aa9665320a67fd7e63993a1feb7538ac679696a1a11c30ec66dc6d1",
+      "line": 18,
+      "signature": "theorem concept_boundary_iff_nonempty_remainder {X : Type*} (horizon concept : Set X) : concept ⊂ horizon ↔ concept ⊆ horizon ∧ (horizon \\ concept).Nonempty"
+    },
+    "D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated": {
+      "module": "D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation",
+      "name": "D5.S3.ConceptDynamics.Negation.DirectImageComplementSaturation.image_complement_iff_saturated",
+      "kind": "theorem",
+      "statement_id": "sha256:2c0aaf865a3b4d11d57db7d53e5829f62865f5d2458c8006e88918d6e20a877f",
+      "line": 20,
+      "signature": "theorem image_complement_iff_saturated {X : Type u} {B : Type v} (f : X → B) (hf : Function.Surjective f) (A : Set X) : f '' Aᶜ = (f '' A)ᶜ ↔ A = f ⁻¹' (f '' A)"
+    },
+    "D5/S3/ConceptDynamics/Negation/InvolutiveBlindResidual.structured_negation_escape_chain": {
+      "module": "D5/S3/ConceptDynamics/Negation/InvolutiveBlindResidual",
+      "name": "D5.S3.ConceptDynamics.Negation.InvolutiveBlindResidual.structured_negation_escape_chain",
+      "kind": "theorem",
+      "statement_id": "sha256:fe43b99c25d88337c4c280b477530b30631b47b468d88530f80f10c8f6bc9457",
+      "line": 162,
+      "signature": "theorem structured_negation_escape_chain {X : Type u} {Current : Type v} {InputOutput : Type w} [Nonempty X] (negation : InvolutiveNegation X) (Gamma : Set (Concept X InputOutput)) (current : Concept X Current) (target candidate : Concept X Bool) (currentHidden : HiddenReadout negation current) (familyHidden : FamilyHidden negation Gamma) (targetNegating : NegatingReadout negation target) (candidateNegating : NegatingReadout negation candidate) : (blindResidual Gamma current target).Nonempty ∧ ProductiveSeparation Gamma current target candidate ∧ PrimitiveEscape Gamma candidate"
+    },
+    "D5/S3/ConceptDynamics/Negation/InvolutiveNegation.imageSet_involutive": {
+      "module": "D5/S3/ConceptDynamics/Negation/InvolutiveNegation",
+      "name": "D5.S3.ConceptDynamics.Negation.InvolutiveNegation.imageSet_involutive",
+      "kind": "theorem",
+      "statement_id": "sha256:008ae7dab18dfe98c05f9f8ce4fed3a9cfb2451045b116d7dab0cddeaae8f720",
+      "line": 136,
+      "signature": "theorem imageSet_involutive {X : Type u} (negation : InvolutiveNegation X) (subset : Set X) : imageSet negation (imageSet negation subset) = subset"
+    },
+    "D5/S3/ConceptDynamics/Negation/RelativeComplement.preimage_relativeComplement": {
+      "module": "D5/S3/ConceptDynamics/Negation/RelativeComplement",
+      "name": "D5.S3.ConceptDynamics.Negation.RelativeComplement.preimage_relativeComplement",
+      "kind": "theorem",
+      "statement_id": "sha256:22eb7808d2e8072d5d1f6e27b5ebe6e9e4a7b1c532739be78eaf80d22640dfb1",
+      "line": 49,
+      "signature": "theorem preimage_relativeComplement {X : Type u} {Y : Type v} (q : X → Y) (U A : Set Y) : q ⁻¹' relativeComplement U A = relativeComplement (q ⁻¹' U) (q ⁻¹' A)"
+    },
+    "D5/S3/ConceptDynamics/NormativeOrbits/FullRoleInvarianceOrbitFactorization.full_role_invariance_iff_orbit_factorization": {
+      "module": "D5/S3/ConceptDynamics/NormativeOrbits/FullRoleInvarianceOrbitFactorization",
+      "name": "D5.S3.ConceptDynamics.NormativeOrbits.FullRoleInvarianceOrbitFactorization.full_role_invariance_iff_orbit_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:3408ded06e7f32e4adf91af02c1da118d7eef8c3b3102cb9cc468832ada419ac",
+      "line": 31,
+      "signature": "theorem full_role_invariance_iff_orbit_factorization {X : Type u} {U : Type v} {I : Type w} (admission : X -> U -> I -> I -> Prop) : (forall sigma : Equiv.Perm I, RoleInvariant admission sigma) ↔ Function.FactorsThrough (fun input : X × U × (I × I) => admission input.1 input.2.1 input.2.2.1 input.2.2.2) (roleOrbitProjection (X"
+    },
+    "D5/S3/ConceptDynamics/NormativeOrbits/RoleSwapOrbitFactorization.role_swap_full_invariance_orbit_factorization": {
+      "module": "D5/S3/ConceptDynamics/NormativeOrbits/RoleSwapOrbitFactorization",
+      "name": "D5.S3.ConceptDynamics.NormativeOrbits.RoleSwapOrbitFactorization.role_swap_full_invariance_orbit_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:678bd1fc7dcdb37072536ac935eda4123f9f2a3c5198638b0a8d7c311da6b7c0",
+      "line": 66,
+      "signature": "theorem role_swap_full_invariance_orbit_factorization {X : Type u} {U : Type v} {I : Type w} [Finite I] (admission : X -> U -> I -> I -> Prop) : ((forall actor recipient, RoleInvariant admission (roleSwap actor recipient)) ↔ (forall sigma : Equiv.Perm I, RoleInvariant admission sigma)) ∧ ((forall sigma : Equiv.Perm I, RoleInvariant admission sigma) ↔ Function.FactorsThrough (fun input : X × U × (I × I) => admission input.1 input.2.1 input.2.2.1 input.2.2.2) (roleOrbitProjection (X"
+    },
+    "D5/S3/ConceptDynamics/NormativeStructure/ObserverActionRuleDecidability.observer_action_rule_decidability": {
+      "module": "D5/S3/ConceptDynamics/NormativeStructure/ObserverActionRuleDecidability",
+      "name": "D5.S3.ConceptDynamics.NormativeStructure.ObserverActionRuleDecidability.observer_action_rule_decidability",
+      "kind": "theorem",
+      "statement_id": "sha256:5ed235e1788f0844a9b0e211bef70aa3addbdeb76a141e49b39faa82241133a7",
+      "line": 32,
+      "signature": "theorem observer_action_rule_decidability {X : Type u} {U : Type v} {I : Type w} {B : I -> Type z} (readout : forall actor, X -> B actor) (transition : X -> U -> I -> I -> X) (actor : I) : let actorInputReadout : X × U × I -> B actor × U × I"
+    },
+    "D5/S3/ConceptDynamics/NormativeStructure/TranspositionOrbitFactorization.transposition_orbit_factorization": {
+      "module": "D5/S3/ConceptDynamics/NormativeStructure/TranspositionOrbitFactorization",
+      "name": "D5.S3.ConceptDynamics.NormativeStructure.TranspositionOrbitFactorization.transposition_orbit_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:83932d6d37273556d3f6bb9e7c549177d2bc1b5628eaf7d2978f37a257d98e4b",
+      "line": 50,
+      "signature": "theorem transposition_orbit_factorization {X : Type u} {U : Type v} {I : Type w} [Finite I] (admissible : X × U × I × I -> Prop) : ((forall actor recipient input, admissible (relabelRoles (@Equiv.swap I (Classical.decEq I) actor recipient) input) ↔ admissible input) ↔ forall (sigma : Equiv.Perm I) input, admissible (relabelRoles sigma input) ↔ admissible input) ∧ ((forall (sigma : Equiv.Perm I) input, admissible (relabelRoles sigma input) ↔ admissible input) ↔ exists descended : Quotient (MulAction.orbitRel (Equiv.Perm I) (X × U × I × I)) -> Prop, admissible = descended ∘ Quotient.mk (MulActio"
+    },
+    "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishability.action_expansion_shrinks_indistinguishability": {
+      "module": "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishability",
+      "name": "D5.S3.ConceptDynamics.OperationalOntology.ActionExpansionIndistinguishability.action_expansion_shrinks_indistinguishability",
+      "kind": "theorem",
+      "statement_id": "sha256:0850744c2e3dd053efdd361dd189f92791c7b836544993b1fe2c67150ac71571",
+      "line": 35,
+      "signature": "theorem action_expansion_shrinks_indistinguishability {Action State Output : Type _} (original expanded : Set Action) (act : Action → State → State) (observe : Concept State Output) (hExpansion : original ⊆ expanded) : actionIndistinguishability expanded act observe ⊆ actionIndistinguishability original act observe"
+    },
+    "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law": {
+      "module": "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw",
+      "name": "D5.S3.ConceptDynamics.OperationalOntology.ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law",
+      "kind": "theorem",
+      "statement_id": "sha256:4336567040cae124f858d4f1e49ce3b83c8ed8f98de2c18a6f003ff53c5f3746",
+      "line": 33,
+      "signature": "theorem action_expansion_indistinguishability_law {Action State Output : Type _} (original expanded : Set Action) (act : Action -> State -> State) (observe : Concept State Output) (hExpansion : original ⊆ expanded) : actionIndistinguishability expanded act observe ⊆ actionIndistinguishability original act observe ∧ (∀ action : Action, action ∈ expanded \\ original -> ∀ pair : {pair : State × State // pair ∈ actionIndistinguishability original act observe}, observe (act action pair.1.1) ≠ observe (act action pair.1.2) -> pair.1 ∉ actionIndistinguishability expanded act observe) ∧ ∃ (counterOrigi"
+    },
+    "D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality": {
+      "module": "D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality",
+      "name": "D5.S3.ConceptDynamics.Provenance.SourceCutsetHittingDuality.source_cutset_hitting_duality",
+      "kind": "theorem",
+      "statement_id": "sha256:d63f2b51c90bc20156ee71c01e205fe2be35fb05d0211bd9e50583d420ac1062",
+      "line": 65,
+      "signature": "theorem source_cutset_hitting_duality {Source : Type*} [Fintype Source] [DecidableEq Source] (provable : Finset Source -> Prop) (provableMonotone : Monotone provable) : (forall removed : Finset Source, IsSourceCut provable removed ↔ HitsEveryMinimalProofSupport provable removed) ∧ proofResilience provable = minimumHittingCardinality provable"
+    },
+    "D5/S3/ConceptDynamics/PublicAnnouncement/AdmissibleAnnouncementCommonKnowledge.true_public_announcement_is_common_knowledge_on_admitted_domain": {
+      "module": "D5/S3/ConceptDynamics/PublicAnnouncement/AdmissibleAnnouncementCommonKnowledge",
+      "name": "D5.S3.ConceptDynamics.PublicAnnouncement.AdmissibleAnnouncementCommonKnowledge.true_public_announcement_is_common_knowledge_on_admitted_domain",
+      "kind": "theorem",
+      "statement_id": "sha256:ca7f0286940ca39166bf3b0504929d2f3327e09519bda7c36c23d221ac6c4348",
+      "line": 30,
+      "signature": "theorem true_public_announcement_is_common_knowledge_on_admitted_domain {State Agent : Type*} (admitted predicate : Set State) (access : Agent -> State -> State -> Prop) (anchor : State) (anchorAdmitted : anchor ∈ admitted) (anchorTrue : anchor ∈ predicate) : ∃ announcedActual : {state : State // state ∈ descriptiveCondition predicate admitted}, announcedActual.1 = anchor ∧ ∀ target : {state : State // state ∈ descriptiveCondition predicate admitted}, Relation.ReflTransGen (fun source target => ∃ agent, access agent source.1 target.1) announcedActual target -> target.1 ∈ predicate"
+    },
+    "D5/S3/ConceptDynamics/PublicAnnouncement/CommonKnowledgeAfterAnnouncement.true_public_announcement_is_common_knowledge": {
+      "module": "D5/S3/ConceptDynamics/PublicAnnouncement/CommonKnowledgeAfterAnnouncement",
+      "name": "D5.S3.ConceptDynamics.PublicAnnouncement.CommonKnowledgeAfterAnnouncement.true_public_announcement_is_common_knowledge",
+      "kind": "theorem",
+      "statement_id": "sha256:cdaf00305e6b925dfeb550dc101654d7c9b116aeabf9bef96029f481756a0350",
+      "line": 53,
+      "signature": "theorem true_public_announcement_is_common_knowledge {State Agent : Type*} (access : Agent → State → State → Prop) (predicate : State → Prop) (anchor : State) (hAnchor : predicate anchor) : ∃ announcedActual : announcedModel predicate, announcedActual.1 = anchor ∧ ∀ target : announcedModel predicate, Relation.ReflTransGen (announcementStep access) announcedActual target → predicate target.1"
+    },
+    "D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality.concept_kernel_order_duality": {
+      "module": "D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality",
+      "name": "D5.S3.ConceptDynamics.Refinement.ConceptKernelOrderDuality.concept_kernel_order_duality",
+      "kind": "theorem",
+      "statement_id": "sha256:3ffa3d0bc84d90145569ed78a2f5e37ddf8617c32e7191c8df32adb358cc5f8b",
+      "line": 143,
+      "signature": "theorem concept_kernel_order_duality (X : Type u) : Function.Bijective (conceptClassKernel (X"
+    },
+    "D5/S3/ConceptDynamics/Refinement/HumeInductiveCore.hume_inductive_core": {
+      "module": "D5/S3/ConceptDynamics/Refinement/HumeInductiveCore",
+      "name": "D5.S3.ConceptDynamics.Refinement.HumeInductiveCore.hume_inductive_core",
+      "kind": "theorem",
+      "statement_id": "sha256:700dbfbfbded1227645e2aa2e1d57dedc188a4f17a6836d7d02eb1292716c629",
+      "line": 38,
+      "signature": "theorem hume_inductive_core : ((exists x y : Bool, constantPast x = constantPast y /\\ Not (identityFuture x = identityFuture y)) /\\ Not (Refines identityFuture (Set.rangeFactorization constantPast))) /\\ forall {X History Prediction : Type*} (history : Concept X History) (predict : Concept X Prediction), Function.FactorsThrough predict history -> Refines predict (Set.rangeFactorization history)"
+    },
+    "D5/S3/ConceptDynamics/Refinement/LeastCommonReadoutRefinement.least_common_readout_refinement": {
+      "module": "D5/S3/ConceptDynamics/Refinement/LeastCommonReadoutRefinement",
+      "name": "D5.S3.ConceptDynamics.Refinement.LeastCommonReadoutRefinement.least_common_readout_refinement",
+      "kind": "theorem",
+      "statement_id": "sha256:2edc7b29b12060faf860d9d334f30d58cdcef4af2d237dec4db5bae0cd143233",
+      "line": 40,
+      "signature": "theorem least_common_readout_refinement {X C D : Type u} (q_J : Concept X C) (q_K : Concept X D) : Refines q_J (conceptJoin q_J q_K) ∧ Refines q_K (conceptJoin q_J q_K) ∧ (∀ {E : Type u} (q_E : Concept X E), Refines q_J q_E → Refines q_K q_E → Refines (conceptJoin q_J q_K) q_E) ∧ Setoid.ker (conceptJoin q_J q_K) = Setoid.ker q_J ⊓ Setoid.ker q_K"
+    },
+    "D5/S3/ConceptDynamics/RefinementAlgebra/EventSeparationCharacterization.event_separation_characterization": {
+      "module": "D5/S3/ConceptDynamics/RefinementAlgebra/EventSeparationCharacterization",
+      "name": "D5.S3.ConceptDynamics.RefinementAlgebra.EventSeparationCharacterization.event_separation_characterization",
+      "kind": "theorem",
+      "statement_id": "sha256:8114b577a01542398d1e8d66b342144f254ff903a4aaa98fa5141fb3ddf88a2b",
+      "line": 31,
+      "signature": "theorem event_separation_characterization {X O : Type u} (q : Concept X O) (x y : X) : Setoid.ker q x y <-> forall event : Set X, event ∈ observableEventAlgebra q -> (x ∈ event <-> y ∈ event)"
+    },
+    "D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraDuality.observable_event_algebra_duality": {
+      "module": "D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraDuality",
+      "name": "D5.S3.ConceptDynamics.RefinementAlgebra.ObservableEventAlgebraDuality.observable_event_algebra_duality",
+      "kind": "theorem",
+      "statement_id": "sha256:c53a70f65fd41bbee44abc53326e5c25e0cbee37ddd0974ee485b058a519e55f",
+      "line": 42,
+      "signature": "theorem observable_event_algebra_duality {X O Q : Type u} (q : Concept X O) (r : Concept X Q) : (Refines (Set.rangeFactorization q) (Set.rangeFactorization r) ↔ Setoid.ker r ≤ Setoid.ker q) ∧ (Setoid.ker r ≤ Setoid.ker q ↔ observableEventAlgebra q ⊆ observableEventAlgebra r)"
+    },
+    "D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraRepresentation.observable_event_algebra_representation": {
+      "module": "D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraRepresentation",
+      "name": "D5.S3.ConceptDynamics.RefinementAlgebra.ObservableEventAlgebraRepresentation.observable_event_algebra_representation",
+      "kind": "theorem",
+      "statement_id": "sha256:0e9b01f3d66c515bc5e93c46651f33352f3b1cc18dcf2f72cb7148458fa99331",
+      "line": 110,
+      "signature": "theorem observable_event_algebra_representation {X O : Type u} (q : Concept X O) : ∃! representation : observableEventBooleanAlgebra q ≃o Set (Set.range q), ∀ event, representation event = Set.rangeFactorization q '' (event : Set X)"
+    },
+    "D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness": {
+      "module": "D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience",
+      "name": "D5.S3.ConceptDynamics.Reporting.PhenomenalSupervenience.supervenience_xor_zombie_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:b413957087376fa068d55c4447b56a04f37e9f500ed5777f596c546aa860cd82",
+      "line": 43,
+      "signature": "theorem supervenience_xor_zombie_witness : (∀ {X Phenomenal PublicLeft PublicRight : Type*} [Nonempty X] (phenomenal : Concept X Phenomenal) (publicLeft : Concept X PublicLeft) (publicRight : Concept X PublicRight), Refines phenomenal (conceptJoin publicLeft publicRight) ↔ ¬ZombieWitness phenomenal (conceptJoin publicLeft publicRight)) ∧ ZombieWitness (id : Concept Bool Bool) (conceptJoin (fun _ : Bool => false) (fun _ : Bool => false)) ∧ ¬ZombieWitness (id : Concept Bool Bool) (conceptJoin (id : Concept Bool Bool) (fun _ : Bool => false))"
+    },
+    "D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence": {
+      "module": "D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion",
+      "name": "D5.S3.ConceptDynamics.Reporting.PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence",
+      "kind": "theorem",
+      "statement_id": "sha256:a1238476308f94886ba7ee2832acf9d41200f60b19b488843695b68e962300f3",
+      "line": 49,
+      "signature": "theorem public_causal_activity_excludes_dynamic_equivalence {State Action Public : Type*} (intervene : Action -> State -> State) (publicReadout : Concept State Public) (x y : State) : PubliclyCausallyActive intervene publicReadout x y -> ¬PublicDynamicEquiv intervene publicReadout x y"
+    },
+    "D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement": {
+      "module": "D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum",
+      "name": "D5.S3.ConceptDynamics.Reporting.TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement",
+      "kind": "theorem",
+      "statement_id": "sha256:5d1ad7affdab381f98f37de777d19e1a9f10435de08b9e2f5d158b707224c02b",
+      "line": 37,
+      "signature": "theorem truthful_public_report_forces_phenomenal_agreement {State Phenomenal Public : Type*} (phenomenal : State -> Phenomenal) (publicReadout : State -> Public) (truthful : TruthfulPublicReport phenomenal publicReadout) (x y : State) : publicReadout x = publicReadout y -> phenomenal x = phenomenal y"
+    },
+    "D5/S3/ConceptDynamics/Representation/IdentityJordanGeneratorContrastPackage.identity_jordan_generator_contrast_package": {
+      "module": "D5/S3/ConceptDynamics/Representation/IdentityJordanGeneratorContrastPackage",
+      "name": "D5.S3.ConceptDynamics.Representation.IdentityJordanGeneratorContrastPackage.identity_jordan_generator_contrast_package",
+      "kind": "theorem",
+      "statement_id": "sha256:f1c870638afc2e58dc7a6f6a16e5595cb369c5a003b947d260f286830627fc8e",
+      "line": 38,
+      "signature": "theorem identity_jordan_generator_contrast_package : minpoly ℚ (rhoZero cycleGenerator) = X - 1 ∧ minpoly ℚ (rhoUnipotent cycleGenerator) = (X - 1) ^ 2 ∧ ¬ IsConj (rhoZero cycleGenerator) (rhoUnipotent cycleGenerator) ∧ ((rhoZero cycleGenerator).charpoly = (X - 1) ^ 2 ∧ (rhoUnipotent cycleGenerator).charpoly = (X - 1) ^ 2)"
+    },
+    "D5/S3/ConceptDynamics/ResidueCoding/ArbitraryCoordinateErasureCriterion.arbitrary_coordinate_erasure_criterion": {
+      "module": "D5/S3/ConceptDynamics/ResidueCoding/ArbitraryCoordinateErasureCriterion",
+      "name": "D5.S3.ConceptDynamics.ResidueCoding.ArbitraryCoordinateErasureCriterion.arbitrary_coordinate_erasure_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:091528258d3ed8e93ee946d426e26e61bbc89028e7eda8e8734ef9cf09bcf27b",
+      "line": 36,
+      "signature": "theorem arbitrary_coordinate_erasure_criterion (m : Nat -> Nat) (n : Nat) (s : Fin (n + 1)) (K : Nat) (hgreater : forall i, i < n -> 2 <= m i) (hstrict : forall i j, i < j -> j < n -> m i < m j) (hcoprime : forall i j, i < n -> j < n -> i ≠ j -> Nat.Coprime (m i) (m j)) : ((forall retained : Finset (Fin n), retained.card = n - s.val -> Function.Injective (jointReadout (fun i : retained => fun x : Fin K => (x.val : ZMod (m i.1.val))))) <-> K <= prefixProduct m (n - s.val)) /\\ forall retained : Finset (Fin n), retained.card = n - s.val -> prefixProduct m (n - s.val) <= ∏ i ∈ retained, m i.val"
+    },
+    "D5/S3/ConceptDynamics/ResidueCoding/RetainedResidueRecoveryCriterion.retained_residue_recovery_iff_product_capacity": {
+      "module": "D5/S3/ConceptDynamics/ResidueCoding/RetainedResidueRecoveryCriterion",
+      "name": "D5.S3.ConceptDynamics.ResidueCoding.RetainedResidueRecoveryCriterion.retained_residue_recovery_iff_product_capacity",
+      "kind": "theorem",
+      "statement_id": "sha256:ac1379357799e044d974a5083d2b6be898aa037bb2a112fc5091a6cffa431b89",
+      "line": 34,
+      "signature": "theorem retained_residue_recovery_iff_product_capacity {ι : Type*} [Fintype ι] (m : ι -> Nat) (K : Nat) (hpositive : forall i, 0 < m i) (hcoprime : Pairwise (Nat.Coprime on m)) : Function.Injective (jointReadout (fun i : ι => fun x : Fin K => (x.val : ZMod (m i)))) ↔ K ≤ ∏ i, m i"
+    },
+    "D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel": {
+      "module": "D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry",
+      "name": "D5.S3.ConceptDynamics.Restoration.RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel",
+      "kind": "theorem",
+      "statement_id": "sha256:e6d492a7d63b0e19a1d1bc49471112ad3d268e29c0f71843be892a5378c68e92",
+      "line": 31,
+      "signature": "theorem identity_restoration_implies_compensation_with_converse_countermodel {X IdentityValue FunctionalValue : Type*} (identity : Concept X IdentityValue) (value : Concept X FunctionalValue) (harm repair : X -> X) (valueDeterminedByIdentity : Refines value identity) : ((forall x, identity (repair (harm x)) = identity x) -> forall x, value (repair (harm x)) = value x) /\\ (let counterIdentity : Concept Bool Bool"
     },
     "D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion": {
       "module": "D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion",
@@ -405,85 +1085,319 @@
       "line": 37,
       "signature": "theorem target_recovery_criterion {X ProcessState Target : Type*} [Nonempty X] (process : Concept X ProcessState) (target : Concept X Target) : ((∃ recover : ProcessState → Target, target = recover ∘ process) ↔ ∀ ⦃x y : X⦄, process x = process y → target x = target y) ∧ ((∀ ⦃x y : X⦄, process x = process y → target x = target y) ↔ defectRelation process target = ∅) ∧ (defectRelation process target = ∅ ↔ ∃ recover : ProcessState → Target, target = recover ∘ process) ∧ ((¬∃ recover : ProcessState → Target, target = recover ∘ process) ↔ (defectRelation process target).Nonempty)"
     },
-    "D5/S3/ConceptDynamics/TargetRisk/MaximumFactorCompatibleSubdomain.maximum_factor_compatible_subdomain": {
-      "module": "D5/S3/ConceptDynamics/TargetRisk/MaximumFactorCompatibleSubdomain",
-      "name": "D5.S3.ConceptDynamics.TargetRisk.MaximumFactorCompatibleSubdomain.maximum_factor_compatible_subdomain",
+    "D5/S3/ConceptDynamics/Revision/EvolutionConditioningNoncommutation.evolution_and_conditioning_do_not_commute": {
+      "module": "D5/S3/ConceptDynamics/Revision/EvolutionConditioningNoncommutation",
+      "name": "D5.S3.ConceptDynamics.Revision.EvolutionConditioningNoncommutation.evolution_and_conditioning_do_not_commute",
       "kind": "theorem",
-      "statement_id": "sha256:a80f30b93167f434728f401631ac63021eb0bdb6ff063489223669bf7bf61ad4",
+      "statement_id": "sha256:4bcc55af46be9bbc04e47134a953cd71013fdc98d1e79dbc72c4e23e64d25175",
+      "line": 39,
+      "signature": "theorem evolution_and_conditioning_do_not_commute : ∃ (X : Type) (F : Set X → Set X) (P A : Set X), F (A ∩ P) ≠ F A ∩ P"
+    },
+    "D5/S3/ConceptDynamics/Revision/RevisionConflictNoncommutation.revision_conflict_noncommutation": {
+      "module": "D5/S3/ConceptDynamics/Revision/RevisionConflictNoncommutation",
+      "name": "D5.S3.ConceptDynamics.Revision.RevisionConflictNoncommutation.revision_conflict_noncommutation",
+      "kind": "theorem",
+      "statement_id": "sha256:c730293a4a5199eaaf6a82d8ab56dba5408c8b42370666ab5245a86a28c39941",
+      "line": 37,
+      "signature": "theorem revision_conflict_noncommutation : let A : Set (Fin 3)"
+    },
+    "D5/S3/ConceptDynamics/Rights/ConflictRepairHittingSet.repair_hits_every_conflict_core": {
+      "module": "D5/S3/ConceptDynamics/Rights/ConflictRepairHittingSet",
+      "name": "D5.S3.ConceptDynamics.Rights.ConflictRepairHittingSet.repair_hits_every_conflict_core",
+      "kind": "theorem",
+      "statement_id": "sha256:602525f59984feb889e2a9fe16b6a3d6e55b7c2acd6b179176a5299b82a1566e",
+      "line": 53,
+      "signature": "theorem repair_hits_every_conflict_core {Right : Type*} {Satisfiable : Set Right → Prop} (downwardClosed : DownwardClosed Satisfiable) {rights modified : Set Right} (repairSucceeds : Satisfiable (rights \\ modified)) : ∀ core, core ⊆ rights → ¬Satisfiable core → (modified ∩ core).Nonempty"
+    },
+    "D5/S3/ConceptDynamics/Rights/FiniteActionRightsInvariance.finite_action_sequence_preserves_rights": {
+      "module": "D5/S3/ConceptDynamics/Rights/FiniteActionRightsInvariance",
+      "name": "D5.S3.ConceptDynamics.Rights.FiniteActionRightsInvariance.finite_action_sequence_preserves_rights",
+      "kind": "theorem",
+      "statement_id": "sha256:6432f5980f589a741b76caca0cc4dbf699a1dacdef734f6059e7213429316521",
+      "line": 27,
+      "signature": "theorem finite_action_sequence_preserves_rights {State Action : Type*} (safe : Set State) (act : Action -> State -> State) (atomicPreserves : forall action, Set.MapsTo (act action) safe safe) : forall actions : List Action, Set.MapsTo (fun state => actions.foldl (fun current action => act action current) state) safe safe"
+    },
+    "D5/S3/ConceptDynamics/Rights/ViolationEnforceabilityCriterion.violation_enforceability_criterion": {
+      "module": "D5/S3/ConceptDynamics/Rights/ViolationEnforceabilityCriterion",
+      "name": "D5.S3.ConceptDynamics.Rights.ViolationEnforceabilityCriterion.violation_enforceability_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:81f90f6ed73da813c8313cc3e8b5b11a3ff048b119a8aced9f4ced785084af72",
+      "line": 41,
+      "signature": "theorem violation_enforceability_criterion {Event Log : Type*} [Nonempty Event] (auditLog : Concept Event Log) (violation : Concept Event Bool) : ((∃ enforcer : Log → Bool, violation = enforcer ∘ auditLog) ↔ Refines (canonicalTargetReadout violation) auditLog) ∧ (∀ ⦃event event' : Event⦄, auditLog event = auditLog event' → violation event ≠ violation event' → ∀ enforcer : Log → Bool, enforcer (auditLog event) ≠ violation event ∨ enforcer (auditLog event') ≠ violation event') ∧ (∃ declaredViolation : Concept Bool Bool, ∃ interface : Concept Bool Unit, (∃ event event' : Bool, interface event = i"
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/SufficiencyIsTargetRelative.interventional_marginal_sufficient_but_counterfactual_joint_not": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/SufficiencyIsTargetRelative",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.SufficiencyIsTargetRelative.interventional_marginal_sufficient_but_counterfactual_joint_not",
+      "kind": "theorem",
+      "statement_id": "sha256:064ce56b015d9e92d26373dcd70fd26a8e7bfbbac14c4a867f22965b8c26b682",
+      "line": 86,
+      "signature": "theorem interventional_marginal_sufficient_but_counterfactual_joint_not : Refines (canonicalTargetReadout interventionMarginal) interventionMarginal ∧ ¬Refines (canonicalTargetReadout counterfactualJoint) interventionMarginal"
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/UniversalSufficiencyFactorization.universal_sufficiency_factorization": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/UniversalSufficiencyFactorization",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.UniversalSufficiencyFactorization.universal_sufficiency_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:ce248300366912d6b4052b3fce12424ac6a506bbe69a59d227494b969f458938",
+      "line": 64,
+      "signature": "theorem universal_sufficiency_factorization {X B Y : Type _} [Nonempty X] (q_C : Concept X B) (T : X → Y) : (Refines (canonicalTargetReadout T) q_C ↔ ∃ factor : B → TargetImage T, canonicalTargetReadout T = factor ∘ q_C) ∧ ((∃ factor : B → TargetImage T, canonicalTargetReadout T = factor ∘ q_C) ↔ ∀ ⦃x y : X⦄, q_C x = q_C y → T x = T y)"
+    },
+    "D5/S3/ConceptDynamics/Transport/DefinitionalConservativity.definitional_conservativity": {
+      "module": "D5/S3/ConceptDynamics/Transport/DefinitionalConservativity",
+      "name": "D5.S3.ConceptDynamics.Transport.DefinitionalConservativity.definitional_conservativity",
+      "kind": "theorem",
+      "statement_id": "sha256:611c9e83c6df009f1cbc08105d56261e61ee61a1fddf54eb24e9b9e611626456",
+      "line": 71,
+      "signature": "theorem definitional_conservativity {Base : Type u} {Extended : Type v} (axioms : Base → Prop) (rule : Omega.SnocList Base → Base → Prop) (expand : Extended → Base) (embed : Base → Extended) (sectionLaw : ∀ s, Omega.Eq (expand (embed s)) s) {sentence : Base} (extended : StrictDerivation (fun s => axioms (expand s)) (fun premises s => rule (premises.map expand) (expand s)) (embed sentence)) : StrictDerivation axioms rule sentence",
+      "axioms": []
+    },
+    "D5/S3/ConceptDynamics/TransportValidity/AdmittedValidityReflection.validity_reflected_by_admitted_surjection": {
+      "module": "D5/S3/ConceptDynamics/TransportValidity/AdmittedValidityReflection",
+      "name": "D5.S3.ConceptDynamics.TransportValidity.AdmittedValidityReflection.validity_reflected_by_admitted_surjection",
+      "kind": "theorem",
+      "statement_id": "sha256:31df3006267297ef07ee80f524617ea7c4785b77664869d3c6942ed6804b5b48",
+      "line": 27,
+      "signature": "theorem validity_reflected_by_admitted_surjection {X Y : Type*} (sourceAdmissible : X -> Prop) (targetAdmissible : Y -> Prop) (h : X -> Y) (P : Y -> Prop) (admissionSurjective : forall y, targetAdmissible y -> exists x, sourceAdmissible x ∧ h x = y) (sourceValid : forall x, sourceAdmissible x -> (P ∘ h) x) : forall y, targetAdmissible y -> P y",
+      "axioms": []
+    },
+    "D5/S3/ConceptDynamics/Transportability/ModelClassTransportabilityCriterion.model_class_transportability_criterion": {
+      "module": "D5/S3/ConceptDynamics/Transportability/ModelClassTransportabilityCriterion",
+      "name": "D5.S3.ConceptDynamics.Transportability.ModelClassTransportabilityCriterion.model_class_transportability_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:6ed69fc21201eebe6945160b433457e784b8f7b459ddd4a3935739a30d0b3095",
       "line": 36,
-      "signature": "theorem maximum_factor_compatible_subdomain {X B Y : Type*} [Fintype X] (concept : Concept X B) (target : Concept X Y) : by classical exact (forall admitted : Finset X, Function.FactorsThrough (fun state : {x // x ∈ admitted} => target state.1) (fun state : {x // x ∈ admitted} => concept state.1) -> admitted.card <= ∑ b ∈ Finset.univ.image concept, (Finset.univ.filter fun x => concept x = b).sup (fun representative => (Finset.univ.filter fun x => concept x = b ∧ target x = target representative).card)) ∧ (exists admitted : Finset X, Function.FactorsThrough (fun state : {x // x ∈ admitted} => t"
+      "signature": "theorem model_class_transportability_criterion {Model Evidence Target : Type*} (evidence : Model → Evidence) (target : Model → Target) : ((∃! compute : Set.range evidence → Set.range target, ∀ model, compute (Set.rangeFactorization evidence model) = Set.rangeFactorization target model) ↔ defectRelation evidence target = ∅) ∧ (defectRelation evidence target = ∅ ↔ Setoid.ker evidence ≤ Setoid.ker target)"
     },
-    "D5/S3/ConceptDynamics/TargetRisk/RefinementRiskCostTradeoff.refinementCost": {
-      "module": "D5/S3/ConceptDynamics/TargetRisk/RefinementRiskCostTradeoff",
-      "name": "D5.S3.ConceptDynamics.TargetRisk.RefinementRiskCostTradeoff.refinementCost",
-      "kind": "def",
-      "statement_id": "sha256:3a14180eefdd262ed3402a651f779eaf48632516b5e62774fcaffe078d54256b",
-      "line": 49,
-      "signature": "noncomputable def refinementCost {X C : Type*} (readout : Concept X C) : ℕ∞"
-    },
-    "D5/S3/ConceptDynamics/TargetRisk/RefinementRiskCostTradeoff.refinement_reduces_target_risk_and_raises_cost": {
-      "module": "D5/S3/ConceptDynamics/TargetRisk/RefinementRiskCostTradeoff",
-      "name": "D5.S3.ConceptDynamics.TargetRisk.RefinementRiskCostTradeoff.refinement_reduces_target_risk_and_raises_cost",
+    "D5/S3/ConceptDynamics/Trust/ReputationSufficiencyCriterion.reputation_sufficiency_criterion": {
+      "module": "D5/S3/ConceptDynamics/Trust/ReputationSufficiencyCriterion",
+      "name": "D5.S3.ConceptDynamics.Trust.ReputationSufficiencyCriterion.reputation_sufficiency_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:3a14180eefdd262ed3402a651f779eaf48632516b5e62774fcaffe078d54256b",
-      "line": 56,
-      "signature": "theorem refinement_reduces_target_risk_and_raises_cost {X C D Target : Type*} (q_C : Concept X C) (q_D : Concept X D) (targets : Set (Concept X Target)) (refinement : Refines q_C q_D) : targetRisk q_D targets ⊆ targetRisk q_C targets ∧ refinementCost q_C ≤ refinementCost q_D"
+      "statement_id": "sha256:46b410ed1299ae50c7bad38786685a0a0730c2d9cec1625de732564d7d81ac13",
+      "line": 39,
+      "signature": "theorem reputation_sufficiency_criterion {X History Score Trustworthiness : Type*} (history : Concept X History) (score : History -> Score) (trustworthiness : X -> Trustworthiness) : let reputation : Concept X Score"
     },
-    "D5/S3/ConceptDynamics/TargetRisk/RefinementRiskCostTradeoff.targetRisk": {
-      "module": "D5/S3/ConceptDynamics/TargetRisk/RefinementRiskCostTradeoff",
-      "name": "D5.S3.ConceptDynamics.TargetRisk.RefinementRiskCostTradeoff.targetRisk",
-      "kind": "def",
-      "statement_id": "sha256:3a14180eefdd262ed3402a651f779eaf48632516b5e62774fcaffe078d54256b",
+    "D5/S3/ConceptDynamics/Trust/TypedTrustComposition.typed_trust_composes_iff_interfaces_align": {
+      "module": "D5/S3/ConceptDynamics/Trust/TypedTrustComposition",
+      "name": "D5.S3.ConceptDynamics.Trust.TypedTrustComposition.typed_trust_composes_iff_interfaces_align",
+      "kind": "theorem",
+      "statement_id": "sha256:08571f87a1489ef8c893cddacc1d9ce2d0e86bddc1f939c9653683ccc11f7cba",
       "line": 42,
-      "signature": "def targetRisk {X C Target : Type*} (readout : Concept X C) (targets : Set (Concept X Target)) : Set (Concept X Target)"
+      "signature": "theorem typed_trust_composes_iff_interfaces_align : (∀ {State CReport BReport Target : Type*} (reportC : Concept State CReport) (reportB : Concept State BReport) (target : Concept State Target), Refines reportB reportC → Refines target reportB → Refines target reportC) ∧ (∀ {State Report Target : Type*} [Nonempty Target] (report : Concept State Report) (target : Concept State Target), Refines target report ↔ InterfacesAlign report target) ∧ ∃ (reportC : Concept (Bool × Bool) Bool) (reportB : Concept (Bool × Bool) (Bool × Bool)) (scope target : Concept (Bool × Bool) Bool), Refines target report"
     },
-    "D5/S3/Entropy/Forgetting/DeterministicEntropyEquality.pushforward_entropy_eq_iff_injective_on_support": {
-      "module": "D5/S3/Entropy/Forgetting/DeterministicEntropyEquality",
-      "name": "D5.S3.Entropy.Forgetting.DeterministicEntropyEquality.pushforward_entropy_eq_iff_injective_on_support",
+    "D5/S3/ConceptDynamics/ZfcEntailment/CalculusTwo.iff_context": {
+      "module": "D5/S3/ConceptDynamics/ZfcEntailment/CalculusTwo",
+      "name": "LO.OneSidedLK.ContextualEntailment.iff_context",
       "kind": "theorem",
-      "statement_id": "sha256:4f38f6d235bc8f3b16fea36bb62d0279dcb82fd23495c6f4ba5cd4149ce260f8",
-      "line": 92,
-      "signature": "theorem pushforward_entropy_eq_iff_injective_on_support {X Y : Type*} [Fintype X] [Fintype Y] (p : X → ℝ) (f : X → Y) (hp : (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1) : shannonEntropy (pushforward f p) = shannonEntropy p ↔ Set.InjOn f {x | p x ≠ 0}"
+      "statement_id": "sha256:6d5cf6894bc4d0b26a17a5d02589dfce082e6b2b79e59fdb30f03bd6936139e3",
+      "line": 34,
+      "signature": "lemma iff_context {𝓢 : S} {𝓟 : P} [PrincipalEntailment 𝔇 𝓟] : 𝓢 ⊢ φ ↔ AdjunctiveSet.set 𝓢 *⊢[𝓟] φ"
     },
-    "D5/S3/ObserverMemory/GoldenRevivalScore.golden_fibonacci_revival_score_tendsto": {
-      "module": "D5/S3/ObserverMemory/GoldenRevivalScore",
-      "name": "D5.S3.ObserverMemory.GoldenRevivalScore.golden_fibonacci_revival_score_tendsto",
+    "D5/S3/ConceptDynamics/ZfcLogic/ForcingRelation.iff": {
+      "module": "D5/S3/ConceptDynamics/ZfcLogic/ForcingRelation",
+      "name": "LO.ForcingRelation.iff",
       "kind": "theorem",
-      "statement_id": "sha256:c739d81e8a0a1aeb0f4f9d0ca103844b6bc21ade4726355b00b86bba71fb8e32",
-      "line": 48,
-      "signature": "theorem golden_fibonacci_revival_score_tendsto : Tendsto (fun n : Nat => (Nat.fib n : Real) * |(Nat.fib n : Real) * Real.goldenRatio - Nat.fib (n + 1)|) atTop (nhds (1 / Real.sqrt 5))"
+      "statement_id": "sha256:7ac37838f23bd9dc7c2da192f1d8c543dc8b0e44dd90f14b5f387edc85489790",
+      "line": 62,
+      "signature": "@[simp, grind =] lemma iff (R : W → W → Prop) [IntKripke W R] : w ⊩ (φ 🡘 ψ) ↔ (∀ v, R w v → (v ⊩ φ ↔ v ⊩ ψ))"
     },
-    "D5/S3/ObserverMemory/TwoTimeKnowledge.Forgot": {
-      "module": "D5/S3/ObserverMemory/TwoTimeKnowledge",
-      "name": "D5.S3.ObserverMemory.TwoTimeKnowledge.Forgot",
-      "kind": "def",
-      "statement_id": "sha256:5c3876101994e3624f8b1279728b592d88b44c0fae670bf66c740d1278178816",
-      "line": 33,
-      "signature": "def Forgot [Preorder Time] (readout : Time → World → View) (value : Event → World → Value) (ledger : Time → Set Event) (e : Event) (t0 t1 : Time) : Prop"
-    },
-    "D5/S3/ObserverMemory/TwoTimeKnowledge.Knows": {
-      "module": "D5/S3/ObserverMemory/TwoTimeKnowledge",
-      "name": "D5.S3.ObserverMemory.TwoTimeKnowledge.Knows",
-      "kind": "def",
-      "statement_id": "sha256:5c3876101994e3624f8b1279728b592d88b44c0fae670bf66c740d1278178816",
-      "line": 24,
-      "signature": "def Knows (readout : Time → World → View) (value : Event → World → Value) (e : Event) (t : Time) : Prop"
-    },
-    "D5/S3/ObserverMemory/TwoTimeKnowledge.forgot_iff_later_fiber_counterexample": {
-      "module": "D5/S3/ObserverMemory/TwoTimeKnowledge",
-      "name": "D5.S3.ObserverMemory.TwoTimeKnowledge.forgot_iff_later_fiber_counterexample",
+    "D5/S3/ConceptDynamics/ZfcLogic/Semantics.models_iff": {
+      "module": "D5/S3/ConceptDynamics/ZfcLogic/Semantics",
+      "name": "LO.Semantics.models_iff",
       "kind": "theorem",
-      "statement_id": "sha256:5c3876101994e3624f8b1279728b592d88b44c0fae670bf66c740d1278178816",
+      "statement_id": "sha256:cfceb361a27f269fc24b8e3befe373d8c0f1097d465d64fcd8b6dbacd72f183f",
+      "line": 96,
+      "signature": "@[simp] lemma models_iff {φ ψ : F} : 𝓜 ⊧ φ 🡘 ψ ↔ (𝓜 ⊧ φ ↔ 𝓜 ⊧ ψ)"
+    },
+    "D5/S3/ConceptDynamics/ZfcPredicate/Term.freeVariables_bvar": {
+      "module": "D5/S3/ConceptDynamics/ZfcPredicate/Term",
+      "name": "LO.FirstOrder.Semiterm.freeVariables_bvar",
+      "kind": "theorem",
+      "statement_id": "sha256:4dde46df28055a0810878fd74f3183b5e726f26d1c54dcdfb9e30cef29dc5091",
+      "line": 109,
+      "signature": "@[simp] lemma freeVariables_bvar : (#x : Semiterm L ξ n).freeVariables = ∅"
+    },
+    "D5/S3/ConceptDynamics/ZfcPropositional/ClEntailment.provable_iff_inconsistent_adjoin": {
+      "module": "D5/S3/ConceptDynamics/ZfcPropositional/ClEntailment",
+      "name": "LO.Entailment.provable_iff_inconsistent_adjoin",
+      "kind": "theorem",
+      "statement_id": "sha256:b6f0bbe4115ca3c7feb971de547a2d45405726cd27e738b83fc12d57b5b03378",
+      "line": 149,
+      "signature": "lemma provable_iff_inconsistent_adjoin {φ : F} : 𝓢 ⊢ φ ↔ Inconsistent (adjoin (∼φ) 𝓢)"
+    },
+    "D5/S3/ConceptDynamics/ZfcPropositional/IntEntailmentTwo.inconsistent_of_provable_of_unprovable": {
+      "module": "D5/S3/ConceptDynamics/ZfcPropositional/IntEntailmentTwo",
+      "name": "LO.Entailment.inconsistent_of_provable_of_unprovable",
+      "kind": "theorem",
+      "statement_id": "sha256:ba5cbf8320f253ec7f85f9bed286c9940404a93e0a4d10ad08197cad0c3b6b6d",
+      "line": 52,
+      "signature": "lemma inconsistent_of_provable_of_unprovable {φ : F} (hp : 𝓢 ⊢ φ) (hn : 𝓢 ⊢ ∼φ) : Inconsistent 𝓢"
+    },
+    "D5/S3/ConceptDynamics/ZfcSupport/UniqueChoice.choose_uniq": {
+      "module": "D5/S3/ConceptDynamics/ZfcSupport/UniqueChoice",
+      "name": "Classical.choose_uniq",
+      "kind": "theorem",
+      "statement_id": "sha256:8e94b0590b4edeb5d806d4bf7c27d7098ee28d570650f50d295cf66a50c8f8a1",
+      "line": 31,
+      "signature": "lemma choose_uniq (h : ∃! x, p x) (hx : p x) : x = choose! h"
+    },
+    "D5/S3/ConceptDynamics/ZfcSyntax/FormulaOne.neg_neg": {
+      "module": "D5/S3/ConceptDynamics/ZfcSyntax/FormulaOne",
+      "name": "LO.FirstOrder.Semiformula.neg_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:329dd074cc89c1691b9c42b371a4bd2ad3c2485de984af27eb9f90b4368ff518",
+      "line": 67,
+      "signature": "lemma neg_neg (φ : Semiformula L ξ n) : neg (neg φ) = φ"
+    },
+    "D5/S3/ConceptDynamics/ZfcTermRewriting/RewFour.free_rewrite_eq": {
+      "module": "D5/S3/ConceptDynamics/ZfcTermRewriting/RewFour",
+      "name": "LO.FirstOrder.LawfulSyntacticRewriting.free_rewrite_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:cc286144686813a6452a084184e00377ff9d09344a4a8a10c48b04f5855479be",
+      "line": 31,
+      "signature": "lemma free_rewrite_eq (f : ℕ → SyntacticTerm L) (φ : S 1) : free ((Rew.rewrite fun x ↦ Rew.bShift (f x)) ▹ φ) = Rew.rewrite (&0 :>ₙ fun x ↦ Rew.shift (f x)) ▹ free φ"
+    },
+    "D5/S3/Entropy/Forgetting/CompletionEntropyMinimality.completion_conditional_entropy_le_of_factorization": {
+      "module": "D5/S3/Entropy/Forgetting/CompletionEntropyMinimality",
+      "name": "D5.S3.Entropy.Forgetting.CompletionEntropyMinimality.completion_conditional_entropy_le_of_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:c9fd684ea824b8dd947e90d0ef3262dab16312c3790952fbac6a87cf0542e3f1",
+      "line": 107,
+      "signature": "theorem completion_conditional_entropy_le_of_factorization {Y O W Z : Type*} [Fintype Y] [Fintype O] [Nonempty O] [Fintype W] [Nonempty W] [Fintype Z] [Nonempty Z] (p : Y -> Real) (hp : (forall y, 0 ≤ p y) ∧ ∑ y, p y = 1) (observation : Y -> O) (otherCompletion : Y -> W) (completion : Y -> Z) (factor : W -> Z) (hfactor : Function.Surjective factor) (hcompletion : completion = factor ∘ otherCompletion) : conditionalEntropy (pushforward (fun y => (observation y, completion y)) p) ≤ conditionalEntropy (pushforward (fun y => (observation y, otherCompletion y)) p)"
+    },
+    "D5/S3/Entropy/Forgetting/DeterministicEntropyStep.deterministic_entropy_step": {
+      "module": "D5/S3/Entropy/Forgetting/DeterministicEntropyStep",
+      "name": "D5.S3.Entropy.Forgetting.DeterministicEntropyStep.deterministic_entropy_step",
+      "kind": "theorem",
+      "statement_id": "sha256:c6d8d4a894611481af05dc22db2d397fa80f48a40f9eea52c4dfc7543b12505f",
+      "line": 70,
+      "signature": "theorem deterministic_entropy_step {Y : Type*} [Fintype Y] (update : Y → Y) (initial : Y → ℝ) (hinitial : (∀ y, 0 ≤ initial y) ∧ ∑ y, initial y = 1) : ∀ t : ℕ, (shannonEntropy (trajectoryLaw update initial t) - shannonEntropy (trajectoryLaw update initial (t + 1)) = conditionalEntropy (transitionJoint update initial t)) ∧ 0 ≤ conditionalEntropy (transitionJoint update initial t) ∧ (shannonEntropy (trajectoryLaw update initial t) - shannonEntropy (trajectoryLaw update initial (t + 1)) = 0 ↔ Set.InjOn update {y | trajectoryLaw update initial t y ≠ 0})"
+    },
+    "D5/S3/FiniteGroups/CoxeterMagic/ElekMagicWordConverseRefutation.result": {
+      "module": "D5/S3/FiniteGroups/CoxeterMagic/ElekMagicWordConverseRefutation",
+      "name": "D5.S3.FiniteGroups.CoxeterMagic.ElekMagicWordConverseRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7b5fdf6ab328ad347481ac2cd5e1da03d0a442f550506336f73e3d1de19229",
+      "line": 461,
+      "signature": "theorem result : ¬ claim"
+    },
+    "D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.failure_count_le": {
+      "module": "D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization",
+      "name": "HalfOrderSynchronization.failure_count_le",
+      "kind": "theorem",
+      "statement_id": "sha256:1ea12a9a57ee5317d74919c7bb39deb24c09e4c4fb901a919fd593a37f9b335c",
+      "line": 139,
+      "signature": "theorem failure_count_le {I : Type*} [Fintype I] [Nonempty I] {G : I → Type*} [∀ i, Group (G i)] [∀ i, Fintype (G i)] [∀ i, IsCyclic (G i)] (epsilon : ∀ i, G i) (he : ∀ i, orderOf (epsilon i) = 2) : Nat.card {x : ∀ i, G i // ¬ (Even (orderOf x) ∧ x ^ (orderOf x / 2) ≠ epsilon)} * 2 ^ (Fintype.card I - 1) ≤ Nat.card (∀ i, G i)"
+    },
+    "D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct": {
+      "module": "D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping",
+      "name": "PrimeFactorStripping.stripFactors_correct",
+      "kind": "theorem",
+      "statement_id": "sha256:f7057762ad30365e0185653dd26f24f5955b5c6ae000fe2ed82c658a4c75b632",
+      "line": 93,
+      "signature": "theorem stripFactors_correct {G : Type*} [Monoid G] [DecidableEq G] (x : G) (P : List ℕ) (m : ℕ) (hm : 0 < m) (hxm : x ^ m = 1) (hcover : ∀ p : ℕ, p.Prime → p ∣ m → p ∈ P) : let M"
+    },
+    "D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics.orbit_relation_determines_iff": {
+      "module": "D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics",
+      "name": "D5.S3.FiniteGroups.OrbitSymmetryDynamics.orbit_relation_determines_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:08d269d3c16756f434984cca75ae329dfd7b59155a9dd84cef4f0554b45940a2",
+      "line": 75,
+      "signature": "theorem orbit_relation_determines_iff (t : Perm X) : (∀ s : Perm X, (∀ x y, s.SameCycle x y ↔ t.SameCycle x y) → s = t) ↔ t ^ 2 = 1"
+    },
+    "D5/S3/FiniteGroups/PowerMaps/PowerMapSeparation.result": {
+      "module": "D5/S3/FiniteGroups/PowerMaps/PowerMapSeparation",
+      "name": "D5.S3.FiniteGroups.PowerMaps.PowerMapSeparation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:5a85d30492c6b2478bf51cfaa42042591dce6577ac0aa3147cd462d0db2c8f30",
+      "line": 610,
+      "signature": "theorem result : ¬ claim"
+    },
+    "D5/S3/Observer/Naturality/InvariantOriginRecoveryObstruction.no_absolute_origin_reconstruction": {
+      "module": "D5/S3/Observer/Naturality/InvariantOriginRecoveryObstruction",
+      "name": "D5.S3.Observer.Naturality.InvariantOriginRecoveryObstruction.no_absolute_origin_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:bb20bbc8c5a72a76be0c6dccdbb7230f2450940ce3a7456533c81225bb0d41fa",
+      "line": 25,
+      "signature": "theorem no_absolute_origin_reconstruction {G A Y : Type*} [Group G] [MulAction G A] [MulAction.IsPretransitive G A] [Nontrivial A] (readout : A -> Y) (invariant : forall (g : G) (a : A), readout (g • a) = readout a) : (forall a b : A, readout a = readout b) /\\ (Not (exists decoder : Y -> A, Function.LeftInverse decoder readout)) /\\ (Not (exists duplicate : Y -> A × A, forall a : A, duplicate (readout a) = (a, a))) /\\ (exists a b : A, Not (a = b) /\\ readout a = readout b)"
+    },
+    "D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic": {
+      "module": "D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity",
+      "name": "D5.S3.ObserverMemory.BackwardChains.BackwardChainPeriodicity.infinite_backward_chain_iff_periodic",
+      "kind": "theorem",
+      "statement_id": "sha256:9061988b016353027bc9a762b710c91056eaf2ae4ea7a0decf7d2d960e20d3e1",
+      "line": 21,
+      "signature": "theorem infinite_backward_chain_iff_periodic {Y : Type*} [Finite Y] (tau : Y -> Y) (y : Y) : InfiniteBackwardChain tau y ↔ y ∈ Function.periodicPts tau"
+    },
+    "D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion": {
+      "module": "D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion",
+      "name": "D5.S3.ObserverMemory.CoherentReversal.PhaseRecordRecoveryCriterion.phase_record_recovery_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72783a6f1f2f76388fac8a5cd0e81edc58e3fec3863674e7a2bb1e4f018397",
+      "line": 32,
+      "signature": "theorem phase_record_recovery_criterion {Copy : Type*} [Fintype Copy] [DecidableEq Copy] (records : Copy -> EnvironmentRecord) (rho : QubitMatrix) (i j : Fin 2) : ((forall k, ‖recordOverlap (records k) i j‖ = 1) -> multiRecordChannel (reverseOn Finset.univ records) (multiRecordChannel records rho) i j = rho i j) ∧ ((exists k, ‖recordOverlap (records k) i j‖ < 1) -> exists k, ‖recordOverlap (records k) i j‖ < 1 ∧ ‖recordOverlap (records k) i j‖ ^ 2 < 1 ∧ recordChannel (reverseRecord (records k)) (recordChannel (records k) rho) i j = (‖recordOverlap (records k) i j‖ : ℂ) ^ 2 * rho i j ∧ (rho i j"
+    },
+    "D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization": {
+      "module": "D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample",
+      "name": "D5.S3.ObserverMemory.FiniteCountermodels.MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:5c3b84cb2d378da2625226d34cc61eb231225fb560389394846f7329e07fa137",
       "line": 40,
-      "signature": "theorem forgot_iff_later_fiber_counterexample [Preorder Time] (readout : Time → World → View) (value : Event → World → Value) (ledger : Time → Set Event) (e : Event) (t0 t1 : Time) : Forgot readout value ledger e t0 t1 ↔ t0 < t1 ∧ Persists ledger e t0 t1 ∧ (∀ ⦃x y : World⦄, readout t0 x = readout t0 y → value e x = value e y) ∧ ∃ x y : World, readout t1 x = readout t1 y ∧ value e x ≠ value e y"
+      "signature": "theorem deterministic_three_state_process_has_no_macro_factorization : minimalObservation 0 = .A ∧ minimalObservation 1 = .A ∧ minimalObservation 2 = .B ∧ minimalProcess 0 = 0 ∧ minimalProcess 1 = 2 ∧ minimalProcess 2 = 2 ∧ minimalObservation 0 = minimalObservation 1 ∧ minimalObservation (minimalProcess 0) = .A ∧ ObservationClass.A ≠ ObservationClass.B ∧ minimalObservation (minimalProcess 1) = .B ∧ minimalObservation (minimalProcess 0) ≠ minimalObservation (minimalProcess 1) ∧ ¬ ∃ macroProcess : ObservationClass -> ObservationClass, minimalObservation ∘ minimalProcess = macroProcess ∘ minimalO"
     },
-    "D5/S3/ObserverMemory/TwoTimeKnowledge.knows_of_later_readout_factors_through_earlier": {
-      "module": "D5/S3/ObserverMemory/TwoTimeKnowledge",
-      "name": "D5.S3.ObserverMemory.TwoTimeKnowledge.knows_of_later_readout_factors_through_earlier",
+    "D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity": {
+      "module": "D5/S3/ObserverMemory/Knowledge/FiniteCapacity",
+      "name": "D5.S3.ObserverMemory.Knowledge.FiniteCapacity.finite_knowledge_capacity",
       "kind": "theorem",
-      "statement_id": "sha256:5c3876101994e3624f8b1279728b592d88b44c0fae670bf66c740d1278178816",
-      "line": 61,
-      "signature": "theorem knows_of_later_readout_factors_through_earlier (readout : Time → World → View) (value : Event → World → Value) {e : Event} {t0 t1 : Time} (hreadout : (readout t1).FactorsThrough (readout t0)) (hknow : Knows readout value e t1) : Knows readout value e t0"
+      "statement_id": "sha256:ee574f167fb42f6498ea6b952484084673cfbb9b7da884c22d348e37aa8a3fbc",
+      "line": 103,
+      "signature": "theorem finite_knowledge_capacity {X Y₀ Y₁ : Type*} [Finite X] [Finite Y₀] [Finite Y₁] (q₀ : X -> Y₀) (q₁ : X -> Y₁) (forget : Y₀ -> Y₁) (hfactor : q₁ = forget ∘ q₀) : Module.finrank ℂ (KnowledgeSpace q₀) = Nat.card (Set.range q₀) ∧ Module.finrank ℂ (KnowledgeSpace q₁) = Nat.card (Set.range q₁) ∧ Module.finrank ℂ (KnowledgeSpace q₁) ≤ Module.finrank ℂ (KnowledgeSpace q₀) ∧ Module.finrank ℂ (KnowledgeSpace q₀) - Module.finrank ℂ (KnowledgeSpace q₁) = Nat.card (Set.range q₀) - Nat.card (Set.range q₁)"
+    },
+    "D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge": {
+      "module": "D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge",
+      "name": "D5.S3.ObserverMemory.Knowledge.ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge",
+      "kind": "theorem",
+      "statement_id": "sha256:092c1d6210274b5f3724c1d7a8e5b7b1d8aeffd7f7605ae24be817815f8d3649",
+      "line": 33,
+      "signature": "theorem readout_coarsening_shrinks_knowledge {X Y₀ Y₁ : Type*} (q₀ : X -> Y₀) (q₁ : X -> Y₁) (forget : Y₀ -> Y₁) (hfactor : q₁ = forget ∘ q₀) : KnowledgeSpace q₁ ≤ KnowledgeSpace q₀"
+    },
+    "D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth": {
+      "module": "D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth",
+      "name": "D5.S3.ObserverMemory.PredictionCertificates.ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth",
+      "kind": "theorem",
+      "statement_id": "sha256:eeb1c32a975db1384f70572a349018091ff38871efd2187c35bddfac644bdaa7",
+      "line": 64,
+      "signature": "theorem clock_time_does_not_determine_refinement_depth : (exists (tau : Unit -> Unit) (q : Unit -> Unit), (forall n : Nat, (tau^[n]) () = ()) /\\ completionDepth tau q = 0) /\\ (exists (tau : DelayedState -> DelayedState) (q : DelayedState -> Bool), tau .zero = .one /\\ 2 <= completionDepth tau q)"
+    },
+    "D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness": {
+      "module": "D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness",
+      "name": "D5.S3.ObserverMemory.PredictionCertificates.EarliestFutureWitness.memory_is_earliest_future_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:9651d833c329f2fab43b22662d02d4cd96ccfb96d56cfd08b9253409e6c23465",
+      "line": 31,
+      "signature": "theorem memory_is_earliest_future_witness {Y O : Type*} (update : Y -> Y) (readout : Y -> O) (first second : Y) (depth : Nat) (currently_equal : readout first = readout second) : shortestDistance update readout first second = some depth ↔ 0 < depth /\\ completeItinerary update readout first depth ≠ completeItinerary update readout second depth /\\ forall earlier, earlier < depth -> completeItinerary update readout first earlier = completeItinerary update readout second earlier"
+    },
+    "D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection": {
+      "module": "D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection",
+      "name": "D5.S3.ObserverMemory.Trajectories.CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection",
+      "kind": "theorem",
+      "statement_id": "sha256:0b19f8ab619c66a8b429d29f6f87a2e6528c1a5713bd35e6a10b5faa6957d6db",
+      "line": 31,
+      "signature": "theorem completion_kernel_eq_iterated_pullback_intersection {X B : Type*} (F : X -> X) (q : X -> B) : {pair : X × X | Setoid.ker (completeItinerary F q) pair.1 pair.2} = ⋂ n : Nat, (Prod.map (F^[n]) (F^[n])) ⁻¹' {pair : X × X | Setoid.ker q pair.1 pair.2}"
+    },
+    "D5/S3/ObserverMemory/Trajectories/CurrentReadoutRecovery.recover_current_readout": {
+      "module": "D5/S3/ObserverMemory/Trajectories/CurrentReadoutRecovery",
+      "name": "D5.S3.ObserverMemory.Trajectories.CurrentReadoutRecovery.recover_current_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:df142707c3bb819813cd285c35dea2867e6367534d85c5116e2340887673336e",
+      "line": 35,
+      "signature": "theorem recover_current_readout {X B : Type*} (F : X -> X) (q : X -> B) : q = itineraryHead ∘ completeItinerary F q"
+    },
+    "D5/S3/ObserverMemory/Trajectories/FutureItineraryShift.future_itinerary_shift": {
+      "module": "D5/S3/ObserverMemory/Trajectories/FutureItineraryShift",
+      "name": "D5.S3.ObserverMemory.Trajectories.FutureItineraryShift.future_itinerary_shift",
+      "kind": "theorem",
+      "statement_id": "sha256:694787e55a63f4d46ea79b78e24bef300cce5effcad3f578f67eae5db2bf5384",
+      "line": 29,
+      "signature": "theorem future_itinerary_shift {X B : Type*} (update : X -> X) (readout : X -> B) (state : X) : completeItinerary update readout (update state) = Stream'.tail (completeItinerary update readout state)"
     }
   }
 }

@@ -1,0 +1,53 @@
+# 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
+[book]
+version = "0.1.0"
+authors = ["Auric"]
+license = "CC-BY-4.0"
+editions = ["zh", "en"]
+# 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
+max_page_lines = 1000
+max_chapters = 6
+max_chapter_depth = 2
+# 封面与站点卡片上的赛博朋克代号，形如 CODE//NAME。
+code = "OMEGA//XUAN"
+# 出版日期（YYYY-MM-DD），进入 PDF/EPUB 元数据；留空则用构建当天（产物不能跨日复现）。
+date = "2026-12-01"
+# Stable publication DOI (usually the Zenodo concept DOI); omit until one is assigned.
+doi = ""
+
+[book.title]
+zh = "阴阳对合、周易超立方、干支余数与知命立命"
+en = "Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency"
+
+[book.subtitle]
+zh = "传统玄学与术数代数的 Lean 4 形式化专著"
+en = "A Lean 4 Formalized Monograph on Classical Chinese Metaphysics and Symbolic Algebra"
+
+[book.description]
+zh = "本书以离散代数、组合数学、初等数论与决策控制论对传统易学与术数体系进行去神秘化的形式化重构：从原子否定刚性与布尔对合轨道横截刻画太极两仪，以六维布尔超立方、汉明壳层与异或三角形三周期可逆映射刻画四象八卦与六十四卦，以五阶循环群及其自同构共轭刻画五行生克，以斜积最小周期、中国剩余双射与余数抹除恢复刻画天干地支六十甲子，以三阶仿射平面、二面体群与矩形环面最大公约数下降刻画九宫洛书，并借有限未来窗口最小充分性、同预测异最优决策与控制原则厘清孟子“知命立命”的理性行动边界。"
+en = "This monograph provides a demystified discrete-algebraic, combinatorial, number-theoretic, and decision-theoretic reconstruction of classical Chinese metaphysics and Yijing symbolic systems: modeling Taiji and Yin-Yang via atomic negation rigidity and orbit transversals; the trigrams and sixty-four hexagrams via the six-dimensional Boolean hypercube, Hamming shells, and period-three XOR triangle maps; Five Phases generation and overcoming via the cyclic group of order five and its automorphism conjugacy; the sexagenary calendar via skew-product periods, Chinese Remainder bijections, and residue erasure recovery; the Lo Shu magic square via the order-three affine plane and rectangular torus GCD descent; and the classical debate on fate versus agency via finite future windows, opposite optimal actions under identical predictions, and control boundaries."
+
+[outputs]
+html = true
+# PDF 版本：screen = 深色霓虹屏幕版；print = 白底印刷版；academic = A4 单栏学术预印本（可选）。
+pdf = ["screen", "print", "academic"]
+# EPUB 3（Apple Books 兼容，MathML 数学）。
+epub = true
+
+[html.fold]
+enable = true
+level = 0
+
+[pdf]
+# Typst 纸张名：a4、a5、us-letter、iso-b5 …
+paper = "a4"
+academic_paper = "a4"
+
+[epub]
+# 是否把 Chakra Petch / JetBrains Mono 嵌入 EPUB（中文正文始终使用阅读器自带字体）。
+embed_fonts = false
+
+[numbering.unnumbered]
+"coda.md" = "Coda"
+"appendix-a.md" = "A"
+"appendix-b.md" = "B"
