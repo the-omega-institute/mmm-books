@@ -6,6 +6,8 @@
 
 本章将五行生克置于有限循环群代数的严格框架下，并结合 Lean 4 形式化库中的**群阶素因子剥离验证定理**、**直积循环群半阶对合同步上界定理**、**整数幂映射分别共轭与联合共轭分离定理**以及**恒等表示与幂幺若尔当（Jordan）循环生成元对比定理**，阐明五阶循环与一般有限群周期动力学的不变法则。
 
+本章在结构上进一步展开为两个专题分节：在 [3.1 五行相生相克：五阶循环群、双生成元图与自同构共轭等价](ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.md) 中，我们从《尚书·洪范》与《春秋繁露》的“比相生而间相胜”出发，通过循环群典范生成元与阶定理（[@thm-xuan-ch03-s01-cyclic-generator-order-and-card]）以及素数阶群非平凡自同构无不动点刚性与 $A_5$ 五重循环轴共轭轨道定理（[@thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy]），完整刻画 $\mathbb{Z}/5\mathbb{Z}$ 的生克凯莱图与自同构传递共轭；在 [3.2 群阶素因子剥离、五重循环对称不可约性与幂映射分离定理](ch03-s02-prime-factor-peeling-and-power-map-separation.md) 中，我们通过素因子分解与对数级幂测试代价定理（[@thm-xuan-ch03-s02-prime-factor-peeling-and-logarithmic-cost]）以及二进连续折半与平方—立方幂映射联合共轭分离定理（[@thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation]），证明五重循环单群的素数不可约性并划定高阶幂映射共轭的严格代数边界。
+
 ---
 
 ## 3.1 五行循环群 $\mathbb{Z}_5$、生克双哈密顿分解与自同构共轭
@@ -140,10 +142,12 @@ $$
 
 3. **完全有向图 $5 \times 4 = 20$ 条有向关系的四轨道完备分解**：
    在五行的 $5 \times 4 = 20$ 对有序异相配对 $(x, y)$（$x \neq y$）中，非零差值 $y - x \in \mathbb{F}_5^\times = \{1, 2, 3, 4\}$ 恰好对应四阶自同构群 $\mathrm{Aut}(\mathbb{Z}_5) = \{I, A, A^2, A^3\}$ 作用下的四个五阶有向哈密顿圈：
+
    - $y - x \equiv +1 \pmod 5$（$5$ 对）：**我生（生出）**圈 $g$（木$\to$火$\to$土$\to$金$\to$水$\to$木）；
    - $y - x \equiv +2 \pmod 5$（$5$ 对）：**我克（克出）**圈 $k = g^2$（木$\to$土$\to$水$\to$火$\to$金$\to$木）；
    - $y - x \equiv +3 \equiv -2 \pmod 5$（$5$ 对）：**克我（被克）**圈 $k^{-1} = g^3$（木$\to$金$\to$火$\to$水$\to$土$\to$木）；
    - $y - x \equiv +4 \equiv -1 \pmod 5$（$5$ 对）：**生我（被生）**圈 $g^{-1} = g^4$（木$\to$水$\to$金$\to$土$\to$火$\to$木）。
+
    传统命理与六亲体系中的“生我（父母／印）、我生（子孙／食伤）、克我（官鬼）、我克（妻财）、同我（兄弟／比劫，$y-x\equiv 0$）”五类关系，不多不少正好穷尽了循环群 $\mathbb{Z}_5$ 的全部 $5$ 个剩余类！
 :::
 

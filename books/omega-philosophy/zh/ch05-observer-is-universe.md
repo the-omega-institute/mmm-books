@@ -137,4 +137,6 @@ $$
 3. **庄子“坐忘”的信息论诠释与证据边界**：在《庄子·大宗师》中，颜回从“忘仁义”“忘礼乐”直至“坐忘”。对照[@thm-phil-ch05-deterministic-forgetting-and-entropy-step]，我们必须保持高度的认识论诚实：`deterministic_entropy_step` 与 `forgotten_distinction_precludes_refinement` 严格证明的是确定性映射下的香农熵链式分解 $H(X) = H(Y) + H(X \mid Y)$ 以及核包含下已抹除区分的不可恢复性。将这一数学机制用来阐释“坐忘”，旨在说明**遗忘是一把双刃剑**：当被抹除的区分是未来预测所必需的关键见证（如[@ex-phil-ch05-three-state-memory-and-forgetting-entropy]中的 $\{0,1\}$）时，遗忘会造成预测失明；但当被放下的区分只是人为强加、徒增精神内耗的冗余标签时，主动粗化恰恰通过消去冗余条件熵 $H(X \mid Y)$ 实现了心智的澄明与减负。
 :::
 
+在本章接下来的两个专题分节中，我们将沿上述两条主线展开深入的形式化推演与手算审计：在[5.1 洛克人格同一性、胡塞尔内时间滞留链与最早未来见证](ch05-s01-locke-husserl-memory-chains-and-retention-windows.md)中，我们证明分岔记忆非恒等与有限滞留窗口的泛极小充分性定理（[@thm-oph-ch05-s01-branching-memory-and-window-sufficiency]），并确立最早未来见证判据、有限历史一步永久稳定与延迟脉冲预测的 $m+2$ 态记忆容量下界（[@thm-oph-ch05-s01-earliest-witness-stability-and-pulse-gap]）；在[5.2 庄子坐忘、遗忘不可逆商投影与精化深度同钟表时间的分离](ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.md)中，我们进一步证明二时纤维遗忘反例判据、记忆—遗忘—追忆证书链与钟表—精化深度分离定理（[@thm-oph-ch05-s02-two-time-forgetting-and-clock-depth-separation]），以及有限态稳定深度、下一步条件预测熵归零判据与“坐忘”极小预测记忆的香农熵下界定理（[@thm-oph-ch05-s02-stable-depth-and-predictive-entropy-bound]）。
+
 至此，我们已经从个体观察者的概念切分、道名边界、辩证自指、第一人称感受质一路走到了历时记忆与经验时间。在全书压轴的[第六章](ch06-causal-jet-triad-and-horizon.md)中，我们将迈出最后、也是最辽阔的一步：当多个拥有各自视角、记忆与偏好的观察者相遇在同一个社会与跨文化世界中时，从儒家的“恕道”、墨家的“兼爱”到康德的普遍法则与跨传统经典诠释，普遍的道德与元哲学客观性究竟如何从**角色置换的不变轨道**中涌现出来？

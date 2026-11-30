@@ -6,6 +6,8 @@ In popular exposition, *Wuxing* is often treated as a loose pre-modern classific
 
 In this chapter, we formulate Five-Phase dynamics within cyclic group algebra and pair it with four Lean 4 verified theorems on finite groups and cyclic representations: **exact order verification by prime-factor stripping**, **half-order involution synchronization bounds in direct products of cyclic groups**, **the separation between individual and joint power-map conjugacies**, and **the minimal-polynomial contrast between identity and unipotent Jordan cyclic generators**.
 
+This chapter is accompanied by two in-depth subchapters: in [3.1 Five Phases Generation and Overcoming: The Cyclic Group of Order Five, Bi-Generator Graphs, and Automorphism Conjugacy](ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.md), we trace the progression from the *Shangshu Hongfan* and Dong Zhongshu's *Chunqiu Fanlu* to the cyclic generator and carrier cardinality theorem ([@thm-xuan-ch03-s01-cyclic-generator-order-and-card]) and the fixed-point-free prime-order automorphism and $A_5$ fivefold-axis conjugacy theorem ([@thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy]); in [3.2 Group-Order Prime Factor Peeling, Fivefold Cyclic Irreducibility, and Power-Map Separation Theorems](ch03-s02-prime-factor-peeling-and-power-map-separation.md), we establish the logarithmic power-test cost bound for prime-factor order peeling ([@thm-xuan-ch03-s02-prime-factor-peeling-and-logarithmic-cost]) alongside dyadic halving invariance and the separation of individual versus joint power-map conjugacy ([@thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation]).
+
 ---
 
 ## 3.1 The Five-Phase Cyclic Group $\mathbb{Z}_5$, Dual Hamiltonian Cycles, and Automorphism Conjugacy
@@ -140,10 +142,12 @@ With the phase encoding $0:\text{Wood},\; 1:\text{Fire},\; 2:\text{Earth},\; 3:\
 
 3. **Partition of All $5 \times 4 = 20$ Directed Pairs into Four Hamiltonian 5-Cycles**:
    Across all ordered pairs $(x, y) \in \mathbb{Z}_5^2$ with $x \neq y$, the non-zero difference $y - x \in \mathbb{F}_5^\times = \{1, 2, 3, 4\}$ partitions the $20$ directed edges of $K_5$ into the four conjugate 5-cycles under $\mathrm{Aut}(\mathbb{Z}_5) = \{I, A, A^2, A^3\}$:
+
    - $y - x \equiv +1 \pmod 5$ ($5$ edges): **Generating ($g$)**, Wood $\to$ Fire $\to$ Earth $\to$ Metal $\to$ Water $\to$ Wood;
    - $y - x \equiv +2 \pmod 5$ ($5$ edges): **Overcoming ($k = g^2$)**, Wood $\to$ Earth $\to$ Water $\to$ Fire $\to$ Metal $\to$ Wood;
    - $y - x \equiv +3 \equiv -2 \pmod 5$ ($5$ edges): **Being Overcome ($k^{-1} = g^3$)**, Wood $\to$ Metal $\to$ Fire $\to$ Water $\to$ Earth $\to$ Wood;
    - $y - x \equiv +4 \equiv -1 \pmod 5$ ($5$ edges): **Being Generated ($g^{-1} = g^4$)**, Wood $\to$ Water $\to$ Metal $\to$ Earth $\to$ Fire $\to$ Wood.
+
    Together with the diagonal $y - x \equiv 0 \pmod 5$ (**Same Phase**), these five difference classes exhaust $\mathbb{Z}_5$ and account for the classical five relational roles (*liuqin* / *shishen*) of traditional Five-Phase calculus.
 :::
 

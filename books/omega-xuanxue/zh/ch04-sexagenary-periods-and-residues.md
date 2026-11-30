@@ -8,6 +8,8 @@
 
 本章将干支历法严格建立在有限循环群斜积动力系统与数论剩余编码之上：首先由**斜积最小周期定理**（`skew_minimalPeriod_zmod`）证明基底周期 $p=10$ 与纤维模数 $q=12$ 在同步步进下的最小周期恰为 $10 \cdot \frac{12}{\gcd(12,10)} = 60$；其次由**中国剩余定理双射**（`chinese_remainder_bijective`）将六十甲子环 $\mathbb{Z}_{60}$ 同构分解为互素直积 $\mathbb{Z}_5 \times \mathbb{Z}_{12} \cong \mathbb{Z}_4 \times \mathbb{Z}_3 \times \mathbb{Z}_5$，给出从干支序对 $(a,b)$ 唯一反解甲子序号 $t \in \{0,\dots,59\}$ 的显式公式；最后由**保留余数恢复充要判据**（`retained_residue_recovery_iff_product_capacity`）与**任意坐标抹除恢复判据**（`arbitrary_coordinate_erasure_criterion`），精确刻画多通道余数编码在部分坐标抹除下的唯一可恢复阈值。
 
+本章进而在两个专题分节中展开深度形式化推演：在 [4.1 十天干与十二地支：同奇偶耦合轨道、斜积最小周期与旬空结构](ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.md) 中，我们结合循环步进生成元精确阶与有限循环群向无挠群的同态零化刚性定理（[@thm-xuan-ch04-s01-cyclic-step-orders-and-torsion-rigidity]）以及模算术序列全局周期与初态回归等价律（[@thm-xuan-ch04-s01-periodic-return-and-companion-order]），完整解析 $120$ 干支序对的 $60 + 60$ 奇偶双陪集分解与六甲“旬空（空亡）”二支的逆移几何；在 [4.2 孙子算经物不知数、互素模积中国剩余双射与单通道余数抹除恢复](ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.md) 中，我们通过中国剩余双射与有限互素窗口满射定理（[@thm-xuan-ch04-s02-crt-bijection-and-window-surjectivity]）、冗余余数码（RRNS）最大动态范围与精确最小汉明距离盲坐标公式及错误—抹除联合唯一解码定理（[@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding]）以及满容量中国剩余码距离退化为 $1$ 与两两互素必要性定理（[@thm-xuan-ch04-s02-full-crt-distance-one-and-coprime-necessity]），将《孙子算经》与秦九韶“大衍求一术”严格确立于现代容错余数编码理论之上。
+
 ---
 
 ## 4.1 十天干、十二地支与斜积最小周期定律：为何 $10 \times 12$ 折半为六十甲子？
@@ -114,6 +116,7 @@ $$
 ::: {#ex-xuan-ch04-sexagenary-inversion-and-pillar-erasure .example title="六十甲子干支反解、甲丑奇偶禁戒与多模余数抹除恢复算术审计"}
 1. **干支序对 $(a,b)$ 的显式反解与六旬首检验**：
    对合法干支序对 $(a,b) \in \{0,\dots,9\} \times \{0,\dots,11\}$（满足 $a \equiv b \pmod 2$），设 $t = a + 10 u$（$u \in \{0,\dots,5\}$ 为旬序）。代入 $t \equiv b \pmod{12}$ 得 $10 u \equiv b - a \pmod{12}$，约去公约数 $2$ 得 $5 u \equiv \frac{b-a}{2} \pmod 6$。因 $5^2 = 25 \equiv 1 \pmod 6$（即 $5$ 在模 $6$ 下的乘法逆元就是 $5$ 本身），故 $u = \left(5 \cdot \frac{b-a}{2}\right) \bmod 6$：
+
    - **甲子（$a=0$ 甲，$b=0$ 子）**：
      $$
      \frac{b - a}{2} = \frac{0 - 0}{2} = 0 \;\Longrightarrow\; u = (5 \times 0) \bmod 6 = 0 \;\Longrightarrow\; t = 0 + 10 \times 0 = 0,
@@ -133,7 +136,9 @@ $$
      对应第 $60$ 干支（六旬终局，下一步 $+1$ 归零回甲子 $(0,0)$）。
    - **“甲丑”奇偶禁戒验证（$a=0$ 甲，$b=1$ 丑）**：
      因 $b - a = 1 - 0 = 1 \not\equiv 0 \pmod 2$，阴阳奇偶同余不变量被破坏；同余方程组 $t \equiv 0 \pmod{10}$ 与 $t \equiv 1 \pmod{12}$ 在模 $\gcd(10,12)=2$ 下导出矛盾 $0 \equiv 1 \pmod 2$，故“甲丑”及一切阴阳异偶序对在六十甲子轨道中绝对不可达。
+
 2. **三通道 $(3,4,5)$ 与四通道 $(3,4,5,7)$ 下的余数抹除恢复审计（$K = 60$）**：
+
    - **无冗余三通道 $\mathbf{m} = (3, 4, 5)$（$r = 3$）**：
      全保留（$s = 0$）时乘积容量为 $3 \times 4 \times 5 = 60 \ge K = 60$，由 [@thm-xuan-ch04-residue-capacity-and-erasure-recovery] 第 1 项，完整三元余数 $(r_3, r_4, r_5) = (t \bmod 3, t \bmod 4, t \bmod 5)$ 唯一恢复 $t \in \mathrm{Fin}\,60$，其显式中国剩余重构式为：
      $$

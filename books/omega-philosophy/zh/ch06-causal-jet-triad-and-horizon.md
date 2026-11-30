@@ -138,4 +138,6 @@ $$
 2. **形式化定理与价值内容的诚实边界**：必须向读者坦诚交代，[@thm-phil-ch06-reciprocity-role-swap-orbit-factorization] 证明的是规范评价在角色对换下的**结构对称性与商空间分解定理**（形式普遍性），而并不替人类预先决定在轨道 $\mathcal{O}_{\mathrm{other}}$ 上具体应当选取哪一个实质道德值 $v_{\mathrm{other}}$。正如黑格尔对康德形式主义的批评所提醒的那样，单靠角色对称本身需要与具体的欲求、苦乐读出（如第四章的感受质报告与第五章的长期记忆福祉）相结合，才能充实为完整的实质伦理学。同样，[@thm-phil-ch06-cross-tradition-interpretation-and-common-factor] 以零公理证明了语境参数分岔与客观断言对不变共同因子 $c_*$ 的结构要求，为比较哲学提供了抵御虚无相对主义的严格判据。
 :::
 
+在本章随后的两个专题分节中，我们将分别深入角色对称的定量分配理论与跨传统比较元哲学的不可通约性边界：在[6.1 儒家恕道推己及人、墨家兼爱无差等与对称群轨道分解](ch06-s01-confucian-shu-and-mohist-impartial-orbit-averages.md)中，我们证明四元结构普遍核心的角色同构自然性、具名特权的非普遍性与成对角色对换轨道商分解定理（[@thm-oph-ch06-s01-universal-core-and-orbit-factorization]），并确立对称事件的 $1/n$ 均匀责任分配、对合互补平均、双人合作剩余平分与二元对称投票平局不可能性定理（[@thm-oph-ch06-s01-symmetric-responsibility-gain-and-tie-impossibility]）；在[6.2 跨传统概念不可通约性、结构同态保持与比较元哲学不变量](ch06-s02-cross-tradition-translation-and-meta-philosophical-invariants.md)中，我们证明翻译损失单调性、语言后加工盲区保持与跨传统联合无损通信及等价核交商下降定理（[@thm-oph-ch06-s02-translation-loss-and-joint-lossless-criterion]），进而证明休谟描述—规范分离、完备信息下的规范分歧、跨学派基数效用标度翻转以及多维概念修复不可比性与协调均衡非唯一性定理（[@thm-oph-ch06-s02-descriptive-normative-and-scale-incomparability]）。
+
 随着角色置换轨道分解与跨传统不变共同因子判据的确立，本专著三卷六章的形式哲学之旅已全部合龙。在接下来的[终章](coda.md)中，我们将把六章的核心命题融汇为一幅完整的“观察者、视角与东西比较哲学全景图”，并直面跨传统形式可通约性的开放前沿问题。

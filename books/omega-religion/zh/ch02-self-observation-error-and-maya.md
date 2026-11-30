@@ -159,4 +159,11 @@ $$
    尽管中观学派与不二论吠檀多在认识论上都利用了“粗粒度世俗读出粗于深层分辨”（[定理 2.1](#thm-relig-ch02-concept-relative-identity-and-action-expansion)）这一相同的形式结构来破除凡夫对日常名相的实在论执著，但两者的终极本体论走向截然不同：商羯罗认为破除绳上之蛇的叠加后，留存的是作为唯一常住基底的无属性梵（*Nirguṇa Brahman*）；而龙树中观则认为，即便在最精细的公共读出下，一切法依然处于无尽的条件因式分解关系网中，不存在任何不依待条件而孤立自存的终极实体（“空亦复空”）。我们的形式化模型忠实保留这一跨传统分殊，不把两者混为一谈。
 :::
 
+## 2.5 本章分节深化路线图
+
+在建立了概念相对同一性与双层读出精化的基本框架之后，本章下辖的两个专题分节将进一步深入中观学派从龙树、僧肇到月称的核心论著，展开语境相对同一、观察划分拓扑与二谛商空间的精细证明：
+
+- **[2.1 龙树中论众因缘生法、无自性空与语境相对同一性](ch02-s01-nagarjuna-dependent-designation-and-emptiness-of-svabhava.md)**：围绕《中论》第 15 品、第 24 品、《回诤论》与《那先比丘经》车喻，证明多元同一性概念可在同一状态对上给出相反判断而无逻辑矛盾、且联合读出能将同一粗语境下的正反支持冲突彻底分离（[@thm-rel-ch02-s01-plural-identity-disagreement-and-context-separation]），阐明观察划分拓扑的不可分核与语义定义闭包的拓扑不变性（[@thm-rel-ch02-s01-partition-topology-and-semantic-closure-invariance]），并证明同义重复动作标签的扩张保持有效动作商空间与对数信息容量严格守恒（[@thm-rel-ch02-s01-duplicate-action-labels-preserve-effective-space]）。
+- **[2.2 世俗谛与胜义谛双层读出商、操作不可分辨性与不坏假名](ch02-s02-two-truths-quotient-and-soteriological-indistinguishability.md)**：结合月称《显句论》《入中论》与僧肇《不真空论》“不动真际为诸法立处”，证明细读出对粗读出的等价核包含关系充要地给出有效实现像上的唯一交换因子映射（[@thm-rel-ch02-s02-refinement-factorization-and-realized-image-kernel]），构造针对解脱目标族的极小充分商空间并界定任务同一与全局同一的重合准则（[@thm-rel-ch02-s02-target-family-minimal-quotient-and-global-criterion]），最终证明主动控制动作对被动静观的严格精化以及幺半群全控制商作为最粗动态完备本体商的泛极小性（[@thm-rel-ch02-s02-control-refines-passive-and-universal-minimality]）。
+
 至此，第一卷已经从静态与操作维度厘清了条件依赖拓扑（[第一章](ch01-single-field-and-indra-net.md)）与世俗读出纤维（本章）。然而，心识与宗教经验不仅在单次审察动作下展开，更在**时间轨迹与潜藏记忆**中延续：为什么两个在当前时刻呈现出完全相同表层体验（$q(x) = q(y)$）的心识状态，会在未来的生命历程中分化出截然不同的善恶果报与觉迷走向？《蛙氏奥义书》的醒、梦、熟睡四相与大乘唯识宗的“阿赖耶识种子熏习”如何在动力系统轨迹上得到精确刻画？让我们步入第二卷——**[第三章：醒梦四相与唯识种子熏习](ch03-brahman-axis-and-orthogonal-dream.md)**。

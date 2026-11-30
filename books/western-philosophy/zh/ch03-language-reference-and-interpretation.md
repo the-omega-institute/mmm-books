@@ -30,7 +30,7 @@
 
 ## 二、 命名图谱分离、历史翻译链与诠释学循环不动点定理
 
-下面的定理汇集了 `trureturing` 中关于指称图谱分离、罗素最小漏失数、翻译链复合、蒯因容差非群性以及诠释学不动点与现实性鸿沟的八项核心定理（`LEAN ✓`）。
+下面的定理汇集了形式化证明库中关于指称图谱分离、罗素最小漏失数、翻译链复合、蒯因容差非群性以及诠释学不动点与现实性鸿沟的八项核心定理（`LEAN ✓`）。
 
 ::: {#thm-wphil-ch03-naming-translation-and-hermeneutic-fixed-points .theorem lean="D5/S0/Naming/GraphPairingCriterion.graph_pairing_separating_iff D5/S0/Naming/FirstHoleBound.firstHole_le_card_and_eq_iff D5/S0/Naming/TranslationComposition.translation_composition D5/S0/Naming/ToleranceNonGroup.tolerance_non_group D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.conceptual_equivalence_and_stability_reach_fixed_point D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap" title="命名图谱分离、翻译复合、容差非群性与诠释学循环不动点定理"}
 关于命名指称、翻译传递与文本解释不动点，以下八项定理成立：
@@ -125,3 +125,10 @@ $$\mathrm{abc} = [0, 1, 2], \quad \mathrm{acb} = [0, 2, 1], \quad \mathrm{bac} =
 1. **弗雷格涵义、罗素摹状词与克里普克—普特南外在论的分工**：定理 `graph_pairing_separating_iff` 标定了纯指称外延的分辨极限；定理 `firstHole_le_card_and_eq_iff` 展示了当论域具备良序结构（如 $\mathbb{N}$）时，罗素式确定摹状词如何无需预设神秘对象即可唯一锁定“最小漏失坐标”；而 `translation_composition` 则将克里普克的因果—历史传递链与普特南的跨共同体指称保持定理化为：只要每一步局部锚定满足语义可复合性，指称即可沿嵌入链传递，但每一次跨越都会累加语义漂移 $\varepsilon_1 + \varepsilon_2$ 并复合计算复杂度 $\mu_2 \circ \mu_1$。
 2. **维特根斯坦家族相似与拉卡托斯概念拉伸的代数几何**：维特根斯坦在《哲学研究》（§§65–67）中指出，“游戏”等日常概念并非由单一共同本质界定，而是由众多交叠交叉的相似性纤维织成。定理 `capture_weight_submodular` 为此提供了精确的测度论与计数刻画：每条定义准则 $d$ 切开一部分原本混淆的状态对 $\mathrm{cut}(d)$，当我们将多条家族相似准则合并时，由于它们在已解决案例上存在重叠，其总捕获质量必然呈现**子模边际收益递减**。而 `residual_join_law` 与 `blind_kernel_obstruction` 则为拉卡托斯《证明与反驳》中的数学概念演进提供了诊断判据：只要新引入的引理或定义在反例对 $(x,y)$ 上依然给出相同读出（$d(x) = d(y)$），该反例对就依然留在残差核中；若整个可用词汇表 $\Gamma$ 都无法分离 $(x,y)$，则无论在 $\Gamma$ 内部如何重组定义，都无法消除这一盲核，唯有引入突破既有词汇表 $\Gamma$ 的全新观察维度才能实现真正的概念跃迁。
 :::
+
+## 六、 本章分节深化导览：从严格指示词追踪到问答逻辑对偶
+
+围绕上述语言哲学与诠释学的核心张力，本章以下两节将分别沿**分析指称论**与**大陆诠释学—问答语用学**展开深入的形式化推演与手算验证：
+
+- 在 **[3.1 弗雷格涵义与指称、克里普克严格指示词与跨世界追踪](ch03-s01-frege-sense-reference-and-rigid-designators.md)** 中，我们从多元涵义读出在相异个体上的同一性判断分歧、纯语言后处理阻碍与罗素式相容命名图册的双条件精确性定理（定理 [@thm-wp-ch03-s01-sense-identity-and-atlas-exactness]）出发，进一步证明连通变形空间上离散命名的突变律、圆周双覆叠上的唯一因果—历史路径提升与单值性翻转定理（定理 [@thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity]），刻画克里普克严格指示词如何凭借初始洗礼锚点与连续历史轨迹超越静态定性摹状词选择器，并建立翻译后处理条件熵单调递增律与非双射框架间的目标相对双解释定理（定理 [@thm-wp-ch03-s01-translation-drift-and-biinterpretation]）。
+- 在 **[3.2 伽达默尔诠释学循环、语义不动点与问答逻辑语用学](ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.md)** 中，我们将施莱尔马赫、海德格尔与伽达默尔的诠释学循环形式化为不动点收敛、前理解视域参数分岔与单独可实现性无法保证“视域融合”（相互承认）的严格定理（定理 [@thm-wp-ch03-s02-hermeneutic-fixed-points-and-horizon-fusion]），进而证明柯林武德—伽达默尔问答逻辑与贝尔纳普—辛提卡问题代数之间的有效精化对偶定理及语义闭包逃逸判据（定理 [@thm-wp-ch03-s02-erotetic-duality-and-semantic-novelty]），最后给出跨段落全局叙事标架存在的群值上边缘充要条件与多通道联合无损通信准则（定理 [@thm-wp-ch03-s02-narrative-coherence-coboundary-and-joint-communication]）。

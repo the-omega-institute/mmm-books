@@ -95,14 +95,14 @@
 1. **相对固定参考卦（如乾卦 $111111$）的六爻变爻汉明壳层**：
    在 $\mathbb{F}_2^6$ 中，与任意选定本卦 $x_0$ 恰好相差 $k$ 个变爻（$d_H(x_0, x) = k$，$0 \le k \le 6$）的之卦个数由帕斯卡二项式系数 $\binom{6}{k}$ 给出：
    $$
-   \bigl(\tbinom{6}{0},\, \tbinom{6}{1},\, \tbinom{6}{2},\, \tbinom{6}{3},\, \tbinom{6}{4},\, \tbinom{6}{5},\, \tbinom{6}{6}\bigr) = (1,\, 6,\, 15,\, 20,\, 15,\, 6,\, 1), \qquad \sum_{k=0}^6 \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64.
+   \bigl(\binom{6}{0},\, \binom{6}{1},\, \binom{6}{2},\, \binom{6}{3},\, \binom{6}{4},\, \binom{6}{5},\, \binom{6}{6}\bigr) = (1,\, 6,\, 15,\, 20,\, 15,\, 6,\, 1), \qquad \sum_{k=0}^6 \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64.
    $$
    其中 $k=0$ 为本卦（$1$ 卦），$k=1$ 为单爻变（$6$ 卦），$k=2$ 为二爻变（$15$ 卦），$k=3$ 为三爻变（$20$ 卦），$k=6$ 为唯一的六爻全变错卦 $C(x_0)$（$1$ 卦）。
 
 2. **六十四卦中下卦 $\boldsymbol{\alpha}$ 与上卦 $\boldsymbol{\beta}$ 之间的三爻汉明距离分布**：
    若考察每个重卦 $x = (\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \mathbb{F}_2^3 \times \mathbb{F}_2^3$ 内部下卦与上卦之间的相异爻数 $h = d_H(\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \{0, 1, 2, 3\}$，则对 $8$ 个下卦 $\boldsymbol{\alpha}$ 中的每一个，满足 $d_H(\boldsymbol{\alpha}, \boldsymbol{\beta}) = h$ 的上卦 $\boldsymbol{\beta}$ 有 $\binom{3}{h}$ 个，总卦数分布为：
    $$
-   N_h = 8\binom{3}{h} \;\Longrightarrow\; (N_0,\, N_1,\, N_2,\, N_3) = \bigl(8\tbinom{3}{0},\, 8\tbinom{3}{1},\, 8\tbinom{3}{2},\, 8\tbinom{3}{3}\bigr) = (8,\, 24,\, 24,\, 8), \qquad 8 + 24 + 24 + 8 = 64.
+   N_h = 8\binom{3}{h} \;\Longrightarrow\; (N_0,\, N_1,\, N_2,\, N_3) = \bigl(8\binom{3}{0},\, 8\binom{3}{1},\, 8\binom{3}{2},\, 8\binom{3}{3}\bigr) = (8,\, 24,\, 24,\, 8), \qquad 8 + 24 + 24 + 8 = 64.
    $$
    其中 $h=0$ 的 $8$ 卦即上下卦相同的**八纯卦**（乾、坤、震、艮、离、坎、兑、巽），$h=3$ 的 $8$ 卦即上下卦全反的**八交错重卦**（泰、否、既济、未济、恒、益、损、咸）。
 
@@ -156,3 +156,12 @@
 1. **西汉京房“八宫卦变”（游魂、归魂）与超立方体局部格雷码（Gray Code）路径**：京房将六十四卦按八纯卦分为八宫，每宫从本卦 $x^{(0)}$ 出发，依次翻转初爻、二爻、三爻、四爻、五爻得到一世至五世卦（五步单爻变，$d_H(x^{(t-1)}, x^{(t)}) = 1$），接着第六步不翻上爻（否则将跳入别宫纯卦），而是倒退翻转第四爻得**游魂卦** $x^{(6)}$，最后第七步将下卦三爻整体翻转（$x^{(7)} = x^{(6)} \oplus (1,1,1,0,0,0)$）得**归魂卦**。在 $\mathbb{F}_2^6$ 上，每一宫都是由固定生成掩码序列 $m_1=e_1, m_2=e_2, m_3=e_3, m_4=e_4, m_5=e_5, m_6=e_4, m_7=e_1\oplus e_2\oplus e_3$ 作用的陪集轨道，八宫恰好构成 $\mathbb{F}_2^6$ 对八纯卦对角子群 $\Delta(\mathbb{F}_2^3)$ 的陪集分解。
 2. **北宋邵雍《伏羲六十四卦方圆图》与字典序笛卡尔积 $\mathbb{F}_2^3 \times \mathbb{F}_2^3$**：邵雍的六十四卦方图将下卦 $\boldsymbol{\alpha} \in \mathbb{F}_2^3$ 作为行指标、上卦 $\boldsymbol{\beta} \in \mathbb{F}_2^3$ 作为列指标，按二进制字典序排成 $8 \times 8$ 矩阵。此时方图的主对角线恰好是 $h = d_H(\boldsymbol{\alpha},\boldsymbol{\beta}) = 0$ 的八纯卦（乾至坤），而副对角线恰好是 $h = 3$ 的八对互错卦（泰与否、既济与未济等）。布尔超立方体 $\mathbb{F}_2^6$ 无需借助任何连续物理旋转，仅凭自身的二元线性代数与汉明度量，就将京房八宫与邵雍方圆图统一在同一座严整的离散代数大厦之中。
 :::
+
+---
+
+## 2.5 本章分节深化导览
+
+围绕六维布尔超立方体 $Q_6 \cong \mathbb{F}_2^6$ 的图论几何、群作用对称性与异或差分动力学，本章下设两个专节展开深度形式化论证：
+
+- **[2.1 先天八卦与六十四卦：六维布尔超立方、变爻汉明壳层与世应距离](ch02-s01-six-dimensional-hypercube-and-hamming-shell-transitions.md)**：系统剖析邵雍《皇极经世》先天二进制次序与 1701–1703 年白晋—莱布尼茨二进制通信，形式化证明布尔超立方体图的 $n$-正则性（$Q_6$ 度数为 $6$）、总边数公式 $n\cdot 2^{n-1}$（$Q_6$ 共 $192$ 条单爻变边）、单爻翻转邻接律及阳爻支撑集对称差同构（定理 `[@thm-xuan-ch02-s01-hypercube-regularity-edges-and-support-flip]`），并建立卦域边界方向数恒等式、局部开壳层二元邻接像公式 $|S|(n-|S|) + (|S|\bmod 2)$ 与偶奇部类方向计数完美匹配充要判据（定理 `[@thm-xuan-ch02-s01-boundary-directions-and-partial-shell-adjacency]`），完整核算京房乾宫八卦的世应距离轨迹。
+- **[2.2 错卦、综卦、交互卦与三元异或三角形的三周期可逆演化](ch02-s02-cuogua-zonggua-klein-four-group-and-xor-triangles.md)**：证明单爻翻转二阶对合律、不同爻位翻转交换律、任意变爻掩码异或平移对合律与单步奇偶类反转定理（定理 `[@thm-xuan-ch02-s02-coordinate-flip-commutation-and-xor-translation-involution]`），对通行本《周易》“二二相耦，非覆即变”给出克莱因四元群 $V_4 = \{\mathrm{id}, C, Z, CZ\} \cong \mathbb{Z}_2 \times \mathbb{Z}_2$ 的精确轨道分类（$56$ 非回文综卦 $+ 8$ 回文错卦 $= 64$ 卦，$28 + 4 = 32$ 对），推导交互卦算子 $H$ 的秩坍缩链 $64 \to 16 \to 4$（收敛于乾、坤、既济、未济四母卦），并通过异或差分三角形三阶可逆定理（定理 `[@thm-xuan-ch02-s02-xor-triangle-period-three-and-power-of-two-apex]`）手算验证地天泰卦的三周期可逆闭合轨道。

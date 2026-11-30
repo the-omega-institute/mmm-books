@@ -28,7 +28,7 @@
 
 ## 二、 证明论、模型论与免捕获量词语法的核心定理
 
-下面的定理汇总了 `trureturing` 中关于相继式语境推导、古典反证法、直觉主义无矛盾律、塔斯基与克里普克双条件语义、否定范式对合性、约束变元零自由度、免捕获重写交换律、唯一存在见证以及定义扩充保守性的十条核心形式化结果（`LEAN ✓`）。
+下面的定理汇总了形式化证明内核中关于相继式语境推导、古典反证法、直觉主义无矛盾律、塔斯基与克里普克双条件语义、否定范式对合性、约束变元零自由度、免捕获重写交换律、唯一存在见证以及定义扩充保守性的十条核心形式化结果（`LEAN ✓`）。
 
 ::: {#thm-wphil-ch01-entailment-semantics-and-quantifiers .theorem lean="D5/S3/ConceptDynamics/ZfcEntailment/CalculusTwo.iff_context D5/S3/ConceptDynamics/ZfcPropositional/ClEntailment.provable_iff_inconsistent_adjoin D5/S3/ConceptDynamics/ZfcPropositional/IntEntailmentTwo.inconsistent_of_provable_of_unprovable D5/S3/ConceptDynamics/ZfcLogic/Semantics.models_iff D5/S3/ConceptDynamics/ZfcLogic/ForcingRelation.iff D5/S3/ConceptDynamics/ZfcSyntax/FormulaOne.neg_neg D5/S3/ConceptDynamics/ZfcPredicate/Term.freeVariables_bvar D5/S3/ConceptDynamics/ZfcTermRewriting/RewFour.free_rewrite_eq D5/S3/ConceptDynamics/ZfcSupport/UniqueChoice.choose_uniq D5/S3/ConceptDynamics/Transport/DefinitionalConservativity.definitional_conservativity" title="推导演算、语义满足、免捕获替换与定义保守性基本定理"}
 在一阶逻辑与抽象推导系统架构下，以下十项性质严格成立：
@@ -133,3 +133,10 @@
 
 **形式化边界提示**：本章冻结的 `escaped_of_fixedPointFree` 严格证明了任意类型上的集合论/函数目录逃逸核心引理，而 `theory_iff_consequence_fixedPoint` 刻画了抽象推论闭包算子 $\mathrm{Cn}$ 的不动点；若要在对象算术语言内部完整导出哥德尔不完全性或塔斯基不可定义性，还需额外叠加哥德尔配数（arithmetization）与对象语言对角线引理。区分这一抽象代数骨架与具体算术编码，正是类型论证明内核赋予逻辑哲学的精确标尺。
 :::
+
+## 六、 本章分节深化路线图
+
+围绕上述词项切分对偶与对角线不动点逃逸两条主线，本章在以下两个专题分节中展开更为深入的构造性证明与有限模型验算：
+
+1. **[1.1 布尔对合、德摩根对偶与三段论切分判据](ch01-s01-boolean-duality-and-syllogistic-cuts.md)**：深入考察亚里士多德《解释篇》与《前分析篇》向布尔—德摩根代数逻辑的演进。定理 [@thm-wp-ch01-s01-atomic-negation-and-orbit-transversal] 证明了原子否定下的单点集余集定律、谓词逐点翻转与对合轨道横截集（`OrbitTransversal`）的充要等价性、双翻转可观测量的逐点异或不变性以及对合横截集正像余集对偶律；定理 [@thm-wp-ch01-s01-demorgan-relative-negation-and-syllogistic-cuts] 则确立了一阶半公式的德摩根代数实例、论域从 $U$ 扩张至 $V$ 时的相对否定分解方程 $V \setminus P = (U \setminus P) \cup (V \setminus U)$、有效读出提炼与布尔问题代数包含（$\mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{coarse}}) \subseteq \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{fine}})$）的 Stone 式对偶判据，以及驱动三段论第一格中词消去的读出提炼传递律。
+2. **[1.2 康托尔对角线、罗素悖论与拉维尔不动点逃逸](ch01-s02-cantor-diagonal-and-lawvere-fixed-points.md)**：系统展开拉维尔对角线二象性的正反两翼与自反类型壁垒。定理 [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape] 证明了目录行捕获扭转对角线时的拉维尔正向着陆不动点方程 $f(g(a_0, a_0)) = g(a_0, a_0)$、有不动点扭转下的目录捕获存在性见证，以及康托尔反历史布尔流对任意无穷布尔流目录与全可计算二元枚举器的严格超越；定理 [@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier] 则证明了满射解码目录上的相对语义对角线不可分解定理、塔斯基式布尔语义对角线 $\neg \delta(L(\delta))$ 相对于任意潜在坐标读出 $L$ 的不可回答性，以及一阶状态忠实性（$\mathrm{id}_{\mathrm{Bool}}$ 单射）与自反自描述闭包（内部二元求值器满射）之间的严格分离。

@@ -8,6 +8,11 @@
 - 其二，康德（Immanuel Kant）的道德控制原则（Control Principle）与威廉斯（Bernard Williams, 1976）、内格尔（Thomas Nagel, 1976）的“道德运气”（Moral Luck）悖论，以及可普遍化性（universalizability）在角色置换群轨道下的分解判据；
 - 其三，霍菲尔德（Wesley Newcomb Hohfeld）的权利相关项、诺齐克（Robert Nozick）的边际约束（side-constraints）、德沃金（Ronald Dworkin）的“作为王牌的权利”与冲突权利最小碰集修复，霍布斯、洛克、卢梭、罗尔斯（John Rawls）与斯坎伦（T. M. Scanlon）的社会契约精化与核验碰撞不完备性，以及佩蒂特（Philip Pettit）的共和主义非支配自由、民主可争辩性（contestability）与正当程序上诉（due-process appeal）。
 
+在本章的全景式定理体系之后，两个专题分节将深入剖析个人实践推理与政治法律制度的形式细节：
+
+- 在[6.1 亚里士多德实践三段论、康德应当蕴含能够与威廉姆斯道德运气](ch06-s01-aristotelian-practical-syllogism-and-moral-luck.md)中，我们证明无完全预测的实践决策充分性与跨学说规范标度翻转（定理 [@thm-wp-ch06-s01-practical-decision-sufficiency-and-scale-nonuniqueness]）、描述性结构对规范许可的非唯一决定性与历史敏感评价对纯结果约简的阻断（定理 [@thm-wp-ch06-s01-descriptive-normative-separation-and-history-sensitivity]），以及康德控制原则下降判据与威廉姆斯“高更难题”的最大控制相容商坍缩（定理 [@thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient]）；
+- 在[6.2 霍菲尔德权利对偶、罗尔斯无知之幕置换不变性与佩蒂特共和可争辩性](ch06-s02-hohfeldian-rights-and-rawlsian-veil-of-ignorance.md)中，我们证明无行动状态对消极与积极权利的严格分离及侵权日志可执行性（定理 [@thm-wp-ch06-s02-hohfeldian-negative-positive-separation-and-enforceability]）、罗尔斯无知之幕角色轨道分解、结构性普遍价值核心、合作剩余等增益分配与对称集体责任均匀归属（定理 [@thm-wp-ch06-s02-rawlsian-veil-orbit-symmetry-and-fair-division]），以及可解释性与可争辩性的双向正交分离、程序完备性盲区和孔多塞多数循环与议程操纵边界（定理 [@thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits]）。
+
 ## 6.1 实践推理、自我承诺、休谟实然—应然鸿沟与康德—内格尔道德运气
 
 在《尼各马可伦理学》（第 3、6 卷）中，亚里士多德指出实践智慧（*phronesis*）既关乎目的，也关乎在具体情境中选择通向目的的恰当手段。安斯康姆在《意图》（*Intention*, 1957）中揭示了行动在特定描述（under a description）下的意向性结构，戴维森在《行动、理由与原因》（1963）中论证了理由同时是对行动的合理化解释与因果产生机制。这引发了行动哲学的经典张力：如果外部观察者的读出已经能够预测主体的行动，主体是否还拥有反思性自主（reflective autonomy）？
@@ -121,6 +126,7 @@ $$
 
 1. **内格尔鲁莽司机的结果运气与最大控制相容商坍缩**：
    按照内格尔（1976）的经典案例，设情境空间 $X = \{x_{\mathrm{safe}}, x_{\mathrm{hit}}, x_{\mathrm{careful}}\}$ 包含三种驾车情境：
+
    - $x_{\mathrm{safe}}$：司机甲未检查刹车鲁莽驾驶（控制读出 $c(x_{\mathrm{safe}}) = \mathtt{Reckless}$），但街上恰好没有行人，平安到家（结果导向的道德/法律评价 $e(x_{\mathrm{safe}}) = \mathtt{MinorFault}$）；
    - $x_{\mathrm{hit}}$：司机乙作出完全相同的鲁莽决定（控制读出 $c(x_{\mathrm{hit}}) = \mathtt{Reckless}$），但路口恰好有行人横穿，造成严重伤亡（结果评价 $e(x_{\mathrm{hit}}) = \mathtt{SevereGuilt}$）；
    - $x_{\mathrm{careful}}$：司机丙谨慎检查刹车并遵守交规（控制读出 $c(x_{\mathrm{careful}}) = \mathtt{Careful}$），平安到家（结果评价 $e(x_{\mathrm{careful}}) = \mathtt{Blameless}$）。
@@ -134,6 +140,7 @@ $$
    由于 $c(x_{\mathrm{safe}}) = c(x_{\mathrm{hit}}) = \mathtt{Reckless}$ 而 $e(x_{\mathrm{safe}}) \neq e(x_{\mathrm{hit}})$，$(x_{\mathrm{safe}}, x_{\mathrm{hit}})$ 构成了显式的**道德运气见证**（$\mathrm{MoralLuckWitness}(c, e)$），故结果评价 $e$ 违反康德控制原则。当我们构造最大控制相容评价 $\mathrm{fairEvaluation}(e, c)$ 时，等价核 $\mathrm{fairKernel}$ 将一切满足 $e(x) = e(y) \lor c(x) = c(y)$ 的状态粘合在同一等价类中：于是 $x_{\mathrm{safe}}$ 与 $x_{\mathrm{hit}}$ 被强制合并为同一个等价类 $\{x_{\mathrm{safe}}, x_{\mathrm{hit}}\}$（对应纯粹针对“鲁莽意愿/行为本身”的康德式归责），而 $x_{\mathrm{careful}}$ 保持为独立等价类 $\{x_{\mathrm{careful}}\}$。
 2. **“100% 可解释却 0% 可上诉”的行政/算法裁决算例**：
    设案件全状态为 $x = (b_1, b_2) \in \mathrm{Bool} \times \mathrm{Bool}$，其中 $b_1$ 是行政表格登记的表面特征，$b_2$ 是决定当事人实质权益的真实隐含事实（故应得裁决目标为 $\mathrm{target}(b_1, b_2) = b_2$）。行政机关公布的规则是 $\mathrm{publicRule}(b_1, b_2) = b_1$，公共语言解释读出也是 $\mathrm{languageReadout}(b_1, b_2) = b_1$——因此规则在公共语言中是**完全透明、无黑箱可解释的**（$\mathrm{publicRule} = \mathrm{id} \circ \mathrm{languageReadout}$）。然而，案卷记录 $\mathrm{coarseCase}(b_1, b_2) = b_1$ 只采集了第一坐标，而形式主义的上诉程序 $\mathrm{noAppealEvidence}(b_1, b_2) = \mathrm{false}$ 不允许引入新的案外事实证据。比较两个当事人状态 $x_1 = (\mathrm{false}, \mathrm{false})$ 与 $x_2 = (\mathrm{false}, \mathrm{true})$：
+
    - 他们的实质应得结果截然相反：$\mathrm{target}(x_1) = \mathrm{false} \neq \mathrm{true} = \mathrm{target}(x_2)$；
    - 但他们在“案卷 + 上诉”联合接口下的证据完全相同：$(\mathrm{coarseCase}(x_1), \mathrm{noAppealEvidence}(x_1)) = (\mathrm{false}, \mathrm{false}) = (\mathrm{coarseCase}(x_2), \mathrm{noAppealEvidence}(x_2))$。
 

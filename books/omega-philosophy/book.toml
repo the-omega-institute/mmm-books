@@ -1,7 +1,7 @@
 # 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
 [book]
-version = "0.1.0"
-authors = ["Auric"]
+version = "0.2.0"
+authors = ["Auric & Lexa"]
 license = "CC-BY-4.0"
 editions = ["zh", "en"]
 # 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
