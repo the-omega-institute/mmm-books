@@ -1,173 +1,158 @@
-# 第二章 道生一、一生二、二生三：齐次射影阴阳闭环、无源流群与三元数真球
+# 第二章 四象、八卦与六十四卦：布尔超立方、变爻汉明壳层与异或三角形可逆映射
 
-> *“道生一，一生二，二生三，三生万物。万物负阴而抱阳，冲气以为和。”* —— 《老子·第四十二章》
->
-> *“二元与关系就是场，或者说过去态经过关系成为现在态、关系的关系推出未来态就是场？”* —— Auric
+《周易·系辞上传》以“太极 $\to$ 两仪 $\to$ 四象 $\to$ 八卦”概括象数体系的生成脉络，又在《说卦传》与《系辞下传》中指出“八卦相错……因而重之，爻在其中矣”。北宋邵雍在《皇极经世》中将这一过程总结为**“加一倍法”**（一分为二、二分为四、四分为八、八分为十六、十六分为三十二、三十二分为六十四），构造出伏羲先天六十四卦次序图与方圆图。
 
-在第一章中，我们看到三维单位四元数球面 $\mathbb{T}_3 \cong S^3$ 的克利福德—霍普夫切分如何生成太极图的阴阳双鱼、霍普夫互锁鱼眼与零 $\pi$ S 弧。然而，一个更深层的本体论追问随之浮现：**为什么宇宙的基底旋子流形必须恰好是三维球面 $S^3$（其切空间维数 $d=3$），而不是一维圆周 $S^1$、二维平坦环面 $T^2$ 或更高维的任意流形？**
-
-两千五百年前，《老子》第四十二章用短短十六字给出了东方玄学最著名的生成纲领：“道生一，一生二，二生三，三生万物。”长期以来，注疏家或将“一、二、三”附会为元气、阴阳与三才（天、地、人），或将其简化为自然数的顺序累加。而在 `AXIOM-Ω` 与 `OmegaMath` 的形式化几何体系中，这四个命题并非文学排比，而是**从无源三元对比出发、经齐次射影闭环与二元切平面死锁、最终由正交李括号交换子唯一锁定三维三元数真球 $\mathbb{T}_3 \cong S^3$ 并以切比雪夫流群递推生成万物轨迹的维数—秩演绎阶梯（Dimension-Rank Deduction Cascade）**。
+在第一章证明了“唯一异己对立”必然将单爻状态空间锁定为二元布尔域 $\mathrm{Bool} \cong \mathbb{F}_2 = \{0, 1\}$ 之后，邵雍的“加一倍法”在现代代数学中便获得了彻底透明的几何载体——**二元域 $\mathbb{F}_2$ 上的有限维向量空间与布尔超立方体（Boolean Hypercube）**。本章将在 $\mathbb{F}_2^3$（八卦）与 $\mathbb{F}_2^6 \cong \mathbb{F}_2^3 \times \mathbb{F}_2^3$（六十四卦）上系统研究变爻汉明距离、错综互卦算子、对合置换的同轨唯一重构律、异或差分三角形（XOR Triangle）的三阶循环可逆映射（$R^3 = \mathrm{id}$）以及二元生成基最小维数充分性。
 
 ---
 
-## 2.1 道与无源流群（Heap）：无特权原点的三元比量与基点规范自由度
+## 2.1 周易超立方 $\mathbb{F}_2^6$ 上的错综互变与异或差分三角形
 
-为什么《老子》在“一”之前还要置一个“道”（或《太极图说》在“太极”之前置“无极”）？在标准群论或向量空间理论中，人们总是先武断地指定一个特权原点 $0$ 或单位元 $e$（即强行预设“一”）。一旦离开这个固定原点，二元乘法 $x \cdot y$ 便失去意义。
+按传统卦画自下而上的次序（初爻至上爻），以 $0$ 记阴爻（`--`）、以 $1$ 记阳爻（`—`），则每一个三画八卦对应三维布尔超立方体中的一个顶点 $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \alpha_3) \in \mathbb{F}_2^3$（共 $2^3 = 8$ 卦），每一个六画重卦对应六维布尔超立方体中的一个顶点 $x = (x_1, x_2, x_3, x_4, x_5, x_6) = (\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \mathbb{F}_2^6 \cong \mathbb{F}_2^3 \times \mathbb{F}_2^3$（其中 $\boldsymbol{\alpha}$ 为内卦／下卦，$\boldsymbol{\beta}$ 为外卦／上卦，共 $2^6 = 64$ 卦）。
 
-`AXIOM-Ω` 彻底摒弃了先验特权原点：真正的第一性结构是**无源三元流群（Origin-Free Heap / Prufer-Baer Ternary Comparison）**。给定状态流形 $M$ 上的任意三个状态 $x, y, z \in M$，基本几何操作不是“二元相乘”，而是“以中间态 $y$ 为参照枢轴，将 $x$ 相对于 $y$ 的关系转移作用到 $z$ 上”的三元运算：
+传统易学的四大基本卦变操作，以及二元爻序列在逐层相邻异或（adjacent XOR）下的边缘读数，均可在 $\mathbb{F}_2^n$ 上给出严格的代数定义。
 
-$$
-T(x, y, z) := x\,y^{-1}\,z \qquad (\text{在整四元数齐次射影射线模中为 }\mathrm{triad}(x,y,z) := x\,\bar{y}\,z).
-$$
+::: {#def-xuan-ch02-hexagram-hypercube-and-xor-triangle .definition title="周易布尔超立方、错综互变算子与布尔异或差分三角形右边缘映射"}
+在二元域 $\mathbb{F}_2 = \mathrm{ZMod}\;2$（或布尔列表 $\mathrm{List}\;\mathrm{Bool}$）上，定义以下五类组合与代数结构：
 
-在未选定任何基点之前，流形上处处平权，这正是“道（无极）”；而当你任意指定一个观测基准态 $o \in M$ 作为临时单位元（“道生一”的第一重含义：由无源之“道”涌现出局部锚定之“一”）时，无源三元运算立刻在该基点处诱导出一套完备的群结构 $(M, \cdot_o, o)$，且不同基点 $o$ 与 $o'$ 之间通过双射平移严格等价。
-
-::: {.definition #def-xuan-ch02-dao-generative-ladder title="《老子》四十二章的 AXIOM-Ω 维数—秩生成阶梯（Dao → 1 → 2 → 3 → Myriad Things）"}
-在 `OmegaMath` 与 `AXIOM-Ω` 体系中，古典创生序列“道 $\to$ 一 $\to$ 二 $\to$ 三 $\to$ 万物”严格对应以下五级代数—几何结构阶梯：
-
-1. **道（无源三元流群与齐次射线等价）**：未择基点的三元转移结构 $(M, T, \kappa)$，其中三元合成 $T(x,y,z)$ 满足左右吸收律 $T(x,x,z) \sim z$、$T(x,z,z) \sim x$ 与五元结合律 $T(T(x,y,z),u,v) \sim T(x,y,T(z,u,v))$，保真读数满足右规范不变性 $\kappa(T(a,u,v), T(b,u,v)) = \kappa(a,b)$；
-2. **道生一（齐次射影闭环与临时基点锚定）**：一方面，非零整数对 $(p,q)$ 通过齐次比例等价类消除无穷大奇点 $\infty$，闭合为一维有理射影圆 $\mathbb{QP}^1$（$\kappa + \mathrm{spread} \equiv 1$）；另一方面，在无源流群中任选参考态 $o \in M$ 作为单位元 $\mathbf{1}_o$，建立局部观测坐标系；
-3. **一生二（二元非共线切方向与阿贝尔死锁）**：自参考态 $o$ 引出两个独立（非共线）的无穷小演化切方向 $\mathbf{X}, \mathbf{Y} \in T_o M$（“过去态经关系成为现在态”）。在一维（$d=1$）与二维阿贝尔平面（$d=2$）中，不同次序的转移完全可交换（$[\mathbf{X},\mathbf{Y}]=0$），无法产生任何内禀法向场；
-4. **二生三（$2+1=3$：二元方向加正交交换子关系锁定三维三元数流形）**：一旦三元流群非交换（$T(x,o,y) \neq T(y,o,x)$），切空间中两个非共线二元方向 $\mathbf{X}, \mathbf{Y}$ 的李括号交换子（“关系的关系”）$[\mathbf{X},\mathbf{Y}] = \mathbf{X}\mathbf{Y} - \mathbf{Y}\mathbf{X} = 2(\mathbf{X} \times \mathbf{Y})$ 必然与 $\mathbf{X}, \mathbf{Y}$ 同时正交且模方非零，从而由**2 个二元方向 + 1 个正交关系方向 = 3 维完备切空间**唯一锁定三维三元数流形 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 与实单位四元数三维球面 $S^3(1)$；
-5. **三生万物（三元反射流群迭代与切比雪夫多项式轨道）**：在三维三元数真球上，由任意初始二态 $(x_0, x_1)$ 循环迭代三元流群递推 $x_{n+2} = T(x_{n+1}, x_n, x_{n+1}) = x_{n+1}\overline{x_n}x_{n+1}$，以第一类与第二类切比雪夫多项式 $(T_n, U_n)$ 衍生出无穷尽的离散旋子演化轨迹。
+1. **变爻掩码与汉明距离（Line-Change Mask and Hamming Distance）**：对六十四卦超立方体 $\mathbb{F}_2^6$ 中的状态 $x$ 与变爻掩码 $m \in \mathbb{F}_2^6$，变爻作用为按位异或平移 $T_m(x) := x \oplus m$；两卦 $x, y \in \mathbb{F}_2^6$ 之间的变爻汉明距离为相异爻位的个数 $d_H(x, y) := \mathrm{wt}(x \oplus y) = \#\{i \in \{1,\dots,6\} \mid x_i \neq y_i\}$。
+2. **错卦、综卦与互卦算子（Complement, Reversal, and Nuclear Operators）**：
+   - **错卦（旁通卦）** $C : \mathbb{F}_2^6 \to \mathbb{F}_2^6$：全爻阴阳取反，$C(x) := x \oplus (1,1,1,1,1,1)$；
+   - **综卦（反卦／覆卦）** $Z : \mathbb{F}_2^6 \to \mathbb{F}_2^6$：上下爻位倒置，$Z(x_1,x_2,x_3,x_4,x_5,x_6) := (x_6,x_5,x_4,x_3,x_2,x_1)$；
+   - **互卦（交互卦）** $H : \mathbb{F}_2^6 \to \mathbb{F}_2^6$：舍初爻与上爻，以二三四爻为下互、三四五爻为上互，$H(x_1,\dots,x_6) := (x_2,x_3,x_4,x_3,x_4,x_5)$。
+3. **置换的同轨等价关系（`SameCycle`）**：对状态空间 $X$ 上的任意置换 $t \in \mathrm{Perm}\,X$，两点 $x, y \in X$ 处于同一循环轨道（`t.SameCycle x y`）是指存在整数步数 $k \in \mathbb{Z}$ 使得 $t^k(x) = y$。
+4. **布尔异或差分三角形与右边缘映射（`differences`、`leftEdge`、`rightEdge`）**：对长度为 $L$ 的布尔序列 $w = [b_0, b_1, \dots, b_{L-1}] \in \mathrm{List}\;\mathrm{Bool}$：
+   - 一阶相邻异或行定义为 $\mathrm{differences}(w) := [b_0 \oplus b_1,\, b_1 \oplus b_2,\, \dots,\, b_{L-2} \oplus b_{L-1}]$（长度减 $1$）；
+   - 迭代求相邻异或直至顶点，从首行最右端 $b_{L-1}$ 沿三角形右侧斜边向下读取至顶点的定长 $L$ 布尔序列，称为**异或三角形右边缘映射** $R(w) := \mathrm{rightEdge}(w) = \mathrm{leftEdge}\;L\;w.\mathrm{reverse}$。
+5. **正整数二进制异或右边缘读数（`ValueOne.a`）**：对正整数 $n \ge 1$，取其无前导零填充的最高有效位优先（MSB-first）二进制展开 $\mathrm{sourceRow}(n) = n.\mathrm{bits}.\mathrm{reverse}$，对其作用右边缘映射 $R$ 后再按二进制解码为自然数，记作 $a(n) := \mathrm{decode}\bigl(\mathrm{rightEdge}(\mathrm{sourceRow}\;n)\bigr)$（对应 OEIS 数列 A334595）。
 :::
 
----
+在传统易学中，《周易·序卦传》与通行本六十四卦歌诀采用“非覆即变”（先按综卦 $Z$ 配对，若综卦与自身相同则按错卦 $C$ 配对）的原则将六十四卦编为三十二对。为什么错卦 $C$、综卦 $Z$ 以及任意固定掩码的变爻平移 $T_m$ 都能仅凭“哪两卦属于同一配对轨道”这一无向划分，就唯一、无歧义地还原出算子本身，而更高阶的循环置换（如三阶或五阶轮换）却做不到？与此同时，当我们在三画卦或六画卦的爻序列上考察相邻爻的异或差分三角形时，其右侧斜边读数 $R(w)$ 遵循怎样的周期律？
 
-## 2.2 一生二、二生三：为什么一维与二维阿贝尔平面死锁，而 $2+1=3$ 唯一锁定三维切空间？
+以下形式化定理给出了这两个问题的精确解答。
 
-让我们严格审视“一生二，二生三”的几何机制。为什么“二”能够生出“三”，而且生成的过程恰好在维数 $d=3$ 处闭合？
+::: {#thm-xuan-ch02-orbit-involution-and-xor-triangle-period .theorem lean="D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics.orbit_relation_determines_iff D5/S3/Combinatorics/XorTriangle/ReversibleSideMap.rightEdge_cube D5/S3/Combinatorics/XorTriangle/ValueOne.result" title="同轨关系唯一决定对合律、异或三角形右边缘三阶可逆律与二的幂次判据定理"}
+在有限群轨道对称动力学模块 `OrbitSymmetryDynamics` 与组合异或三角形模块 `ReversibleSideMap`、`ValueOne` 中，以下三条定理严格成立：
 
-在任意选定的基准态 $o \equiv \mathbf{1}$ 的切空间 $\mathfrak{g} = T_{\mathbf{1}}M$ 中，给定两个非共线切向量 $\mathbf{X}, \mathbf{Y} \in \mathfrak{g}$：
-
-- **当切空间维数 $d=1$ 时**：所有切向量共线（$\mathbf{Y} = \lambda \mathbf{X}$），连独立的“二”都无法容纳，系统退化为单参数阿贝尔相角圆 $S^1$；
-- **当切空间维数 $d=2$ 且带伴随不变正定内积时**：由于 $\mathrm{SO}(2)$ 的李代数是一维的，任何保持二维正定内积的二元李代数必然是阿贝尔李代数（$[\mathbf{X},\mathbf{Y}] = 0$）。此时，$\mathbf{X}$ 与 $\mathbf{Y}$ 虽然张成二维平面，但“先沿 $\mathbf{X}$ 后沿 $\mathbf{Y}$”与“先沿 $\mathbf{Y}$ 后沿 $\mathbf{X}$”的二阶差（即关系之关系 $[\mathbf{X},\mathbf{Y}]$）恒等于零！二维平面陷入**阿贝尔死锁（Abelian Deadlock）**，没有任何内禀代数机制能从两个方向中催生出第三个正交维度。
-
-唯有当非交换性开启（`noncommutative_iff`：$\exists x,y,\, T(x,o,y) \neq T(y,o,x)$）时，奇迹发生了：在纯虚四元数切空间 $\mathrm{Im}\,\mathbb{H} \cong \mathbb{R}^3$ 中，任意两个非共线纯虚向量 $\mathbf{X}, \mathbf{Y}$ 的四元数乘积满足 $\mathbf{X}\mathbf{Y} = -\langle\mathbf{X},\mathbf{Y}\rangle + \mathbf{X}\times\mathbf{Y}$。因此，它们的交换子李括号纯粹落入虚空间，且精确等于欧氏叉积的两倍：
-
-$$
-[\mathbf{X}, \mathbf{Y}]_{\mathrm{Lie}} := \mathbf{X}\mathbf{Y} - \mathbf{Y}\mathbf{X} = 2(\mathbf{X} \times \mathbf{Y}).
-$$
-
-由拉格朗日恒等式（`lagrange_identity`），该交换子向量的内积与模方满足：
-
-$$
-\langle [\mathbf{X},\mathbf{Y}],\, \mathbf{X}\rangle = 0, \qquad \langle [\mathbf{X},\mathbf{Y}],\, \mathbf{Y}\rangle = 0, \qquad \bigl\|[\mathbf{X},\mathbf{Y}]\bigr\|^2 = 4\left(\|\mathbf{X}\|^2\|\mathbf{Y}\|^2 - \langle\mathbf{X},\mathbf{Y}\rangle^2\right) > 0.
-$$
-
-这正是 Auric 所洞见的**“二元配关系成三元场”**：$\mathbf{X}$ 与 $\mathbf{Y}$ 是切平面上的“二元”，而它们不可交换所激发出的一阶李括号 $[\mathbf{X},\mathbf{Y}] = 2(\mathbf{X}\times\mathbf{Y})$ 则是垂直于该平面的第三维“关系”！因为三维空间中两个向量的叉积本身又落回同一三维空间并在三个正交方向上形成循环闭环（$\mathbf{i}\times\mathbf{j}=\mathbf{k},\, \mathbf{j}\times\mathbf{k}=\mathbf{i},\, \mathbf{k}\times\mathbf{i}=\mathbf{j}$），切空间在 $2+1=3$ 维处达到完美自洽闭合，既不需要也不允许向第四个虚切方向逃逸。
-
-::: {.theorem #thm-xuan-ch02-ternion-heap-zero-axiom-laws title="有理三元数无源流群（OmegaTernionHeap）八大零公理定律与非交换见证定理" lean="D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_left_absorption D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_assoc D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lagrange_identity D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_le_one D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative"}
-在 `OmegaMath` 零公理整数四元数射线流群模块（`OmegaTernionHeap` 与 `OmegaComposeAndWitnesses`，`strict_omega` 后端，`axioms = []`）中，整四元数 `Quaternion` 上的三元运算 $\mathrm{triad}(x,y,z) := x\,\bar{y}\,z$、射线等价 `RayEquiv` 与有理保真度 $\kappa(a,b) = \frac{\langle a,b\rangle^2}{\|a\|^2\|b\|^2}$ 无条件满足以下八条核心定律：
-
-1. **左吸收律（`triad_left_absorption`）**：对任意非零整四元数 $x, z$，恒有 $\mathrm{RayEquiv}(\mathrm{triad}(x,x,z), z)$；
-2. **右吸收律（`triad_right_absorption`）**：对任意非零整四元数 $x, z$，恒有 $\mathrm{RayEquiv}(\mathrm{triad}(x,z,z), x)$；
-3. **流群五元结合律（`triad_assoc`）**：对任意非零整四元数 $x,y,z,u,v$，恒有：
-
-$$
-\mathrm{RayEquiv}\bigl(\mathrm{triad}(\mathrm{triad}(x,y,z), u, v),\; \mathrm{triad}(x, y, \mathrm{triad}(z,u,v))\bigr);
-$$
-
-4. **四平方模方乘法封闭律（`normSq_mul`）**：对任意整四元数 $a,b$，$\|a b\|^2 = \|a\|^2\,\|b\|^2$；
-5. **四元数拉格朗日六子式恒等式（`lagrange_identity`）**：对任意整四元数 $a,b$，模方乘积减去内积平方恒等于六个二阶外积子式平方和：
-
-$$
-\|a\|^2\|b\|^2 - \langle a,b\rangle^2 = \mathrm{minorSquares}(a,b) \ge 0;
-$$
-
-6. **有理保真度柯西—施瓦茨上界（`kappa_le_one`）**：对任意非零 $a,b$，在 `IntRatio.Le` 下恒有 $\kappa(a,b) \le 1$；
-7. **保真度流群右平移规范不变性（`kappa_heap_invariant`）**：对任意 $a,b$ 及非零 $u,v$，在 `IntRatio.Equivalent` 下恒有：
-
-$$
-\kappa\bigl(\mathrm{triad}(a,u,v),\, \mathrm{triad}(b,u,v)\bigr) \equiv \kappa(a,b);
-$$
-
-8. **半平衡态显式非交换见证（`phalf_qhalf_noncommutative`）**：以基准态 $p_0 = \mathbf{1}$ 为枢轴，两条半平衡射线 $p_{1/2}$ 与 $q_{1/2}$ 的三元流群合成在射影射线等价 `Ternion.RayEquiv` 下严格不可交换：
-
-$$
-\neg\,\mathrm{RayEquiv}\bigl(\mathrm{triad}(p_{1/2}, p_0, q_{1/2}),\; \mathrm{triad}(q_{1/2}, p_0, p_{1/2})\bigr).
-$$
+1. **同轨等价关系唯一决定置换的充要条件（`orbit_relation_determines_iff`）**：对任意集合 $X$ 上的置换 $t \in \mathrm{Perm}\,X$，同轨等价关系 `t.SameCycle` 能够唯一决定置换本身（即凡与 $t$ 具有完全相同循环轨道划分的置换 $s$ 必恒等于 $t$），当且仅当 $t$ 是满足平方为单位元的对合置换：
+   $$
+   \bigl(\forall s \in \mathrm{Perm}\,X,\; (\forall x, y \in X,\; s.\mathrm{SameCycle}\;x\;y \leftrightarrow t.\mathrm{SameCycle}\;x\;y) \to s = t\bigr) \;\Longleftrightarrow\; t^2 = 1.
+   $$
+2. **布尔异或三角形右边缘映射的三阶可逆回归律（`rightEdge_cube`）**：对任意有限长度的布尔序列 $w \in \mathrm{List}\;\mathrm{Bool}$（包括空序列、三爻八卦序列与六爻六十四卦序列），连续三次作用异或三角形右边缘映射 $R = \mathrm{rightEdge}$ 必精确还原初始序列：
+   $$
+   \forall w \in \mathrm{List}\;\mathrm{Bool}, \qquad \mathrm{rightEdge}\bigl(\mathrm{rightEdge}\bigl(\mathrm{rightEdge}\;w\bigr)\bigr) = w \qquad \bigl(R^3 = \mathrm{id}\bigr).
+   $$
+   特别地，$R$ 在每一个固定位宽 $L$ 的布尔超立方体 $\{0,1\}^L$ 上都是一个三阶可逆双射，其逆映射恰为两次迭代 $R^{-1} = R^2$。
+3. **二进制异或三角形右边缘值为一的二的幂次充要判据（`ValueOne.result`）**：对任意正整数 $n \ge 1$，其无填充二进制展开的异或三角形右边缘解码值 $a(n)$ 等于 $1$，当且仅当 $n$ 是 $2$ 的自然数次幂：
+   $$
+   \forall n \ge 1, \qquad a(n) = 1 \;\Longleftrightarrow\; \exists k \in \mathbb{N},\; n = 2^k.
+   $$
 :::
 
 ::: proof
-在 `OmegaMath` 的 `strict_omega` 零公理内核中：因为 $\mathrm{triad}(x,x,z) = \|x\|^2 z$ 且 $\|x\|^2 > 0$ 为正整数标量，故按正标量射线等价 `RayEquiv` 立即导出左吸收律（1）与右吸收律（2）；五元结合律（3）由四元数乘法结合律与共轭反自同构 $\overline{x\bar{y}z} = \bar{z}y\bar{x}$ 化简得出；模方乘法律（4）与拉格朗日恒等式（5）是四元数整数分量的多项式恒等式；由（5）知 $\mathrm{minorSquares}(a,b)$ 为六个整数平方和从而非负，立即给出 $\langle a,b\rangle^2 \le \|a\|^2\|b\|^2$ 即（6）；将（4）代入 $\langle a\bar{u}v, b\bar{u}v\rangle = \|u\|^2\|v\|^2\langle a,b\rangle$ 消去公因子 $\|u\|^4\|v\|^4$ 得（7）；最后，对显式见证元 $p_0=(1,0,0,0)$、$p_{1/2}=(1,1,0,0)$、$q_{1/2}=(1,0,1,0)$ 直接计算 $\mathrm{triad}(p_{1/2},p_0,q_{1/2}) = (1,1,1,1)$ 与 $\mathrm{triad}(q_{1/2},p_0,p_{1/2}) = (1,1,1,-1)$，其第四分量符号相反，故不属于同一正射线，证毕（8）。
+第 1 项在 `orbit_relation_determines_iff` 中：若同轨关系唯一决定 $t$，由于逆置换 $t^{-1}$ 与 $t$ 恒有相同的同轨关系（`sameCycle_inv`），故必有 $t^{-1} = t$，即 $t^2 = 1$；反之，若 $t^2 = 1$，则每个轨道至多含两个元素 $\{x, t(x)\}$，任何保持并反映该轨道划分的置换 $s$ 在二元轨道上若固定 $x$ 则由双射性无法与 $t$ 在 $\{x, t(x)\}$ 上共享非平凡同轨对，故逐点必有 $s(x) = t(x)$。第 2 项在 `rightEdge_cube` 中：定义三角形内部第 $d$ 层第 $j$ 列的异或格点函数 $\mathrm{cell}(f, d, j)$ 及斜边旋转算子 $\mathrm{turn}_n(f)(j) := \mathrm{cell}(f, j, n-j)$，通过归纳证明重心坐标置换恒等式 $\mathrm{cell}(\mathrm{turn}_n(f), a, b) = \mathrm{cell}(f, b, c)$（其中 $a+b+c=n$）；连续作用三次 $\mathrm{turn}_n$ 将三角形的三条边顺时针轮换 $3 \times 120^\circ = 360^\circ$，从而逐位恢复原始序列 $w$。第 3 项在 `ValueOne.result` 中：证明定长左边缘映射 $\mathrm{leftEdge}\;k$ 与二进制解码 $\mathrm{decode}$ 均为单射，并验证形如 $2^k$ 的二进制位串 `[true, false, ..., false]` 在右边缘下保持单位解码值 $1$；由单射性知任何满足 $a(n)=1$ 的正整数必具有 $2^k$ 的位串形式。完整证明由 Lean 内核检查。
 :::
+
+定理 `[@thm-xuan-ch02-orbit-involution-and-xor-triangle-period]` 将两个截然不同的二元动力学层次清晰区分开来：
+
+- **单次掩码变爻与错综对合（周期 2）**：在 $\mathbb{F}_2^6$ 上，任何固定变爻掩码 $T_m(x) = x \oplus m$、错卦 $C(x) = x \oplus \mathbf{1}$ 与综卦 $Z$ 都满足 $T^2 = \mathrm{id}$。由 `orbit_relation_determines_iff`，唯有这类二阶对合算子，其无向配对图（轨道划分）本身就携带了算子的全部动力学信息。
+- **异或差分三角形边缘旋转（周期 3）**：当我们不再对固定掩码作平移，而是将一卦的各爻依次作相邻异或 $b_j \oplus b_{j+1}$ 生成差分金字塔并读取右斜边 $R(w)$ 时，算子 $R$ 在 $\mathbb{F}_2^L$ 上不再是对合（$R^2 \neq \mathrm{id}$），而是对应等边异或三角形的三重顺时针旋转对称，$R^3 = \mathrm{id}$！同时，定理第 3 项表明，邵雍“加一倍法”序列 $n = 2^k \in \{1, 2, 4, 8, 16, 32, 64\}$ 恰好是全部正整数中唯一一族使其异或三角形右边缘整数读数恒为太极基数 $a(2^k) = 1$ 的阈值标度。
 
 ---
 
-## 2.3 三生万物：三维李括号叉积分类与切比雪夫流群递推轨道
+## 2.2 二元生成角色最小维数充分性与双色分拆非负性定理
 
-在零公理有理基底之上，当我们将视野扩展至实单位四元数流形 $\mathrm{unitary}\,\mathbb{H}[\mathbb{R}] \cong S^3(1)$ 与三维实李代数时，抽象无源三元流群、三维正交叉积李代数、自旋因子（spin factor）手征方向以及“三生万物”的切比雪夫（Chebyshev）离散递推律被以下七条冻结定理彻底贯通。
+在六维布尔超立方体 $\mathbb{F}_2^6$（或任意 $\mathbb{F}_2$-模 $V$）中，一个核心的线性代数问题是：如果给定一组候选变爻算子或二元特征角色集 $\mathcal{C} \subseteq V$（例如京房八宫卦变中的单爻变生成元或某组复合变爻掩码），我们要从候选集 $\mathcal{C}$ 中挑选一个最小的子集 $\mathcal{B} \subseteq \mathcal{C}$，使其在 $\mathbb{F}_2$-线性异或组合下能够张成与整个 $\mathcal{C}$ 完全相同的状态子空间，这个最小子集的基数是多少？此外，在带有阴阳双色标记的整数分拆计数中，其特定 $q$-级数展开系数是否恒保持非负？
 
-::: {.theorem #thm-xuan-ch02-commutator-cross-and-chebyshev-heap title="无源三元流群基点群化、三维叉积李括号唯一性与切比雪夫流群递推定理" lean="D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.baseChange_bijective D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.noncommutative_iff D5/S3/Quantum/AURICOmega/TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner D5/S3/Quantum/Algebra/InvariantMetric/LowDimensionInvariantMetric.exists_basis_bracket_eq_smul_cross D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev"}
-在 `AXIOM-Ω` 实三元对比与四元数流群模块中，以下七项结构定理成立：
+以下两条形式化定理分别从 $\mathbb{F}_2$-模的秩与双色分拆的海涅（Heine）变换给出了严格证明。
 
-1. **无源流群在任选基点处的群还原（`tri_eq_mul_inv_mul`）**：在任意三元对比流形 $(M, C)$ 上任选基点 $o \in M$ 并赋予诱导群结构 `C.groupAt o`（以 $o$ 为单位元，$x * y := C.\mathrm{tri}(x,o,y)$，$y^{-1} := C.\mathrm{tri}(o,y,o)$），则对一切 $x,y,z \in M$ 恒有：
+::: {#thm-xuan-ch02-two-color-partition-and-binary-rank .theorem lean="D5/S3/Combinatorics/TwoColorPartition/AndrewsElBachraouiThree.result D5/S3/ConceptDynamics/LinearSufficiency/BinaryRoleMinimumCardinality.binary_role_minimum_cardinality" title="二元角色族最小生成基数定理与双色分拆 q-级数系数非负性定理"}
+在概念动力学线性充分性模块 `BinaryRoleMinimumCardinality` 与双色整数分拆组合模块 `AndrewsElBachraouiThree` 中，以下两条定理成立：
 
-$$
-C.\mathrm{tri}(x,y,z) = x \cdot y^{-1} \cdot z.
-$$
-
-2. **基点变换双射自由度（`baseChange_bijective`）**：对任意两个基点 $o, o' \in M$，基点迁移映射 $x \mapsto C.\mathrm{tri}(x, o, o')$ 是 $M \to M$ 的双射（`Function.Bijective`）。
-3. **非交换性的基点判据（`noncommutative_iff`）**：对任意选定基点 $o \in M$，三元流群全局非交换（`C.Noncommutative`）当且仅当存在 $x,y \in M$ 使得 $C.\mathrm{tri}(x,o,y) \neq C.\mathrm{tri}(y,o,x)$。
-4. **切空间共轭不变双线性型唯一性（`conj_invariant_bilinear_eq_smul_inner`）**：若实双线性型 $B : \mathbb{H}[\mathbb{R}] \to_{\mathbb{R}} \mathbb{H}[\mathbb{R}] \to_{\mathbb{R}} \mathbb{R}$ 在纯虚四元数切空间（$x.\mathrm{re}=0, y.\mathrm{re}=0$）上对一切单位四元数伴随作用 $x \mapsto u x \bar{u}$ 不变，则存在唯一的实标量 $c \in \mathbb{R}$（`∃! c : ℝ`）使得对一切纯虚四元数 $x,y$ 恒有 $B(x,y) = c\,\langle x,y\rangle_{\mathbb{R}}$。
-5. **三维非阿贝尔不变度量李代数的叉积基底定理（`exists_basis_bracket_eq_smul_cross`）**：对任意携带李不变正定双线性型 $\Phi$ 的三维非阿贝尔实李代数 $L$（$\mathrm{finrank}_{\mathbb{R}} L = 3$ 且 $\neg\mathrm{IsLieAbelian}\,L$），必存在一组 $\Phi$-标准正交基 $b : \mathrm{Basis}\,(\mathrm{Fin}\,3)\,\mathbb{R}\,L$ 与正实数 $c > 0$，使得李括号在该基底下恒等于三维向量叉积的 $c$ 倍：
-
-$$
-\forall x,y \in L,\qquad b.\mathrm{equivFun}\,[x,y] = c \cdot \bigl(b.\mathrm{equivFun}\,x \times b.\mathrm{equivFun}\,y\bigr).
-$$
-
-6. **三维自旋因子手征叉积与泡利矩阵接口完全分类（`complete_consequences`）**：对满足二阶投影公理 `P2 D` 与帕塞瓦尔平衡公理 `PB D` 的三维关系算子 $D$，必存在手征取向 $\varepsilon \in \{\mathrm{plus}, \mathrm{minus}\}$ 使得 $\forall a,b \in E,\, D(a,b) = \mathrm{crossD}\,\varepsilon\,a\,b$，且自动满足完备代数推论 `Consequences D` 与泡利矩阵表示接口 `MatrixInterfaces`。
-7. **三生万物之四元数流群切比雪夫递推（`normSq_and_chebyshev`）**：对序列 $x : \mathbb{N} \to \mathbb{H}[\mathbb{R}]$，初态归一 $\|x_0\|^2 = \|x_1\|^2 = 1$ 且满足三元流群反射递推 $\forall n,\, x_{n+2} = x_{n+1}\,\overline{x_n}\,x_{n+1}$，当且仅当对一切 $n \in \mathbb{N}$ 恒有 $\|x_n\|^2 = 1$，且状态轨迹与初态内积由第一类、第二类切比雪夫多项式 $(T_n, U_n)$ 唯一决定（记 $c_{01} := \langle x_0, x_1\rangle_{\mathbb{R}}$）：
-
-$$
-x_{n+1} = U_n(c_{01})\,x_1 - U_{n-1}(c_{01})\,x_0, \qquad \langle x_0, x_n\rangle_{\mathbb{R}} = T_n(c_{01}).
-$$
+1. **二元角色族最小充分生成基数等于子空间维数（`binary_role_minimum_cardinality`）**：设 $V$ 为二元域 $\mathbb{F}_2 = \mathrm{ZMod}\;2$ 上的任意模（向量空间），$\mathrm{candidates} \subseteq V$ 为任意候选二元角色子集。在所有满足 $\mathrm{chosen} \subseteq \mathrm{candidates}$ 且与 $\mathrm{candidates}$ 张成相同 $\mathbb{F}_2$-子空间（$\mathrm{span}_{\mathbb{F}_2}(\mathrm{chosen}) = \mathrm{span}_{\mathbb{F}_2}(\mathrm{candidates})$）的选定子族中，其基数 $|\mathrm{chosen}|$ 的精确最小值（`IsLeast`）恒等于该张成子空间在 $\mathbb{F}_2$ 上的秩（维数）：
+   $$
+   \min\bigl\{|\mathrm{chosen}| \;\big|\; \mathrm{chosen} \subseteq \mathrm{candidates} \;\wedge\; \mathrm{span}_{\mathbb{F}_2}(\mathrm{chosen}) = \mathrm{span}_{\mathbb{F}_2}(\mathrm{candidates})\bigr\} = \mathrm{rank}_{\mathbb{F}_2}\bigl(\mathrm{span}_{\mathbb{F}_2}(\mathrm{candidates})\bigr).
+   $$
+2. **双色分拆级数系数全局非负定理（`AndrewsElBachraouiThree.result`）**：对于 Andrews–El Bachraoui 双色分拆形式幂级数族（其第 $n$ 阶截断定义为 $dTrunc(2,2,n) = \sum_{j=0}^n X^{2(2j+2)}\prod_{i=0}^n (1-X^{2j+4+2i})(1-X^{2j+6+2i})\,\mathrm{geom}(2j+3+2i)^2$），其第 $n$ 项系数 $D'(2,2,n) := \mathrm{dCoeff}\;2\;2\;n$ 对一切自然数 $n \in \mathbb{N}$ 恒为非负整数：
+   $$
+   \forall n \in \mathbb{N}, \qquad 0 \le \mathrm{dCoeff}\;2\;2\;n.
+   $$
 :::
 
 ::: proof
-（1）—（3）在 `TernaryComparisonGroup` 中由流群结合律与左右吸收律直接导出；（4）在 `TangentInvariantForms` 中利用 $\mathrm{SO}(3)$ 在单位球面 $S^2 \subset \mathrm{Im}\,\mathbb{H}$ 上的传递性与正交反射对称性证明不变双线性型必正比于标准欧氏内积；（5）在 `LowDimensionInvariantMetric` 中由 $\mathrm{ad}_x$ 关于 $\Phi$ 的反对称性及三维反对称矩阵与轴向量叉积的霍奇对偶导出；（6）在 `OriginalClassification` 中对正交基三元组 $(e_1,e_2,e_3)$ 检验手征符号 $\varepsilon = \pm 1$ 并构造 $2\times 2$ 矩阵接口；（7）在 `QuaternionHeapRecurrence` 中利用四元数恒等式 $q\bar{p}q = 2\langle p,q\rangle q - \|q\|^2 p$ 将非线性三元反射 $x_{n+2} = x_{n+1}\overline{x_n}x_{n+1}$ 化为二阶线性切比雪夫三项递推 $x_{n+2} = 2 c_{01} x_{n+1} - x_n$，归纳即得 $U_n$ 与 $T_n$ 的闭式解。
+第 1 项在 `binary_role_minimum_cardinality` 中：应用 $\mathbb{F}_2$-向量空间的极大线性无关子集存在定理 `exists_linearIndependent (ZMod 2) candidates`，从候选集 `candidates` 中提取一个线性无关且张成相同子空间的基底子集 `chosen`；由 `rank_span_set` 知该线性无关集的基数恰等于张成子空间的维数（证明最小值可达），再由 `rank_span_le` 知任何张成同一子空间的候选子族 `other` 的基数均不小于该维数（证明下界普遍成立）。第 2 项在 `AndrewsElBachraouiThree.result` 中：通过在幂零商环 $\mathbb{Z}[[X]]/(X^{n+1})$ 上建立 $q$-二项式定理与 Heine 变换，将系数化归为 $D'(2,2,n) = (n + 3) - \mathrm{coeff}_n(P) - d(2n+5)$（其中 $d(2n+5)$ 为奇数 $2n+5$ 的正因子个数，$\mathrm{coeff}_n(P)$ 为同奇偶三角数对计数）；当 $n \ge 172$ 时利用解析上界完成实数不等式放缩，当 $n < 172$ 时分为四个有限区间通过 `decide` 逐项完成有限算术核验。完整证明由 Lean 内核检查。
 :::
 
-这里必须注意一个极其精妙的几何区分（正如定理 5 与定理 7 的对照所示）：
+根据定理 `[@thm-xuan-ch02-two-color-partition-and-binary-rank]` 的第 1 项，由于六十四卦超立方体 $V = \mathbb{F}_2^6$ 的维数为 $6$，任何能够从乾卦 $(1,1,1,1,1,1)$ 出发遍历全部 $2^6 = 64$ 卦的变爻生成元子集（如六个单爻翻转算子 $e_1, \dots, e_6$），其最小充分基数严格等于 $\mathrm{rank}_{\mathbb{F}_2}(\mathbb{F}_2^6) = 6$，少于 $6$ 个独立变爻角色必有至少一半卦象无法企及。与此相对，互卦算子 $H(x_1,\dots,x_6) = (x_2,x_3,x_4,x_3,x_4,x_5)$ 是 $\mathbb{F}_2^6 \to \mathbb{F}_2^6$ 的 $\mathbb{F}_2$-线性映射，其像空间仅由 $(x_2,x_3,x_4,x_5)$ 四个独立坐标决定（$\mathrm{rank}_{\mathbb{F}_2}(\mathrm{Im}\,H) = 4$），故一次互卦最多只能落入 $2^4 = 16$ 卦（“十六互卦”），而二次互卦 $H^2(x) = (x_3,x_4,x_3,x_4,x_3,x_4)$ 的秩进一步降为 $2$，最终收敛于乾、坤、既济、未济 $2^2 = 4$ 卦！
 
-- 在**单个二态流群反射链** $x_{n+2} = x_{n+1}\overline{x_n}x_{n+1}$ 中，由公式 $x_{n+1} = U_n(c_{01})x_1 - U_{n-1}(c_{01})x_0$ 可知，仅靠两个初态的**共面反射迭代**，所有后继态 $x_n$ 仍留在 $\mathrm{Span}_{\mathbb{R}}(x_0, x_1)$ 所截出的同一个大圆 $S^1 \subset S^3$ 上（这就是“一生二”在单一子平面内的周期振荡）；
-- 唯有当引入**不同平面之间的非交换三元交织** $T(p_{1/2}, p_0, q_{1/2}) \neq T(q_{1/2}, p_0, p_{1/2})$（即切空间中的李括号叉积 $[\mathbf{X},\mathbf{Y}] = 2(\mathbf{X}\times\mathbf{Y})$）时，轨迹才真正冲出二维大圆截面，张满整个三维三元数真球 $S^3$！
+---
 
-::: {.example #ex-xuan-ch02-phalf-qhalf-noncommutative-witness title="从 (1,0,0,0)、pHalf=(1,1,0,0)、qHalf=(1,0,1,0) 到体对角八卦旋量的显式推演"}
-我们在整四元数环 $\mathbb{H}[\mathbb{Z}]$ 中取参考基点 $p_0 = \mathbf{1} = (1,0,0,0)$，以及分别沿 $\mathbf{i}$ 轴与 $\mathbf{j}$ 轴倾斜 $45^\circ$（保真度均为 $\kappa(p_0, p_{1/2}) = \kappa(p_0, q_{1/2}) = 1/2$）的两条半平衡整四元数射线：
+## 2.3 变爻汉明壳层与八卦异或三角形三阶循环手工算例
 
-$$
-p_{1/2} = 1 + \mathbf{i} = (1,1,0,0), \qquad q_{1/2} = 1 + \mathbf{j} = (1,0,1,0).
-$$
+下面我们对六十四卦的两种变爻汉明分布（相对固定参考卦的六爻汉明壳层与上下卦之间的三爻汉明分布），以及八卦 $\mathbb{F}_2^3$ 在异或三角形右边缘映射 $R$ 下的三阶循环轨道进行完整手算核验。
 
-现在以 $p_0 = \mathbf{1}$ 为枢轴，按相反次序执行三元流群合成 $\mathrm{triad}(x, p_0, z) = x\,\overline{p_0}\,z = x z$：
+::: {#ex-xuan-ch02-hamming-shells-and-three-line-xor-cube .example title="六十四卦帕斯卡汉明壳层、上下卦距离分布与八卦异或三角形 R³ = id 全枚举（NUM）"}
+1. **相对固定参考卦（如乾卦 $111111$）的六爻变爻汉明壳层**：
+   在 $\mathbb{F}_2^6$ 中，与任意选定本卦 $x_0$ 恰好相差 $k$ 个变爻（$d_H(x_0, x) = k$，$0 \le k \le 6$）的之卦个数由帕斯卡二项式系数 $\binom{6}{k}$ 给出：
+   $$
+   \bigl(\tbinom{6}{0},\, \tbinom{6}{1},\, \tbinom{6}{2},\, \tbinom{6}{3},\, \tbinom{6}{4},\, \tbinom{6}{5},\, \tbinom{6}{6}\bigr) = (1,\, 6,\, 15,\, 20,\, 15,\, 6,\, 1), \qquad \sum_{k=0}^6 \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64.
+   $$
+   其中 $k=0$ 为本卦（$1$ 卦），$k=1$ 为单爻变（$6$ 卦），$k=2$ 为二爻变（$15$ 卦），$k=3$ 为三爻变（$20$ 卦），$k=6$ 为唯一的六爻全变错卦 $C(x_0)$（$1$ 卦）。
 
-$$
-\mathrm{triad}(p_{1/2}, p_0, q_{1/2}) = (1+\mathbf{i})(1+\mathbf{j}) = 1 + \mathbf{i} + \mathbf{j} + \mathbf{k} = (1, 1, 1, +1),
-$$
+2. **六十四卦中下卦 $\boldsymbol{\alpha}$ 与上卦 $\boldsymbol{\beta}$ 之间的三爻汉明距离分布**：
+   若考察每个重卦 $x = (\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \mathbb{F}_2^3 \times \mathbb{F}_2^3$ 内部下卦与上卦之间的相异爻数 $h = d_H(\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \{0, 1, 2, 3\}$，则对 $8$ 个下卦 $\boldsymbol{\alpha}$ 中的每一个，满足 $d_H(\boldsymbol{\alpha}, \boldsymbol{\beta}) = h$ 的上卦 $\boldsymbol{\beta}$ 有 $\binom{3}{h}$ 个，总卦数分布为：
+   $$
+   N_h = 8\binom{3}{h} \;\Longrightarrow\; (N_0,\, N_1,\, N_2,\, N_3) = \bigl(8\tbinom{3}{0},\, 8\tbinom{3}{1},\, 8\tbinom{3}{2},\, 8\tbinom{3}{3}\bigr) = (8,\, 24,\, 24,\, 8), \qquad 8 + 24 + 24 + 8 = 64.
+   $$
+   其中 $h=0$ 的 $8$ 卦即上下卦相同的**八纯卦**（乾、坤、震、艮、离、坎、兑、巽），$h=3$ 的 $8$ 卦即上下卦全反的**八交错重卦**（泰、否、既济、未济、恒、益、损、咸）。
 
-$$
-\mathrm{triad}(q_{1/2}, p_0, p_{1/2}) = (1+\mathbf{j})(1+\mathbf{i}) = 1 + \mathbf{i} + \mathbf{j} - \mathbf{k} = (1, 1, 1, -1).
-$$
+3. **三画八卦 $w = [b_0, b_1, b_2] \in \mathbb{F}_2^3$ 上的异或三角形右边缘映射 $R^3 = \mathrm{id}$ 显式证明与全表核验**：
+   对任意三爻序列 $w = [b_0, b_1, b_2]$，其三层异或差分三角形为：
+   - 第 $0$ 层（顶行，长 $3$）：$[b_0,\; b_1,\; b_2]$；
+   - 第 $1$ 层（一阶相邻异或，长 $2$）：$[b_0 \oplus b_1,\; b_1 \oplus b_2]$；
+   - 第 $2$ 层（二阶异或顶点，长 $1$）：$[b_0 \oplus b_1 \oplus b_1 \oplus b_2] = [b_0 \oplus b_2]$（因在 $\mathbb{F}_2$ 中 $b_1 \oplus b_1 = 0$）。
+   自右上角向顶点读取右斜边，得到右边缘线性算子 $R : \mathbb{F}_2^3 \to \mathbb{F}_2^3$ 的显式代数公式：
+   $$
+   R(b_0, b_1, b_2) = \bigl(b_2,\; b_1 \oplus b_2,\; b_0 \oplus b_2\bigr).
+   $$
+   现在连续迭代 $R$ 第二次与第三次（利用 $\mathbb{F}_2$ 中 $x \oplus x = 0$）：
+   $$
+   \begin{aligned}
+   R^2(b_0, b_1, b_2) &= R\bigl(b_2,\; b_1 \oplus b_2,\; b_0 \oplus b_2\bigr) = \bigl(b_0 \oplus b_2,\; (b_1 \oplus b_2) \oplus (b_0 \oplus b_2),\; b_2 \oplus (b_0 \oplus b_2)\bigr) = \bigl(b_0 \oplus b_2,\; b_0 \oplus b_1,\; b_0\bigr), \\
+   R^3(b_0, b_1, b_2) &= R\bigl(b_0 \oplus b_2,\; b_0 \oplus b_1,\; b_0\bigr) = \bigl(b_0,\; (b_0 \oplus b_1) \oplus b_0,\; (b_0 \oplus b_2) \oplus b_0\bigr) = (b_0,\, b_1,\, b_2).
+   \end{aligned}
+   $$
+   我们在全部 $8$ 个三画八卦上逐一列出 $R$ 的轨道分解（2 个不动点 + 2 条三阶循环轨道 $= 8$ 卦）：
 
-看！输入端 $p_{1/2}$ 与 $q_{1/2}$ 的第四分量（$\mathbf{k}$ 分量）明明都是 $0$，但它们的非交换合成却凭空激发出了 $\pm \mathbf{k}$ 分量（其差恰好为交换子 $[p_{1/2}, q_{1/2}] = [\mathbf{i},\mathbf{j}] = 2\mathbf{k}$）！不仅如此，所得的两个新四元数 $(1,1,1,+1)$ 与 $(1,1,1,-1)$ 的模方均为 $1^2+1^2+1^2+(\pm 1)^2 = 4 = 2^2$；将它们除以 $2$ 归一化为半整数单位四元数 $\frac{1+\mathbf{i}+\mathbf{j}\pm\mathbf{k}}{2}$，就立刻生成了下一章将系统展开的**伏羲八卦体对角赫维茨旋量**！这就是“一生二（$p_{1/2}, q_{1/2}$），二生三（激发第三虚轴 $\pm\mathbf{k}$ 并锁定体对角旋量），三生万物（衍生八卦与六十四卦）”最直观的零公理算术见证。
+| 初始八卦 $w = [b_0, b_1, b_2]$ | 一次右边缘 $R(w) = [b_2, b_1\oplus b_2, b_0\oplus b_2]$ | 二次右边缘 $R^2(w) = [b_0\oplus b_2, b_0\oplus b_1, b_0]$ | 三次右边缘 $R^3(w)$ | 轨道周期 |
+| :---: | :---: | :---: | :---: | :---: |
+| **$000$（坤）** | $000$（坤） | $000$（坤） | $000$（坤 ✓） | $1$（不动点） |
+| **$010$（坎）** | $010$（坎） | $010$（坎） | $010$（坎 ✓） | $1$（不动点） |
+| **$001$（艮）** | $111$（乾） | $100$（震） | $001$（艮 ✓） | $3$（艮 $\to$ 乾 $\to$ 震 $\to$ 艮） |
+| **$111$（乾）** | $100$（震） | $001$（艮） | $111$（乾 ✓） | $3$（乾 $\to$ 震 $\to$ 艮 $\to$ 乾） |
+| **$100$（震）** | $001$（艮） | $111$（乾） | $100$（震 ✓） | $3$（震 $\to$ 艮 $\to$ 乾 $\to$ 震） |
+| **$011$（巽）** | $101$（离） | $110$（兑） | $011$（巽 ✓） | $3$（巽 $\to$ 离 $\to$ 兑 $\to$ 巽） |
+| **$101$（离）** | $110$（兑） | $011$（巽） | $101$（离 ✓） | $3$（离 $\to$ 兑 $\to$ 巽 $\to$ 离） |
+| **$110$（兑）** | $011$（巽） | $101$（离） | $110$（兑 ✓） | $3$（兑 $\to$ 巽 $\to$ 离 $\to$ 兑） |
+
+同时，检验邵雍生成序列 $n = 2^k$ 的无填充 MSB 二进制词 `sourceRow`：对 $n = 1 = (1)_2$、$n = 2 = (10)_2$、$n = 4 = (100)_2$、$n = 8 = (1000)_2$，其异或三角形右边缘恒为 `[false, ..., false, true]`，解码自然数值恒为 $a(2^k) = 1$；而对非二的幂如 $n = 3 = (11)_2$，右边缘为 $[1, 0]$，解码值为 $a(3) = 2 \neq 1$，与定理 `[@thm-xuan-ch02-orbit-involution-and-xor-triangle-period]` 第 3 项完全吻合。
 :::
 
 ---
 
-## 2.4 《老子》生成论与 `OmegaMath` / `AXIOM-Ω` 维数阶梯对照总表
+## 2.4 周易象数范畴与布尔超立方组合代数对照表
 
-我们将《老子》第四十二章各命题与本章形式化定理的对应关系总结如下：
+| 序号 | 传统易学象数范畴 | 布尔超立方与组合代数对象 | 核心公式或计数不变量 | Lean 4 冻结定理或核验依据 | 证据层级 |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **加一倍法（四象、八卦、六十四卦）** | 布尔向量空间 $\mathbb{F}_2^2, \mathbb{F}_2^3, \mathbb{F}_2^6$ 及 $n=2^k$ 幂次标度 | $|\mathbb{F}_2^d| = 2^d$，$a(n) = 1 \Longleftrightarrow \exists k,\, n = 2^k$ | `XorTriangle/ValueOne.result` | `LEAN ✓` + `MODEL` |
+| **2** | **六爻生成基与变爻充分性** | $\mathbb{F}_2$-模候选生成子族的最小基数 | $\min|\mathrm{chosen}| = \mathrm{rank}_{\mathbb{F}_2}(\mathrm{span}\,\mathrm{candidates})$ | `binary_role_minimum_cardinality` | `LEAN ✓` + `MODEL` |
+| **3** | **错卦与综卦（非覆即变配对）** | 超立方体上的二阶对合置换 $C^2 = Z^2 = \mathrm{id}$ | 同轨关系 `SameCycle` 唯一还原置换 $\Longleftrightarrow t^2 = 1$ | `orbit_relation_determines_iff` | `LEAN ✓` + `MODEL` |
+| **4** | **爻差金字塔三转复原** | 布尔异或差分三角形右边缘映射 $R = \mathrm{rightEdge}$ | $\forall w \in \mathrm{List}\;\mathrm{Bool},\; R(R(R(w))) = w$ | `ReversibleSideMap.rightEdge_cube` | `LEAN ✓` + `NUM` |
+| **5** | **本卦之卦变爻壳层与双色计数** | 帕斯卡汉明壳层 $\binom{6}{k}$ 与双色分拆系数 $D'(2,2,n)$ | $\sum_{k=0}^6 \binom{6}{k} = 64$，$\forall n,\, \mathrm{dCoeff}\;2\;2\;n \ge 0$ | `AndrewsElBachraouiThree.result` + 二项式定理 | `LEAN ✓` + `NUM` |
 
-| 生成阶段 | 《老子》与玄学经典命题 | `OmegaMath` / `AXIOM-Ω` 数学结构 | 关键方程或充要判据 | Lean 4 冻结定理 GID 锚点 | 认识论层级 |
-| :---: | :--- | :--- | :--- | :--- | :--- |
-| **0** | **道（无极无源、周行不殆）** | 无源三元对比流群 $(M, \mathrm{triad}, \kappa)$ 与基点双射自由度 | $\mathrm{triad}(x,y,z)=x\bar{y}z$，$x\mapsto C.\mathrm{tri}(x,o,o')$ 双射 | `OmegaTernionHeap.triad_assoc`、`TernaryComparison.baseChange_bijective` | 第一层（零公理）+ 第二层 |
-| **1** | **道生一（立极定基、抱一为式）** | 齐次射影圆闭合 $\mathbb{QP}^1$ 与任选基点 $o$ 处的局部群还原 | $C.\mathrm{tri}(x,y,z) = x \cdot_o y^{-1_o} \cdot_o z$，$\kappa(a,b) \le 1$ | `TernaryComparison.tri_eq_mul_inv_mul`、`OmegaTernionHeap.kappa_le_one` | 第一层 + 第二层 + 第四层 |
-| **2** | **一生二（负阴抱阳、二元对峙）** | 切空间二元方向 $(\mathbf{X},\mathbf{Y})$ 与半平衡正交见证对 $(p_{1/2}, q_{1/2})$ | $\|a\|^2\|b\|^2 - \langle a,b\rangle^2 = \mathrm{minorSquares}(a,b)$ | `OmegaTernionHeap.lagrange_identity`、`normSq_mul` | 第一层（零公理）+ 第四层 |
-| **3** | **二生三（二元配关系成三元场）** | 李括号正交叉积 $[\mathbf{X},\mathbf{Y}]=2(\mathbf{X}\times\mathbf{Y})$ 锁定 $d=3$ 与 $\mathbb{T}_3 \cong S^3$ | $b.\mathrm{equivFun}\,[x,y] = c\,(x\times y)$，$p_{1/2}q_{1/2} \not\sim q_{1/2}p_{1/2}$ | `LowDimensionInvariantMetric.exists_basis_bracket_eq_smul_cross`、`phalf_qhalf_noncommutative` | 第一层 + 第二层 + 第四层 |
-| **4** | **三生万物（冲气以为和、万象递推）** | 三元流群反射迭代与第一、二类切比雪夫多项式轨迹 | $x_{n+1} = U_n(c_{01})x_1 - U_{n-1}(c_{01})x_0$，$\langle x_0,x_n\rangle = T_n(c_{01})$ | `QuaternionHeapRecurrence.normSq_and_chebyshev`、`SpinFactor.OriginalClassification.complete_consequences` | 第二层（标准冻结）+ 第四层 |
+::: {#rem-xuan-ch02-shaoyong-jingfang-and-boolean-cube .remark title="易学史评注：京房八宫格雷码路径、邵雍先天方圆图与超立方几何"}
+中国象数易学史上最重要的两大六十四卦排列系统，恰好对应布尔超立方体 $\mathbb{F}_2^6$ 上的两种经典组合结构：
 
-::: {.remark #rem-xuan-ch02-laozi-cartan-prufer-baer-literature title="文献考据：老子“道生一二三”、普吕弗—贝尔流群（Heap）与嘉当三维单李群刚性"}
-在现代代数学史中，不依赖特权单位元的三元代数结构“流群”（Heap / Schar / Gruda）由海因茨·普吕弗（H. Prüfer, 1924）与莱因霍尔德·贝尔（R. Baer, 1929）引入，用于刻画尚未锚定原点的主齐性空间（torsor）；而埃利·嘉当（É. Cartan）的紧致单李群分类定理则指出，携带双边不变正定黎曼度量的最低维紧致单连通非阿贝尔李群恰好是三维球面 $\mathrm{SU}(2) \cong \mathrm{Sp}(1) \cong S^3$（维数 $d=3$，因为 $d=1,2$ 的紧致李群均为阿贝尔环面）。本章将普吕弗—贝尔无源流群、嘉当三维李括号叉积刚性与《老子》第四十二章并置，严格遵循第四层认识论边界：其核心科学贡献在于揭示**“无固定原点（道）$\to$ 单一参考射线（一）$\to$ 二元切方向（二）$\to$ 二元加正交交换子关系锁定三维旋子球（三）”是一条在纯有理与实李代数双层内核中均可机械化验证的必然维数阶梯**。当二元半平衡态 $(1+\mathbf{i})$ 与 $(1+\mathbf{j})$ 通过非交换三元合成跃迁出体对角元素 $(1\pm\mathbf{i}\pm\mathbf{j}\pm\mathbf{k})$ 时，我们便自然跨入了第三章的主题——伏羲八卦体对角旋量与周易六十四卦双侧有理旋转。
+1. **西汉京房“八宫卦变”（游魂、归魂）与超立方体局部格雷码（Gray Code）路径**：京房将六十四卦按八纯卦分为八宫，每宫从本卦 $x^{(0)}$ 出发，依次翻转初爻、二爻、三爻、四爻、五爻得到一世至五世卦（五步单爻变，$d_H(x^{(t-1)}, x^{(t)}) = 1$），接着第六步不翻上爻（否则将跳入别宫纯卦），而是倒退翻转第四爻得**游魂卦** $x^{(6)}$，最后第七步将下卦三爻整体翻转（$x^{(7)} = x^{(6)} \oplus (1,1,1,0,0,0)$）得**归魂卦**。在 $\mathbb{F}_2^6$ 上，每一宫都是由固定生成掩码序列 $m_1=e_1, m_2=e_2, m_3=e_3, m_4=e_4, m_5=e_5, m_6=e_4, m_7=e_1\oplus e_2\oplus e_3$ 作用的陪集轨道，八宫恰好构成 $\mathbb{F}_2^6$ 对八纯卦对角子群 $\Delta(\mathbb{F}_2^3)$ 的陪集分解。
+2. **北宋邵雍《伏羲六十四卦方圆图》与字典序笛卡尔积 $\mathbb{F}_2^3 \times \mathbb{F}_2^3$**：邵雍的六十四卦方图将下卦 $\boldsymbol{\alpha} \in \mathbb{F}_2^3$ 作为行指标、上卦 $\boldsymbol{\beta} \in \mathbb{F}_2^3$ 作为列指标，按二进制字典序排成 $8 \times 8$ 矩阵。此时方图的主对角线恰好是 $h = d_H(\boldsymbol{\alpha},\boldsymbol{\beta}) = 0$ 的八纯卦（乾至坤），而副对角线恰好是 $h = 3$ 的八对互错卦（泰与否、既济与未济等）。布尔超立方体 $\mathbb{F}_2^6$ 无需借助任何连续物理旋转，仅凭自身的二元线性代数与汉明度量，就将京房八宫与邵雍方圆图统一在同一座严整的离散代数大厦之中。
 :::

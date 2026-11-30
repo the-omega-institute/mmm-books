@@ -16,16 +16,16 @@ date = "2026-12-01"
 doi = ""
 
 [book.title]
-zh = "自指、关系与观察者宇宙"
-en = "Self-Reference, Relational Ontology, and the Observer Universe"
+zh = "观察者、自指与东西比较哲学"
+en = "Observers, Self-Reference, and Comparative Philosophy"
 
 [book.subtitle]
-zh = "从两子丈量、无源母公理到 ψ = ψ(ψ) 的形式化哲学专著"
-en = "A Formalized Philosophical Monograph from Pairwise Measurement and AXIOM-Ω to ψ = ψ(ψ)"
+zh = "从概念切分、道名边界、辩证修复到主体间互惠的形式化专著"
+en = "A Formalized Monograph from Conceptual Cuts, Dao-Name Boundaries, and Dialectical Repair to Intersubjective Reciprocity"
 
 [book.description]
-zh = "从不预设第三参照点的两子丈量出发，本书考察 AXIOM-Ω 如何提出一种无源的比较框架，并沿关系实体、概念读出与无底物自指，追问观察者如何在所描述的结构中获得位置。后半部以旋量双覆叠、零外部端口五元组和因果射流矩阵组织对时空、固有时与复杂性边界的讨论。书末附核心声明与公理边界索引，以及传统哲学与零背景几何哲学的双语词典。全书区分 Lean 内核验证、书面证明与开放问题。"
-en = "Beginning with pairwise measurement without a third reference point, this monograph examines how AXIOM-Ω frames origin-free comparison. It follows relations as entities, concept readouts, and substrate-free self-reference to ask how an observer fits within the structure it describes. The second half uses spinor double covers, port-free pentads, and a causal jet matrix to explore spacetime, proper time, and the horizon of complexity. Appendices provide an index of declarations and their axiom boundaries and a bilingual glossary. The book distinguishes Lean kernel verification, written proofs, and open questions."
+zh = "从不预设绝对原点的相对比较与概念读出切分出发，本书将老庄的道名边界与齐物视角、拉维尔对角线自指与黑格尔—易传式的辩证最小修复、内格尔与庄子濠梁之辩的第一人称感受质与他心问题、洛克与胡塞尔的记忆及坐忘遗忘熵，以及儒家恕道与墨家兼爱的角色置换轨道分解置于统一的类型论框架中。全书严格区分 Lean 4 内核验证定理、思想史文献与显式概念模型。"
+en = "Beginning with origin-free comparison and conceptual readout cuts, this monograph brings Laozi and Zhuangzi on the Dao-name boundary and perspectival equalization, Lawvere diagonal self-reference and minimal dialectical repair, Nagel and the Hao River dialogue on first-person qualia and other minds, Locke, Husserl, and Zhuangzi on memory and forgetting entropy, and Confucian and Mohist role-swap reciprocity into a unified type-theoretic framework. The book rigorously distinguishes Lean 4 kernel-verified theorems, historical scholarship, and explicit conceptual models."
 
 [outputs]
 html = true

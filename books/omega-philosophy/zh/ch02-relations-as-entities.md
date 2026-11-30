@@ -1,166 +1,149 @@
-# 第二章 终结物自体：关系即实体、概念读出纤维与外延商核
+# 第二章 道可道与名可名：老子道名边界、庄子齐物视角与相对否定扩张
 
-> “无刀则无晶，关系即实体。余纤维不是‘缺失信息’的模糊隐喻，而是概念值固定以后仍可变化的完整依赖类型；这只证明相对于特定概念 $C$ 有未区分余量，绝不证明存在一个永远逃逸在一切关系之外的神秘物自体。”
-> —— Auric，《形式概念动力学与构造性界面—余量哲学》（§6, §24）
+> “道可道，非常道；名可名，非常名。”
+> ——《老子》第一章
+>
+> “物无非彼，物无非是。自彼则不见，自知则知之。故曰：彼出于是，是亦因彼。”
+> ——《庄子·内篇·齐物论》
 
-在第一章砍掉外部第 3 点 $C$ 后，我们确立了无需外部坐标原点即可运转的无源比较流形。然而，传统形而上学立刻会退守到第二道防线：**“就算你用两子比较与关系网络穷尽了可观测的现象，那些被比较、被关系连接起来的‘东西本身’（Thing-in-Itself / Ding an sich）总得先独立存在吧？关系难道不是附着在实体之上的次生属性吗？”**
+在第一章中，我们看到观察者通过概念切分 $q : X \to B$ 将状态空间划分为依值概念纤维，并用商切分等价核来界定“同”与“异”。然而，一旦观察者不仅满足于被动分类，而且试图用语言中的“名”（Name / Expression）去指称某个特定的概念子集 $C \subseteq X$，并用“非”（Negation / Complement）去划定它的对立面，两个困扰东西方哲学两千余年的核心难题便接踵而至：
 
-这道防线便是自洛克（John Locke）的“不可知实体托盘”至康德（Immanuel Kant）《纯粹理性批判》以来统治近代认识论两百余年的**物自体神像**。在康德看来，人类一切感性直观与知性范畴都只能触及现象界（Erscheinung）的关系表征；而在现象帷幕的背后，永远盘踞着一个既支撑现象、又在原则上不可被任何认知关系读出的“物自体”（Noumenon / Ding an sich）。
+第一个难题是**命名的边界与未名余量**：为什么《老子》开篇便断言一切可被言说、可被界定的“名”都无法穷尽“常道”？在形式逻辑中，一个具有实际区分力的概念命名需要满足什么条件？如果一个名字试图囊括整个视域而毫无排除，或者如果每一个容许的表达都在视域内留下非空余量，命名的形式边界在哪里？
 
-本章将运用形式概念动力学（Formal Concept Dynamics）、观测划分拓扑、黄金分割 Zeckendorf 实数编码线以及量子内积空间的几何商核定理，彻底拆毁物自体神像。我们将严格证明：所谓“现象背后的不可知余量”，在类型论与拓扑学中不过是**相对于单一粗粒化概念读出 $q_C : X \to B$ 的依值概念纤维（Concept Fiber）或正交残差子空间（Orthogonal Residual）**；而在外延商核与完备黄金分割编码线之下，对象的数学身份完全由其关系读出纤维所穷尽——**无刀则无晶，关系即实体**。
+第二个难题是**视域依赖的否定与粗粒化投影下的“是非混同”**：《庄子·齐物论》深刻指出，人们在争辩“是”与“彼（非）”时，往往忘记了“否定”总是相对于某个隐含的观察视域（Ambient Horizon）和特定的读出分辨率而言的。当观察视域从旧世界 $U_{\mathrm{old}}$ 扩张到更广阔的新世界 $U_{\mathrm{new}}$ 时，原本对一个命题 $P$ 的否定会发生什么变化？更有甚者，当两个观察者通过一个粗粒化的满射读出 $f : X \twoheadrightarrow B$ 去观察底层概念 $A \subseteq X$ 及其补集 $A^c$ 时，什么条件下“反面的表象” $f(A^c)$ 才会恰好等于“表象的反面” $(f(A))^c$？什么条件下两者又会相互重叠，从而在表象层面上呈现出庄子所谓的“彼亦一是非，此亦一是非”？
 
----
-
-## 2.1 康德“物自体”的认识论死结与概念切割的反转
-
-康德设立“物自体”的初衷，是为了给经验科学划定边界，防止独断论形而上学妄谈超越经验的对象。然而，当他把“现象”与“物自体”劈成两个截然异质的本体论领域时，却陷入了一个无法自圆其说的认识论死结：
-
-一方面，如果物自体在定义上拒绝进入任何关系、拒绝响应任何观测探针与概念读出，那么“存在两个具有完全相同关系读出、但在物自体层面却不相同的对象 $x \ne y$”这一命题，在逻辑上究竟意味着什么？如果全宇宙一切可容许的作用、投影、内积与未来演化词在 $x$ 与 $y$ 上都给出分毫不差的结果，那么声称它们背后藏着两枚不同的“物自体灵魂”，就只是在能指层面贴上两张无法兑现的空头标签。
-
-另一方面，人们之所以在日常经验与科学实践中产生“现象背后还有未穷尽之物”的强烈直觉，其真正根源并不是因为存在一个绝对不可知的物自体，而是因为**任何一次具体的概念读出 $q_C : X \to B$ 都是一把有限分辨率的切割之刀**。
-
-当我们用一把只区分“质量大小”的概念之刀去切割状态空间 $X$ 时，同为 1 千克的铁球与铜球落入同一根读出纤维 $q_{\text{mass}}^{-1}(1\;\mathrm{kg})$；此时，颜色、晶格与磁化率构成了相对于 $q_{\text{mass}}$ 的“纤维内余量”。传统形而上学的致命谬误，是把**相对于单把概念之刀 $q_C$ 的未区分余量（Relative Fiber Remainder）**，错误地本体化为**逃逸于一切可能概念之刀以外的绝对物自体（Absolute Thing-in-Itself）**！
-
-一旦看穿这一层偷换，主体、概念与实体的关系便发生哥白尼式的反转：不是先有一块自带天然接缝的神秘物自体，等着概念去被动临摹；而是概念读出 $q_C : X \to B$ 的切入（“刀”），在状态空间上诱导了不可分核与外延商类（“晶”）。没有概念与关系的切割，就没有离散可辨的晶体边界；而当概念族联合忠实（Jointly Faithful）时，关系读出本身就无余量地锁定了实体。
-
-正如 Auric 在《形式概念动力学与构造性界面—余量哲学》（§24, §26, §29.2）中所精辟总结的：“不可分辨者同一原则是概念族联合忠实的条件，而不是脱离概念族的无条件逻辑律”；当某个读出概念 $S$ 在过程族 $\mathcal{F}$ 的演化下满足 $S(Fx) = S(x)$ 时，“$S$ 就是该过程族下的实体身份概念”，而商空间只保留实现像集 $\operatorname{Im}(q_C)$ 或对象上的分类等价类。我们可以将这一谱系跃迁总结为下表：
-
-| 哲学传统与范式 | 对“现象 / 关系读出”的定位 | 对“实体 / 未区分余量”的定位 | 形式化诊断 |
-| :--- | :--- | :--- | :--- |
-| **洛克“性质托盘”论** | 依附于托盘表面的第一性与第二性性质 | 抽去一切性质后剩下的“不知何物”（I know not what） | 将抽空一切概念纤维后的空约束误认为独立实体 |
-| **康德“物自体”二元论** | 感性与知性综合构成的经验现象界（Erscheinung） | 永远不可被任何概念读出的绝对物自体（Ding an sich） | 将相对于单一概念 $q_C$ 的纤维内余量错误绝对化 |
-| **朴素唯名论** | 任意主观命名的语言符号标签 | 否认客观关系结构，视分类为纯粹约定 | 忽视了量子正交投影与禁邻自动机的内在几何刚性 |
-| **零背景概念纤维哲学** | 概念之刀 $q_C : X \to B$ 切出的实现像 $\operatorname{Im}(q_C)$ 与可见投影 $P_{V_{\text{vis}}}$ | 特定读出值 $b$ 下的依值纤维 $\operatorname{ConceptFiber}(q_C,b)$ 与正交残差 $V_{\text{res}}$ | $X \simeq \sum_{b:B}\operatorname{ConceptFiber}(q_C,b)$；联合忠实读出下余量归零 |
+本章将运用形式概念动力学中的道名边界特化（`DaoConceptBoundarySpecialization`）、相对否定扩张（`RelativeNegation`）、直像补集饱和（`DirectImageComplementSaturation`）以及可观测事件布尔代数表示定理（`ObservableEventAlgebraRepresentation`），对上述两个问题给出经由 Lean 4 内核验证的精确解答。
 
 ---
 
-## 2.2 依值概念纤维分解、划分拓扑不可分核与量子正交残差
+## 2.1 视域内的道名边界与相对否定扩张
 
-为了将上述哲学洞见铸造为不可动摇的数学定理，我们在类型论与希尔伯特空间几何中同时考察一般概念读出、有限未来期望词以及归一化纯态记录的商核结构。
+在古典逻辑中，人们习惯于假设存在一个固定不变、无所不包的全集 $X$，并把概念 $C$ 的否定简单写成绝对补集 $C^c = X \setminus C$。然而，任何一个具体的观察者或历史中的话语共同体，在实际进行命名与判断时，都只能在一个特定的**观察视域（Horizon / Ambient Universe）** $H \subseteq X$ 内部运作。
 
-::: {.definition #def-phil-ch02-relational-extensional-entity title="概念读出、依值概念纤维与关系外延实体（ConceptFiber & Extensional Quotient）"}
-设 $X$ 为状态类型，$B$ 为观测读出值类型。
+当我们把视域 $H$ 显式写进定义时，《老子》第一章中“可名之名”与“视域整体”之间的张力便立刻获得了清晰的集合论表征：
 
-1. **概念读出与依值概念纤维**：一个**概念**（`Concept X B`）定义为读出映射 $q_C : X \to B$。对任意给定的读出标签 $b \in B$，$q_C$ 在 $b$ 处的**依值概念纤维**（`ConceptFiber q_C b`）定义为由所有读出值等于 $b$ 的状态及其相等证据构成的依值对类型（$\Sigma$-类型）：
-   $$\operatorname{ConceptFiber}(q_C, b) := \sum_{x : X} \big(q_C(x) = b\big) = \{x : X \mid q_C(x) = b\}.$$
-2. **划分拓扑与读出不可分核**：在 $X$ 上由读出映射 $q_C : X \to B$ 拉回 $B$ 上的离散拓扑（$\bot$），所得诱导拓扑称为 $q_C$ 的**划分拓扑**（`partitionTopology q_C := TopologicalSpace.induced q_C ⊥`）。若两个状态 $x, y \in X$ 在该拓扑下属于完全相同的开集族，则称它们是**观测不可分的**（`Inseparable x y`）。
-3. **关系外延实体（Extensional Entity under $q_C$）**：状态空间 $X$ 对读出不可分关系 $x \sim_{q_C} y \iff q_C(x) = q_C(y)$ 取商所得的等价类 $[x]_{q_C} \in X / {\sim_{q_C}}$（典范双射于实现像集 $\operatorname{Im}(q_C) \subseteq B$），称为概念 $q_C$ 切割下的**关系外延实体**。
+- 若一个概念 $C$ 要在视域 $H$ 内部成为一个**有界限、有规定性的特定部分**（即真子集 $C \subset H$，斯宾诺莎所谓“一切规定都是否定” *Omnis determinatio est negatio*），它就必须一方面落在视域之内（$C \subseteq H$），另一方面在视域内部留下一个**非空的相对余量** $(H \setminus C).\operatorname{Nonempty}$。
+- 反之，若某人企图造出一个囊括整个视域的全称大名 $C = H$，虽然余量消失了（$H \setminus H = \emptyset$），但这个名字在视域 $H$ 内部也失去了任何排除与区分对立面的能力（不再是 $H$ 的真部分 $C \subset H$）；而只要一个语言体系中的所有容许表达 $\operatorname{meaning}(e)$ 都必须在视域 $H$ 内借由排除某个非空对立面来获得规定性（$\forall e,\; (H \setminus \operatorname{meaning}(e)).\operatorname{Nonempty}$），那么没有任何一个单一表达——包括被命名为“道”的那个语词符号 $\operatorname{daoName}$ 本身——能够穷尽整个视域 $H$！
+
+更进一步，当观察者通过新的经验、新的准入条件（`ADMIT`）将视域从旧视域 $U_{\mathrm{old}}$ 扩张到新视域 $U_{\mathrm{new}}$（满足 $P \subseteq U_{\mathrm{old}} \subseteq U_{\mathrm{new}}$）时，同一个正命题 $P$ 的**相对否定** $\operatorname{relativeNegation}(U, P) := U \setminus P$ 并不会停留在原地，而是精确地分裂为两部分的不交并：
+$$U_{\mathrm{new}} \setminus P = (U_{\mathrm{old}} \setminus P) \;\cup\; (U_{\mathrm{new}} \setminus U_{\mathrm{old}}).$$
+换言之，每当视域向外推开一层，任何既有概念的“反面”都会自动吸纳新开启的未知边疆 $U_{\mathrm{new}} \setminus U_{\mathrm{old}}$。
+
+::: {#def-phil-ch02-dao-horizon-and-relative-negation .definition title="观察视域、相对否定、纤维饱和与可观测事件代数（relativeNegation & observableEventAlgebra）"}
+设 $X, O, Q, B$ 为类型。我们在状态空间 $X$ 上定义以下四组核心结构：
+
+1. **视域内的概念真部分与相对否定（`relativeNegation`）**：给定观察视域（环境全集）$U \subseteq X$ 与概念（或命题子集）$P \subseteq X$，定义 $P$ 在视域 $U$ 内的**相对否定**为集合差
+   $$\operatorname{relativeNegation}(U, P) := U \setminus P = \{x \in X \mid x \in U \;\land\; x \notin P\}.$$
+   称概念 $C$ 在视域 $H$ 内具有**非平凡概念边界**，若 $C$ 是 $H$ 的真子集（$C \subset H$）。
+2. **读出纤维饱和（Fiber Saturation）**：给定读出映射 $f : X \to B$ 与子集 $A \subseteq X$，称 $A$ 沿着 $f$ 的纤维是**饱和的**（即为完整读出纤维之并），若 $A$ 等于其直像的原像：
+   $$A = f^{-1}(f(A)) \quad \text{（在 Lean 4 中记作 } A = f \mathbin{{}^{-1}\!'} (f \mathbin{''} A) \text{）}.$$
+3. **可观测事件族与可观测事件布尔子代数（`observableEventAlgebra` & `observableEventBooleanAlgebra`）**：给定概念读出 $q : \operatorname{Concept} X O$，称事件子集 $E \subseteq X$ 是**经由 $q$ 可观测的**，若 $E$ 的成员关系在 $q$ 的每一根读出纤维上保持恒定：
+   $$\operatorname{observableEventAlgebra}(q) := \big\{E \subseteq X \;\big|\; \forall x, y \in X,\; q(x) = q(y) \to (x \in E \leftrightarrow y \in E)\big\}.$$
+   由于纤维恒定性质在有限并（$\cup$）、有限交（$\cap$）、补集（${}^c$）及空集（$\emptyset$）下封闭，`observableEventAlgebra q` 构成幂集布尔代数 $\mathcal{P}(X) = \operatorname{Set} X$ 的一个布尔子代数，记为 $\operatorname{observableEventBooleanAlgebra}(q) : \operatorname{BooleanSubalgebra}(\operatorname{Set} X)$。
+4. **有效值域分解（`Set.rangeFactorization`）**：记 $\operatorname{Set.range}(q) = \{o \in O \mid \exists x \in X,\; q(x) = o\}$ 为概念 $q$ 的实际实现像集（有效坐标子类型），$\operatorname{Set.rangeFactorization}(q) : X \twoheadrightarrow \operatorname{Set.range}(q)$ 为把每个状态 $x$ 映为其实现值 $\langle q(x), \langle x, \operatorname{rfl}\rangle\rangle$ 的典范满射。
 :::
 
-借由定义 [@def-phil-ch02-relational-extensional-entity]，我们可以将类型论中的依值纤维分解、拓扑学中的划分不可分核、量子代数中的未来期望词正交残差以及纯态单位 Gram 重叠判据统一收束为以下核心定理。
+---
 
-::: {.theorem #thm-phil-ch02-concept-fiber-and-partition-kernel title="依值概念纤维分解、划分拓扑不可分核与量子商核特征定理" lean="D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel D5/S3/Quantum/Algebra/FutureWordOrthogonalResidual.future_word_orthogonal_residual D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization"}
-在 Lean 4 形式化体系中，关于概念读出、观测拓扑与内积空间商核的以下四项基本定律成立：
+## 2.2 道名边界定理、相对补集扩张定理与直像补集饱和律
 
-1. **依值概念纤维典范分解定理（`concept_fiber_decomposition`）**：对任意状态类型 $X$、读出类型 $B$ 与概念读出 $q_C : \operatorname{Concept} X B$，状态空间 $X$ 与其所有概念纤维的依值总空间（$\Sigma$-类型）之间存在典范类型等价（`Nonempty (X ≃ Σ b : B, ConceptFiber q_C b)`）：
-   $$X \simeq \sum_{b : B} \operatorname{ConceptFiber}(q_C, b).$$
-2. **划分拓扑不可分性与读出核严格等价定理（`partition_inseparable_iff_kernel`）**：对任意读出映射 $\operatorname{readout} : \operatorname{Concept} X B$ 及任意两状态 $x, y \in X$，它们在划分拓扑 `partitionTopology readout` 下拓扑不可分，当且仅当它们的读出值完全相等：
-   $$\operatorname{Inseparable}_{\tau(\operatorname{readout})}(x, y) \iff \operatorname{readout}(x) = \operatorname{readout}(y).$$
-3. **未来期望词正交残差与可见投影定理（`future_word_orthogonal_residual`）**：设 $E$ 为数域 $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ 上的有限维内积空间，$\operatorname{effect} : \operatorname{Fin}(m+1) \to E$ 为有限观测效应族，$X : \operatorname{State} \to E$ 为状态表征映射。定义状态 $\rho$ 的未来期望词第 $i$ 分量为 $\langle X(\rho), \operatorname{effect}(i) \rangle_{\mathbb{K}}$，可见效应子空间为 $V_{\text{vis}} = \operatorname{span}_{\mathbb{K}}(\operatorname{range}(\operatorname{effect}))$，未来残差子空间为其正交补 $V_{\text{res}} = V_{\text{vis}}^\perp$。则对任意两状态 $\rho, \sigma \in \operatorname{State}$：
-   $$\operatorname{futureExpectationWord}(\rho) = \operatorname{futureExpectationWord}(\sigma) \iff X(\rho) - X(\sigma) \in V_{\text{res}} \iff P_{V_{\text{vis}}}(X(\rho)) = P_{V_{\text{vis}}}(X(\sigma)),$$
-   其中 $P_{V_{\text{vis}}}$ 为向可见效应子空间上的正交星投影（`starProjection`）。
-4. **归一化纯态记录的单位 Gram 重叠同一律（`unit_gram_overlap_characterization`）**：在任意内积空间 $E$ 中，设 $\operatorname{record} : \operatorname{Index} \to E$ 为满足 $\forall i,\; \|\operatorname{record}(i)\| = 1$ 的归一化状态记录族。则两记录的标量内积重叠等于 $1$ 当且仅当两记录向量严格相等，且该条件在指标集 $\operatorname{Index}$ 上构成严格的等价关系：
-   $$\big(\forall i, j,\; \langle \operatorname{record}(i), \operatorname{record}(j) \rangle_{\mathbb{K}} = 1 \iff \operatorname{record}(i) = \operatorname{record}(j)\big) \;\land\; \operatorname{Equivalence}\big(\lambda i\, j \Rightarrow \langle \operatorname{record}(i), \operatorname{record}(j) \rangle_{\mathbb{K}} = 1\big).$$
+下面的定理将道家视域中的命名边界、视域扩张下的相对否定分解，以及粗粒化满射投影下“表象之反面”与“反面之表象”重合的充要条件，封装为三条经过 Lean 4 内核验证的形式定律。
+
+::: {#thm-phil-ch02-dao-boundary-and-relative-complement .theorem lean="D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated" title="道名边界特化定理、相对否定视域扩张定理与直像补集纤维饱和充要条件"}
+设 $X, B$ 为类型。在 Lean 4 形式化内核中，以下三项关于概念边界、相对否定与满射读出下补集保持的定理成立：
+
+1. **道名边界与非空相对余量充要定理（`concept_boundary_iff_nonempty_remainder`）**：对状态空间 $X$ 上的任意观察视域 $\operatorname{horizon} \subseteq X$ 与概念子集 $\operatorname{concept} \subseteq X$，该概念成为视域的真部分，当且仅当它包含于视域之内且在视域中留下非空的未名相对余量：
+   $$\operatorname{concept} \subset \operatorname{horizon} \iff \operatorname{concept} \subseteq \operatorname{horizon} \;\land\; (\operatorname{horizon} \setminus \operatorname{concept}).\operatorname{Nonempty}.$$
+2. **视域扩张下的相对否定分解定理（`relative_complement_expansion`）**：设命题子集 $\operatorname{proposition} \subseteq X$ 包含于旧视域 $\operatorname{oldUniverse}$ 内（$\operatorname{proposition} \subseteq \operatorname{oldUniverse}$），且旧视域包含于扩张后的新视域 $\operatorname{newUniverse}$ 内（$\operatorname{oldUniverse} \subseteq \operatorname{newUniverse}$）。则该命题在新视域中的相对否定精确分解为它在旧视域中的相对否定与新准入区域的不交并：
+   $$\operatorname{relativeNegation}(\operatorname{newUniverse},\; \operatorname{proposition}) = \operatorname{relativeNegation}(\operatorname{oldUniverse},\; \operatorname{proposition}) \;\cup\; (\operatorname{newUniverse} \setminus \operatorname{oldUniverse}).$$
+3. **满射读出下直像与补集可交换的纤维饱和充要定理（`image_complement_iff_saturated`）**：设 $f : X \to B$ 为满射读出（$\operatorname{Function.Surjective} f$），$A \subseteq X$ 为任意状态子集。则 $A$ 的补集在 $f$ 下的直像等于 $A$ 的直像在 $B$ 中的补集，当且仅当 $A$ 是 $f$ 的若干完整读出纤维之并（即满足纤维饱和性 $A = f^{-1}(f(A))$）：
+   $$f \mathbin{''} A^c = (f \mathbin{''} A)^c \iff A = f \mathbin{{}^{-1}\!'} (f \mathbin{''} A).$$
 :::
 
 ::: proof
-1. 在 `ConceptFiberDecomposition.lean` 中，定义正向映射 $x \mapsto \langle q_C(x), \langle x, \operatorname{rfl} \rangle \rangle$ 与逆向投影 $\langle b, \langle x, h \rangle \rangle \mapsto x$。由依值对类型的展开法则，两者的双向复合均定义性约化为恒等映射，故等价类型非空。
-2. 在 `PartitionTopologyKernel.lean` 中，`partitionTopology readout` 的开集恰由 $B$ 中任意子集 $S \subseteq B$ 的原像 $\operatorname{readout}^{-1}(S)$ 构成。两点 $x, y$ 属于相同的原像开集族，当且仅当对单点集 $S = \{\operatorname{readout}(x)\}$ 亦有 $y \in \operatorname{readout}^{-1}(\{\operatorname{readout}(x)\})$，即 $\operatorname{readout}(x) = \operatorname{readout}(y)$。
-3. 在 `FutureWordOrthogonalResidual.lean` 中，未来期望词相等意味着对所有 $i \in \operatorname{Fin}(m+1)$ 有 $\langle X(\rho) - X(\sigma), \operatorname{effect}(i) \rangle_{\mathbb{K}} = 0$。由内积线性性，这等价于差向量 $X(\rho) - X(\sigma)$ 正交于生成元集 $\operatorname{range}(\operatorname{effect})$ 张成的子空间 $V_{\text{vis}}$，即属于正交补 $V_{\text{res}} = V_{\text{vis}}^\perp$；在有限维完备子空间上，差向量属于正交补当且仅当两者在 $V_{\text{vis}}$ 上的正交投影 $P_{V_{\text{vis}}}(X(\rho))$ 与 $P_{V_{\text{vis}}}(X(\sigma))$ 完全重合。
-4. 在 `UnitGramIndistinguishability.lean` 中，对单位向量 $u = \operatorname{record}(i)$ 与 $v = \operatorname{record}(j)$，直接展开范数恒等式 $\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2\operatorname{Re}\langle u, v \rangle_{\mathbb{K}} = 2 - 2\operatorname{Re}\langle u, v \rangle_{\mathbb{K}}$。当 $\langle u, v \rangle_{\mathbb{K}} = 1$ 时，$\|u - v\|^2 = 0 \implies u = v$；反之若 $u = v$ 则 $\langle u, u \rangle_{\mathbb{K}} = \|u\|^2 = 1$。由于 $\langle \operatorname{record}(i), \operatorname{record}(j) \rangle_{\mathbb{K}} = 1$ 严格等价于向量相等 $\operatorname{record}(i) = \operatorname{record}(j)$，它自然继承了相等关系的自反性、对称性与传递性。
+1. 在 `DaoConceptBoundarySpecialization.lean` 中，由真子集的集合论刻画 `Set.ssubset_iff_exists`，$\operatorname{concept} \subset \operatorname{horizon}$ 等价于 $\operatorname{concept} \subseteq \operatorname{horizon}$ 且存在见证点 $x \in \operatorname{horizon}$ 满足 $x \notin \operatorname{concept}$；而后者按差集与非空性的定义恰为 $(\operatorname{horizon} \setminus \operatorname{concept}).\operatorname{Nonempty}$。
+2. 在 `RelativeNegation.lean` 中，对任意点 $x \in X$ 检验成员关系：若 $x \in \operatorname{newUniverse} \setminus \operatorname{proposition}$，按排中律对 $x \in \operatorname{oldUniverse}$ 分情况讨论——若 $x \in \operatorname{oldUniverse}$ 则 $x \in \operatorname{oldUniverse} \setminus \operatorname{proposition}$，否则 $x \in \operatorname{newUniverse} \setminus \operatorname{oldUniverse}$；反之，若 $x$ 属于右端第一项，由 $\operatorname{oldUniverse} \subseteq \operatorname{newUniverse}$ 知 $x \in \operatorname{newUniverse} \setminus \operatorname{proposition}$；若 $x \in \operatorname{newUniverse} \setminus \operatorname{oldUniverse}$，由 $\operatorname{proposition} \subseteq \operatorname{oldUniverse}$ 知 $x \notin \operatorname{proposition}$，故同样属于左端。
+3. 在 `DirectImageComplementSaturation.lean` 中，由于恒有 $A \subseteq f^{-1}(f(A))$（`Set.subset_preimage_image`），若 $f(A^c) = (f(A))^c$，对任意 $x \in f^{-1}(f(A))$（即 $f(x) \in f(A)$），假定 $x \notin A$ 则有 $f(x) \in f(A^c) = (f(A))^c$，与 $f(x) \in f(A)$ 矛盾，故 $x \in A$，证得 $A = f^{-1}(f(A))$。反之，若 $A = f^{-1}(f(A))$，则 $f(A^c) = f((f^{-1}(f(A)))^c) = \operatorname{Set.range}(f) \setminus f(A)$（`Set.image_compl_preimage`）；因 $f$ 满射，$\operatorname{Set.range}(f) = B$，故 $\operatorname{Set.range}(f) \setminus f(A) = (f(A))^c$。完整证明由 Lean 内核检查。
 :::
 
-定理 [@thm-phil-ch02-concept-fiber-and-partition-kernel] 给了康德“物自体”最精确的数学解剖刀：
-
-- 第 1 款与第 2 款告诉我们：任何概念读出 $q_C$ 都把世界 $X$ 无损地拆解为“外部可读标签 $b \in B$”与“标签固定后的纤维内部变元 $\operatorname{ConceptFiber}(q_C,b)$”。在划分拓扑 `partitionTopology` 下，拓扑不可分性（`Inseparable`）与读出商核 $\operatorname{readout}(x) = \operatorname{readout}(y)$ 严格重合。
-- 第 3 款把这种“纤维内余量”在线性量子代数中具象化为**正交残差子空间 $V_{\text{res}} = V_{\text{vis}}^\perp$**：设内积空间为 $E = \mathbb{R}^3$，若当前观测仪器仅配备两个效应向量 $\operatorname{effect}(0) = e_1$ 与 $\operatorname{effect}(1) = e_2$，则可见效应子空间为水平面 $V_{\text{vis}} = \operatorname{span}(e_1, e_2)$，而未来残差子空间恰为垂直轴 $V_{\text{res}} = \mathbb{R} e_3$。两个状态 $\rho, \sigma$ 的未来期望词相等，当且仅当它们的水平可见投影完全重合（$P_{V_{\text{vis}}}(X(\rho)) = P_{V_{\text{vis}}}(X(\sigma))$），而其差向量 $X(\rho) - X(\sigma)$ 完全落入尚未被当前效应探针照亮的垂直正交补 $V_{\text{res}}$ 中。一旦增补第三把探针 $\operatorname{effect}(2) = e_3$，$V_{\text{vis}}$ 扩张为全空间 $E$，残差子空间立即坍缩为零子空间 $V_{\text{res}} = \{0\}$！
-- 第 4 款则表明：一旦进入完备归一化的内积记录空间，只要两枚状态记录（`‖record i‖ = 1`）的内蕴标量重叠达到单位满分
-  $$\langle \operatorname{record}(i),\, \operatorname{record}(j) \rangle_{\mathbb{K}} = 1,$$
-  由柯西—施瓦茨等号条件与范数展开 $\|\operatorname{record}(i) - \operatorname{record}(j)\|^2 = 0$，它们之间就**没有任何残余的“物自体差异”**，状态记录向量本身严格同一（$\operatorname{record}(i) = \operatorname{record}(j)$）！注意这里的形式边界同样高度诚实：标量内积等于 $1$ 刻画的是含相位的严格记录向量相等（若要刻画射影射线等价，则需改用模平方 $|\langle u, v \rangle|^2 = 1$）。
+定理 [@thm-phil-ch02-dao-boundary-and-relative-complement] 第 3 款（`image_complement_iff_saturated`）为理解《庄子·齐物论》提供了一个极其锋利的数学透镜：为什么在日常言语与争辩中，人们常常陷入“彼亦一是非，此亦一是非”的悖论？因为说话者所使用的语言读出 $f : X \twoheadrightarrow B$ 是粗粒化的！对任意底层状态集 $A \subseteq X$，由于 $f$ 满射，$(f(A))^c \subseteq f(A^c)$ 恒成立；但只要 $A$ **未能饱和 $f$ 的某一根读出纤维** $f^{-1}(b)$——即同一根表象纤维 $f^{-1}(b)$ 中既有属于 $A$（“是”）的底层状态 $x_1$，又有属于 $A^c$（“非/彼”）的底层状态 $x_2$——那么表象值 $b$ 就**同时属于正方表象 $f(A)$ 与反方表象 $f(A^c)$**！此时 $f(A) \cap f(A^c) \ne \emptyset$，$f(A^c)$ 严格大于 $(f(A))^c$：在粗读出 $f$ 的层面上，“是”的表象与“非”的表象在混合纤维 $b$ 处发生了不可分割的交叠。
 
 ---
 
-## 2.3 无刀则无晶：黄金分割 Zeckendorf 实数线与禁邻自动机
+## 2.3 可观测事件代数对偶与布尔表示定理
 
-既然单一有限分辨率的读出总会留下纤维内正交残差，那么是否存在一把**可数层级的离散语法之刀**，仅仅通过一层层合法的 0-1 离散切分，就能将连续统 $\mathbb{R}_{\ge 0}$ 中的每一个实数切割为单点纤维，使任何两个不同实数都无法躲进同一个“物自体黑箱”？
+既然非饱和子集会在粗读出 $f$ 下造成正反表象的交叠，那么哪些事件或命题才是在概念读出 $q : \operatorname{Concept} X O$ 下真正具有确定真值的**可观测事件（Observable Events）**？当一个观察者的概念读出从 $q$ 精化为 $r$ 时，他所能确切判断的可观测事件布尔代数又如何随之演化？
 
-答案正是基于黄金分割比 $\varphi = \frac{1+\sqrt{5}}{2}$ 的 **Zeckendorf 实数编码线（Zeckendorf Real Thread）**与**二元禁邻自动机（Binary Zeckendorf Automaton）**。
+::: {#thm-phil-ch02-observable-event-algebra-duality .theorem lean="D5/S3/ConceptDynamics/RefinementAlgebra/EventSeparationCharacterization.event_separation_characterization D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraDuality.observable_event_algebra_duality D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraRepresentation.observable_event_algebra_representation" title="可观测事件分离判据、精化—事件代数对偶定理与布尔代数唯一表示定理"}
+设 $X, O, Q$ 为同一宇宙层级中的类型，$q : \operatorname{Concept} X O$ 与 $r : \operatorname{Concept} X Q$ 为状态空间 $X$ 上的概念读出。在 Lean 4 形式化内核中，以下三项定理成立：
 
-在经典二进制或十进制小数展开中，$0.1000\dots$ 与 $0.0111\dots$（或 $0.5000\dots$ 与 $0.4999\dots$）存在边界重码歧义，原因在于基数 $2$ 的幂次缺乏内在的语法排斥力。而在斐波那契—黄金分割编码中，由于递推关系 $F_{k+2} = F_{k+1} + F_k$ 以及黄金代数方程 $\varphi^2 = \varphi + 1$，任何两个相邻的 $1$（即子串 `11`）都会自动向高位坍缩进位。
-
-在 Lean 4 模块 `BinaryZeckendorfLanguage.lean` 中，这把“语法之刀”被精确实现为一个两状态部分确定性有限自动机（Partial DFA）`binaryZeckendorfBase`：
-
-- **自动机状态集**：仅包含两个内部记忆状态——`previousZero`（上一拍读入的是 $0$ 或处于初态）与 `previousOne`（上一拍刚读入 $1$）。
-- **部分转移函数（Partial Transition Table）**：
-  - 在 `previousZero` 状态下：读入比特 $0$ 保持为 `some previousZero`；读入比特 $1$ 跃迁至 `some previousOne`。
-  - 在 `previousOne` 状态下：读入比特 $0$ 安全复位为 `some previousZero`；**一旦读入比特 $1$（出现相邻双一 `11`），转移直接坍缩为未定义 `none`（语法拒绝）！**
-
-正因为这道刚性的局部禁令，任何通过 `binaryZeckendorfBase` 检验的二元字都天然消除了进位重码。只要用这把禁止相邻双一（`NoAdjacentOnes`，禁 `11`）的语法之刀进行裁切，每一个自然数都唯一结晶为一串不含 `11` 的有限 0-1 晶格字；而当我们将这把刀沿着黄金尺度 $\lfloor \varphi^n x \rfloor_+$ 逐层推进至所有层级 $n \in \mathbb{N}$ 时，连续非负实数 $x \in \mathbb{R}_{\ge 0}$ 就被唯一锁定！
-
-::: {.theorem #thm-phil-ch02-zeckendorf-thread-and-automaton title="黄金分割 Zeckendorf 实数编码线单射定理与二元禁邻自动机特征定理" lean="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"}
-在 Lean 4 形式化体系中，关于二元 Zeckendorf 语法自动机与黄金分割实数编码线的以下两项核心定理成立：
-
-1. **二元禁邻自动机合法性等价定理（`base_success_iff_noAdjacentOnes`）**：设 `binaryZeckendorfBase` 为从初态 `previousZero` 出发、在读入连续两个 $1$ 时发生转移未定义（拒绝）的部分确定性有限自动机（Partial DFA）。则对任意二元字 $\operatorname{word} \in \operatorname{List}(\operatorname{Fin} 2)$，该自动机成功停机于某合法状态，当且仅当该二元字满足局部禁邻约束 `NoAdjacentOnes word`（即链上任意相邻两比特满足 $a = 0 \lor b = 0$，不含子串 `11`）：
-   $$\big(\exists \text{state},\; \operatorname{binaryZeckendorfBase.eval}(\operatorname{word}) = \operatorname{some}(\text{state})\big) \iff \operatorname{NoAdjacentOnes}(\operatorname{word}).$$
-2. **黄金分割 Zeckendorf 实数编码线单射定理（`zeckendorf_real_thread_injective`）**：对任意非负实数 $x \in \mathbb{R}_{\ge 0}$（`NNReal`）与层级 $n \in \mathbb{N}$，定义第 $n$ 层黄金量化整数为 $\operatorname{goldenQuantization}(n, x) := \lfloor \varphi^n x \rfloor_+$（其中 $\varphi = \frac{1+\sqrt{5}}{2}$ 为 `Real.goldenRatio`），并令 $\operatorname{zeckendorfRealThread}(x)(n) := \operatorname{wEncoding}(\lfloor \varphi^n x \rfloor_+)$ 为其典范 Zeckendorf 字编码。则全层级编码线映射 $\operatorname{zeckendorfRealThread} : \mathbb{R}_{\ge 0} \to (\mathbb{N} \to \operatorname{WDigitString})$ 是严格单射：
-   $$\operatorname{Function.Injective}(\operatorname{zeckendorfRealThread}), \quad \text{即} \quad \big(\forall n \in \mathbb{N},\; \operatorname{zeckendorfRealThread}(x)(n) = \operatorname{zeckendorfRealThread}(y)(n)\big) \implies x = y.$$
+1. **可观测事件对读出纤维的逐点分离特征定理（`event_separation_characterization`）**：对任意两个状态 $x, y \in X$，它们位于概念 $q$ 的同一根读出纤维中（即满足等价核关系 $\operatorname{Setoid.ker} q\; x\; y$，亦即 $q(x) = q(y)$），当且仅当经由 $q$ 可观测的一切事件对 $x$ 与 $y$ 给出完全相同的成员真值：
+   $$\operatorname{Setoid.ker} q\; x\; y \iff \forall \operatorname{event} \in \operatorname{observableEventAlgebra}(q),\; (x \in \operatorname{event} \leftrightarrow y \in \operatorname{event}).$$
+2. **有效像精化、商核包含与可观测事件代数包含的三重等价定理（`observable_event_algebra_duality`）**：将 $q$ 与 $r$ 投影至各自的实际实现像集 $\operatorname{Set.rangeFactorization}(q)$ 与 $\operatorname{Set.rangeFactorization}(r)$，则以下两对双向等价同时成立：
+   - (i) **有效像精化等价于商核反向包含**：
+     $$\operatorname{Refines}\big(\operatorname{Set.rangeFactorization} q\big)\big(\operatorname{Set.rangeFactorization} r\big) \iff \operatorname{Setoid.ker} r \le \operatorname{Setoid.ker} q;$$
+   - (ii) **商核反向包含等价于可观测事件代数正向包含**：
+     $$\operatorname{Setoid.ker} r \le \operatorname{Setoid.ker} q \iff \operatorname{observableEventAlgebra}(q) \subseteq \operatorname{observableEventAlgebra}(r).$$
+3. **可观测事件布尔代数的幂集唯一表示定理（`observable_event_algebra_representation`）**：存在**唯一**的布尔子代数序同构
+   $$\operatorname{representation} : \operatorname{observableEventBooleanAlgebra}(q) \;\simeq_o\; \operatorname{Set}(\operatorname{Set.range} q),$$
+   使得对每一个可观测事件 $\operatorname{event} \in \operatorname{observableEventBooleanAlgebra}(q)$，其表示像恰好由有效值域投影的直像计算法则给出：
+   $$\forall \operatorname{event},\quad \operatorname{representation}(\operatorname{event}) = \operatorname{Set.rangeFactorization} q \mathbin{''} (\operatorname{event} : \operatorname{Set} X).$$
 :::
 
 ::: proof
-在 `BinaryZeckendorfLanguage.lean` 中，对二元字 $\operatorname{word}$ 的长度进行结构归纳：空字与单比特字显然不含相邻的 $1$ 且在 `binaryZeckendorfBase` 中从 `previousZero` 一步抵达合法状态；在归纳步中，当前状态为 `previousOne` 时唯有读入 $0$ 才返回 `some previousZero`，读入 $1$ 则返回 `none`，这与 `IsChain (fun a b => a = 0 ∨ b = 0)` 的首部转移条件完全等价，故 `base_success_iff_noAdjacentOnes` 得证。
-
-在 `ZeckendorfRealThread.lean` 中，若两个非负实数 $x, y \in \mathbb{R}_{\ge 0}$ 具有相同的编码线 $\operatorname{zeckendorfRealThread}(x) = \operatorname{zeckendorfRealThread}(y)$，则对每一层级 $n \in \mathbb{N}$ 均有 $\operatorname{wEncoding}(\lfloor \varphi^n x \rfloor_+) = \operatorname{wEncoding}(\lfloor \varphi^n y \rfloor_+)$。由于自然数上的典范 Zeckendorf 编码 $\operatorname{wEncoding}$ 是单射，故对所有 $n \in \mathbb{N}$ 有 $\lfloor \varphi^n x \rfloor_+ = \lfloor \varphi^n y \rfloor_+$。由取整函数性质，$|\varphi^n x - \varphi^n y| < 1$，两边同除以 $\varphi^n > 0$ 得 $|x - y| < \varphi^{-n}$。由于黄金分割比 $\varphi = \frac{1+\sqrt{5}}{2} > 1$，当 $n \to \infty$ 时 $\varphi^{-n} \to 0$，在阿基米德实数域中这迫使 $|x - y| = 0$，即 $x = y$。
+1. 在 `EventSeparationCharacterization.lean` 中，若 $q(x) = q(y)$，由 `observableEventAlgebra q` 的定义，任何可观测事件在 $x$ 与 $y$ 上具有相同成员真值；反之，取单根读出纤维 $\operatorname{fiber} := \{\operatorname{state} \in X \mid q(\operatorname{state}) = q(x)\}$，显然 $\operatorname{fiber} \in \operatorname{observableEventAlgebra}(q)$ 且 $x \in \operatorname{fiber}$，由假设知 $y \in \operatorname{fiber}$，即 $q(x) = q(y)$。
+2. 在 `ObservableEventAlgebraDuality.lean` 中，由于 $\operatorname{Set.rangeFactorization} q$ 与 $\operatorname{Set.rangeFactorization} r$ 均为满射（有效概念），且其商核分别与 $\operatorname{Setoid.ker} q$、$\operatorname{Setoid.ker} r$ 完全相等，应用第一章的 `effective_refines_iff_reverse_kernel` 即得 (i)。对于 (ii)，若 $\operatorname{Setoid.ker} r \le \operatorname{Setoid.ker} q$，则 $r(x) = r(y) \implies q(x) = q(y)$，故对 $q$ 纤维恒定的事件必然对 $r$ 纤维恒定；反之，若 $\operatorname{observableEventAlgebra}(q) \subseteq \operatorname{observableEventAlgebra}(r)$，对满足 $r(x) = r(y)$ 的任意两点，考察可观测纤维事件 $\{\operatorname{state} \mid q(\operatorname{state}) = q(x)\} \in \operatorname{observableEventAlgebra}(q) \subseteq \operatorname{observableEventAlgebra}(r)$，立得 $q(x) = q(y)$。
+3. 在 `ObservableEventAlgebraRepresentation.lean` 中，正向映射将纤维恒定事件 $\operatorname{event}$ 映为 $\operatorname{Set.rangeFactorization} q \mathbin{''} \operatorname{event}$，逆映射将实现像子集 $\operatorname{observed} \subseteq \operatorname{Set.range} q$ 拉回为原像 $(\operatorname{Set.rangeFactorization} q)^{-1}(\operatorname{observed})$。因 $\operatorname{event}$ 在 $q$ 的每根纤维上恒定，它是饱和集，故原像与直像复合恒等；又因 $\operatorname{Set.rangeFactorization} q$ 满射，直像与原像复合亦恒等（`Set.image_preimage_eq`），且双向保持包含序，故构成序同构 `observableEventRepresentation q`。任何满足同一逐点计算公式的序同构按外延性 `OrderIso.ext` 必与之完全相等，证得唯一性 `∃!`。完整证明由 Lean 内核检查。
 :::
 
 ---
 
-## 2.4 黄金编码线分离算例与米田嵌入的哲学回响
+## 2.4 《齐物论》混合纤维算例与视域扩张的有限验算
 
-让我们通过一个具体的数值算例，亲眼见证“无刀则无晶”的黄金编码线如何将两个极其接近的连续实数在有限层级上一刀切开，并随着层级延伸将纤维收缩为绝对单点。
+我们用一个具体的有限状态空间算例，同时演示定理 [@thm-phil-ch02-dao-boundary-and-relative-complement] 与 [@thm-phil-ch02-observable-event-algebra-duality] 如何把《老子》的“未名余量”与《庄子·齐物论》的“彼是相因”化为可逐项核验的有限集合运算。
 
-::: {.example #ex-phil-ch02-golden-thread-separation title="黄金分割编码线对邻近实数的逐层切割与纤维单点化核算"}
-考察两个邻近的非负实数 $x = 1$ 与 $y = 1 + \frac{1}{10} = 1.1$，其中黄金分割比 $\varphi = \frac{1+\sqrt{5}}{2} \approx 1.61803399$，斐波那契基底为 $(F_2, F_3, F_4, F_5, F_6) = (1, 2, 3, 5, 8)$。
+::: {#ex-phil-ch02-qiwulun-horizon-expansion-and-fiber-mix .example title="四状态视域扩张下的相对否定漂移与三输出满射读出下的混合纤维“彼是交叠”核算"}
+设底层状态全集为四元集 $X = \{s_1, s_2, s_3, s_4\}$。
 
-- **第 $n = 0$ 层切割（分辨率 $\varphi^0 = 1$）**：
-  $$\lfloor \varphi^0 x \rfloor_+ = \lfloor 1 \rfloor_+ = 1 = F_2 \mapsto \texttt{1}, \qquad \lfloor \varphi^0 y \rfloor_+ = \lfloor 1.1 \rfloor_+ = 1 = F_2 \mapsto \texttt{1}.$$
-  在第 $0$ 层概念刀下，$x=1$ 与 $y=1.1$ 给出完全相同的 Zeckendorf 晶格字 $\texttt{1}$，它们处于同一根概念纤维 $\operatorname{ConceptFiber}(q_0, \texttt{1}) = [1, 2)$ 中，差值 $0.1$ 表现为尚未被第 $0$ 刀暴露的纤维内余量。
-- **第 $n = 1, 2$ 层切割（分辨率 $\varphi^1 \approx 1.618,\; \varphi^2 = \varphi + 1 \approx 2.618$）**：
-  当 $n=1$ 时，$\lfloor 1.618 \times 1 \rfloor_+ = 1 \mapsto \texttt{1}$，$\lfloor 1.618 \times 1.1 \rfloor_+ = \lfloor 1.7798 \rfloor_+ = 1 \mapsto \texttt{1}$（仍未分离）；
-  当 $n=2$ 时，$\lfloor 2.61803 \times 1 \rfloor_+ = 2 = F_3 \mapsto \texttt{10}$，$\lfloor 2.61803 \times 1.1 \rfloor_+ = \lfloor 2.8798 \rfloor_+ = 2 = F_3 \mapsto \texttt{10}$（仍在同一纤维 $[2/\varphi^2, 3/\varphi^2) \approx [0.7639, 1.1459)$ 内）。
-- **第 $n = 3$ 层切割（分辨率 $\varphi^3 = 2\varphi + 1 \approx 4.236068$）——分水岭出现！**
-  $$\lfloor \varphi^3 x \rfloor_+ = \lfloor 4.236068 \times 1 \rfloor_+ = 4 = 3 + 1 = F_4 + F_2 \mapsto \texttt{101},$$
-  $$\lfloor \varphi^3 y \rfloor_+ = \lfloor 4.236068 \times 1.1 \rfloor_+ = \lfloor 4.65967 \rfloor_+ = 4 \mapsto \texttt{101};$$
-  继续推进至 **第 $n = 4$ 层（分辨率 $\varphi^4 = 3\varphi + 2 \approx 6.854102$）**：
-  $$\lfloor \varphi^4 x \rfloor_+ = \lfloor 6.854102 \times 1 \rfloor_+ = 6 = 5 + 1 = F_5 + F_2 \mapsto \texttt{1001},$$
-  $$\lfloor \varphi^4 y \rfloor_+ = \lfloor 6.854102 \times 1.1 \rfloor_+ = \lfloor 7.53951 \rfloor_+ = 7 = 5 + 2 = F_5 + F_3 \mapsto \texttt{1010}.$$
-  在第 $n = 4$ 刀落下的瞬间，$x = 1$ 结晶为禁邻合法字 $\texttt{1001}$，而 $y = 1.1$ 结晶为禁邻合法字 $\texttt{1010}$（注意两字均严格遵守 `NoAdjacentOnes`，不含子串 `11`）！原本潜伏在纤维内部的 $0.1$ 余量被第 $4$ 层概念刀彻底切开。
+**第一部分：视域扩张如何改变同一个概念的“相对否定”（定理 [@thm-phil-ch02-dao-boundary-and-relative-complement] 第 1、2 款）。**
+假设某观察者在初阶观察中只能准入三个状态构成的旧视域 $U_{\mathrm{old}} = \{s_1, s_2, s_3\}$，并在其中命名了一个正概念 $P = \{s_1\}$（例如“昼/明”）。
 
-我们将前五层（$n = 0, 1, 2, 3, 4$）的概念切割轨迹汇总如下：
+- **旧视域内的道名边界**：因为 $P = \{s_1\} \subseteq U_{\mathrm{old}}$ 且相对余量 $U_{\mathrm{old}} \setminus P = \{s_2, s_3\} \ne \emptyset$，根据 `concept_boundary_iff_nonempty_remainder`，$P$ 是 $U_{\mathrm{old}}$ 的真部分（$P \subset U_{\mathrm{old}}$），它在旧视域内的相对否定为
+  $$\operatorname{relativeNegation}(U_{\mathrm{old}}, P) = U_{\mathrm{old}} \setminus P = \{s_2, s_3\}.$$
+- **视域扩张后的否定增长**：当观察者的视域扩张至包含第四个状态 $s_4$ 的新视域 $U_{\mathrm{new}} = \{s_1, s_2, s_3, s_4\}$ 时，正概念 $P = \{s_1\}$ 本身的外延并未改变，但它在扩张视域中的相对否定根据 `relative_complement_expansion` 精确扩张为：
+  $$\operatorname{relativeNegation}(U_{\mathrm{new}}, P) = (U_{\mathrm{old}} \setminus P) \;\cup\; (U_{\mathrm{new}} \setminus U_{\mathrm{old}}) = \{s_2, s_3\} \;\cup\; \{s_4\} = \{s_2, s_3, s_4\}.$$
+  这清楚地表明：即使正名 $P$ 的定义只字未改，“非 $P$”的含义也严格依赖于当前准入的观察视域 $U$。
 
-| 黄金层级 $n$ | 放大倍率 $\varphi^n$ | $\lfloor \varphi^n \cdot 1.0 \rfloor_+$ | $x=1.0$ 的 Zeckendorf 晶格字 | $\lfloor \varphi^n \cdot 1.1 \rfloor_+$ | $y=1.1$ 的 Zeckendorf 晶格字 | 纤维分离状态 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| $n = 0$ | $1.000000$ | $1 = F_2$ | $\texttt{1}$ | $1 = F_2$ | $\texttt{1}$ | 同纤维（未分离余量 $0.1$） |
-| $n = 1$ | $1.618034$ | $1 = F_2$ | $\texttt{1}$ | $1 = F_2$ | $\texttt{1}$ | 同纤维（纤维宽度 $\approx 0.618$） |
-| $n = 2$ | $2.618034$ | $2 = F_3$ | $\texttt{10}$ | $2 = F_3$ | $\texttt{10}$ | 同纤维（纤维宽度 $\approx 0.382$） |
-| $n = 3$ | $4.236068$ | $4 = F_4 + F_2$ | $\texttt{101}$ | $4 = F_4 + F_2$ | $\texttt{101}$ | 临界同纤维（宽度 $\approx 0.236$） |
-| **$n = 4$** | **$6.854102$** | **$6 = F_5 + F_2$** | **$\texttt{1001}$** | **$7 = F_5 + F_3$** | **$\texttt{1010}$** | **精确切开（晶体边界形成）** |
+**第二部分：粗粒化满射读出下的混合纤维与“彼是交叠”（定理 [@thm-phil-ch02-dao-boundary-and-relative-complement] 第 3 款与定理 [@thm-phil-ch02-observable-event-algebra-duality]）。**
+现在固定全视域 $X = \{s_1, s_2, s_3, s_4\}$，设公共语言读出 $f : X \twoheadrightarrow B = \{b_{\mathrm{this}}, b_{\mathrm{mix}}, b_{\mathrm{that}}\}$ 是一个三值满射，其纤维划分为：
+$$f(s_1) = b_{\mathrm{this}}, \qquad f(s_2) = f(s_3) = b_{\mathrm{mix}}, \qquad f(s_4) = b_{\mathrm{that}}.$$
+即 $f$ 具有两根单点纤维 $f^{-1}(b_{\mathrm{this}}) = \{s_1\}$、$f^{-1}(b_{\mathrm{that}}) = \{s_4\}$，以及一根包含两个底层状态的**混合纤维** $f^{-1}(b_{\mathrm{mix}}) = \{s_2, s_3\}$。根据定理 [@thm-phil-ch02-observable-event-algebra-duality] 第 3 款（`observable_event_algebra_representation`），经由 $f$ 可观测的事件布尔代数同构于 $\mathcal{P}(B)$，共有 $2^{|B|} = 2^3 = 8$ 个纤维饱和事件（远少于底层幂集 $\mathcal{P}(X)$ 的 $2^4 = 16$ 个子集）。
 
-当层级 $n$ 遍取全体自然数 $\mathbb{N}$ 时，纤维直径 $\varphi^{-n} \to 0$，每一个实数都成为唯一一束无穷禁邻晶格线的交点，再无半点“不可知物自体”可以藏身。
+对比以下两个底层子集 $A_{\mathrm{sat}}$（纤维饱和集）与 $A_{\mathrm{mix}}$（切割了混合纤维的非饱和集）在读出 $f$ 下的正反表象：
+
+| 考察子集 $A \subseteq X$ | 底层补集 $A^c = X \setminus A$ | 饱和原像 $f^{-1}(f(A))$ | 正像之补 $(f(A))^c$ | 补集之像 $f(A^c)$ | 是否满足 $f(A^c) = (f(A))^c$？ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **饱和集** $A_{\mathrm{sat}} = \{s_1, s_2, s_3\}$ | $\{s_4\}$ | $\{s_1, s_2, s_3\} = A_{\mathrm{sat}}$ | $\{b_{\mathrm{this}}, b_{\mathrm{mix}}\}^c = \{b_{\mathrm{that}}\}$ | $f(\{s_4\}) = \{b_{\mathrm{that}}\}$ | **是**（$A_{\mathrm{sat}} \in \operatorname{observableEventAlgebra}(f)$） |
+| **非饱和集** $A_{\mathrm{mix}} = \{s_1, s_2\}$ | $\{s_3, s_4\}$ | $\{s_1, s_2, s_3\} \supsetneq A_{\mathrm{mix}}$ | $\{b_{\mathrm{this}}, b_{\mathrm{mix}}\}^c = \{b_{\mathrm{that}}\}$ | $f(\{s_3, s_4\}) = \{b_{\mathrm{mix}}, b_{\mathrm{that}}\}$ | **否**（在 $b_{\mathrm{mix}}$ 处正反交叠！） |
+
+看表中第二行非饱和集 $A_{\mathrm{mix}} = \{s_1, s_2\}$ 的精确定量结果：
+
+- 在底层状态中，$s_2 \in A_{\mathrm{mix}}$（属于“是”），$s_3 \in A_{\mathrm{mix}}^c$（属于“彼/非”），两者本不相交；
+- 但因为公共读出 $f$ 将 $s_2$ 与 $s_3$ 投射到同一个混合表象标签 $b_{\mathrm{mix}}$（即 $A_{\mathrm{mix}}$ 的饱和包 $f^{-1}(f(A_{\mathrm{mix}})) = \{s_1, s_2, s_3\} \ne A_{\mathrm{mix}}$），导致正方表象 $f(A_{\mathrm{mix}}) = \{b_{\mathrm{this}}, b_{\mathrm{mix}}\}$ 与反方表象 $f(A_{\mathrm{mix}}^c) = \{b_{\mathrm{mix}}, b_{\mathrm{that}}\}$ 在 $b_{\mathrm{mix}}$ 处正面相撞：
+  $$f(A_{\mathrm{mix}}) \cap f(A_{\mathrm{mix}}^c) = \{b_{\mathrm{mix}}\} \ne \emptyset, \qquad f(A_{\mathrm{mix}}^c) = \{b_{\mathrm{mix}}, b_{\mathrm{that}}\} \supsetneq \{b_{\mathrm{that}}\} = (f(A_{\mathrm{mix}}))^c.$$
+只有当观察者将读出从 $f$ 精化为能够拆开 $\{s_2, s_3\}$ 的细读出 $r$（使得 $\operatorname{Setoid.ker} r \le \operatorname{Setoid.ker} f$），根据 `observable_event_algebra_duality`，$A_{\mathrm{mix}}$ 才会进入扩张后的可观测事件布尔代数 $\operatorname{observableEventAlgebra}(r)$，从而恢复无交叠的布尔补运算。
 :::
 
-::: {.remark #rem-phil-ch02-kant-yoneda-literature title="思想史与数学史坐标：从康德物自体、莱布尼茨同一律到范畴论米田嵌入"}
-将定理 [@thm-phil-ch02-concept-fiber-and-partition-kernel] 与 [@thm-phil-ch02-zeckendorf-thread-and-automaton] 置于现代数学与哲学史的坐标系中，我们可以清晰地看到三条思想脉络的终极汇合：
+---
 
-1. **对康德《纯粹理性批判》的构造性消解**：康德把“现象”与“物自体”设为绝对二元对立，是因为十八世纪的逻辑学缺乏**依值类型（Dependent Types）**与**商核拓扑（Quotient/Partition Topology）**的语言。在 `concept_fiber_decomposition` 的视角下，$X \simeq \sum_{b:B}\operatorname{ConceptFiber}(q_C,b)$ 表明“现象标签 $b$”与“余量纤维 $\operatorname{ConceptFiber}(q_C,b)$”根本不是两个异质的世界，而是同一个状态空间在特定概念投影下的底空间与纤维丛分解。
-2. **莱布尼茨“不可分辨者同一律”的严格条件化**：莱布尼茨曾将“不可分辨者同一”（Identity of Indiscernibles）奉为无条件形而上学公理。本章的形式定理给出了更诚实、更精确的判据：相对于非单射的粗粒化读出（如有限个效应向量 $\operatorname{effect}$），不可分辨性只给出模去正交残差 $V_{\text{res}}$ 的外延商等价（`partition_inseparable_iff_kernel` 与 `future_word_orthogonal_residual`）；唯有当概念读出族达到**联合忠实（Joint Faithfulness / Injectivity）**——正如全层级 Zeckendorf 黄金编码线（`zeckendorf_real_thread_injective`）或完备内积空间中的单位 Gram 重叠（`unit_gram_overlap_characterization`）——不可分辨才在本体上严格蕴涵 $x = y$。
-3. **范畴论米田引理（Yoneda Lemma）与外延商核的本体论闭环**：在现代范畴论中，米田嵌入
-   $$Y : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}], \qquad A \longmapsto \operatorname{Hom}_{\mathcal{C}}(-, A)$$
-   证明了任何范畴对象 $A$ 在同构意义下完全由它与同范畴一切对象的态射关系函子所唯一决定。定理 [@thm-phil-ch02-concept-fiber-and-partition-kernel] 中的外延双射
-   $$X / {\sim_{q_C}} \;\xrightarrow{\;\sim\;}\; \operatorname{Im}(q_C), \qquad [x]_{q_C} \longmapsto q_C(x)$$
-   正是米田关系主义在概念动力学中的精确投影：
-   - 当我们只持有一把粗粒化概念之刀 $q_C$ 时，被确立的实体就是商核等价类 $[x]_{q_C}$，而纤维 $\operatorname{ConceptFiber}(q_C, b)$ 则是尚未被当前概念切开的内部自由度；
-   - 当我们持有一族联合单射的概念之刀——如定理 [@thm-phil-ch02-zeckendorf-thread-and-automaton] 中的全层级黄金分割编码线 $\operatorname{zeckendorfRealThread}$——每一根实现纤维都坍缩为单点集 $\{x\}$，关系读出序列本身即与对象 $x$ 严格同构。
-   用本章的格言来说，这就是**“无刀则无晶，关系即实体”**：脱离了关系态射与概念读出纤维，既没有晶体的边界，也没有独立自存的物自体。
+## 2.5 比较哲学视野：老子“有名无名”、庄子“齐物”与康德“界限概念”
 
-然而，当我们将外部原点 $C$（第一章）与不可知物自体（第二章）悉数清除之后，第三个、也是最顽固的二元问题随即浮出水面：**那把挥动概念之刀、执行读出与比较的“算子”或“心智”，难道不需要一块被动等待切割的“外部死底物”吗？如果连被动底物也一并废除，让关系之刀直接切割它自己，系统会崩溃为悖论，还是会涌现出稳定的自指不动点？** 这将我们直接引向第二卷第三章的无底物自指域。
+::: {#rem-phil-ch02-laozi-zhuangzi-and-kant-limit-concepts .remark title="思想史与比较哲学坐标：《老子》首章、《庄子·齐物论》与康德《纯粹理性批判》的界限概念"}
+将本章的形式定理放回东西方哲学原典的对话脉络中，可以澄清三项关乎语言、视角与形而上学边界的核心洞见：
+
+1. **《老子》首章“无名天地之始，有名万物之母”的形式结构**：《老子》第一章并非主张彻底废弃语言，而是揭示了“无名之视域整体”与“有名之概念切分”的互补共生关系。在 `DaoConceptBoundarySpecialization.lean` 中，伴随定理 `concept_boundary_iff_nonempty_remainder` 的还有两条边界引理：空概念的相对反面是整个视域（`empty_concept_opposite_is_whole`：$H \setminus \emptyset = H$），而把整个视域当作单一概念则不留任何相对余量（`whole_horizon_leaves_no_remainder`：$H \setminus H = \emptyset$），且任何真部分概念与其相对反面共同覆盖视域（`relative_opposite_and_concept_cover_horizon`：$(H \setminus C) \cup C = H$）。唯有承认每一个具体的“名” $C \subset H$ 都是视域内部的真部分（必留未名余量 $H \setminus C \ne \emptyset$），“有名”才能真正发挥区分“万物”的功能（“有名万物之母”），而不至于把某个局部概念僭越为封闭僵化的终极大全（“名可名，非常名”）。
+2. **《庄子·齐物论》“道行之而成，物谓之而然”与纤维饱和条件**：庄子在《齐物论》中批判儒墨之争（“儒墨之是非，以是其所非，而非其所是”），指出“物固有所然，物固有所可；无物不然，无物不可”。用定理 `image_complement_iff_saturated` 与 `observable_event_algebra_representation` 的语言来说，“物谓之而然”正是指出：每一个可判定的“然/不然”事件布尔代数 $\operatorname{observableEventBooleanAlgebra}(q)$，都是由特定的称谓与观察切分 $q$ 所诱导的（严格同构于该切分有效像的幂集 $\mathcal{P}(\operatorname{Set.range} q)$）。当争论双方各自依据尚未在公共语言 $f$ 下达到纤维饱和的私自切分 $A$ 与 $A^c$ 强行作全局否定判断时，就会在混合纤维 $b_{\mathrm{mix}}$ 上产生 $f(A) \cap f(A^c) \ne \emptyset$ 的纠缠；庄子的“莫若以明”与“照之于天”，在形式上正是要求跳出单一粗切分纤维的执着，看清不同切分核 $\operatorname{Setoid.ker} q$ 与可观测事件代数之间的对偶依赖关系。
+3. **与康德《纯粹理性批判》“界限概念”（Grenzbegriff / Noumenon）的跨传统比较**：在《纯粹理性批判》“一切一般对象区分为现象与本体（Phaenomena und Noumena）的根据”一章（A255/B310–311）中，康德明确指出：消极意义上的“本体/物自体”（Noumenon）并不是感性直观之外某种可以用知性范畴去正面认识的特殊对象，而是一个**“界限概念”（Grenzbegriff）**，其唯一合法的认识论功能是**限制感性经验的僭妄**，提醒知性不要把当前经验视域 $U_{\mathrm{old}}$ 内部的现象表征误认为存在之全体。这一界限概念与定理 `concept_boundary_iff_nonempty_remainder` 及 `relative_complement_expansion` 形成了深刻的跨文化共鸣：无论是老子的“常道/无名”还是康德消极意义上的“界限概念”，在形式模型（`MODEL`）中都对应于“使当前概念 $C$ 保持为真部分、并允许视域从 $U_{\mathrm{old}}$ 向 $U_{\mathrm{new}}$ 开放扩张的非空余量边界 $H \setminus C$ 与 $U_{\mathrm{new}} \setminus U_{\mathrm{old}}$”。两者的差异仅在于：康德将人类感性直观的形式（时空与十二范畴）视为固定不变的单一视域边界，而老庄与概念动力学则强调视域 $U$ 与概念切分 $q$ 本身处于生生不息的动态流转与精化之中。
+
+既然概念切分与观察视域并非一成不变的静态模具，那么**当一个概念或观察者把命名的矛头转向自身（自指），或者当现有概念切分 $q$ 在现实过程 $F$ 的流转中遭遇了“同纤维却导致不同后果”的内在矛盾时，概念体系如何突破旧边界、完成自我修复与辩证跃迁？** 这将我们直接引向第二卷第三章：自指、不动点与辩证最小修复。
 :::

@@ -1,171 +1,156 @@
-# 第一章 砍掉第 3 点 C：两子丈量与无源母公理 AXIOM-Ω
+# 第一章 参照、比较与概念切分：相对位置、四角色核与观察边界
 
-> “若无外部之尺，两子何以互量？曰：两子相交，余弦自显；三元流转，随处皆源。那个站在宇宙之外替万物校准坐标的第 3 点 $C$，从来只是人类怯于直面纯粹关系而虚构的拐杖。”
-> —— Auric，《内部参考、隐藏关系与二元递归》（AURIC R5-004 / R5-022 综合手稿）
+> “如果将整个宇宙中的所有事物沿同一方向整体平移，而万物之间的相互距离与相对秩序保持毫发无损，那么没有任何内部观察能够分辨这两个世界。”
 
-在人类试图理解空间、运动与差异的漫长历史中，有一个几乎从未被质疑过的隐蔽预设：**要比较两个对象 $a$ 与 $b$，必须先预设一个既非 $a$ 亦非 $b$ 的外部参考点 $C$。**
+哲学关于“观察者能认识什么”的追问，始于对**参照系（Frame of Reference）**与**概念切分（Conceptual Cut）**的反思。当我们说两个状态“相同”或“不同”时，这种区分究竟依赖一个凌驾于万物之上的绝对坐标原点，还是取决于观察者在状态空间内部所执行的相对比较与分类读出？
 
-无论是笛卡尔解析几何中先画出的坐标原点 $O(0,0,0)$，牛顿《自然哲学的数学原理》中作为万物运动背景的“绝对空间”（Absolute Space），还是经典测量理论中独立于被测系统的“标准刚尺”，都在重复同一个三元幻觉：似乎如果不在系统外部钉下一颗静止不动的钉子 $C$，先分别读出 $a$ 相对于 $C$ 的位置矢量 $\vec{r}_{a|C}$ 与 $b$ 相对于 $C$ 的位置矢量 $\vec{r}_{b|C}$，$a$ 与 $b$ 之间的比较便无从谈起。
+1715 年至 1716 年，莱布尼茨（G. W. Leibniz）在与牛顿学派代表克拉克（Samuel Clarke）的通信中提出了一个直击形而上学根基的思想实验：假设空间是一个独立于事物之外的绝对容器，带有某个特权原点 $a_0$；若上帝将宇宙中的全部事物同时向右平移三尺，一切事物之间的相对位置差 $x - y$ 均保持不变。莱布尼茨指出，由于任何内部观察者所能获取的读出都在整体平移下保持不变，这两个被假定具有不同“绝对原点”的世界在一切可能经验与概念判断上完全不可分辨。而在战国时期的中国哲学中，后期墨家在《墨经》（《墨子·经上》《经说上》）中探讨“同异交得”与测量标准“法”时，同样发现一切比较（“比”）都必须通过具体的读出标准（如圆规之于圆、矩尺之于方）在对象之间划出同异边界，而不存在脱离一切比度标准的空洞异同。
 
-本章作为全书的逻辑起点，对这枚盘踞在形而上学与物理学地基中的“外部第 3 点 $C$”实施彻底的外科手术。我们将证明：两个状态之间的内蕴比较 $\kappa(a,b)$ 完全不需要任何外部原点；而当比较关系需要在流形上进行非交换合成与路径传递时，无源三元搬运算子 $[x,y,z]$ 允许载体内部的**任意一点**临时充当局部群的单位元。在此基础上，特征秩下界 $r \ge 5$ 与流形维数下界 $d \ge 3$ 的刚性约束，将无源非交换比较结构唯一地（在读出完备条件下）锚定为单位四元数三维球面 $S^3(1)$。
-
----
-
-## 1.1 外部参考点 C 的谱系学批判：从牛顿绝对空间到坐标原点的认识论冗余
-
-为什么古典哲学与经典科学如此执着于外部第 3 点 $C$？
-
-从认识论谱系来看，外部第 3 点 $C$ 是“旁观者知识论”（Spectator Theory of Knowledge）在几何学中的投影。当一位几何学家在黑板上画下点 $a$ 与点 $b$ 时，黑板本身以及几何学家的眼睛构成了天然的第三者 $C$。笛卡尔将这双旁观者的眼睛形式化为三条正交坐标轴的交点 $O$；牛顿则将这面黑板神圣化为均匀、不动、不与任何物质发生相互作用的绝对空间容器。
-
-然而，一旦我们将视野推向整个宇宙或终极本体论，外部第 3 点 $C$ 立即暴露出双重破产：
-
-1. **本体论上的无穷倒退（Infinite Regress）**：如果 $a$ 与 $b$ 的真实关系必须借由第三个实体 $C$ 才能定义，那么 $a$ 与 $C$ 的关系又该由谁来定义？若再引入第 4 点 $C'$ 来校准 $a$ 与 $C$，便会坠入无穷倒退的深渊；若宣称 $C$ 具有无需被比较就能自我确立的绝对坐标，则无异于在科学体系内部保留了一尊不可观测的形而上学神明。
-2. **代数与可观测量上的规范冗余（Gauge Redundancy）**：即便在假定存在外部原点 $C$ 的欧几里得或希尔伯特空间中，当所有物理可观测量（如两态跃迁保真度、干涉条纹对比度或方向余弦）被实际读出时，外部原点 $C$ 的平滑移动或整体酉旋转总是被精确抵消。换言之，外部第 3 点 $C$ 先被人为塞进定义，随后又在每一次真实读出中被当作冗余规范自由度除掉。
-
-1715 年至 1716 年间，莱布尼茨（G. W. Leibniz）在与牛顿阵营代表克拉克（Samuel Clarke）的著名通信（尤见第三至第五封信）中，曾对外部绝对背景发动过一次经典的哲学狙击。莱布尼茨指出：如果空间是一个独立于万物的绝对容器（外部第 3 点 $C$），那么将整个物质宇宙在绝对空间中沿任意方向平移三尺，或将东方与西方整体对调，只要万物之间的相互距离与相对夹角保持不变，这两个宇宙在一切可观测层面都绝无二致。根据“充足理由律”（Principle of Sufficient Reason）与“不可分辨者同一律”（Identity of Indiscernibles），没有任何理由让宇宙处于绝对坐标 $C$ 而非平移后的 $C'$；因此，那个允许这种空洞平移的外部绝对原点根本不存在。
-
-十九世纪末，恩斯特·马赫（Ernst Mach）在《力学史评》中进一步追问牛顿水桶实验：水桶中水面的凹陷，难道真的是相对于“空无一物的绝对空间 $C$”旋转的结果吗？还是相对于宇宙中全体其余质量的相对关系响应？
-
-遗憾的是，从莱布尼茨到马赫的经典关系主义，虽然在哲学上宣判了外部原点的死刑，却长期受困于两大形式瓶颈：
-
-- **第一，缺乏无源的非交换代数语法**：在经典向量代数中，人们依然习惯先写单点坐标矢量 $\vec{a}$、$\vec{b}$（隐含相对于某个原点 $C$），再去定义内积 $\vec{a}\cdot\vec{b}$ 或叉积 $\vec{a}\times\vec{b}$。一旦把原点 $C$ 撤走，连最基本的“向量加法”与“旋转合成”在语法上都失去了落脚点。
-- **第二，二元标量与三元环路相位的张力**：正如 Auric 在《有向面积与三元返回》（AURIC R5-022, §5.2）中所指出的：“端点基足够读出二态概率，但把第三点并到端点会删去非平凡环信息。”例如，在量子比特球面上可以构造三个状态，使其两两之间的二元跃迁概率全部等于 $1/2$，但沿正向与反向环路走一圈却携带符号相反的 Bargmann 几何相位 $\pm\pi/4$。
-
-这意味着：真正彻底的零背景几何，既不能保留站在模型外的“特权第 3 点 $C$”，也不能退化为丢失环路朝向的纯二元距离表。要真正完成莱布尼茨未竟的革命，我们必须区分**“模型外的特权坐标原点 $C$”**与**“同一载体内部的通用测试元 $z \in M$”**，把“砍掉外部第 3 点 $C$、保留内蕴两子读出与三元同载体流转”直接锻造为第一推动公理——即无源母公理 $\text{AXIOM-}\Omega$。
+本章将莱布尼茨的关系位置论证与墨家的比度分类思想引入形式概念动力学（Formal Concept Dynamics）。我们将首先严格证明：在任何具有非平凡传递对称作用（如整体平移群作用）的原点空间上，一切对称不变的内部读出必然退化为常值函数，既不存在左逆解码器，也不存在复制任意原点的内部过程（`no_absolute_origin_reconstruction`）。随后，我们将建立 **C-IRPT**（概念—界面—余量—过程—拓扑）架构的四角色核（`CUT`、`FLOW`、`ADMIT`、`ANCHOR`）及其商切分正规形（`cutKernel_relation_iff`、`quotient_cut_kernel_normal_form`），并证明依值概念纤维分解（`concept_fiber_decomposition`）、乘积读出的泛最小共同精化（`concept_join_universal`）以及有效概念类与等价关系格的序对偶定理（`concept_kernel_order_duality`）。
 
 ---
 
-## 1.2 两子内蕴丈量与无源三元比较公理体系
+## 1.1 绝对原点的不可重构性与 C-IRPT 四角色核
 
-当我们砍掉外部第 3 点 $C$ 后，世界中还剩下什么？
+为什么处于系统内部的观察者无法重构一个“绝对背景原点”，却能够可靠地认识相对差异与概念边界？
 
-只剩下状态载体 $M$ 内部的**成对相遇**与**内蕴相对转移**。设想在没有任何背景刻度的太虚之中，仅有两枚状态棋子 $a, b \in M$。它们之间唯一可被直接读出的几何量，不是各自的“绝对位置”，而是两子相互投影的**内蕴余弦读出（或归一化保真度）**。在经典方向几何中，这表现为两枚单位矢量的无源夹角余弦 $\vec{a}\cdot\vec{b} = \cos\theta \in [-1,1]$；在归一化量子与自旋几何中，则表现为将 $[-1,1]$ 仿射重标度至 $[0,1]$ 的内蕴比较读出
-$$\kappa(a,b) = \frac{1 + \cos\theta}{2} = \cos^2\!\left(\frac{\theta}{2}\right) \in [0, 1].$$
-当 $a = b$ 时，两子完全重合，$\theta = 0$，$\kappa(a,a) = 1$；当 $a$ 与 $b$ 处于正交对极（antipodal）之位时，$\theta = \pi$，$\kappa(a,b) = 0$。整个过程只涉及 $a$ 与 $b$ 两子本身，绝无外部第 3 点 $C$ 的容身之地。
+关键在于区分两类截然不同的数学对象：第一类是**单个绝对原点选择空间 $A$**，平移群 $G$ 在其上传递作用（即对任意两个候选原点 $a, b \in A$，总存在对称变换 $g \in G$ 使得 $g \cdot a = b$）；第二类是**由具体读出映射 $q : X \to B$ 在状态空间 $X$ 上切出的商核等价类**。对于第一类对象，只要内部观察者的读出 $\operatorname{readout} : A \to Y$ 遵循对称不变性 $\operatorname{readout}(g \cdot a) = \operatorname{readout}(a)$，群作用的传递性就会立刻抹平一切候选原点之间的读出差异。
 
-更进一步：如果仅靠二元标量函数 $\kappa : M \times M \to \mathbb{R}$，我们固然消除了外部原点，但能否在不引入外部坐标系的前提下描述**有向运动、相对旋转与非交换复合**？答案是肯定的：只需在载体 $M$ 内部定义**无源三元比较搬运算子（Ternary Comparison Transfer）** $[x,y,z]$（在形式化源码中记作 `C.tri x y z`），其直观几何意义是：“将 $x$ 相对于 $y$ 的有向差异，原封不动地搬运并作用到同一载体内部的测试点 $z$ 之上”。
+而在状态空间 $X$ 内部，观察者并非赤手空拳地面对混沌，而是通过 C-IRPT 架构中的四种基础可判定语义角色（`PrimitiveAxis`）建立等价核（`DecidableKernel`）：
 
-请注意这里的认识论分野：在 $[x,y,z]$ 中出现的第 3 个变量 $z \in M$，**不是站在模型外部的特权原点 $C$，而是与 $x, y$ 地位完全平等、在载体 $M$ 内部自由游走的通用测试元**。无论临时选取哪一个内部点 $t \in M$ 作为测试桩，右搬运不变性 $\kappa([a,b,t], [c,b,t]) = \kappa(a,c)$ 与同一律 $[b,b,t] = t$ 立即保证：
-$$\kappa([a,b,t],\, t) = \kappa([a,b,t],\, [b,b,t]) = \kappa(a,b).$$
-测试桩 $t$ 在标量读出中自动隐退！这正是无源母公理 $\text{AXIOM-}\Omega$ 的核心机制。
+1. **概念切分角色（`CUT`）**：给定目标具有可判定相等性的分类读出 $q : X \to B$，其切分核 `cutKernel q` 将读出值相等的状态归入同一等价类：$x \sim_{\mathrm{cut}} y \iff q(x) = q(y)$。
+2. **过程流转角色（`FLOW`）**：给定一步演化或作用算子 $\operatorname{flow} : X \to Y$，其流转核 `flowKernel flow` 将产生相同演化输出的状态归入同一等价类：$x \sim_{\mathrm{flow}} y \iff \operatorname{flow}(x) = \operatorname{flow}(y)$。
+3. **域准入角色（`ADMIT`）**：给定可判定准入谓词 $\operatorname{admit} : X \to \mathrm{Prop}$，其准入核 `admitKernel admit` 仅记录两个状态是否共享相同的准入真值：$x \sim_{\mathrm{admit}} y \iff (\operatorname{admit}(x) \leftrightarrow \operatorname{admit}(y))$。
+4. **定位锚点角色（`ANCHOR`）**：在具有可判定相等性的状态空间 $X$ 中选定一个具体参照锚点 $a \in X$，其锚点核 `anchorKernel a` 判断状态是否与该锚点重合：$x \sim_{\mathrm{anchor}} y \iff ((x = a) \leftrightarrow (y = a))$。
 
-::: {.definition #def-phil-ch01-axiom-omega title="无源三元比较结构与母公理 AXIOM-Ω（TernaryComparison）"}
-设 $M$ 为非空状态类型。$M$ 上的一个**无源三元比较结构**（`TernaryComparison M`）由一个三元搬运算子 $[\cdot,\cdot,\cdot] : M \times M \times M \to M$（记作 `C.tri`）与一个二元内蕴读出泛函 $\kappa : M \times M \to \mathbb{R}$（记作 `C.kappa`）组成，满足以下无源母公理（$\text{AXIOM-}\Omega$）：
+注意 `ANCHOR` 与“绝对背景原点”的本质区别：锚点 $a \in X$ 是观察者在状态空间内部显式选定的一枚具体见证物（好比测量长度时选定的一根具体木尺），而非凌驾于状态空间之外、要求在对称平移下保持不变的神秘背景原点。更重要的是，无论观察者从上述哪一种角色出发，其可观测内容都可以无损地归约为向商空间投射的**典范商切分（Canonical Quotient Cut）**。
 
-1. **三元结合律（`tri_assoc`）**：对任意 $x, y, z, u, v \in M$，有
-   $$\big[x,\, y,\, [z, u, v]\big] = \big[[x, y, z],\, u,\, v\big].$$
-2. **左右内蕴同一律（`tri_left_same` / `tri_right_same`）**：对任意 $x, y \in M$，自己相对于自己的差异是恒等无为，即
-   $$[x, x, y] = y, \qquad [x, y, y] = x.$$
-3. **自反满分与分离性（`kappa_self` / `eq_of_kappa_eq_one`）**：对任意 $x, y \in M$，$\kappa(x,x) = 1$；且 $\kappa(x,y) = 1 \implies x = y$。
-4. **读出对称性与有界性（`kappa_symm` / `kappa_nonneg`）**：对任意 $x, y \in M$，$\kappa(x,y) = \kappa(y,x)$ 且 $0 \le \kappa(x,y) \le 1$。
-5. **左右搬运保读出性（`kappa_tri_left` / `kappa_tri_right`）**：对任意 $x, y, a, b \in M$，相对搬运严格保持两子内蕴读出不变：
-   $$\kappa([a, x, y],\, [b, x, y]) = \kappa(a, b), \qquad \kappa([x, y, a],\, [x, y, b]) = \kappa(a, b).$$
+::: {#def-phil-ch01-origin-free-comparison-and-cut .definition title="平移不变读出、C-IRPT 可判定核与概念精化（DecidableKernel, ConceptFiber & Refines）"}
+设 $X, A, B, C, D, Y$ 为类型，$G$ 为作用在候选原点空间 $A$ 上的群（`[Group G] [MulAction G A]`）。
 
-此外，称结构 $C$ 是**非交换的**（`C.Noncommutative`），若存在 $x, y, z \in M$ 使得 $[x,y,z] \ne [z,y,x]$；称 $C$ **具有有限 Gram 特征秩 $r$**（`C.HasFeatureRank r`），若存在特征映射 $\Phi : M \to \mathbb{R}^r$ 使得对一切 $x, y \in M$ 均有 $\kappa(x,y) = \langle \Phi(x), \Phi(y) \rangle_{\mathbb{R}^r}$。
+1. **传递对称作用与不变读出**：称群作用是**预传递的**（`MulAction.IsPretransitive G A`），若对任意 $a, b \in A$ 均存在 $g \in G$ 使得 $g \cdot a = b$。称读出映射 $\operatorname{readout} : A \to Y$ 是**作用不变的**，若对一切 $g \in G$ 与 $a \in A$ 均有 $\operatorname{readout}(g \cdot a) = \operatorname{readout}(a)$。
+2. **可判定核与典范商切分（`DecidableKernel` & `quotientCut`）**：$X$ 上的一个**可判定核** $K : \operatorname{DecidableKernel} X$ 由二元关系 $K.\operatorname{relation} : X \to X \to \mathrm{Prop}$、其等价关系证明 $K.\operatorname{equivalence}$ 以及成对判定过程 $K.\operatorname{decidableRelation}$ 组成。记 $K.\operatorname{toSetoid}$ 为其诱导的等价类结构（`Setoid X`），定义其**典范商切分**为商投射映射
+   $$K.\operatorname{quotientCut} : X \to \operatorname{Quotient}(K.\operatorname{toSetoid}), \qquad x \longmapsto \llbracket x \rrbracket_K.$$
+3. **概念读出、依值概念纤维与概念精化（`Concept`, `ConceptFiber`, `Refines`, `conceptJoin`）**：
+   - 一个**概念**（`Concept X B`）是读出函数 $q_C : X \to B$；其在坐标 $b \in B$ 处的**依值概念纤维**定义为依值对类型 $\operatorname{ConceptFiber}(q_C, b) := \sum_{x : X} (q_C(x) = b)$。
+   - 称概念 $q_D : \operatorname{Concept} X D$ **精化**（或粗化自）$q_C : \operatorname{Concept} X C$，记作 $\operatorname{Refines} q_C q_D$，若存在分解因子 $\operatorname{factor} : D \to C$ 使得 $q_C = \operatorname{factor} \circ q_D$（即 $q_C$ 经由更精细的 $q_D$ 分解）。
+   - 两个概念 $q_C : \operatorname{Concept} X C$ 与 $q_D : \operatorname{Concept} X D$ 的**联合概念**（`conceptJoin q_C q_D`）定义为乘积读出 $x \mapsto (q_C(x), q_D(x)) \in C \times D$。
+   - 一个**有效概念表示**（`EffectiveConcept X`）由坐标类型 $\operatorname{Coordinate}$、读出映射 $\operatorname{readout} : X \to \operatorname{Coordinate}$ 及满射性证明 $\operatorname{effective} : \operatorname{Function.Surjective}(\operatorname{readout})$ 组成；有效概念在相互精化（$C \le D \land D \le C$）下的反对称化等价类记为 $\operatorname{ConceptClass} X$。
 :::
 
 ---
 
-## 1.3 特征秩下界 r ≥ 5、维数下界 d ≥ 3 与单位四元数球面 S³(1) 同构
+## 1.2 绝对原点重构障碍与商切分正规形定理
 
-定义 [@def-phil-ch01-axiom-omega] 最令人惊叹的哲学与数学后果在于：尽管 $M$ 在公理出发点上没有任何预设的单位元——正如 Auric 在《内部参考、隐藏关系与二元递归》（AURIC R5-004, §2.3）中所言，“这正是一个主齐性空间（torsor）：可以唯一比较两点的差别，但没有预设绝对原点”——但只要在 $M$ 内部任指一点 $o \in M$ 作为临时基准（`C.groupAt o`），定义二元乘法
-$$x \cdot_o y := [x, o, y], \qquad x^{-1} := [o, x, o],$$
-$M$ 立即成为一个以 $o$ 为单位元的群，且原本的三元搬运被精确还原为
-$$[x, y, z] = x \cdot_o y^{-1} \cdot_o z.$$
-不同内部基点 $o$ 与 $o'$ 之间的转换映射 $x \mapsto [x, o, o']$ 是严格双射，其逆映射恰为 $y \mapsto [y, o', o]$。换言之，宇宙中没有哪一个点天生是“原点 $C$”，但宇宙中的**每一个内部状态点**都可以在局部比较中被平等地征用为临时参考系，且一切内蕴几何性质（如非交换性 `C.Noncommutative`）在基点切换下完全不变！
+借助定义 [@def-phil-ch01-origin-free-comparison-and-cut]，我们可以将莱布尼茨对绝对原点的认识论批判与 C-IRPT 架构的切分归约严格表述为第一组核心形式定理。
 
-更深层的问题随之浮现：**一个满足无源母公理 $\text{AXIOM-}\Omega$、连续且非交换的比较流形，最少需要多少个拓扑维数 $d$ 与特征维数 $r$ 才能存在？**
+::: {#thm-phil-ch01-no-absolute-origin-and-cut-kernel .theorem lean="D5/S3/Observer/Naturality/InvariantOriginRecoveryObstruction.no_absolute_origin_reconstruction D5/S3/ConceptDynamics/CIRPT/PrimitiveKernel.cutKernel_relation_iff D5/S3/ConceptDynamics/CIRPT/QuotientCutNormalForm.quotient_cut_kernel_normal_form" title="绝对原点重构障碍定理与 C-IRPT 商切分正规形定理"}
+在 Lean 4 形式化体系中，关于传递对称群作用下的内部读出以及 C-IRPT 可判定核的商切分归约，以下三项结论成立：
 
-让我们逐维审视低维候选者的崩溃过程：
-
-- **一维流形（$d = 1$）**：连通的一维局部紧群流形只有实直线 $\mathbb{R}$ 或圆周 $S^1 \cong U(1)$。两者皆为交换群（阿贝尔群），恒有 $[x,y,z] = x - y + z = [z,y,x]$，直接违反非交换公理 `C.Noncommutative`。
-- **二维流形（$d = 2$）**：人们或许会猜想二维球面 $S^2$（经典 Bloch 球面）能否直接充当无源三元搬运的载体？答案是**绝对不能**！根据代数拓扑中的毛球定理（Hairy Ball Theorem，$S^2$ 上不存在处处非零的切向量场）以及紧李群分类定理，二维球面 $S^2$ 根本不是群流形，其上不存在任何连续的双侧可逆三元搬运算子 $[\cdot,\cdot,\cdot]$；任何维数 $d \le 2$ 的连通局部紧拓扑群都必然退化为阿贝尔群。
-- **三维流形（$d = 3$）与五维特征空间（$r = 5$）**：一旦要求非交换三元搬运连续，且内蕴读出 $\kappa(x,y)$ 由有限维实特征内积 $\mathbb{R}^r$ 给出，流形的局部欧氏嵌入维数 $d$ 与特征空间维数 $r$ 就同时被锁定在最小临界值 $d \ge 3$ 与 $r \ge 5$。
-
-::: {.theorem #thm-phil-ch01-ternary-group-and-rank-five title="无源三元局部群还原、基变换双射与维数—特征秩刚性下界（d ≥ 3, r ≥ 5）" lean="D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.baseChange_bijective D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.noncommutative_iff D5/S3/Quantum/AURICOmega/FiniteRankDimensionBound.three_le_dim_of_hasFeatureRank D5/S3/Quantum/AURICOmega/DimensionRankRealization.exists_model_tfae"}
-设 $C : \operatorname{TernaryComparison} M$ 为状态类型 $M$ 上的无源三元比较结构。则以下结论在 Lean 4 内核中成立：
-
-1. **任意内部基点诱导的群还原（`tri_eq_mul_inv_mul`）**：对任意选定的内部基点 $o \in M$，赋予 $M$ 局部群结构 `C.groupAt o`（单位元为 $o$，乘法为 $x \cdot_o y = [x,o,y]$，逆元为 $y^{-1} = [o,y,o]$），则对一切 $x, y, z \in M$，有
-   $$[x, y, z] = x \cdot_o y^{-1} \cdot_o z.$$
-2. **基变换双射与非交换性基点无关（`baseChange_bijective` / `noncommutative_iff`）**：对任意两个内部基点 $o, o' \in M$，基点切换映射 $x \mapsto [x, o, o']$ 是 $M \to M$ 的双射；且对任意固定的 $o \in M$，结构 $C$ 非交换当且仅当存在 $x, y \in M$ 使得 $[x, o, y] \ne [y, o, x]$。
-3. **拓扑维数下界 $d \ge 3$ 与特征秩下界 $r \ge 5$（`three_le_dim_of_hasFeatureRank`）**：设 $M$ 为局部紧（`LocallyCompactSpace M`）且预连通（`PreconnectedSpace M`）的拓扑空间，三元搬运 $(x,y,z) \mapsto [x,y,z]$ 连续，且对每个 $x \in M$ 读出泛函 $y \mapsto \kappa(x,y)$ 在 $y=x$ 处连续。若 $C$ 非交换、具有有限特征秩 `C.HasFeatureRank r`，且在某点 $o \in M$ 的邻域 $V \in \mathcal{N}(o)$ 上存在连续单射 $f : V \to \mathbb{R}^d$，则必有
-   $$d \ge 3 \quad \text{且} \quad r \ge 5.$$
-4. **维数与特征秩可实现性的四等价判据（`exists_model_tfae`）**：对任意自然数 $d, r \in \mathbb{N}$，以下四项等价（`List.TFAE`）：
-   - (i) 存在局部紧、预连通、非交换、特征秩为 $r$ 且局部连续单射嵌入 $\mathbb{R}^d$ 的无源三元比较模型；
-   - (ii) 存在紧致、Hausdorff（$T_2$）、道路连通、非交换、$\operatorname{tri}$ 与 $\kappa$ 联合连续、特征秩为 $r$ 且在开邻域上连续单射映入 $\mathbb{R}^d$ 的无源三元比较模型；
-   - (iii) 算术下界条件 $3 \le d \land 5 \le r$ 成立；
-   - (iv) 单位四元数标准模型 `quaternionModel`（载体为 $\operatorname{unitary}\mathbb{H}[\mathbb{R}]$）具有特征秩 $r$，且在包含 $1$ 的开半球邻域 $V$ 上存在连续单射 $f : V \to \mathbb{R}^d$。
+1. **绝对原点重构障碍定理（`no_absolute_origin_reconstruction`）**：设群 $G$ 在非平凡候选原点类型 $A$（`[Nontrivial A]`）上的作用满足预传递性（`[MulAction.IsPretransitive G A]`），且内部读出映射 $\operatorname{readout} : A \to Y$ 在 $G$ 的作用下保持不变（$\forall g \in G,\; \forall a \in A,\; \operatorname{readout}(g \cdot a) = \operatorname{readout}(a)$）。则以下四项结论同时成立：
+   - (i) **内部读出恒为常值**：$\forall a, b \in A,\; \operatorname{readout}(a) = \operatorname{readout}(b)$；
+   - (ii) **不存在左逆解码器**：$\neg \big(\exists \operatorname{decoder} : Y \to A,\; \operatorname{Function.LeftInverse}\;\operatorname{decoder}\;\operatorname{readout}\big)$；
+   - (iii) **不存在原点复制算子**：$\neg \big(\exists \operatorname{duplicate} : Y \to A \times A,\; \forall a \in A,\; \operatorname{duplicate}(\operatorname{readout}(a)) = (a, a)\big)$；
+   - (iv) **存在不可分辨的相异原点对**：$\exists a, b \in A,\; a \ne b \;\land\; \operatorname{readout}(a) = \operatorname{readout}(b)$。
+2. **概念切分核反射等价律（`cutKernel_relation_iff`）**：设 $B$ 具有可判定相等性（`[DecidableEq B]`），$q : X \to B$ 为任意分类读出映射。则对任意两个状态 $x, y \in X$，它们在切分核 `cutKernel q` 下等价当且仅当它们的读出值严格相等：
+   $$(\operatorname{cutKernel} q).\operatorname{relation}\; x\; y \iff q(x) = q(y).$$
+3. **可判定核的商切分正规形定理（`quotient_cut_kernel_normal_form`）**：对状态空间 $X$ 上的任意可判定核 $K : \operatorname{DecidableKernel} X$（无论是 `CUT`、`FLOW`、`ADMIT` 还是 `ANCHOR` 诱导的核）及任意 $x, y \in X$，$x$ 与 $y$ 满足原核关系 $K.\operatorname{relation}\; x\; y$ 当且仅当它们在典范商切分 $K.\operatorname{quotientCut}$ 下的商类严格相等：
+   $$K.\operatorname{relation}\; x\; y \iff K.\operatorname{quotientCut}(x) = K.\operatorname{quotientCut}(y).$$
 :::
 
 ::: proof
-在 `TernaryComparisonGroup.lean` 中，固定 $o \in M$ 后，结合律 `tri_assoc` 与同一律 `tri_left_same`、`tri_right_same` 直接验证 $x \cdot_o y := [x,o,y]$ 构成群运算，展开 $x \cdot_o y^{-1} \cdot_o z = [[x,o,[o,y,o]], o, z]$ 并两次应用三元结合律与消去律即得 $[x,y,z]$，这给出 `tri_eq_mul_inv_mul`。映射 $x \mapsto [x,o,o']$ 以 $y \mapsto [y,o',o]$ 为双侧逆映射，故 `baseChange_bijective` 成立；若在基点 $o$ 下所有元素交换，则由 $x \cdot_o y^{-1} \cdot_o z = z \cdot_o y^{-1} \cdot_o x$ 可推知全局交换，反之亦然，从而证得 `noncommutative_iff`。
-
-对于维数与特征秩下界 `three_le_dim_of_hasFeatureRank`（`FiniteRankDimensionBound.lean`）：固定内部基点 $o$ 后，有限秩 Gram 表征 $\kappa(x,y) = \langle \Phi(x), \Phi(y) \rangle_{\mathbb{R}^r}$ 结合左右搬运不变性，将 $M$ 上的左、右平移实现为特征空间 $\mathbb{R}^r$ 上的正交变换，从而将连通拓扑群 $(M, \cdot_o)$ 嵌入紧正交李群 $O(r)$。由局部欧氏单射 $f : V \to \mathbb{R}^d$ 及不动点维数估计，任何维数 $d \le 2$ 的连通局部紧拓扑群（一维流形或二维曲面群）必为阿贝尔群，与 `C.Noncommutative` 矛盾，故 $d \ge 3$。又因最小维非交换紧连通李群为三维的 $SU(2) \cong S^3(1)$（或 $SO(3)$），其四维实向量表示（四元数实部与三个虚部）的欧氏内积加上常数偏置项 $1/2$ 恰好张成 $\mathbb{R}^5$ 中的 5 维不变特征子空间；任何 $r \le 4$ 的实内积特征映射都无法同时满足 $\kappa(x,x)=1$、$\kappa \ge 0$ 与非交换双侧平移不变性，故必有 $r \ge 5$。最后，当 $d \ge 3$ 且 $r \ge 5$ 时，在单位四元数群 $\operatorname{unitary}\mathbb{H}[\mathbb{R}]$ 上利用虚部三坐标投影（补零至 $\mathbb{R}^d$）及 5 维标准特征映射（补零至 $\mathbb{R}^r$），即可显式实现 (iv) 并闭环 `exists_model_tfae` 的四等价链条。
+1. 在 `InvariantOriginRecoveryObstruction.lean` 中，对任意 $a, b \in A$，由预传递性 `MulAction.exists_smul_eq` 取 $g \in G$ 使得 $g \cdot a = b$，则 $\operatorname{readout}(a) = \operatorname{readout}(g \cdot a) = \operatorname{readout}(b)$，证得 (i)。再由 `Nontrivial A`（`exists_pair_ne A`）取一对相异原点 $a \ne b$，结合 (i) 即得 (iv)。若存在左逆解码器 $\operatorname{decoder}$，则 $a = \operatorname{decoder}(\operatorname{readout}(a)) = \operatorname{decoder}(\operatorname{readout}(b)) = b$，与 $a \ne b$ 矛盾，证得 (ii)；若存在复制算子 $\operatorname{duplicate}$，则 $(a, a) = \operatorname{duplicate}(\operatorname{readout}(a)) = \operatorname{duplicate}(\operatorname{readout}(b)) = (b, b)$，取第一分量同样导出 $a = b$ 的矛盾，证得 (iii)。
+2. 在 `PrimitiveKernel.lean` 中，`cutKernel q` 的底关系按定义即为 `fun x y => q x = q y`，故双向等价由 `Iff.rfl` 直接给出。
+3. 在 `QuotientCutNormalForm.lean` 中，$K.\operatorname{quotientCut}$ 定义为 `Quotient.mk K.toSetoid`；由商类型的相等性基本定理 `Quotient.eq`，两个商元素相等 `K.quotientCut x = K.quotientCut y` 当且仅当底层等价关系 `K.toSetoid x y` 成立，而后者在定义上即 `K.relation x y`。完整证明由 Lean 内核检查。
 :::
 
-当特征秩精确取在最小临界值 $r = 5$ 时，无源三元比较结构不仅给出了维数下界，而且在满足链连通、触零（存在正交对极态 $\kappa(x,y) \to 0$）和读出完备性（`ReadingComplete C`）的前提下，**在同构意义下被唯一锁定为单位四元数三维球面 $S^3(1) = \operatorname{unitary}\mathbb{H}[\mathbb{R}]$**。
+定理 [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] 将两个深刻的认识论事实并置在一起：一方面，只要“绝对原点”处于一个没有内蕴标记的传递对称轨道上，任何尊重该对称性的观察者都**在数学上不可能**从内部读出中解码或复制出那个绝对原点；另一方面，观察者在状态空间内部所执行的一切有效区分——无论来自静态分类（`CUT`）、动态演化（`FLOW`）、边界准入（`ADMIT`）还是具体参照物（`ANCHOR`）——在形式上都完全等价于某一个商切分映射 $K.\operatorname{quotientCut}$ 的等值核！
 
-::: {.theorem #thm-phil-ch01-quaternion-isomorphism-and-completion title="单位四元数球面 S³(1) 同构定理与有理稠密子群的读出完备性判据" lean="D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.kappa_eq_one_sub_dist_sq D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.coe_unitary_eq_sphere D5/S3/Quantum/AURICOmega/TernaryComparisonCompletion.exists_subgroupModel_not_readingComplete D5/S3/Quantum/AURICOmega/TernaryComparisonCompletion.subgroupModel_readingComplete_iff D5/S3/Quantum/AURICOmega/TernaryComparisonCompletion.denseRange_iff"}
-设 $C : \operatorname{TernaryComparison} M$ 为状态载体 $M$ 上的无源三元比较结构，$\operatorname{unitary}\mathbb{H}[\mathbb{R}]$ 为实四元数代数 $\mathbb{H}[\mathbb{R}]$ 中的单位四元数子群，其标准三元比较模型 `quaternionModel` 定义为 $\operatorname{tri}(a,b,c) = a b^{-1} c$ 及 $\kappa(a,b) = \frac{1 + \langle a, b \rangle}{2}$。则：
+---
 
-1. **单位球面几何与弦距公式（`coe_unitary_eq_sphere` / `kappa_eq_one_sub_dist_sq`）**：单位四元数子集作为 $\mathbb{H}[\mathbb{R}] \cong \mathbb{R}^4$ 的子集严格等于以 $0$ 为心、$1$ 为半径的单位三维球面 $\operatorname{Metric.sphere}(0,1) = S^3(1)$；且对任意 $a, b \in \operatorname{unitary}\mathbb{H}[\mathbb{R}]$，内蕴读出与四维欧氏弦距 $\operatorname{dist}(a,b) = \|a - b\|$ 满足精确几何恒等式
-   $$\operatorname{quaternionModel.kappa}(a,b) = 1 - \frac{\operatorname{dist}(a,b)^2}{4}.$$
-2. **条件性单位四元数同构定理（`exists_unitQuaternion_equiv`）**：若 $C$ 满足非交换（`C.Noncommutative`）、链连通（`C.ChainConnected`）、触零（`C.TouchesZero`）、特征秩为 5（`C.HasFeatureRank 5`）以及读出完备（`ReadingComplete C`），则对**任意**选定的内部基点 $o \in M$，均存在双射同构 $u : M \simeq \operatorname{unitary}\mathbb{H}[\mathbb{R}]$，使得 $u(o) = 1$，且对一切 $x, y, z \in M$ 保持三元搬运与二元读出：
-   $$u\big(C.\operatorname{tri}(x,y,z)\big) = u(x)u(y)^{-1}u(z), \qquad C.\kappa(x,y) = \operatorname{quaternionModel.kappa}\big(u(x), u(y)\big).$$
-3. **稠密像判据与闭子群完备性定理（`denseRange_iff` / `subgroupModel_readingComplete_iff`）**：对任意保持 $\operatorname{tri}$ 与 $\kappa$ 的同态映射 $v : M \to \operatorname{unitary}\mathbb{H}[\mathbb{R}]$，其像在 $S^3(1)$ 中稠密（`DenseRange v`）当且仅当 $C$ 非交换且链连通；对任意子群 $H \le \operatorname{unitary}\mathbb{H}[\mathbb{R}]$，诱导子群模型 `subgroupModel H` 满足读出完备性当且仅当 $H$ 是 $S^3(1)$ 中的拓扑闭集（`IsClosed (H : Set (unitary ℍ[ℝ]))`）。
-4. **可数稠密子群的不完备反例（`exists_subgroupModel_not_readingComplete`）**：存在 $\operatorname{unitary}\mathbb{H}[\mathbb{R}]$ 的可数稠密子群 $H$（例如有理单位四元数子群 $S^3(\mathbb{Q})$），其诱导子群模型满足非交换、链连通、触零与特征秩 5，但**不满足**读出完备性（`¬ ReadingComplete (subgroupModel H)`）。
+## 1.3 概念纤维分解、泛联合精化与概念—商核序对偶
+
+既然一切观察区分都可以统一表征为概念切分读出 $q_C : X \to B$，那么一把概念之刀切入状态空间 $X$ 后，究竟把 $X$ 变成了什么结构？当观察者同时结合两把不同的概念之刀 $q_C$ 与 $q_D$ 时，两个概念之间又遵循怎样的代数与序结构法则？
+
+::: {#thm-phil-ch01-concept-fiber-and-universal-join .theorem lean="D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition D5/S3/ConceptDynamics/ConceptJoinUniversal.concept_join_universal D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality.concept_kernel_order_duality" title="依值概念纤维分解、乘积联合泛性质与概念—等价核序对偶定理"}
+设 $X$ 为状态空间类型。在 Lean 4 形式化内核中，关于概念读出的纤维分解、联合精化与商核对偶的以下三项基本定理成立：
+
+1. **依值概念纤维典范分解定理（`concept_fiber_decomposition`）**：对任意坐标类型 $B$ 与概念读出 $q_C : \operatorname{Concept} X B$，状态空间 $X$ 与其所有概念纤维构成的依值总空间（$\Sigma$-类型）之间存在典范双射等价：
+   $$\operatorname{Nonempty}\!\left(X \;\simeq\; \sum_{b : B} \operatorname{ConceptFiber}(q_C, b)\right).$$
+2. **乘积联合概念的泛最小共同精化定理（`concept_join_universal`）**：对任意三个概念读出 $q_C : \operatorname{Concept} X C$、$q_D : \operatorname{Concept} X D$ 与候选概念 $q_E : \operatorname{Concept} X E$，乘积联合概念 $\operatorname{conceptJoin}(q_C, q_D) : X \to C \times D$ 满足：
+   - (i) **向第一分量的分解**：$\operatorname{Refines}\; q_C\; (\operatorname{conceptJoin}\; q_C\; q_D)$（经由投影 $\operatorname{Prod.fst}$）；
+   - (ii) **向第二分量的分解**：$\operatorname{Refines}\; q_D\; (\operatorname{conceptJoin}\; q_C\; q_D)$（经由投影 $\operatorname{Prod.snd}$）；
+   - (iii) **共同精化的泛性质**：若 $q_E$ 同时精化 $q_C$ 与 $q_D$，则 $q_E$ 必然精化它们的联合概念：
+     $$\operatorname{Refines}\; q_C\; q_E \;\to\; \operatorname{Refines}\; q_D\; q_E \;\to\; \operatorname{Refines}\; (\operatorname{conceptJoin}\; q_C\; q_D)\; q_E.$$
+3. **有效概念类与等价关系格的序对偶定理（`concept_kernel_order_duality`）**：在状态空间 $X$ 上，将有效概念在相互精化下的等价类映射为其读出等价核的算子
+   $$\operatorname{conceptClassKernel} : \operatorname{ConceptClass} X \longrightarrow \operatorname{OrderDual}(\operatorname{Setoid} X), \qquad [C] \longmapsto \operatorname{Setoid.ker}(C.\operatorname{readout})$$
+   满足以下四条结构定律：
+   - (i) **双射性**：$\operatorname{Function.Bijective}(\operatorname{conceptClassKernel})$（且构成序同构 $\operatorname{ConceptClass} X \simeq_o \operatorname{OrderDual}(\operatorname{Setoid} X)$）；
+   - (ii) **精化与核包含的反向等价**：对任意有效概念 $C, D : \operatorname{EffectiveConcept} X$，$D$ 精化 $C$ 当且仅当 $D$ 的不可分辨核包含于 $C$ 的不可分辨核：
+     $$\operatorname{Refines}\; C.\operatorname{readout}\; D.\operatorname{readout} \iff \operatorname{Setoid.ker}(D.\operatorname{readout}) \le \operatorname{Setoid.ker}(C.\operatorname{readout});$$
+   - (iii) **联合概念核等于两核之交**：对任意 $q_C : \operatorname{Concept} X C$ 与 $q_D : \operatorname{Concept} X D$，
+     $$\operatorname{Setoid.ker}(\operatorname{conceptJoin}\; q_C\; q_D) = \operatorname{Setoid.ker}(q_C) \;\sqcap\; \operatorname{Setoid.ker}(q_D);$$
+   - (iv) **共同粗化核等于两核并集的等价闭包**：令 $\operatorname{commonCoarsening}(q_C, q_D)$ 为向两核上确界 $\operatorname{Setoid.ker}(q_C) \sqcup \operatorname{Setoid.ker}(q_D)$ 的商投射，则其等价核恰为两核并关系的等价生成闭包：
+     $$\operatorname{Setoid.ker}(\operatorname{commonCoarsening}\; q_C\; q_D) = \operatorname{Relation.EqvGen.setoid}\big(\lambda x\, y \Rightarrow \operatorname{Setoid.ker} q_C\, x\, y \;\lor\; \operatorname{Setoid.ker} q_D\, x\, y\big).$$
 :::
 
 ::: proof
-在 `QuaternionComparisonModel.lean` 与 `TernaryComparisonIsomorphism.lean` 中，单位四元数的范数平方等于 $\langle a, a \rangle = 1$，故其载体恰为 $\operatorname{Metric.sphere}(0,1)$；由欧氏余弦定理 $\|a - b\|^2 = \|a\|^2 + \|b\|^2 - 2\langle a, b \rangle = 2 - 2\langle a, b \rangle$，移项即得 $\frac{1+\langle a,b\rangle}{2} = 1 - \frac{\operatorname{dist}(a,b)^2}{4}$。
-
-在 `TernaryComparisonCompletion.lean` 中，固定 $o \in M$ 后，特征秩 5 与双侧搬运保内积性质给出保持 $\operatorname{tri}$ 与 $\kappa$ 的单射同态 $v : M \to \operatorname{unitary}\mathbb{H}[\mathbb{R}]$（将 $o$ 映为 $1$）。由于 $\operatorname{unitary}\mathbb{H}[\mathbb{R}] \cong SU(2)$ 没有非阿贝尔真闭连通李子群，$v(M)$ 的闭包是连通子群当且仅当 $C$ 链连通，且非阿贝尔当且仅当 $C$ 非交换，由此证得 `denseRange_iff`。进一步，读出完备性 `ReadingComplete` 要求特征读出诱导的柯西滤子（或球面极限特征向量）在模型内部必有实现点，因此子群模型 `subgroupModel H` 读出完备当且仅当 $H$ 在紧球面 $S^3(1)$ 中拓扑闭合（`subgroupModel_readingComplete_iff`）。当 $C$ 同时满足五项前提时，$v(M)$ 既是稠密子群又是闭子集，故 $v(M) = \operatorname{unitary}\mathbb{H}[\mathbb{R}]$，从而双射同构 `exists_unitQuaternion_equiv` 得证。反之，取有理球面点生成的非交换可数稠密子群 $H = S^3(\mathbb{Q})$，由于可数集在无孤立点的紧流形 $S^3(1)$ 中不可能闭合（Baire 纲定理或基数比较），故 $H$ 提供了满足前四项假设却违反 `ReadingComplete` 的严格反例 `exists_subgroupModel_not_readingComplete`。
+1. 在 `ConceptFiberDecomposition.lean` 中，对每个 $b \in B$，依值对纤维 $\operatorname{ConceptFiber}(q_C, b) = \operatorname{PSigma}(\lambda x \Rightarrow q_C(x) = b)$ 通过 `Equiv.psigmaEquivSubtype` 等价于子类型 $\{x : X \mid q_C(x) = b\}$；在右侧纤维上应用 `Equiv.sigmaCongrRight` 并与标准纤维分解 `Equiv.sigmaFiberEquiv q_C` 复合取逆，即构造出显式双射 $X \simeq \sum_{b:B}\operatorname{ConceptFiber}(q_C, b)$。
+2. 在 `ConceptJoinUniversal.lean` 中，$q_C = \operatorname{Prod.fst} \circ \operatorname{conceptJoin}(q_C, q_D)$ 与 $q_D = \operatorname{Prod.snd} \circ \operatorname{conceptJoin}(q_C, q_D)$ 按函数外延定义性成立；若 $q_C = f_C \circ q_E$ 且 $q_D = f_D \circ q_E$，则配对因子 $e \mapsto (f_C(e), f_D(e))$ 使 $\operatorname{conceptJoin}(q_C, q_D) = (f_C, f_D) \circ q_E$ 逐点成立。
+3. 在 `ConceptKernelOrderDuality.lean` 中，对有效概念 $C, D$，若 $C.\operatorname{readout} = \operatorname{forget} \circ D.\operatorname{readout}$，则 $D.\operatorname{readout}(x) = D.\operatorname{readout}(y)$ 直接蕴涵 $C.\operatorname{readout}(x) = C.\operatorname{readout}(y)$；反之若 $\operatorname{Setoid.ker}(D.\operatorname{readout}) \le \operatorname{Setoid.ker}(C.\operatorname{readout})$，利用 $D.\operatorname{effective}$ 的满射右逆代表元映射 $\operatorname{representative} = \operatorname{Function.surjInv}(D.\operatorname{effective})$ 构造分解因子 $d \mapsto C.\operatorname{readout}(\operatorname{representative}(d))$，由核包含关系即得 $C.\operatorname{readout} = \operatorname{factor} \circ D.\operatorname{readout}$，证得 (ii)。由此诱导反对称化商上的序同构 `conceptKernelOrderIso`，给出 (i)。对于 (iii)，$(q_C(x), q_D(x)) = (q_C(y), q_D(y))$ 当且仅当两分量分别相等，故联合核等于两核的交集 $\sqcap$；对于 (iv)，利用 `Setoid.ker_mk_eq` 与完备格上确界公式 `Setoid.sup_eq_eqvGen` 直接证得。完整证明由 Lean 内核检查。
 :::
 
 ---
 
-## 1.4 五锚点 Gram 矩阵核算与读出完备性的哲学意蕴
+## 1.4 算术平移不变算例与四状态布尔对的纤维精化审计
 
-为什么最小特征秩是 $r = 5$ 而不是 $4$？为什么读出完备性（`ReadingComplete`）在哲学认识论中不可省略？我们可以通过一个完全透明的手工矩阵核算，配合经典有源几何与无源几何的对比表，来直观把握这两个核心问题。
+定理 [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] 与 [@thm-phil-ch01-concept-fiber-and-universal-join] 的哲学涵义可以通过两个完全初等、无需任何物理背景的手工算例一览无余。
 
-首先，对比传统有源几何与本章建立的无源 $\text{AXIOM-}\Omega$ 几何在认识论地基上的根本分野：
+::: {#ex-phil-ch01-translation-invariance-and-four-state-cut .example title="一维平移下相对差值的存活与四状态空间 X = {0,1}² 的概念纤维及联合精化核算"}
+**第一部分：整数/有理数轴上的整体平移与相对位置。**
+设候选原点空间为整数集 $A = \mathbb{Z}$（或有理数集 $\mathbb{Q}$），加法群 $G = (\mathbb{Z}, +)$ 通过平移 $c \cdot a := a + c$ 作用在 $A$ 上。
 
-| 维度 | 传统有源背景几何（笛卡尔—牛顿范式） | 零背景无源比较几何（$\text{AXIOM-}\Omega$ 范式） |
-| :--- | :--- | :--- |
-| **比较的先决条件** | 必须先在系统外指定特权第 3 点 $C$（绝对坐标原点 $O$） | 无需任何外部原点；两子相遇即由 $\kappa(a,b)$ 直接读出内蕴余弦 |
-| **第 3 个变量的地位** | 站在载体外部、不随系统演化的特殊参考架 $C$ | 同一载体 $M$ 内部地位完全平等的通用测试元 $z \in M$（`C.tri x y z`） |
-| **单位元与群结构** | 先验唯一固定在外部原点 $O$ 处 | 随处皆源：内部任一点 $o \in M$ 均可诱导局部群 `C.groupAt o`，基变换双射 |
-| **最小非交换连续载体** | 预设外部三维欧氏背景 $\mathbb{R}^3$ 加外部旋转矩阵 $SO(3)$ | 由 $d \ge 3, r \ge 5$ 与读出完备性内生锁定为单位四元数球面 $S^3(1)$ |
-| **弦距与读出的桥梁** | 先算外部坐标差 $\|a-b\|$，再导出夹角 | 读出即弦距：$\kappa(a,b) = \frac{1+\langle a,b\rangle}{2} = 1 - \frac{\operatorname{dist}(a,b)^2}{4}$ |
+- **单点绝对位置的不可恢复性**：由于对任意两个候选原点 $a, b \in \mathbb{Z}$，取平移量 $c = b - a \in \mathbb{Z}$ 即有 $c \cdot a = a + (b - a) = b$，故该作用是严格传递的，且 $\mathbb{Z}$ 非平凡（如 $0 \ne 1$）。根据定理 [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] 第 1 款，任何满足平移不变性 $\operatorname{readout}(a + c) = \operatorname{readout}(a)$ 的单点内部读出都必然满足 $\operatorname{readout}(a) = \operatorname{readout}(0)$（常值），因此绝对坐标 $a$ 本身在平移不变读出下完全不可恢复。
+- **成对相对位置差的精确不变性**：现在考察两状态乘积空间 $X = \mathbb{Z} \times \mathbb{Z}$，群 $G = \mathbb{Z}$ 以对角平移 $c \cdot (x, y) := (x + c, y + c)$ 作用其上。定义相对差值概念切分
+  $$q_{\mathrm{diff}} : \mathbb{Z} \times \mathbb{Z} \longrightarrow \mathbb{Z}, \qquad (x, y) \longmapsto x - y.$$
+  在任意整体平移 $c \in \mathbb{Z}$ 下，有
+  $$q_{\mathrm{diff}}(x + c,\, y + c) = (x + c) - (y + c) = x - y = q_{\mathrm{diff}}(x, y).$$
+  这说明：虽然单点绝对原点不可重构，但成对状态之间的**有向相对位移** $d = x - y$ 却是严格平移不变的概念切分！在 $q_{\mathrm{diff}}$ 下，每一个相对位移 $d \in \mathbb{Z}$ 对应一根依值概念纤维
+  $$\operatorname{ConceptFiber}(q_{\mathrm{diff}}, d) = \big\{(x, y) \in \mathbb{Z}^2 \;\big|\; x - y = d\big\} = \big\{(y + d,\, y) \;\big|\; y \in \mathbb{Z}\big\},$$
+  同一纤维内的不同数对（如 $(2, 1)$ 与 $(5, 4)$，皆满足 $d = 1$）仅相差一次不可观测的整体原点平移，而不同纤维（如 $d = 1$ 与 $d = -1$）则被内部观察者清晰地切分开来。
 
-下面我们在 $S^3(1)$ 上对五枚正交—对极锚点执行精确的 Gram 矩阵行列式审计。
+**第二部分：四状态布尔对空间 $X = \{0, 1\}^2$ 上的纤维分解与联合精化。**
+设状态空间为四个二元状态组成的集合 $X = \{0, 1\}^2 = \{s_{00}, s_{01}, s_{10}, s_{11}\}$（其中 $s_{ij} = (i, j)$），考察两把单比特概念切分之刀：第一分量读出 $q_1(i, j) = i$ 与第二分量读出 $q_2(i, j) = j$。
 
-::: {.example #ex-phil-ch01-five-anchor-gram-audit title="五锚点 {1, -1, i, j, k} 上的 5×5 读出 Gram 矩阵与行列式 1/8 核算"}
-在单位四元数球面 $S^3(1) = \{q = q_0 + q_1\mathbf{i} + q_2\mathbf{j} + q_3\mathbf{k} \mid q_0^2 + q_1^2 + q_2^2 + q_3^2 = 1\}$ 上，显式构造 5 维实特征映射 $\Phi : S^3(1) \to \mathbb{R}^5$：
-$$\Phi(q) = \frac{1}{\sqrt{2}}\big(1,\; q_0,\; q_1,\; q_2,\; q_3\big).$$
-对任意两枚单位四元数 $a, b \in S^3(1)$，它们在 $\mathbb{R}^5$ 中的标准欧氏内积恰好重现无源读出泛函：
-$$\langle \Phi(a), \Phi(b) \rangle_{\mathbb{R}^5} = \frac{1}{2}\left(1 + \sum_{\mu=0}^{3} a_\mu b_\mu\right) = \frac{1 + \langle a, b \rangle_{\mathbb{R}^4}}{2} = \kappa(a,b).$$
-现在选取 $S^3(1)$ 上的五枚标准锚点 $(q_1, q_2, q_3, q_4, q_5) = (1, -1, \mathbf{i}, \mathbf{j}, \mathbf{k})$。逐对计算 $\kappa(q_\alpha, q_\beta)$：对角线上自比较恒为 $\kappa(q_\alpha, q_\alpha) = 1$；正负实单位元 $1$ 与 $-1$ 互为对极点，$\langle 1, -1 \rangle = -1$，故 $\kappa(1, -1) = 0$（直接验证了触零性 `TouchesZero`）；其余所有不同锚点均相互正交，$\langle q_\alpha, q_\beta \rangle = 0$，故 $\kappa(q_\alpha, q_\beta) = 1/2$。由此得到 $5 \times 5$ 读出 Gram 矩阵 $K = [\kappa(q_\alpha, q_\beta)]_{1 \le \alpha,\beta \le 5}$：
-$$K = \begin{pmatrix} 1 & 0 & 1/2 & 1/2 & 1/2 \\ 0 & 1 & 1/2 & 1/2 & 1/2 \\ 1/2 & 1/2 & 1 & 1/2 & 1/2 \\ 1/2 & 1/2 & 1/2 & 1 & 1/2 \\ 1/2 & 1/2 & 1/2 & 1/2 & 1 \end{pmatrix}.$$
-将五枚锚点的特征行向量拼成 $5 \times 5$ 矩阵 $A = [\Phi(q_1)^{\mathsf{T}}, \dots, \Phi(q_5)^{\mathsf{T}}]^{\mathsf{T}}$，则 $K = A A^{\mathsf{T}}$。注意到 $\sqrt{2}A$ 的左上 $2\times 2$ 子块为 $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$（行列式为 $-2$），右下 $3\times 3$ 子块为单位阵 $I_3$（行列式为 $1$），左下块全为零，故 $\det(\sqrt{2}A) = -2$，从而
-$$\det(K) = (\det A)^2 = \left(\frac{-2}{(\sqrt{2})^5}\right)^2 = \frac{4}{32} = \frac{1}{8} > 0.$$
-行列式 $\det(K) = 1/8 \ne 0$ 以无可辩驳的算术事实证明：这五枚锚点的读出向量在 $\mathbb{R}^5$ 中线性无关，$\operatorname{rank}(K) = 5$。之所以需要 5 维而非 4 维，是因为无源读出 $\kappa(a,b) \in [0,1]$ 将“正交态”（$\kappa = 1/2$）与“对极反相态”（$\kappa = 0$）严格区分开来——第 1 维常数基线 $1/\sqrt{2}$ 承载了内蕴概率归一化，其余 4 维承载了 $S^3(1)$ 的四元数实部与三个非交换虚部方向。
+1. **单把概念之刀 $q_1$ 的依值纤维分解**：$q_1 : X \to \{0, 1\}$ 是满射（有效概念），它将 4 个状态切分为 2 根各含 2 个状态的纤维：
+   $$\operatorname{ConceptFiber}(q_1, 0) = \{s_{00}, s_{01}\}, \qquad \operatorname{ConceptFiber}(q_1, 1) = \{s_{10}, s_{11}\}.$$
+   其不可分辨核 $\operatorname{Setoid.ker}(q_1)$ 包含两个二元等价类 $\{\{s_{00}, s_{01}\}, \{s_{10}, s_{11}\}\}$。在 $q_1$ 单独观察下，$s_{00}$ 与 $s_{01}$ 处于同一纤维内部，第二比特的变化表现为相对于 $q_1$ 的“纤维内未区分余量”。
+2. **第二把概念之刀 $q_2$ 的横向切割**：$q_2 : X \to \{0, 1\}$ 同样将 $X$ 切分为 2 根纤维：
+   $$\operatorname{ConceptFiber}(q_2, 0) = \{s_{00}, s_{10}\}, \qquad \operatorname{ConceptFiber}(q_2, 1) = \{s_{01}, s_{11}\}.$$
+3. **乘积联合概念 $\operatorname{conceptJoin}(q_1, q_2)$ 的核交集与单点化**：根据定理 [@thm-phil-ch01-concept-fiber-and-universal-join] 第 2、3 款，联合读出 $q_{12} = \operatorname{conceptJoin}(q_1, q_2) : (i, j) \mapsto (i, j)$ 同时精化 $q_1$ 与 $q_2$，其不可分辨核恰为两核之交：
+   $$\operatorname{Setoid.ker}(q_{12}) = \operatorname{Setoid.ker}(q_1) \;\sqcap\; \operatorname{Setoid.ker}(q_2) = \big\{\{s_{00}\},\; \{s_{01}\},\; \{s_{10}\},\; \{s_{11}\}\big\}.$$
+   我们可以用下表直观展示从粗概念 $q_1, q_2$ 到最小共同精化 $q_{12}$ 与最大共同粗化 $\operatorname{commonCoarsening}(q_1, q_2)$ 的完整对偶格结构：
 
-同时，我们还可以直接在五锚点上验证弦距恒等式 `kappa_eq_one_sub_dist_sq`：
+| 概念读出 $q$ | 有效坐标域 $\operatorname{Im}(q)$ | 概念纤维划分（商核等价类 $\operatorname{Setoid.ker}(q)$） | 每根纤维的内部余量大小 | 在概念精化序中的位置 |
+| :--- | :---: | :--- | :---: | :--- |
+| **共同粗化** $q_{\top} = \operatorname{commonCoarsening}(q_1, q_2)$ | $\{\star\}$（1 类） | $\{\{s_{00}, s_{01}, s_{10}, s_{11}\}\}$（全空间连通闭包） | 4 个状态全混同 | 最粗概念（核最大 $\top_{\mathrm{ker}}$） |
+| **第一特征切分** $q_1(i,j) = i$ | $\{0, 1\}$（2 类） | $\{\{s_{00}, s_{01}\},\; \{s_{10}, s_{11}\}\}$ | 每纤维 2 个状态 | 中间概念（精化 $q_{\top}$） |
+| **第二特征切分** $q_2(i,j) = j$ | $\{0, 1\}$（2 类） | $\{\{s_{00}, s_{10}\},\; \{s_{01}, s_{11}\}\}$ | 每纤维 2 个状态 | 中间概念（精化 $q_{\top}$） |
+| **联合精化** $q_{12} = \operatorname{conceptJoin}(q_1, q_2)$ | $\{0, 1\}^2$（4 类） | $\{\{s_{00}\},\; \{s_{01}\},\; \{s_{10}\},\; \{s_{11}\}\}$ | 每纤维 1 个状态（零余量） | 最细联合概念（核最小 $\bot_{\mathrm{ker}}$） |
 
-- 对对极锚点 $q_1 = 1$ 与 $q_2 = -1$，四维欧氏弦距为 $\operatorname{dist}(1, -1) = \|1 - (-1)\| = 2$，代入公式得
-  $$\kappa(1, -1) = 1 - \frac{2^2}{4} = 1 - 1 = 0;$$
-- 对正交锚点 $q_1 = 1$ 与 $q_3 = \mathbf{i}$，四维欧氏弦距为 $\operatorname{dist}(1, \mathbf{i}) = \sqrt{1^2 + 1^2} = \sqrt{2}$，代入公式得
-  $$\kappa(1, \mathbf{i}) = 1 - \frac{(\sqrt{2})^2}{4} = 1 - \frac{2}{4} = \frac{1}{2};$$
-- 对重合锚点 $q_1 = 1$ 与自身，弦距为 $\operatorname{dist}(1, 1) = 0$，代入公式得 $\kappa(1, 1) = 1 - 0 = 1$。
-无需任何外部坐标原点，仅凭两子之间的内蕴读出 $\kappa(a,b)$，三维单位球面 $S^3(1)$ 的完整欧氏弦度规 $\operatorname{dist}(a,b) = 2\sqrt{1 - \kappa(a,b)}$ 便被分毫不差地重构出来。
+注意表中第一行对定理 [@thm-phil-ch01-concept-fiber-and-universal-join] 第 3(iv) 款的精妙印证：因为 $s_{00} \sim_{q_1} s_{01}$、$s_{01} \sim_{q_2} s_{11}$、$s_{11} \sim_{q_1} s_{10}$，两核并关系的传递等价闭包 `Relation.EqvGen.setoid` 将全部 4 个状态串成了同一个连通等价类，因此 $q_1$ 与 $q_2$ 的最大共同粗化只能是常值平凡读出 $q_{\top}$！
 :::
 
-::: {.remark #rem-phil-ch01-heap-and-leibniz-literature title="思想史与数学史坐标：Prüfer-Baer 堆（Heap/Torsor）、莱布尼茨关系空间与完备化边界"}
-本章的形式化结构在数学史与哲学史上实现了两脉传统的合流：
+---
 
-1. **从 Prüfer-Baer 堆（Heap / Torsor）到无源度规流形**：在抽象代数中，满足三元结合律与左右消去律的三元代数结构 $(M, [\cdot,\cdot,\cdot])$ 最早由 Heinz Prüfer（1924）与 Reinhold Baer（1929）以“Schar”（英文通译为 *Heap* 或 *Groud*，几何上对应主齐性空间 *Torsor*）之名引入：它正是一个**忘掉了单位元的群**。然而，经典的堆与主丛理论仅停留在纯代数或微分流形层面；定理 [@thm-phil-ch01-ternary-group-and-rank-five] 与 [@thm-phil-ch01-quaternion-isomorphism-and-completion] 的独创贡献在于将无源三元堆与**有界特征内积读出 $\kappa$** 耦合，证明了仅凭 $r=5$ 的内蕴两子丈量与非交换连续性，便能从零背景中唯一重构出三维紧致非阿贝尔旋量流形 $S^3(1) \cong SU(2)$。
-2. **有理稠密子群 $S^3(\mathbb{Q})$ 的认识论警示**：定理 [@thm-phil-ch01-quaternion-isomorphism-and-completion] 第 4 款（`exists_subgroupModel_not_readingComplete`）为我们实践《前言》中的“四层认识论诚实契约”提供了最佳范本。如果有人在哲学上草率宣称“只要承认无源非交换两子比较与秩 5 特征，宇宙就必然是连续的 $S^3(1)$ 流形”，Lean 内核会立刻给出反例：仅由有理坐标构成的离散可数稠密子群 $S^3(\mathbb{Q})$ 同样满足非交换、链连通、触零与特征秩 5！要从离散有理骨架跨入完备连续体 $S^3(1)$，必须显式加上拓扑闭合/读出完备公理 `ReadingComplete`。
+## 1.5 比较哲学视野：莱布尼茨关系主义与《墨经》的“比”与“法”
 
-至此，我们已经砍掉了外部第 3 点 $C$，证明了“无源之尺”不仅可能，而且天然具备 $S^3(1)$ 的非交换几何刚性。但紧接着第二个哲学魅影便会追问：在这套关系与读出背后，是否还躲藏着一个永远无法被关系穷尽的“不可知物自体”？这正是第二章即将终结的目标。
+::: {#rem-phil-ch01-leibniz-clarke-and-mozi-comparison .remark title="思想史与比较哲学坐标：莱布尼茨—克拉克通信、《墨经》同异之辨与四角色核"}
+定理 [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] 与 [@thm-phil-ch01-concept-fiber-and-universal-join] 在西方近代关系主义与中国先秦名辩学之间架起了一座严谨的形式桥梁：
+
+1. **莱布尼茨《致克拉克第三、第四封信》的形式澄清**：在 1716 年致克拉克的信中，莱布尼茨用“充足理由律”与“不可分辨者同一律”论证绝对空间原点的虚妄。在传统讨论中，批评者常质疑莱布尼茨是否混淆了“认识论上的不可测”与“本体论上的不存在”。定理 `no_absolute_origin_reconstruction` 将这一争论精确拆解为前提与推论：只要承认候选原点空间 $A$ 上存在预传递对称群作用 $G$，且内部观察者的一切合法读出都必须满足 $G$-不变性，那么“不可解码”（不存在左逆 $\operatorname{decoder}$）与“不可复制”（不存在 $\operatorname{duplicate}$）就是无需任何神学假设的纯逻辑推论。与此同时，算例 [@ex-phil-ch01-translation-invariance-and-four-state-cut] 表明，否定绝对原点绝不意味着滑向相对主义虚无，因为作用在乘积空间上的相对切分 $q_{\mathrm{diff}}(x, y) = x - y$ 完全在对称变换下幸存。
+2. **《墨经》的“同异之辨”“比”与“法”**：在《墨子·经上》与《经说上》中，墨家提出了中国哲学史上最精密的比较与分类理论。《经上》云：“同：重、体、合、类”，“异：二、不体、不合、不类”；《经上》第 70 条定义标准（“法”）曰：“法，所若而然也”，《经说上》释曰：“意、规、员（圆），三也俱，可以为法”。在墨家看来，单独谈论两个对象“同”或“异”是没有意义的，必须指明它们是相对于哪一项“法”（即哪一个分类读出 $q_C : X \to B$ 或锚点 `ANCHOR`）而同或异——“俱处于室，合同也”（相对于所在房间这一粗切分 $q_{\mathrm{room}}$ 属于同一纤维），“不外于兼，体同也”，“有以同，类同也”（相对于类特征切分 $q_{\mathrm{class}}$ 满足 `cutKernel_relation_iff`）。
+3. **概念精化对偶律对“同异交得”的刻画**：《墨子·经上》第 88 条提出“同异交得，放有无”，《经说上》以一人同时具有不同属性维度为例，指出同一对对象在一种分类标准下为“同”，在另一种分类标准下则为“异”。定理 `concept_kernel_order_duality` 给出了“同异交得”的完整格论刻画：概念越精细（$\operatorname{Refines} C D$，即引入更多维度的“法”如 $\operatorname{conceptJoin}(q_1, q_2)$），其所分辨的坐标像集越大，而其不可分辨的“类同”商核 $\operatorname{Setoid.ker}$ 则反向收缩（$\operatorname{Setoid.ker}(D) \le \operatorname{Setoid.ker}(C)$）。
+
+至此，我们确立了观察者通过概念切分（`CUT`）建立相对参照与同异边界的基础语法。但紧接着一个更深层的问题便浮出水面：**当观察者在某个视域 $H$ 内部运用概念进行命名与否定（“是”与“非”、“有”与“无”）时，任何一次命名是否都必然在视域内部留下不可命名的余量？当观察者的视域 $H$ 发生扩张，或者当细粒度的正反概念通过粗粒度的语言投射出去时，“否定”本身会发生怎样的变形？** 这正是第二章即将探讨的《老子》道名边界与《庄子·齐物论》视角逻辑。
 :::

@@ -1,0 +1,53 @@
+# 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
+[book]
+version = "0.1.0"
+authors = ["Auric"]
+license = "CC-BY-4.0"
+editions = ["zh", "en"]
+# 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
+max_page_lines = 1000
+max_chapters = 6
+max_chapter_depth = 2
+# 封面与站点卡片上的赛博朋克代号，形如 CODE//NAME。
+code = "WESTERN//PHILOSOPHY"
+# 出版日期（YYYY-MM-DD），进入 PDF/EPUB 元数据；留空则用构建当天（产物不能跨日复现）。
+date = "2026-12-01"
+# Stable publication DOI (usually the Zenodo concept DOI); omit until one is assigned.
+doi = ""
+
+[book.title]
+zh = "形式化西方哲学：逻辑、知识、语言、形而上学与实践理性"
+en = "Formalized Western Philosophy: Logic, Epistemology, Language, Metaphysics, and Practical Reason"
+
+[book.subtitle]
+zh = "从亚里士多德、莱布尼茨、休谟、康德到弗雷格、罗素、克里普克与罗尔斯的 Lean 4 严格重构"
+en = "A Lean 4 Reconstruction from Aristotle, Leibniz, Hume, and Kant to Frege, Russell, Kripke, and Rawls"
+
+[book.description]
+zh = "将西方古典与分析哲学的核心传统——形式逻辑与集合论基础、模态知识论与信念修正、语言哲学与指称解释、分析形而上学与反事实因果、科学哲学的实验可识别性，以及行动哲学、道德运气与制度正义——同 Lean 4 形式化定理体系直接结合。"
+en = "A rigorous integration of orthodox classical and analytic Western philosophy—formal logic and set-theoretic foundations, modal epistemology and belief revision, philosophy of language and hermeneutics, analytic metaphysics and interventionist causation, philosophy of science and experimental identifiability, and action theory, moral luck, and institutional justice—with machine-checked Lean 4 theorems."
+
+[outputs]
+html = true
+# PDF 版本：screen = 深色霓虹屏幕版；print = 白底印刷版；academic = A4 单栏学术预印本（可选）。
+pdf = ["screen", "print", "academic"]
+# EPUB 3（Apple Books 兼容，MathML 数学）。
+epub = true
+
+[html.fold]
+enable = true
+level = 0
+
+[pdf]
+# Typst 纸张名：a4、a5、us-letter、iso-b5 …
+paper = "a4"
+academic_paper = "a4"
+
+[epub]
+# 是否把 Chakra Petch / JetBrains Mono 嵌入 EPUB（中文正文始终使用阅读器自带字体）。
+embed_fonts = false
+
+[numbering.unnumbered]
+"coda.md" = "Coda"
+"appendix-a.md" = "A"
+"appendix-b.md" = "B"

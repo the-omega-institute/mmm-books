@@ -2,23 +2,23 @@
 
 [Preface](README.md)
 
-# Volume I Wuji and Taiji: The 3D Clifford-Hopf Manifold and the Triadic Generative Ladder
+# Volume I Taiji, Two Modes, and the Yijing Hypercube: Involution Logic and Boolean Combinatorics
 
-- [Chapter 1 From Wuji to Taiji: The 3D Clifford-Hopf Taiji Manifold, Hopf-Linked Fisheyes, and the π-Free S-Arc Law](ch01-true-taiji-clifford-hopf.md)
-- [Chapter 2 Dao Generates One, Two, Three: Homogeneous Projective Closure, Origin-Free Heaps, and the Ternion Three-Sphere](ch02-dao-one-two-three-ternions.md)
+- [Chapter 1 Taiji and the Two Modes: Atomic Negation Rigidity, Boolean Involution Observables, and Yin-Yang Orbit Transversals](ch01-taiji-and-yin-yang-involution.md)
+- [Chapter 2 Four Images, Eight Trigrams, and Sixty-Four Hexagrams: The Boolean Hypercube, Line-Change Hamming Shells, and Reversible XOR Triangle Maps](ch02-dao-one-two-three-ternions.md)
 
-# Volume II Image, Number, and Divination: Eight-Trigram Spinors, Sixty-Four Hexagram Rotors, and Ω-FRACTRAN Gates
+# Volume II Five Phases and the Sexagenary Calendar: Finite Cyclic Groups and Chinese Remainder Coding
 
-- [Chapter 3 Fuxi Eight-Trigram Octant Spinors and Sixty-Four Hexagram Bilateral Rational Rotations: Hamming Shells and Haar Mean](ch03-eight-trigrams-and-sixty-four-hexagrams.md)
-- [Chapter 4 The Six-Prime Primorial Calendar (M₆ = 30,030) and Four-Gate Chiral Ω-FRACTRAN Hexagram Encoding](ch04-primorial-register-and-omega-fractran.md)
+- [Chapter 3 Five Phases Generation-Overcoming and Cyclic Group Algebra: Order-Five Cyclic Permutations, Prime-Factor Order Verification, and Power-Map Separation](ch03-eight-trigrams-and-sixty-four-hexagrams.md)
+- [Chapter 4 Heavenly Stems, Earthly Branches, and the Sexagenary Calendar: Skew-Product Minimal Periods, Chinese Remainder Bijection, and Residue Erasure Recovery](ch04-sexagenary-periods-and-residues.md)
 
-# Volume III Five Phases and Return to Truth: Norm-5 Prime Rotors, Luoshu Arithmetic, and Heaven-Human Unity
+# Volume III Nine Palaces Lo Shu and Fate versus Agency: Torus Combinatorics and Agency under Control Boundaries
 
-- [Chapter 5 Five Phases, Golden Deficit, and Luoshu Arithmetic: Norm-5 Hurwitz Prime Rotors, Three-Valued Deficit, and CRT Bijection](ch05-five-phases-golden-deficit-and-luoshu.md)
-- [Chapter 6 Zhuangzi's Butterfly, the Fengyue Mirror, and Heaven-Human Unity: Second-Order Meta-Error Zeroing and Berry Inscriptions](ch06-zhuangzi-red-chamber-and-unity.md)
+- [Chapter 5 Nine Palaces Lo Shu, Torus Tilings, and Carry Deficit: Order-Three Magic Square Symmetries, Rectangular Torus GCD Descent, and Three-Valued Carry Deficit](ch05-five-phases-golden-deficit-and-luoshu.md)
+- [Chapter 6 Destiny Windows and Knowing versus Establishing Fate: Finite Future-Window Minimal Sufficiency, Opposite Optima under Identical Predictions, and Agency under Control Boundaries](ch06-zhuangzi-red-chamber-and-unity.md)
 
 # Coda and Appendices
 
-- [Coda Return of Image and Number: From Classical Yijing to the Executable Rational Rotor Cosmos](coda.md)
-- [Appendix A Index of Core Formalized Metaphysical and Yijing-Algebraic Declarations](appendix-a.md)
-- [Appendix B Controlled Dictionary of Classical Xuanxue/Yijing Categories and OmegaMath Geometric Algebra](appendix-b.md)
+- [Coda A Modern Algebraic Reappraisal of Images, Numbers, Principles, and Divination: From Symbolic Calculus to Rational Agency](coda.md)
+- [Appendix A Index of Formal Declarations and Axiom Boundaries](appendix-a.md)
+- [Appendix B Bilingual Glossary of Classical Yijing and Xuanxue Categories and Discrete Algebraic Structures](appendix-b.md)

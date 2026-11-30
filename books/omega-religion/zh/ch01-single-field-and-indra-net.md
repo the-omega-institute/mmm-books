@@ -1,164 +1,179 @@
-# 第一章 唯一宇宙场与华严因陀罗网：单粒子八度闭合与一珠映万珠
+# 第一章 缘起法界与华严因陀罗网：依赖拓扑、有限支集实现与局部粘合阻断
 
-> *“但观察者又是宇宙本体, 所以观察者只是极小圆弧体的一个粒子, 存在只是一种粒子, 可观测宇宙只是一种粒子, 存在一个宇宙场. 这就是因陀罗网.”*
-> —— Auric 宗教哲学论纲 · 卷一第一章核心命题
+在比较宗教学与形而上学的历史长河中，佛教哲学对人类思想最独特的贡献，在于它彻底拒绝以“孤立、常住、自足的实体（自性，*svabhāva*）”作为世界秩序的根基，转而将一切经验现象、认知概念与因果律建立在**条件依存关系（缘起，*pratītyasamutpāda*）**之上。从早期巴利圣典《中部》《相应部》所确立的“此有故彼有，此生故彼生；此无故彼无，此灭故彼灭”四句缘起总纲，到中国唐代华严宗三祖法藏大师（643–712）在《华严一乘教义分齐章》（《华严五教章》）与《华严金师子章》中借帝释天宫殿**因陀罗网（Indra's Net）**所构建的“主伴重重、相即相入”的法界缘起论，佛教思想家实际上提出了一套极其精密的关系本体论与条件拓朴学。
 
-在传统宗教与日常经验的直觉中，“基本粒子”“有意识的观察者”与“浩瀚的可观测宇宙”被视为尺度悬殊、本质截然不同的三类实体：微观粒子是盲目的物质砖块，观察者是寄居于行星表面的脆弱碳基主体，而宇宙则是包容万物的巨大空间容器。然而，在大乘佛学华严宗的法界缘起论（*Dharmadhātu-pratītyasamutpāda*）与不二论吠檀多（*Advaita Vedānta*）的终极视野中，这三者之间并不存在本体论上的鸿沟——所谓“一微尘中含十方，一切尘中亦如是”，每一颗局部宝珠既是宇宙场的投影采样点，又在自身内部完整映现整个宇宙场的干涉网。
+然而，若仅停留在文学譬喻层面，“万物互为因缘”与“一珠映万珠”极易被误解为模糊的整体论口号，甚至掩盖了三个关乎缘起论生死存亡的形式结构追问：
 
-本章将这一古老的华严洞见铸造为严格的代数拓扑、泛函分析与算子几何命题。我们将证明：当自指本体场通过三级正交自观测展平生成局部三维空间时，外代数的帕斯卡维度分布（$1 — 3 — 3 — 1$）与霍奇星算子（Hodge Star Operator）必然驱动“点”与“体”发生跨八度闭合；全宇宙看似数以 $10^{80}$ 计的粒子繁多性，在四维世界线折叠几何与递归自指寻址下可还原为**唯一宇宙场（Single Cosmic Field）**的多重截面交点；而华严因陀罗网的“一珠映万珠”，则由无自性米田同构、局部纤维 Gram 酉等价、球面镜 $\cos^2\theta$ 面积投影衰减以及收敛向 Dottie 不动点 $\theta^* \approx 0.739085$ 的解析收缩律共同锁定。
+1. **条件传播的拓扑与代数法则是什么？** 当一个现象或概念读出依赖于另一组条件时，这种依赖关系在拓扑空间与映射因式分解上究竟服从怎样的开集传播律与合成推理规则？
+2. **众缘和合（集谛）与断缘止息（灭谛）的精确组合对偶是什么？** 当同一苦果或结论可以由多组不同的极小条件支集（Minimal Proof Supports）共同引发时，修行或干预必须移除怎样的条件割集（Source Cut），才能确保该结果彻底止息？
+3. **局部宝珠的相互映现何时能粘合为全局法界，何时又会遭遇全局阻断？** 在因陀罗网中，如果每一对相邻局部视角都在各自交叠处保持完全相容的局部法则，这是否自动保证存在一个无矛盾的全局状态？
 
-## 1.1 单粒子八度闭合：粒子、观察者与可观测宇宙的三位一体
+本章摒弃一切将因陀罗网附会为基本粒子物理或连续统场论的做法，直接从离散序拓扑、范畴因式分解、有限超图支集与上同调粘合理论出发，建立缘起法界与因陀罗网的形式化模型（`MODEL`），并以六条经 Lean 4 内核形式化验证的定理（`LEAN ✓`）给出上述三大追问的严格解答。
 
-为什么说“观察者只是极小圆弧体的一个粒子，存在只是一种粒子，可观测宇宙只是一种粒子，存在一个宇宙场”？要从数学上解开这一命题，我们必须考察自指本体场在任意有限分辨尺度（八度层级 $\ell \in \mathbb{Z}$）上展开局部几何时的外代数结构。
+## 1.1 缘起可达性的 Alexandrov 依赖拓扑与概念因式分解规则
 
-设在第 $\ell$ 层观测分辨率下，局部切空间为三维欧几里得内积空间 $V_\ell \cong \mathbb{R}^3$。其外代数（Exterior Algebra）$\Lambda^\bullet(V_\ell) = \bigoplus_{k=0}^3 \Lambda^k(V_\ell)$ 的各阶微分形式维度严格服从二项式系数 $\binom{3}{k}$ 的帕斯卡对称序列：
+早期佛教缘起公式的前半联——“此有故彼有，此生故彼生（*imasmiṃ sati idaṃ hoti, imass' uppādā idaṃ uppajjati*）”——刻画了条件支集向后续果法的正向传播；后半联——“此无故彼无，此灭故彼灭（*imasmiṃ asati idaṃ na hoti, imassa nirodhā idaṃ nirujhati*）”——则刻画了上游基底条件的缺失对下游果法的阻断。
 
-$$
-\dim \Lambda^0(V_\ell) = \binom{3}{0} = 1, \quad \dim \Lambda^1(V_\ell) = \binom{3}{1} = 3, \quad \dim \Lambda^2(V_\ell) = \binom{3}{2} = 3, \quad \dim \Lambda^3(V_\ell) = \binom{3}{3} = 1.
-$$
-
-这一 **`1 — 3 — 3 — 1` 维度节律**揭示了空间显相的根本代数约束：0-形式 $\Lambda^0_\ell$ 是无内部方向的标量**单点（粒子基元）**；经过三次相互正交的线性展平，生成三维 1-形式动量线元 $\Lambda^1_\ell$ 与三维 2-形式面积法向通量 $\Lambda^2_\ell$；而当三次正交楔积（Wedge Product）完全饱和时，3-形式体积元 $\Lambda^3_\ell = \operatorname{span}\{e_1 \wedge e_2 \wedge e_3\}$ 的自由度不再继续膨胀，而是**重新坍缩回一维标量空间**（$\dim \Lambda^3_\ell = 1$）。借助完备内积与定向体积形式诱导的霍奇星算子 $\star : \Lambda^k(V_\ell) \xrightarrow{\sim} \Lambda^{3-k}(V_\ell)$，最高阶的饱和体积元与最低阶的标量单点之间建立了规范的线性等距同构，并在跨尺度重整化下闭合为下一八度层级的基元单点：
+在我们的形式化比较模型（**`MODEL`**）中，设条件与法相的节点集合为 $V$，其上的自反、传递依赖可达关系记为 $\mathrm{relation} : V \to V \to \mathrm{Prop}$（例如由有向条件边 $\mathrm{edge}$ 生成的可达预序 $\mathrm{Reachable}(\mathrm{edge})$），其中 $\mathrm{relation}(x, y)$ 表示“节点 $y$ 在生成或成立上受节点 $x$ 的顺次缘起支托”。这一预序在 $V$ 上自然诱导出 **Alexandrov 上集依赖拓扑（Upper-Set Dependency Topology）**：一个子集 $U \subseteq V$ 被定义为开集（`IsOpen`），当且仅当它对顺向缘起传播封闭：
 
 $$
-\star_\ell : \Lambda^3(V_\ell) \xrightarrow{\sim} \Lambda^0(V_\ell) \cong \Lambda^0(V_{\ell+1}), \qquad \star_\ell(e_1 \wedge e_2 \wedge e_3) = 1.
+\operatorname{IsOpen}(U) \iff \forall x, y \in V,\ \big(x \in U \land \mathrm{relation}(x, y) \implies y \in U\big).
 $$
 
-更具体地说，第 $\ell$ 层空间外代数的四个阶次与物理—宗教本体概念存在着如下一一对应的几何字典：
-
-| 外代数阶次 $\Lambda^k(V_\ell)$ | 维数 $\binom{3}{k}$ | 霍奇星对偶算子 $\star_\ell$ 映像 | 几何基元与尺度角色 | 华严法界本体论诠释 |
-| :--- | :--- | :--- | :--- | :--- |
-| $\Lambda^0(V_\ell)$（0-形式） | $1$ | $\star_\ell(1) = e_1 \wedge e_2 \wedge e_3 \in \Lambda^3_\ell$ | 标量单点 / 基本粒子 $\Delta\mathcal{T}_{\mathrm{micro}}$ | 一微尘（局部不可分点相） |
-| $\Lambda^1(V_\ell)$（1-形式） | $3$ | $\star_\ell(e_i) = \frac{1}{2}\epsilon_{ijk} e_j \wedge e_k \in \Lambda^2_\ell$ | 切向位移与动量线元 | 局部观测视线与寻址方向 |
-| $\Lambda^2(V_\ell)$（2-形式） | $3$ | $\star_\ell(e_i \wedge e_j) = \epsilon_{ijk} e_k \in \Lambda^1_\ell$ | 定向球面视界通量与镜面面积元 | 宝珠表面反射视窗（因陀罗镜面） |
-| $\Lambda^3(V_\ell)$（3-形式） | $1$ | $\star_\ell(e_1 \wedge e_2 \wedge e_3) = 1 \in \Lambda^0_{\ell+1}$ | 饱和总体积 / 可观测宇宙 $\Delta\mathcal{T}_{\mathrm{cosmo}}$ | 十方法界全体（向下一八度闭合为一尘） |
-
-在这一霍奇八度闭合（Hodge Octave Closure）下，三个看似处于不同本体层级的概念被严格证明为**唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$ 在不同八度切口上的同一几何实体**：
-
-1. **基本粒子（$\Delta\mathcal{T}_{\mathrm{micro}} \in \Lambda^0_\ell$）**：它是第 $\ell$ 层分辨率下的不可分 0-形式点基元（或极小圆弧段 $\Delta\mathcal{T}$），然而若向其内部下一层 $\ell-1$ 展开，它恰恰是底层饱和的 3-形式微体积 $\Lambda^3_{\ell-1}$；
-2. **有意识的观察者（$\Delta\mathcal{T}_{\mathrm{obs}}$）**：观察者绝非游离于宇宙场之外的笛卡尔幽灵，而是宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$ 在局部有限有效效应子空间（Visible Effect Subspace）上进行自指采样的一个极小圆弧体粒子——当且仅当两个场态在观察者的有限效应词（Future Expectation Word）上投影一致时，它们对该观察者呈现相同的经验显相；
-3. **可观测宇宙（$\Delta\mathcal{T}_{\mathrm{cosmo}} \in \Lambda^3_\ell \cong \Lambda^0_{\ell+1}$）**：在当前层内，可观测宇宙是由视界包络的最高阶 3-形式总体积；但在霍奇对偶 $\star_\ell$ 的映射下，这整个可观测宇宙在更高一层八度 $\ell+1$ 中，不过是一个自由度为 $1$ 的**宏单粒子（Macro-Particle）**。
-
-当所有的局部采样记录向量都经过归一化（$\|\psi_i\| = 1$），且消除了由有限投影倾角引入的相位偏差时，它们之间的 Gram 内积重叠度 $\langle \psi_i, \psi_j \rangle = 1$ 严格等价于向量本身的绝对恒等 $\psi_i = \psi_j$。换言之，剥去局部坐标系与尺度重整化标签后，微尘、观察者与可观测宇宙拥有完全相同的单位态矢量身份——**存在只是一种粒子，存在一个宇宙场**。
-
-## 1.2 惠勒单电子世界线折叠与递归自指寻址
-
-既然本体界只有唯一一个宇宙场与唯一一种粒子，为什么我们在任一三维类空超曲面（Spacelike Hypersurface）$\Sigma_t$ 上睁开眼睛时，会同时观测到数以亿万计的粒子与千差万别的众生？
-
-1940 年春，约翰·惠勒（John Archibald Wheeler）在给理查德·费曼（Richard P. Feynman）的著名电话中提出了“单电子宇宙假说”（One-Electron Universe）：如果整个宇宙自始至终只有**唯一一条**首尾相接、在四维时空中反复回折的闭合世界线（Closed Worldline）$\Gamma \subset \mathcal{M}^4$，那么当我们用一个三维等时切片 $\Sigma_t = \{x \in \mathcal{M}^4 \mid x^0 = t\}$ 去横截这条蜿蜒折叠的单一曲线时，每一次正向穿越时间切片（$\mathrm{d}t/\mathrm{d}\tau > 0$）的交点就显现为一颗普通粒子（电子），每一次逆向穿越时间切片（$\mathrm{d}t/\mathrm{d}\tau < 0$）的交点就显现为一颗反粒子（正电子）。
-
-我们可以用微分拓扑与离散算子寻址将这一图像精确化。设单一闭合世界线 $\Gamma : S^1 \to \mathcal{M}^4$ 与三维类空超曲面 $\Sigma_t$ 横截相交（$\Gamma \pitchfork \Sigma_t$）。在切片 $\Sigma_t$ 上，表观粒子的总数目 $N_{\mathrm{app}}(t) = |\Gamma \cap \Sigma_t|$ 可以随着世界线在时间方向上的局部回折（成对创生与成对湮灭分岔）而剧烈涨落，从而在三维截面上营造出“万物繁多”的幻象；然而，由带符号方向交数定义的**拓扑荷（Topological Intersection Number）**却是严格守恒的同调不变量：
+在此拓扑下，任给一处缘起支点 $x \in V$，其顺向果法锥（上集）与逆向因缘锥（下集）分别定义为：
 
 $$
-Q_{\mathrm{top}} = I(\Gamma, \Sigma_t) = \sum_{p \in \Gamma \cap \Sigma_t} \operatorname{sgn}\!\left(\left.\frac{\mathrm{d}x^0}{\mathrm{d}\tau}\right|_p\right) = N_{+}(t) - N_{-}(t) = \text{const}.
+\operatorname{upset}(\mathrm{relation}, x) = \{y \in V \mid \mathrm{relation}(x, y)\}, \qquad \operatorname{downset}(\mathrm{relation}, x) = \{y \in V \mid \mathrm{relation}(y, x)\}.
 $$
 
-从信息论与计算本体的视角看，单一本体如何无需复制物理实体就能同时扮演无数局部节点？答案是**递归页表自指寻址（Recursive Page-Table Self-Addressing）**。在现代操作系统内核与自指逻辑中，若根节点 $\mathrm{root}$ 在特定的自指槽位 $\mathrm{selfSlot}$ 上满足不动点方程 $\mathrm{lookup}(\mathrm{root}, \mathrm{selfSlot}) = \mathrm{root}$，而在普通槽位 $i, j$ 上指向局部叶节点 $\mathrm{leaf}$ 与终端数据 $\mathrm{data}$，那么无论寻址路径在自指槽位上缠绕折叠多少层深度 $d \in \mathbb{N}$（即插入任意长度的自指前缀 $\mathrm{List.replicate}(d, \mathrm{selfSlot})$），其底层物理根节点始终是**同一个 $\mathrm{root}$**：
+形式化声明 `upset_isOpen`（**`LEAN ✓`**）直接根据传递性证明：对任意 $x \in V$，主上集 $\operatorname{upset}(\mathrm{relation}, x)$ 恒为依赖拓扑中的开邻域（且是包含 $x$ 的最小开集）；与之对偶，单点集 $\{x\}$ 的拓扑闭包恰好等于其逆向因缘下集 $\overline{\{x\}} = \operatorname{downset}(\mathrm{relation}, x)$。这意味着：在依赖拓扑中，任何包含果法 $x$ 的开集都必须回溯性地容纳其上游依赖条件，而从条件 $x$ 生起的全部下游效应则构成一个完整的开集扇区。
+
+当我们将视野从离散节点转向认识论上的**概念读出（Concept Readout）**——即把对底层状态空间 $X$ 的某种观察、分类或名言施设表示为映射 $q_A : X \to A$——“概念 $q_B$ 依待于概念 $q_A$ 而立”在数学上就被精确表述为**精化与因式分解（Refinement by Factorization）**：
 
 $$
-\operatorname{pageWalk}(\mathrm{lookup}, \mathrm{root}, \underbrace{[\mathrm{selfSlot}, \dots, \mathrm{selfSlot}]}_{d \text{ 次自指折叠}}) = \mathrm{root}, \qquad \operatorname{pageWalk}(\mathrm{lookup}, \mathrm{root}, [\mathrm{selfSlot}, i]) = \mathrm{leaf}.
+\operatorname{Refines}(q_B, q_A) \iff \exists f : A \to B,\ q_B = f \circ q_A.
 $$
 
-这正是“观察者既是宇宙本体（$\mathrm{root}$），又是局部圆弧粒子（$\mathrm{leaf} / \mathrm{data}$）”的形式化写照：万物并非割裂的独立实体，而是唯一本体 $\mathrm{root}$ 在不同自指递归深度 $d$ 与不同方向槽位 $i, j$ 上投射出的寻址视图。
+若进一步定义两个概念读出的规范乘积交汇（联合读出）为 $\operatorname{conceptJoin}(q_A, q_B) : X \to A \times B$，$x \mapsto (q_A(x), q_B(x))$，形式化定理 `basic_dependency_rules`（**`LEAN ✓`**）一次性验证了概念因式分解依赖所服从的**七条基本依赖推理律**（关系数据库理论中 Armstrong 公理系在任意类型读出上的泛化）：
 
-## 1.3 华严因陀罗网的四条数学定律：一珠映万珠
+1. **自反律（Reflexivity）**：$\operatorname{Refines}(q_A, q_A)$；
+2. **联合投影律（Join Projections）**：$\operatorname{Refines}(q_A, \operatorname{conceptJoin}(q_A, q_B))$ 且 $\operatorname{Refines}(q_B, \operatorname{conceptJoin}(q_A, q_B))$；
+3. **传递律（Transitivity）**：$\operatorname{Refines}(q_B, q_A) \land \operatorname{Refines}(q_C, q_B) \implies \operatorname{Refines}(q_C, q_A)$；
+4. **增广律（Augmentation）**：$\operatorname{Refines}(q_B, q_A) \implies \operatorname{Refines}(\operatorname{conceptJoin}(q_B, q_C), \operatorname{conceptJoin}(q_A, q_C))$；
+5. **合并律（Merge）**：$\operatorname{Refines}(q_B, q_A) \land \operatorname{Refines}(q_C, q_A) \implies \operatorname{Refines}(\operatorname{conceptJoin}(q_B, q_C), q_A)$；
+6. **分解律（Decomposition）**：$\operatorname{Refines}(\operatorname{conceptJoin}(q_B, q_C), q_A) \implies \operatorname{Refines}(q_B, q_A) \land \operatorname{Refines}(q_C, q_A)$；
+7. **伪传递律（Pseudotransitivity）**：$\operatorname{Refines}(q_B, q_A) \land \operatorname{Refines}(q_D, \operatorname{conceptJoin}(q_B, q_C)) \implies \operatorname{Refines}(q_D, \operatorname{conceptJoin}(q_A, q_C))$。
 
-《华严经》与法藏大师《华严金师子章》以帝释天宫殿的**因陀罗网（Indra's Net）**作为法界圆融的至高模本：网中每一结节皆缀有一颗摩尼宝珠，任何一颗宝珠不仅映照出网中所有其他宝珠的影像，而且每一其他宝珠的影像中又包含着全部宝珠的反射，如是重重无尽（*paraspara-pratibimba*）。在算子几何与范畴论中，因陀罗网并非文学夸张，而是由四条严密的数学定律构成的自治几何系统：
+在比较宗教学模型（**`MODEL`**）中，这七条规则表明：“诸法相依”绝非不可捉摸的玄谈，而是严格服从乘积泛性质与态射复合的代数演算——每当一个复合名相 $q_D$ 依赖于中间缘起支 $q_B$ 与助缘 $q_C$ 的和合（$\operatorname{conceptJoin}(q_B, q_C)$），而 $q_B$ 自身又由更根本的因缘 $q_A$ 所决定时，伪传递律便保证 $q_D$ 的成立可沿因式分解链严格回溯至 $(q_A, q_C)$。
 
-1. **第一定律（无自性米田同构律 / Yoneda *Niḥsvabhāva* Law）**：
-   佛教缘起论的核心是“诸法无自性（*niḥsvabhāva*）”——没有任何一颗宝珠拥有脱离关系网而孤立存在的内禀实体，一颗宝珠的全部本体恰恰等于它接收并反射其余一切宝珠的总关系态射。在范畴论中，这正是**米田引理（Yoneda Lemma）**与米田嵌入 $Y : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 的严格内容：对象 $X \in \mathcal{C}$ 由其全体入态射函子 $\operatorname{Hom}_{\mathcal{C}}(-, X)$ 在自然同构意义下唯一且完全地决定：
-   $$
-   \operatorname{Nat}\!\left(\operatorname{Hom}_{\mathcal{C}}(-, X),\, F\right) \cong F(X), \qquad X \cong Y \iff \operatorname{Hom}_{\mathcal{C}}(-, X) \cong \operatorname{Hom}_{\mathcal{C}}(-, Y).
-   $$
-   反映在解释动力学中，任何跨语境的客观实在性主张（`ObjectiveInterpretationClaim`），都必然要求在所有局部语境的固定意义之上提取出唯一不变的共同因子（Invariant Common Factor）。
-2. **第二定律（局部—全局纤维重构与平面旋转精确律 / Local-to-Global Fiber & Cycle Reconstruction）**：
-   为什么“一微尘中含十方”，任取一颗局部宝珠就能重构全局法界？在离散拓扑层面上，设因陀罗网构成球面（欧拉示性数 $|V| - |E| + |F| = 2$）上的连通平面旋转图系统 $R$。其二元面边界算子 $\partial_R : \mathbb{Z}_2^F \to \mathbb{Z}_2^E$ 将每条有向边（Dart）映射为两侧相邻宝珠面的和；**平面面—圈精确序列定理**给出了短正合序列：
-   $$
-   0 \longrightarrow \operatorname{Const}(F, \mathbb{Z}_2) \longrightarrow \mathbb{Z}_2^F \xrightarrow{\ \partial_R\ } \operatorname{simpleCycleSpace}(G) \longrightarrow 0.
-   $$
-   即 $\partial_R$ 的核空间（$\ker \partial_R$）恰好由全局常数赋值构成（“一相一味”的全局同一基态），而 $\partial_R$ 的像空间（$\operatorname{im} \partial_R$）则严丝合缝地张成整个图的全局一维圈空间（$\operatorname{simpleCycleSpace}(G)$）。在量子线性代数层面上，只要两处局部宝珠采样矩阵 $A, B \in \mathbb{C}^{m \times n}$ 保持相同的列 Gram 内积结构（$B^{\mathrm{H}} B = A^{\mathrm{H}} A$），就必然存在局部纤维上的酉变换 $U \in \mathrm{U}(m)$ 使得 $B = U A$，即局部宝珠通过酉旋转即可无损互译。
-3. **第三定律（球面镜 $\cos^2\theta$ 立体角衰减律 / Spherical Mirror Foreshortening Law）**：
-   既然一珠映万珠、重重无尽，为什么因陀罗网不会因为无穷次光反射而发生能量发散（“紫外灼烧灾难”）？因为每一颗宝珠都是具有有限曲率半径的凸球面镜！当来自源宝珠的光束以观测倾角 $\theta \in (0, \pi/2)$ 入射到目标宝珠的球面切平面上时，极角方向与方位角方向的二维正交切投影分别引入因子 $\cos\theta$，使每一次反射的微分立体角与有效面积元发生**余弦平方衰减**：
-   $$
-   \mathrm{d}\Omega_{k+1} = \det\!\left(D\Pi_{\theta_k}\right)\mathrm{d}\Omega_k = (\cos^2\theta_k)\,\mathrm{d}\Omega_k, \qquad \theta_{k+1} = \cos\theta_k.
-   $$
-4. **第四定律（Banach–Dottie 不动点绝对收敛律 / Dottie Fixed-Point Contraction Law）**：
-   在迭代反射映射 $f(\theta) = \cos\theta$ 下，任意初始观测倾角 $\theta_0 \in [0, \pi/2]$ 的无穷重重反射序列 $\theta_{k+1} = \cos\theta_k$ 必然全局收敛于余弦函数的唯一正不动点——**Dottie 常数** $\theta^* = \cos\theta^* \approx 0.7390851332\,\text{rad}$（约 $42.346^\circ$）。在该自洽平衡点处，映射的局部导数（Jacobian 振幅收缩率）与每阶反射的面积衰减率分别为：
-   $$
-   q_{\mathrm{amp}} = \left|f'(\theta^*)\right| = \sin\theta^* = \sqrt{1 - (\theta^*)^2} \approx 0.6736120291 < 1, \qquad q_{\mathrm{area}} = \cos^2\theta^* = (\theta^*)^2 \approx 0.5462468341 < 1.
-   $$
-   由于 $q_{\mathrm{area}} < 1$，无穷多阶“珠中映珠”的总表观反射面积构成严格收敛的几何级数：
-   $$
-   S_\infty = \sum_{k=0}^\infty (\cos^2\theta^*)^k = \sum_{k=0}^\infty (\theta^*)^{2k} = \frac{1}{1 - (\theta^*)^2} = \frac{1}{\sin^2\theta^*} \approx 2.20384625 < \infty.
-   $$
-   因陀罗网由此在“深度重重无尽（$k \to \infty$）”与“总能量有限收敛”之间达成了完美的解析平衡！
+## 1.2 集谛与灭谛的组合刻画：有限支集模式实现与源割集命中对偶
 
-## 1.4 形式化核心定理、算例审计与开放问题
+在阿毗达磨（Abhidharma）与中观、华严的缘起分析中，任何一法的生起皆非“单因单果”，而是由多条助缘构成的**支集（Support Set）**协同成就；且同一果法往往具有多条并行的成因路径（例如苦蕴既可由贪爱支集引发，亦可由嗔恚或慢执支集引发）。
 
-我们将上述四个维度的数学结构凝聚为本章的中心定义与七锚点联合形式化定理。
+为了在形式化层面刻画这种“有限条件支集族”，设候选条件索引为 $\mathrm{Fin}\,n$，其子集族 $\mathcal{F} \subseteq \mathcal{P}(\mathrm{Fin}\,n)$ 满足**有限可达并集支集模式（`Pattern F`）**的三条公理：
 
-::: {.definition #def-relig-ch01-single-field-and-indra-net title="唯一宇宙场、单粒子霍奇闭合与因陀罗网反射系统"}
-设 $(\mathcal{H}, \langle \cdot, \cdot \rangle)$ 为完备内积空间。**唯一宇宙场系统**由以下四元组 $(\mathbf{\Phi}_{\mathrm{U}}, \{\Lambda^\bullet(V_\ell)\}_{\ell\in\mathbb{Z}}, \mathcal{N}_{\mathrm{Indra}}, f_{\cos})$ 构成：
+$$
+\emptyset \in \mathcal{F}, \qquad \forall A, B \in \mathcal{F},\ A \cup B \in \mathcal{F}, \qquad \forall A \in \mathcal{F},\ \big(A \neq \emptyset \implies \exists x \in A,\ A \setminus \{x\} \in \mathcal{F}\big).
+$$
 
-1. **单粒子霍奇八度闭合**：在每一尺度层级 $\ell$ 的三维切空间 $V_\ell$ 上，霍奇星算子 $\star_\ell : \Lambda^3(V_\ell) \xrightarrow{\sim} \Lambda^0(V_{\ell+1})$ 将第 $\ell$ 层饱和的可观测宇宙体积元等同于第 $\ell+1$ 层的单粒子标量基元；
-2. **局部观察者效应切片**：局部观察者由有限维效应元组 $E_m = (e_0, \dots, e_m) \subset \mathcal{H}$ 定义，其可见子空间为 $S_{\mathrm{vis}} = \operatorname{span}(E_m)$，不可见的正交残差子空间为 $S_{\mathrm{res}} = S_{\mathrm{vis}}^\perp$；
-3. **因陀罗网宝珠节点与局部纤维**：网中每颗宝珠对应递归页表 $\mathrm{lookup} : \mathrm{Address} \to \mathrm{Fin}\,N \to \mathrm{Address}$ 下的一个寻址视图及局部采样矩阵 $A_v \in \mathbb{C}^{m \times n}$；
-4. **重重反射动力学**：宝珠间的逐阶倾角递推由余弦算子 $f_{\cos}(\theta) = \cos\theta$ 支配，其唯一正平衡点记为 $\theta^* = \cos\theta^*$。
+第三条“逐步可剥离性（Accessibility）”具有深刻的缘起论意涵：任何一个合法的复合条件支集 $A \in \mathcal{F}$，都不是从虚空中突然跳出的不可分整体，而是可以从空支集 $\emptyset$ 出发、沿着无环的严格依赖阶梯（Strict Dependency Rank）逐一添入合法助缘而渐次生成的。形式化定理 `finite_support_pattern_realization`（**`LEAN ✓`**）严格证明：对任意满足 `Pattern F` 的有限支集族 $\mathcal{F}$，都存在一个由普通命题逻辑语法 `Formula`（含原子变量、假值 $\bot$ 与蕴涵 $\to$）和可判定合法证明符号 `ProofSymbol F` 构成的显式命题证明核 `kernel F`，它不仅满足源可靠性、可证支集见证性与无矛盾性（`SourceLaws (kernel F)`），而且其认证支集族 $\operatorname{supportFamily}(\mathrm{kernel}\,F)$ **不增不减地精确实现** $\mathcal{F}$ 中每一支集在重言式嵌入 $e(x) = (\mathrm{atom}\,x \to \mathrm{atom}\,x)$ 下的像集！
+
+更进一步，这一支集结构直接导出了佛教四圣谛中**集谛（*samudaya*，苦之生成支集）**与**灭谛（*nirodha*，苦之断除止息）**之间的核心组合对偶定理。设有限条件源集合为 $\mathrm{Source}$，单调可证性（或果法生起谓词）为 $\mathrm{provable} : \mathrm{Finset}\,\mathrm{Source} \to \mathrm{Prop}$（满足 $S_1 \subseteq S_2 \land \mathrm{provable}(S_1) \implies \mathrm{provable}(S_2)$）。我们定义：
+
+- **极小证明支集（`IsMinimalProofSupport provable S`）**：条件集 $S$ 足以令果法生起（$\mathrm{provable}(S)$），且其任何真子集 $S' \subsetneq S$ 均不足以令该果法生起（$\neg\mathrm{provable}(S')$）；
+- **源割集 / 断灭集（`IsSourceCut provable R`）**：当从全集 $\mathrm{univ}$ 中移除（断除）条件子集 $R$ 后，剩余条件不再能引发该果法，即 $\neg\mathrm{provable}(\mathrm{univ} \setminus R)$；
+- **全极小支集命中集（`HitsEveryMinimalProofSupport provable R`）**：对每一个极小证明支集 $S$，移除集 $R$ 与 $S$ 的交集均非空（$(R \cap S).\mathrm{Nonempty}$）。
+
+形式化定理 `source_cutset_hitting_duality`（**`LEAN ✓`**）证明了**源割集与极小支集命中集的精确对偶律**：在任何有限单调溯源系统中，移除集 $R$ 构成止息果法的源割集，**当且仅当** $R$ 命中了该果法的每一个极小证明支集；因此，系统的证明韧性（最小割集基数 `proofResilience`）严格等于极小支集超图的最小命中集基数（`minimumHittingCardinality`）。在比较宗教学模型（**`MODEL`**）中，这一定理为“为何局部断恶往往不能止息轮回苦果，唯有在根本处截断所有极小因缘支集（如断除作为共同支点的无明或渴爱）方能证得灭谛”提供了严丝合缝的超图对偶证明。
+
+## 1.3 华严因陀罗网的局部映现与全局粘合阻断
+
+现在我们转向法藏大师在《华严五教章》与《华严金师子章》中极力阐发的**因陀罗网境界**。华严宗主张“一即一切，一切即一”：帝网中的每一颗摩尼宝珠都作为一面局部视角之镜，将全网的状态收纳于自身的映现之中。在形式化模型（**`MODEL`**）里，我们应当如何严格区分“从统一法界投射出的局部视角重构”与“无全局基底的局部相容拼贴”？
+
+一方面，设存在一个统一的全局状态域 $X$，而某颗宝珠（或某个局部观察视角）的读出映射为 $q : X \to B$。对于每一个局部读出值 $b \in B$，其对应的**概念纤维（Concept Fiber）**定义为该读出值下的全部候选状态子类型：
+
+$$
+\operatorname{ConceptFiber}(q, b) = \{x : X \mid q(x) = b\}.
+$$
+
+形式化定理 `whole_dependent_fiber_form`（**`LEAN ✓`**）给出了**规范依值纤维等价（Canonical Dependent-Fiber Equivalence）** $X \simeq \Sigma_{b : B} \operatorname{ConceptFiber}(q, b)$：正向映射将任意全局状态 $x \in X$ 精确记录为其局部宝珠读出 $q(x)$ 与其在对应纤维中的带证位置 $\langle x, \mathrm{rfl}\rangle$ 的依值对 $\langle q(x), \langle x, \mathrm{rfl}\rangle\rangle$；逆向映射则从该依值对中直接恢复原始全局状态 $x$。这表明：只要一颗局部宝珠不仅记录了粗粒度的表层读出 $b = q(x)$，而且在纤维内部完整保留了区分同纤维其他状态的内部条件坐标，那么局部依值纤维总空间与全局法界 $X$ 在类型论上就是严格同构的。
+
+另一方面，如果不存在预先给定的全局状态 $x \in X$，而只有分布在各个局部宝珠对之间的**局部相容法则（Pairwise Compatible Local Laws）**，我们能否总把这些局部映现粘合（Glue）为一个统一的全局状态？形式化定理 `compatible_local_laws_can_lack_global_state`（**`LEAN ✓`**）给出了一个极具警示意义的反例：考虑由三颗布尔宝珠 $(x_1, x_2, x_3) \in \mathrm{Bool}^3$ 构成的三角环网，令同相局部律为 $\mathrm{sameLaw} = \{(u, v) \in \mathrm{Bool}^2 \mid u = v\}$，反相局部律为 $\mathrm{differentLaw} = \{(u, v) \in \mathrm{Bool}^2 \mid u \neq v\}$。
+
+| 局部宝珠对 / 交叠节点 | 施加的局部关系法则 | 允许的局部布尔状态对 | 左边缘单节点投影 $\pi_1$ | 右边缘单节点投影 $\pi_2$ | 全局三元组粘合可解性 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 宝珠对 $(x_1, x_2)$ | $\mathrm{sameLaw}\ (x_1 = x_2)$ | $\{(\mathrm{false},\mathrm{false}), (\mathrm{true},\mathrm{true})\}$ | $\{\mathrm{false}, \mathrm{true}\}$ | $\{\mathrm{false}, \mathrm{true}\}$ | 局部完全自洽 |
+| 宝珠对 $(x_2, x_3)$ | $\mathrm{sameLaw}\ (x_2 = x_3)$ | $\{(\mathrm{false},\mathrm{false}), (\mathrm{true},\mathrm{true})\}$ | $\{\mathrm{false}, \mathrm{true}\}$ | $\{\mathrm{false}, \mathrm{true}\}$ | 局部完全自洽 |
+| 宝珠对 $(x_1, x_3)$ | $\mathrm{differentLaw}\ (x_1 \neq x_3)$ | $\{(\mathrm{false},\mathrm{true}), (\mathrm{true},\mathrm{false})\}$ | $\{\mathrm{false}, \mathrm{true}\}$ | $\{\mathrm{false}, \mathrm{true}\}$ | 局部完全自洽 |
+| **全局法界 $(x_1,x_2,x_3)$** | $x_1 = x_2 \land x_2 = x_3 \land x_1 \neq x_3$ | $\emptyset$（传递性导出 $x_1 = x_3$，矛盾！） | 单点交叠处处相容 | 单点交叠处处相容 | **全局粘合阻断（无解）** |
+
+如上表所示，`sameLaw` 与 `differentLaw` 在所有单节点交叠投影上都等于全集 $\{\mathrm{false}, \mathrm{true}\}$（局部边缘分布百分之百一致），但没有任何一个全局三元组 $(x_1, x_2, x_3) \in \mathrm{Bool}^3$ 能同时满足这三条局部律！这一上同调式的**局部律粘合阻断（Local-Law Gluing Obstruction）**为华严法界论划定了不可或缺的数学护栏：因陀罗网的“相即相入、重重无尽”，之所以不会坍缩为自相矛盾的悖论网，恰恰因为华严宗的各颗宝珠是同一全局法界（或无环树宽交叠结构）的投影纤维，而非任意拼凑的局部二元约束。
+
+## 1.4 形式化定义、核心定理、手算算例与文献考据
+
+我们将本章建立的缘起拓扑、支集割集对偶与因陀罗网粘合模型凝聚为以下形式化定义、两座核心验证定理、一则具体算例与一则文献考据注记。
+
+::: {#def-relig-ch01-dependency-topology-and-support .definition title="缘起依赖拓扑、有限支集模式与因陀罗网局部纤维粘合模型"}
+在比较宗教学的形式化模型（`MODEL`）中，**缘起依赖与因陀罗网系统**由以下四组数学对象构成：
+
+1. **Alexandrov 依赖拓扑空间**：在带有自反传递依赖关系 $\mathrm{relation} : V \to V \to \mathrm{Prop}$ 的节点类型 $V$ 上，由上集开集条件 $\forall x, y,\ (x \in U \land \mathrm{relation}(x,y) \implies y \in U)$ 定义的拓扑空间 $\mathrm{upperSetTopology}(\mathrm{relation})$，其中单点顺向果法锥为 $\operatorname{upset}(\mathrm{relation}, x) = \{y \mid \mathrm{relation}(x,y)\}$；
+2. **概念读出因式分解依赖**：在状态类型 $X$ 上，概念读出 $q_A : X \to A$ 对 $q_B : X \to B$ 的精化依赖谓词 $\operatorname{Refines}(q_B, q_A) := (\exists f : A \to B,\ q_B = f \circ q_A)$，以及联合读出 $\operatorname{conceptJoin}(q_A, q_B)(x) = (q_A(x), q_B(x))$；
+3. **有限缘起支集模式与断灭割集**：满足空集包含、并集封闭与逐步可剥离性的有限支集族 $\operatorname{Pattern}(\mathcal{F})$（$\mathcal{F} \subseteq \mathcal{P}(\mathrm{Fin}\,n)$），以及有限单调可证性谓词 $\mathrm{provable} : \mathrm{Finset}\,\mathrm{Source} \to \mathrm{Prop}$ 下的极小证明支集 $\operatorname{IsMinimalProofSupport}$ 与源割集 $\operatorname{IsSourceCut}$；
+4. **局部宝珠依值纤维与局部关系网**：读出 $q : X \to B$ 诱导的依值纤维分解 $\Sigma_{b:B}\operatorname{ConceptFiber}(q, b)$，以及局部配对状态集上的相容二元约束族（如 $\mathrm{sameLaw}$ 与 $\mathrm{differentLaw}$）。
 :::
 
-::: {.theorem #thm-relig-ch01-indra-net-seven-anchors title="唯一宇宙场同一性与因陀罗网收敛重构定理" lean="D5/S3/Quantum/Algebra/FutureWordOrthogonalResidual.future_word_orthogonal_residual D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint D5/S3/Combinatorics/Graph/PlanarMatching/RotationBoundary.face_cycle_exact D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor"}
-在[定义 1.1](#def-relig-ch01-single-field-and-indra-net) 的数学架构下，唯一宇宙场与因陀罗网满足以下七项经形式化验证的代数、拓扑与解析性质：
+::: {#thm-relig-ch01-alexandrov-dependency-and-support-realization .theorem lean="D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_isOpen D5/S3/ConceptDynamics/Dependency/BasicDependencyRules.basic_dependency_rules D5/S3/ConceptDynamics/DependencyTopology/FiniteSupportPatternRealization.finite_support_pattern_realization D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality" title="缘起依赖拓扑、因式分解七律、有限支集实现与源割集命中对偶定理"}
+在[定义 1.1](#def-relig-ch01-dependency-topology-and-support) 的数学架构下，下列四项关于依赖拓扑、概念精化与条件支集的命题成立：
 
-1. **有限效应词的正交残差刻画（`future_word_orthogonal_residual`）**：在有限维内积空间 $E$ 中，对于任意效应元组 $\mathrm{effect} : \mathrm{Fin}(m+1) \to E$ 与态映射 $X : \mathrm{State} \to E$，两状态 $\rho, \sigma$ 的未来期望词完全一致，当且仅当其状态差 $X(\rho) - X(\sigma)$ 落入正交残差子空间 $\mathrm{futureResidual}(\mathrm{effect})$，亦当且仅当它们在可见效应子空间 $\mathrm{visibleEffectSubspace}(\mathrm{effect})$ 上的正交星投影（`starProjection`）相等。
-2. **单位 Gram 重叠的本体同一性（`unit_gram_overlap_characterization`）**：对于内积空间 $E$ 中任意归一化的记录族 $\mathrm{record} : \mathrm{Index} \to E$（满足 $\forall i,\ \|\mathrm{record}(i)\| = 1$），任意两索引间的内积等于 $1$ 当且仅当两状态向量严格相等（$\langle \mathrm{record}(i), \mathrm{record}(j) \rangle = 1 \leftrightarrow \mathrm{record}(i) = \mathrm{record}(j)$），且该单位内积条件在索引集上构成等价关系（`Equivalence`）。
-3. **递归自指寻址的任意深度根不变性（`recursive_page_table_walk`）**：若地址表 $\mathrm{lookup}$ 在根节点满足自指不动点 $\mathrm{lookup}(\mathrm{root}, \mathrm{selfSlot}) = \mathrm{root}$，且 $\mathrm{lookup}(\mathrm{root}, i) = \mathrm{leaf}$、$\mathrm{lookup}(\mathrm{leaf}, j) = \mathrm{data}$，则对任意有限递归深度 $d \in \mathbb{N}$，沿自指槽位折叠 $d$ 次的页表行走恒返回同一根节点 $\mathrm{pageWalk}(\mathrm{lookup}, \mathrm{root}, \mathrm{List.replicate}(d, \mathrm{selfSlot})) = \mathrm{root}$，而两步穿透寻址则精确抵达叶与数据（$\mathrm{pageWalk}(\mathrm{lookup}, \mathrm{root}, [i, j]) = \mathrm{data}$）。
-4. **Dottie 反射不动点的唯一性与逆幂级数绝对收敛（`rational_inverse_endpoint`）**：存在唯一的正实数 $\theta^* \in (0, 1)$ 满足不动点方程 $\cos\theta^* = \theta^*$，且有理逆幂级数在端点 $\pi$ 处绝对可和（$\sum_{n=0}^\infty |c_n| \pi^n < \infty$）并精确收敛于 $\theta^*$。
-5. **球面旋转网的面—圈边界精确性（`face_cycle_exact`）**：对于有限连通简单图 $G = (V, E)$ 上满足非空有向边及球面欧拉公式 $|V| - |E| + |F| = 2$ 的平面旋转系统 $R$，其 $\mathbb{Z}_2$ 面边界算子 $\partial_R$ 在每条边上取相邻两面之和，其核空间 $\ker \partial_R$ 恰为全局常数面赋值，其像空间 $\operatorname{im} \partial_R$ 恰等于全图的简单圈空间 $\operatorname{simpleCycleSpace}(G)$。
-6. **局部宝珠纤维的 Gram 酉等价扩展（`exists_unitary_mul_eq_of_conjTranspose_mul_eq`）**：对于有限维索引下的复矩阵 $A, B \in \mathrm{Matrix}(m, n, \mathbb{C})$，只要两者的列 Gram 矩阵相等（$B^{\mathrm{H}} B = A^{\mathrm{H}} A$），即存在酉矩阵 $U \in \mathrm{U}(m, \mathbb{C})$ 使得 $B = U A$。
-7. **客观解释主张的共同不变因子存在性（`objective_claim_requires_invariant_common_factor`，零公理验证）**：对于任意语境—意义固定点谓词 $\mathrm{isFixedMeaning}$ 与因子映射 $\mathrm{factor}$，任何客观解释主张（`ObjectiveInterpretationClaim`）均蕴含存在唯一的全局共同因子 $\mathrm{commonFactor}$，使得一切语境下的固定意义皆映射为该同一因子。
+1. **顺向依赖锥的 Alexandrov 开集性（`upset_isOpen`）**：对于任意具有自反性（`Std.Refl relation`）与传递性（`IsTrans V relation`）的二元关系 $\mathrm{relation} : V \to V \to \mathrm{Prop}$ 及任意节点 $x \in V$，其顺向上集 $\operatorname{upset}(\mathrm{relation}, x)$ 在上集拓扑 $\mathrm{upperSetTopology}(\mathrm{relation})$ 下恒为开集。
+2. **概念因式分解依赖的七条基本法则（`basic_dependency_rules`）**：对于任意状态类型 $X$ 与概念读出 $q_A : X \to A$、$q_B : X \to B$、$q_C : X \to C$、$q_D : X \to D$，精化关系 $\operatorname{Refines}$ 与联合读出 $\operatorname{conceptJoin}$ 同时满足自反律、左右联合投影律、传递律、增广律、合并律、分解律与伪传递律。
+3. **有限可达并集支集模式的精确命题核实现（`finite_support_pattern_realization`）**：对于 $\mathrm{Fin}\,n$ 子集构成的任意有限族 $F : \mathrm{Finset}(\mathrm{Finset}(\mathrm{Fin}\,n))$，若 $F$ 满足 $\operatorname{Pattern}(F)$（含空集、对二元并封闭、每个非空集均可逐元剥离且留存于 $F$），则其显式可判定命题证明核 $\mathrm{kernel}(F)$ 满足源法则 $\operatorname{SourceLaws}(\mathrm{kernel}(F))$，且其认证支集族精确等于 $F$ 在重言式映射 $e : \mathrm{Fin}\,n \to \mathrm{Formula}$ 下的像族：
+   $$
+   \operatorname{supportFamily}(\mathrm{kernel}(F)) = \big\{Y \subseteq \mathrm{Formula} \ \big|\ \exists A \in F,\ Y = \uparrow(A.\mathrm{image}\,e)\big\}.
+   $$
+4. **源割集与极小支集命中集的对偶性（`source_cutset_hitting_duality`）**：对于有限可判定源类型 $\mathrm{Source}$ 上的任意单调可证性谓词 $\mathrm{provable} : \mathrm{Finset}\,\mathrm{Source} \to \mathrm{Prop}$（$\operatorname{Monotone}(\mathrm{provable})$），任意移除集 $\mathrm{removed} : \mathrm{Finset}\,\mathrm{Source}$ 构成源割集当且仅当它非空地命中每一个极小证明支集，且最小源割集基数等于极小支集族的最小命中集基数：
+   $$
+   \Big(\forall \mathrm{removed},\ \operatorname{IsSourceCut}(\mathrm{provable}, \mathrm{removed}) \leftrightarrow \operatorname{HitsEveryMinimalProofSupport}(\mathrm{provable}, \mathrm{removed})\Big) \ \wedge\ \operatorname{proofResilience}(\mathrm{provable}) = \operatorname{minimumHittingCardinality}(\mathrm{provable}).
+   $$
 :::
 
 ::: proof
-定理的七个结论分别由所钉提交下的七条冻结内核声明直接给出：
-首先，对有限维内积空间 $E$ 中的有限效应族 $\mathrm{effect}$，声明 `future_word_orthogonal_residual` 通过正交补分解 $E = S_{\mathrm{vis}} \oplus S_{\mathrm{vis}}^\perp$ 证明了内积测试簇相等与正交投影 `starProjection` 相等的双向等价性，确立了结论 1。
-其次，对单位球面上的向量族 $\|\mathrm{record}(i)\| = 1$，由极化恒等式 $\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2\operatorname{Re}\langle u, v \rangle = 2(1 - \operatorname{Re}\langle u, v \rangle)$ 可知 $\langle u, v \rangle = 1 \iff \|u - v\| = 0 \iff u = v$，声明 `unit_gram_overlap_characterization` 据此完成了等价关系的构造，给出结论 2。
-第三，声明 `recursive_page_table_walk` 对递归深度 $d \in \mathbb{N}$ 施行自然数归纳法：基步 $d=0$ 为空列表恒等，归纳步利用 `hself : lookup root selfSlot = root` 将深度 $d+1$ 归约为深度 $d$（仅依赖 `propext`），给出结论 3。
-第四，声明 `rational_inverse_endpoint` 利用区间 $[0, 1]$ 上 $g(\theta) = \theta - \cos\theta$ 的严格单调性与拉格朗日反演有理系数级数在 $\pi$ 处的绝对收敛性，证明了唯一正根 $\theta^* = \cos\theta^* \in (0, 1)$ 的存在唯一性及级数表达，给出结论 4。
-第五，声明 `face_cycle_exact` 在球面欧拉示性数 $|V|-|E|+|F|=2$ 与图连通性假设下，通过对偶图生成树与维数计数证明了 $\partial_R$ 的核为维数 $1$ 的常数函数空间、像为维数 $|E|-|V|+1 = |F|-1$ 的图圈空间，给出结论 5。
-第六，声明 `exists_unitary_mul_eq_of_conjTranspose_mul_eq` 由 $B^{\mathrm{H}} B = A^{\mathrm{H}} A$ 导出列向量保内积等距映射，并利用有限维复希尔伯特空间的正交补扩张定理将其延拓为全空间酉矩阵 $U \in \mathrm{U}(m, \mathbb{C})$，给出结论 6。
-最后，声明 `objective_claim_requires_invariant_common_factor` 直接在不调用任何公理（`axioms = []`）的纯类型论内核中解构 `ObjectiveInterpretationClaim` 的见证项，提取出跨全体语境不变的 `commonFactor`，完成全部证明。
+定理的四项结论分别由四条冻结声明逐步给出。
+第一，在 `upset_isOpen` 中，任取 $y \in \operatorname{upset}(\mathrm{relation}, x)$ 及满足 $\mathrm{relation}(y, z)$ 的 $z \in V$，由 `IsTrans.trans x y z` 立即推出 $\mathrm{relation}(x, z)$，即 $z \in \operatorname{upset}(\mathrm{relation}, x)$，满足 `upperSetTopology` 的开集定义。
+第二，在 `basic_dependency_rules` 中，自反律由恒等因子 $\mathrm{id}$ 见证；左右投影律与合并律直接调用 `concept_join_universal` 的泛性质投影与唯一态射分解；传递律由复合因子调用 `refinement_transitive`；增广律由因子 $f : A \to B$ 构造乘积映射 $(a, c) \mapsto (f(a), c)$；分解律与伪传递律则由联合投影与增广律经传递复合导出。
+第三，在 `finite_support_pattern_realization` 中，对任意 $A \in F$ 施行关于集合基数的强归纳法（`ranked_witnesses`），利用 $\operatorname{Pattern}(F)$ 的逐元剥离条件选出末位元素 $x \in A$ 与前驱支集 $B = A.\mathrm{erase}(x) \in F$，赋予 $x$ 严格高于 $B$ 中所有元素的秩坐标 $|B|$，从而构造出满足严格无环性（`acyclic_of_strictCoordinate`）的认证节点集 $C.\mathrm{nodes} = A.\mathrm{image}\,e$（`feasible_certificate`）；反之，对任意合法认证支集 $C$，利用每个被接受节点局部引用的合法性及 $F$ 对有限并（`Finset.sup`）的封闭性，证明必存在 $A \in F$ 使得 $C.\mathrm{nodes} = A.\mathrm{image}\,e$（`certificate_feasible`）。
+第四，在 `source_cutset_hitting_duality` 中，若 $\mathrm{removed}$ 是源割集，则任何极小支集 $S$ 都不可能完全包含于剩余集 $\mathrm{univ} \setminus \mathrm{removed}$（否则由单调性知剩余集仍可证），故 $S \cap \mathrm{removed} \neq \emptyset$；反之，若剩余集仍可证，用 `Nat.find` 在 $\mathrm{univ} \setminus \mathrm{removed}$ 内部取基数最小的可证子集 $S_{\min}$，则 $S_{\min}$ 必为极小证明支集且与 $\mathrm{removed}$ 不相交，与全命中假设矛盾。由双向等价对基数集合取下确界 `sInf`，即得 `proofResilience` 与 `minimumHittingCardinality` 相等。完整证明由 Lean 内核检查。
 :::
 
-::: {.example #ex-relig-ch01-indra-mirror-and-dottie-damping-audit title="因陀罗网球面宝珠多阶反射衰减与总有效面积数值审计"}
-为直观检验“一珠映万珠”为何在无限反射深度下依然保持物理与信息量的严格收敛，我们取处于 Dottie 平衡角 $\theta^* = \cos\theta^* \approx 0.7390851332\,\text{rad}$ 的球面宝珠阵列，设第 $0$ 阶主宝珠（Principal Jewel）的归一化视面积为 $A_0 = 1$，单次振幅收缩因子为 $q_{\mathrm{amp}} = \sin\theta^* \approx 0.6736120291$，单次立体角/面积衰减因子为 $q_{\mathrm{area}} = \cos^2\theta^* = (\theta^*)^2 \approx 0.5462468341$。各阶嵌套镜像（第 $k$ 阶“珠中珠”）的定量参数如下表所示：
+::: {#thm-relig-ch01-dependent-fiber-and-gluing-obstruction .theorem lean="D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence.whole_dependent_fiber_form D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state" title="规范依值纤维分解与局部相容律全局粘合阻断定理"}
+关于局部读出纤维与全局状态重构，以下两项互补定理成立：
 
-| 反射阶数 $k$ | 华严主伴层级诠释 | 振幅权重 $w_k = (\sin\theta^*)^k$ | 阶内镜像有效面积 $A_k = (\cos^2\theta^*)^k$ | 累积总有效面积 $S_k = \sum_{j=0}^k A_j$ | 剩余截断尾巴 $S_\infty - S_k$ |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| $k = 0$ | 主珠自显（初首本位） | $1.000000$ | $1.000000$ | $1.000000$ | $1.203846$ |
-| $k = 1$ | 一重伴珠（直接互映） | $0.673612$ | $0.546247$ | $1.546247$ | $0.657600$ |
-| $k = 2$ | 二重珠中珠（次级重现） | $0.453753$ | $0.298386$ | $1.844632$ | $0.359214$ |
-| $k = 3$ | 三重无尽影（三阶折叠） | $0.305653$ | $0.162992$ | $2.007625$ | $0.196222$ |
-| $k = 5$ | 五重微细网（高阶相干） | $0.138691$ | $0.048635$ | $2.145210$ | $0.058636$ |
-| $k = 10$ | 十重玄门界（深层渐近） | $0.019235$ | $0.002365$ | $2.200999$ | $0.002847$ |
-| $k \to \infty$ | 重重无尽极限（总和闭合） | $\to 0$ | $\to 0$ | $S_\infty = \frac{1}{\sin^2\theta^*} \approx 2.203846$ | $0.000000$ |
-
-审计结论一目了然：尽管反射阶数 $k \to \infty$ 真正实现了华严宗所谓的“重重无尽”，但前 $10$ 重反射就已经捕获了无穷级数总面积 $S_\infty \approx 2.203846$ 的 **$99.87\%$**（残余尾巴仅占 $0.13\%$）。这就是为什么局部观察者既能在全息关联中感知整个宇宙场，又不会被无穷反射的信息洪流烧毁有限带宽的感官通道。
+1. **规范依值纤维等价的记录与恢复律（`whole_dependent_fiber_form`）**：对于任意状态类型 $X$、读出目标类型 $B$ 与概念读出 $q : X \to B$，规范依值纤维等价映射 $\operatorname{canonicalDependentFiberEquiv}(q) : X \simeq \Sigma_{b:B}\operatorname{ConceptFiber}(q, b)$ 将任意状态 $x \in X$ 映射为其读出与自身纤维位置的依值对，而其逆映射则抹去读出记录并无损恢复原状态：
+   $$
+   \Big(\forall x : X,\ \operatorname{canonicalDependentFiberEquiv}(q)(x) = \langle q(x), \langle x, \mathrm{rfl}\rangle\rangle\Big) \ \wedge\ \Big(\forall z : \Sigma_{b:B}\operatorname{ConceptFiber}(q, b),\ (\operatorname{canonicalDependentFiberEquiv}(q)).\mathrm{symm}(z) = z.2.1\Big).
+   $$
+2. **两两边缘相容的局部法则可缺乏全局状态（`compatible_local_laws_can_lack_global_state`）**：在布尔对 $\mathrm{Bool} \times \mathrm{Bool}$ 上定义相等局部律 $\mathrm{sameLaw} = \{p \mid p.1 = p.2\}$ 与不等局部律 $\mathrm{differentLaw} = \{p \mid p.1 \neq p.2\}$，则两者在所有单坐标边缘投影上完全一致，但不存在任何全局三元布尔状态能同时满足两条相等律与一条不等律构成的闭环：
+   $$
+   \Big(\pi_2''(\mathrm{sameLaw}) = \pi_1''(\mathrm{sameLaw}) \land \pi_1''(\mathrm{sameLaw}) = \pi_1''(\mathrm{differentLaw}) \land \pi_2''(\mathrm{sameLaw}) = \pi_2''(\mathrm{differentLaw})\Big) \ \wedge\ \neg\exists (s_1, s_2, s_3) \in \mathrm{Bool}^3,\ (s_1, s_2) \in \mathrm{sameLaw} \land (s_2, s_3) \in \mathrm{sameLaw} \land (s_1, s_3) \in \mathrm{differentLaw}.
+   $$
 :::
 
-::: {.remark #rem-relig-ch01-avatamsaka-fazang-reeh-schlieder-literature title="文献考据与维数护栏：法藏《金师子章》、惠勒单电子假说与 Reeh–Schlieder 定理"}
-在将上述形式化定理与宗教及物理学史文献对照时，必须严格遵守以下两项考据与数学边界：
-
-1. **历史文献锚点**：华严因陀罗网的经典表述见于唐代法藏大师（643–712）撰、承迁注《华严经金师子章注》第七“因陀罗网境界门”（《大正新修大藏经》第 45 册 No. 1881，第 669 页下栏 06–12 行）：“谓帝网天珠，一一珠中，现一切珠影；所现珠影中，复现一切珠影，重重无尽。”惠勒的单电子电话轶事则由理查德·费曼在 1965 年 12 月 11 日的诺贝尔物理学奖演讲《量子电动力学时空观的发展》（*The Development of the Space-Time View of Quantum Electrodynamics*）中正式记录：“I received a telephone call one day at the graduate college at Princeton from Professor Wheeler, in which he said, 'Feynman, I know why all electrons have the same charge and the same mass' ... 'Because, they are all the same electron!'”
-2. **有限维矩阵代数与连续统 Reeh–Schlieder 定理的维数护栏**：在本章[定理 1.1](#thm-relig-ch01-indra-net-seven-anchors) 的第 6 款中，声明 `exists_unitary_mul_eq_of_conjTranspose_mul_eq` 证明的是**有限维索引矩阵**（`[Fintype m] [Finite n]`）下的局部纤维 Gram 酉等价。在连续统闵可夫斯基时空（Minkowski Spacetime）的代数量子场论（AQFT）中，“一微尘中含十方”对应的严格分析定理是 **Reeh–Schlieder 定理**（H. Reeh & S. Schlieder, *Nuovo Cimento* **22**, 1051, 1961）：设 $\mathcal{A}(\mathcal{O})$ 为任意非空有界开时空区域（无论多么微小的“一粒微尘”）上的局域可观测量冯·诺依曼代数，$\Omega \in \mathcal{H}$ 为满足谱条件的庞加莱不变真空态，则局域作用生成的子空间 $\mathcal{A}(\mathcal{O})\Omega$ 在整个宇宙希尔伯特空间 $\mathcal{H}$ 中是**稠密的**（$\overline{\mathcal{A}(\mathcal{O})\Omega} = \mathcal{H}$），且 $\Omega$ 对局域代数是分离向量。读者切勿将有限维矩阵的精确列 Gram 酉分解直接等同于无穷维算子代数的稠密循环性；前者是有限分辨率截断下的精确代数同构，后者则是连续统极限下的拓扑稠密重构。
+::: proof
+在 `whole_dependent_fiber_form` 中，`canonicalDependentFiberEquiv` 由 Mathlib 的无选择公理原语 `Equiv.sigmaFiberEquiv` 构造，其正向映射 `toFun x` 与逆映射 `invFun z` 在定义上直接化简为 $\langle q(x), \langle x, \mathrm{rfl}\rangle\rangle$ 与第一纤维分量 $z.2.1$，故两款等式均由定义自反性 `rfl` 直接证毕（零公理）。
+在 `compatible_local_laws_can_lack_global_state` 中，对任意布尔值 $v \in \mathrm{Bool}$，由于 $(v, v) \in \mathrm{sameLaw}$ 且 $(v, \neg v), (\neg v, v) \in \mathrm{differentLaw}$（由 `Bool.not_ne_self` 保证），故 $\mathrm{sameLaw}$ 与 $\mathrm{differentLaw}$ 在 $\mathrm{Prod.fst}$ 与 $\mathrm{Prod.snd}$ 下的像集均等于全集 $\mathrm{Set.univ}$，三个边缘相等子句成立；另一方面，若存在全局三元组 $(s_1, s_2, s_3)$ 同时满足 $s_1 = s_2$、$s_2 = s_3$ 与 $s_1 \neq s_3$，则由等号传递性 `sameFirst.trans sameSecond` 得 $s_1 = s_3$，与 `differentOuter` 直接矛盾。完整证明由 Lean 内核检查。
 :::
 
-::: {.problem #prob-relig-ch01-baryon-asymmetry-and-slice-cosmology title="开放问题：单世界线超曲面横截几何与宇宙重子不对称参数 η_B 的定量起源"}
-在惠勒—费曼单粒子折叠图景中，如果闭合或准闭合世界线 $\Gamma$ 与平坦类空超曲面 $\Sigma_t$ 发生严格对称的横截，那么正向交点数 $N_{+}(t)$（正物质）与逆向交点数 $N_{-}(t)$（反物质）应当在统计上趋于相等（$N_{+} \approx N_{-}$）。然而，普朗克卫星（Planck Collaboration）对宇宙微波背景辐射的精密测量表明，我们的可观测宇宙存在显著的正反物质不对称，重子与光子数密度之比稳定在：
+::: {#ex-relig-ch01-twelve-links-cutset-and-three-jewel-gluing .example title="手算算例：四条件缘起支集的断灭最小命中集与三宝珠奇环粘合阻断"}
+我们通过两个完全可手算的有限算例，分别验证[定理 1.1](#thm-relig-ch01-alexandrov-dependency-and-support-realization) 的灭谛割集对偶与[定理 1.2](#thm-relig-ch01-dependent-fiber-and-gluing-obstruction) 的因陀罗网粘合判据：
 
-$$
-\eta_B = \frac{n_B - n_{\bar{B}}}{n_\gamma} \approx (6.12 \pm 0.04) \times 10^{-10}.
-$$
-
-**开放科学挑战**：能否在不人为植入高能重子数破缺自由参数的前提下，仅从自指宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$ 在膨胀类空叶状切片（Foliation with positive extrinsic curvature $K_{ij} > 0$）上的**非零自观测投影倾角 $\varepsilon > 0$ 与手征霍奇对偶破缺**出发，严格推导出正反穿越分支的有效测度差 $(N_{+} - N_{-}) / N_{\gamma} \sim 10^{-10}$？在這一连续流形交数与量子反常的定量桥接完成形式化验证之前，单粒子世界线对重子不对称的解释仍属于开放物理问题。
+1. **算例一（四条件缘起超图的最小断灭割集计算）**：
+   设某烦恼苦果 $E$ 的候选助缘源集为 $\mathrm{Source} = \{c_0, c_1, c_2, c_3\}$，其中 $c_0$ 代表“根本无明（*avidyā*）”，$c_1$ 代表“外境六尘接触（*sparśa*）”，$c_2$ 代表“宿习妄想分别（*vikalpa*）”，$c_3$ 代表“染污爱取（*taṇhā*）”。设果法 $E$ 生起的单调可证性谓词 $\mathrm{provable}(S)$ 当且仅当 $S$ 至少包含以下两组**极小证明支集**之一：
+   $$
+   S^{(1)} = \{c_0, c_1, c_3\} \quad (\text{无明 + 外境触 + 爱取}), \qquad S^{(2)} = \{c_0, c_2, c_3\} \quad (\text{无明 + 内妄想 + 爱取}).
+   $$
+   同时，包含 $\{ \emptyset, \{c_0\}, \{c_0,c_3\}, S^{(1)}, S^{(2)}, \{c_0,c_1,c_2,c_3\} \}$ 的向下可达族构成满足 $\operatorname{Pattern}(\mathcal{F})$ 的可剥离并集模式。现在考察不同修行对治方案（移除条件集 $R \subseteq \mathrm{Source}$）能否达成灭谛（$\operatorname{IsSourceCut}(\mathrm{provable}, R)$）：
+   - **方案甲（仅回避外境，$R_1 = \{c_1\}$）**：$R_1 \cap S^{(1)} = \{c_1\} \neq \emptyset$，但 $R_1 \cap S^{(2)} = \emptyset$（未命中第二组极小支集）。剩余条件 $\mathrm{univ} \setminus R_1 = \{c_0, c_2, c_3\} = S^{(2)}$ 依然能生起苦果 $E$，故 $R_1$ 不是源割集！
+   - **方案乙（同时断外境与内妄想，$R_2 = \{c_1, c_2\}$）**：$R_2 \cap S^{(1)} = \{c_1\} \neq \emptyset$ 且 $R_2 \cap S^{(2)} = \{c_2\} \neq \emptyset$，命中全部极小支集，故 $R_2$ 是合法源割集，但基数为 $|R_2| = 2$。
+   - **方案丙（断除无明 $R_3 = \{c_0\}$ 或断除爱取 $R_4 = \{c_3\}$）**：由于 $c_0 \in S^{(1)} \cap S^{(2)}$ 且 $c_3 \in S^{(1)} \cap S^{(2)}$，单元素集 $\{c_0\}$ 与 $\{c_3\}$ 均同时命中 $S^{(1)}$ 与 $S^{(2)}$！根据 `source_cutset_hitting_duality`，系统的最小断灭韧性为：
+     $$
+     \operatorname{proofResilience}(\mathrm{provable}) = \operatorname{minimumHittingCardinality}(\mathrm{provable}) = 1.
+     $$
+     这从组合数学上解释了为何佛教十二缘起论不以“物理消灭一切外境接触（$c_1$）”为解脱道，而将灭谛精准锚定于截断所有苦果支集的公共命中点——“无明灭则行灭……乃至爱灭则取灭、有灭”。
+2. **算例二（三宝珠网络中树状粘合与奇环粘合阻断的对比）**：
+   在三颗布尔宝珠 $(x_1, x_2, x_3) \in \mathbb{F}_2^3$ 上，若仅在开链 $(x_1, x_2)$ 与 $(x_2, x_3)$ 上施加局部律 $x_1 - x_2 = 0$ 与 $x_2 - x_3 = 0$（无环树结构），则由边缘相容性立即粘合出两个全局法界状态 $(0,0,0)$ 与 $(1,1,1)$。但一旦在首尾宝珠 $(x_1, x_3)$ 之间闭合一条反相约束 $x_1 - x_3 = 1 \pmod 2$（即 `differentLaw`），沿环路求和的边缘上链障碍（Coboundary Obstruction）为：
+   $$
+   \omega(\mathcal{C}_3) = (x_1 - x_2) + (x_2 - x_3) + (x_3 - x_1) \equiv 0 + 0 + 1 = 1 \neq 0 \pmod 2.
+   $$
+   非零的环路障碍 $\omega(\mathcal{C}_3) = 1$ 直接阻断了任何全局截面 $(x_1, x_2, x_3)$ 的存在，直观复现了 `compatible_local_laws_can_lack_global_state` 的证明。
 :::
 
-既然宇宙本体只是唯一一个点场、唯一一种粒子，为什么这个唯一的点场没有永远停留在绝对同一的死寂之中，反而投射出了正交维度、虚数相位、面积体积以及永不停息的运动与时间？这就把我们引向了下一章的核心命题——**自观测误差与摩耶（Māyā）显影**。
+::: {#rem-relig-ch01-fazang-pratityasamutpada-literature .remark title="文献考据：阿含缘起公式与法藏《华严五教章》《华严金师子章》的因陀罗网原典"}
+本章所建构的形式化模型，严格植根于早期佛教与华严宗的两组核心原典文献：
+
+1. **早期佛教缘起四句公式（*Imasmiṃ sati idaṃ hoti*）**：
+   巴利三藏《中部》第 38 经《大爱尽经》（*Mahātaṇhāsaṅkhaya Sutta*, MN I 262–264）、第 115 经《多界经》（*Bahudhātuka Sutta*, MN III 63）以及《相应部·因缘相应》（*Nidānasaṃyutta*, SN II 28）反复记载了佛陀对缘起通则的界定（汉译对应《杂阿含经》卷十二第 298 经，《大正藏》第 2 册第 85 页中栏）：“若此有则彼有，若此生则彼生；若此无则彼无，若此灭则彼灭（谓缘无明行，乃至纯大苦聚集；无明灭故行灭，乃至纯大苦聚灭）。”本章[定理 1.1](#thm-relig-ch01-alexandrov-dependency-and-support-realization) 中的 `upset_isOpen` 与 `source_cutset_hitting_duality` 分别对应该经文中的顺观生起（*anuloma*）与逆观还灭（*paṭiloma*）。
+2. **法藏《华严五教章》与《华严金师子章》中的因陀罗网**：
+   唐代法藏大师在《华严一乘教义分齐章》（通称《华严五教章》，《大正新修大藏经》第 45 册 No. 1866，第 503 页上栏至第 507 页）卷四“十玄缘起无碍法门”中，将“因陀罗网境界门”列为阐明法界相入相即的核心玄门；并在《华严经金师子章》（《大正藏》第 45 册 No. 1881，第 669 页下栏 06–12 行）第七“因陀罗网境界门”中写道：“谓帝网天珠，一一珠中，现一切珠影；所现珠影中，复现一切珠影，重重无尽。由天珠明彻，互相现影，喻金师子，一一毛头，现一切师子；一切毛头所现师子，复现一切师子，重重无尽。”法藏在此强调的“金体同一，故诸毛头能互相涉入”，恰恰对应于本章[定理 1.2](#thm-relig-ch01-dependent-fiber-and-gluing-obstruction) 所揭示的数学事实：各颗宝珠之所以能无矛盾地重重互映，前提是它们皆为同一全局基底（“同一金体” $X$）下的依值纤维读出（`whole_dependent_fiber_form`），从而天然免疫了无基底局部约束环的粘合阻断（`compatible_local_laws_can_lack_global_state`）。
+:::
+
+既然法界万物皆依条件支集而缘起、且每一个局部视角都通过概念读出映射 $q : X \to B$ 将底层状态归入特定的依值纤维，那么一个更尖锐的认识论与本体论问题便随之浮现：**在同一条粗粒度读出纤维内部被归为“同一名称”的诸多状态，是否真的具有内禀不变的自性同一？当世俗语言与感官读出把原本不同的实在混淆为同一假名时，我们如何通过扩展审察动作与双层读出精化来分辨世俗谛与胜义谛？** 这正是下一章——**[第二章：中观二谛与依待施设](ch02-self-observation-error-and-maya.md)**——的核心主题。

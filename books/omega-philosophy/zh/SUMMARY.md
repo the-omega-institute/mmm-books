@@ -2,23 +2,23 @@
 
 [前言](README.md)
 
-# 第一卷 破妄与立基：无源比较与关系实体
+# 第一卷 视角、概念切分与道名边界
 
-- [第一章 砍掉第 3 点 C：两子丈量与无源母公理 AXIOM-Ω](ch01-origin-free-comparison.md)
-- [第二章 终结物自体：关系即实体、概念读出纤维与外延商核](ch02-relations-as-entities.md)
+- [第一章 参照、比较与概念切分：相对位置、四角色核与观察边界](ch01-origin-free-comparison.md)
+- [第二章 道可道与名可名：老子道名边界、庄子齐物视角与相对否定扩张](ch02-relations-as-entities.md)
 
-# 第二卷 自指与织空：无底物不动点与旋量自折叠
+# 第二卷 自指、辩证综合与第一人称意识
 
-- [第三章 无底物自指域：从 p ≡ *p、黄金四命运到道蒂不动点](ch03-substrate-free-self-reference.md)
-- [第四章 旋量织空与正交自折叠：720° 单侧双覆叠与破除唯我论](ch04-spinor-spacetime-and-self-folding.md)
+- [第三章 自指、不动点与辩证最小修复：从对角线逃逸到无进位下降与辩证综合](ch03-substrate-free-self-reference.md)
+- [第四章 第一人称、感受质与他心问题：现象附随性、公共因果判据与读出粗化](ch04-spinor-spacetime-and-self-folding.md)
 
-# 第三卷 归元与视界：观察者即宇宙与因果射流母矩阵
+# 第三卷 记忆、经验时间与跨传统普遍价值
 
-- [第五章 观察者即宇宙：零外部端口五元组、结构信息固有时与静止画布](ch05-observer-is-universe.md)
-- [第六章 过去·现在·未来 0 · 1/2 · 1 因果射流母矩阵与未完成复杂性视界](ch06-causal-jet-triad-and-horizon.md)
+- [第五章 记忆、遗忘与经验时间：最早未来见证、钟表时间与精化深度的分离](ch05-observer-is-universe.md)
+- [第六章 恕道、墨家兼爱与跨传统普遍价值：角色置换轨道分解与比较元哲学](ch06-causal-jet-triad-and-horizon.md)
 
 # 终章与附录
 
-- [终章 四阶认知终局与零背景哲学全景图](coda.md)
-- [附录 A 形式化哲学核心声明与公理边界索引](appendix-a.md)
-- [附录 B 传统哲学与零背景几何哲学对照词典](appendix-b.md)
+- [终章 观察者、视角与东西比较哲学全景图](coda.md)
+- [附录 A 形式化声明与公理边界索引](appendix-a.md)
+- [附录 B 东西比较哲学范畴与形式化结构对照词典](appendix-b.md)

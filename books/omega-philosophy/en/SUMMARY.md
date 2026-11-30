@@ -2,23 +2,23 @@
 
 [Preface](README.md)
 
-# Volume I Breaking Illusions: Origin-Free Comparison and Relational Entities
+# Volume I Perspective, Conceptual Cuts, and the Dao-Name Boundary
 
-- [Chapter 1 Cutting Out the Third Point C: Pairwise Measurement and Origin-Free AXIOM-Ω](ch01-origin-free-comparison.md)
-- [Chapter 2 Ending the Thing-in-Itself: Relations as Entities, Concept Fibers, and Extensional Quotients](ch02-relations-as-entities.md)
+- [Chapter 1 Reference, Comparison, and Conceptual Cuts: Relative Position, the Four-Role Kernel, and Observation Boundaries](ch01-origin-free-comparison.md)
+- [Chapter 2 The Dao That Can Be Named: Laozi's Dao-Name Boundary, Zhuangzi's Perspectival Equalization, and Relative Negation](ch02-relations-as-entities.md)
 
-# Volume II Self-Reference and Spacetime: Substrate-Free Fixed Points and Spinor Folding
+# Volume II Self-Reference, Dialectical Synthesis, and First-Person Consciousness
 
-- [Chapter 3 Substrate-Free Self-Reference: From p ≡ *p and the Four Fates to the Dottie Fixed Point](ch03-substrate-free-self-reference.md)
-- [Chapter 4 Spinor-Woven Spacetime and Orthogonal Self-Folding: 720-Degree Double Cover and Refuting Solipsism](ch04-spinor-spacetime-and-self-folding.md)
+- [Chapter 3 Self-Reference, Fixed Points, and Minimal Dialectical Repair: From Diagonal Escape to Exact Descent and Dialectical Synthesis](ch03-substrate-free-self-reference.md)
+- [Chapter 4 The First Person, Qualia, and Other Minds: Phenomenal Supervenience, Public Causal Criteria, and Readout Coarsening](ch04-spinor-spacetime-and-self-folding.md)
 
-# Volume III Return and Horizon: The Observer Universe and the Causal Jet Matrix
+# Volume III Memory, Experienced Time, and Cross-Tradition Universal Values
 
-- [Chapter 5 The Observer Is the Universe: Port-Free Pentad, Structural Information Time, and the Static Canvas](ch05-observer-is-universe.md)
-- [Chapter 6 Past, Present, Future: The 0 · 1/2 · 1 Causal Jet Matrix and the Uncompleted Complexity Horizon](ch06-causal-jet-triad-and-horizon.md)
+- [Chapter 5 Memory, Forgetting, and Experienced Time: Earliest Future Witnesses and the Separation of Clock Time from Refinement Depth](ch05-observer-is-universe.md)
+- [Chapter 6 Confucian Reciprocity, Mohist Impartial Care, and Universal Values: Role-Swap Orbit Factorization and Comparative Metaphilosophy](ch06-causal-jet-triad-and-horizon.md)
 
 # Coda and Appendices
 
-- [Coda The Four-Stage Epistemic Endgame and Panorama of Zero-Background Philosophy](coda.md)
-- [Appendix A Index of Core Formalized Philosophical Declarations and Axiom Boundaries](appendix-a.md)
-- [Appendix B Controlled Bilingual Dictionary of Classical and Zero-Background Geometric Philosophy](appendix-b.md)
+- [Coda Observers, Perspectives, and the Panorama of Comparative Philosophy](coda.md)
+- [Appendix A Index of Formal Declarations and Axiom Boundaries](appendix-a.md)
+- [Appendix B Bilingual Glossary of Comparative Philosophical Categories and Formal Structures](appendix-b.md)

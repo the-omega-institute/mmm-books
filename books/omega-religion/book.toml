@@ -16,16 +16,16 @@ date = "2026-12-01"
 doi = ""
 
 [book.title]
-zh = "因陀罗网、梵天之梦与神圣游戏"
-en = "Indra's Net, Dream of Brahman, and Divine Lila"
+zh = "缘起、二谛、否定神学与盟约复原"
+en = "Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration"
 
 [book.subtitle]
-zh = "从一珠映万珠、正交虚梦、四句离相到 θ* 清明觉醒的形式化宗教哲学专著"
-en = "A Formalized Monograph on Religious Ontology from Mutual Reflection and Orthogonal Dreams to Lucid Integration"
+zh = "比较宗教学与神学结构的 Lean 4 形式化专著"
+en = "A Lean 4 Formalized Monograph on Comparative Religion and Theology"
 
 [book.description]
-zh = "以华严因陀罗网的一珠映万珠为入口，本书把唯一场的自观测、摩耶显影与《蛙氏奥义书》四相放在同一组比较问题中，考察不同传统怎样理解显现、记忆与觉醒。中段借去相干和量子擦除模型讨论业力记录与末那识执念，再从神圣游戏 Līlā、四句离相与 θ* 清明整合回到全知和苦难的神义论问题。书末附核心声明与公理审计索引，以及跨传统术语对照。全书区分宗教诠释、数学模型及其证据状态。"
-en = "Taking the mutual reflection of jewels in Huayan Buddhism’s Indra’s Net as its starting point, this monograph brings a single field’s self-observation, the manifestation of māyā, and the four states of the Māṇḍūkya Upaniṣad into a comparative inquiry about appearance, memory, and awakening. Decoherence and quantum erasure provide models for examining karmic records and manas attachment. Divine play, the Madhyamaka tetralemma, and θ* lucid integration then frame a return to omniscience, suffering, and theodicy. Appendices provide a declaration and axiom-audit index and a glossary across traditions. The book distinguishes religious interpretation, mathematical models, and their evidence status."
+zh = "本书以比较宗教学与形式神学为核心，考察早期佛教缘起与华严因陀罗网的亚历山德罗夫依赖拓扑、最小支集截断与局部粘合阻断，龙树中观二谛的依待施设与操作不可分辨性，奥义书醒梦四相与唯识种子熏习的轨迹移位与前驱周期链，伪狄奥尼修斯否定神学与四句离相的定义逃逸盲核，阿奎那誓愿与盟约的契约精化与见证信任复合，以及神义论中功能补偿与末世同一性复原的不对称性。全书严格区分宗教原典诠释与 Lean 4 内核验证定理。"
+en = "Focusing on comparative religion and formal theology, this monograph examines early Buddhist dependent origination and Huayan Indra's Net via Alexandrov dependency topology, minimal-support cutsets, and local gluing obstructions; Madhyamaka Two Truths via dependent designation and operational indistinguishability; the Mandukya four quarters and Yogacara seed perfuming via trajectory shifts and predecessor periodicity; Pseudo-Dionysian apophatic theology and the tetralemma via the blind kernel of definition escape; covenantal vows and testimonial faith via contract refinement and typed trust composition; and theodicy via the asymmetry between functional compensation and identity restoration. The book rigorously distinguishes scriptural interpretation from Lean 4 kernel-verified theorems."
 
 [outputs]
 html = true

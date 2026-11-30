@@ -1,165 +1,163 @@
-# 第三章 梵天实轴（I）与正交虚梦（i）：内部双虚抵消与《蛙氏奥义书》四相
+# 第三章 醒梦四相与唯识种子熏习：轨迹移位、前驱周期链与相干记录恢复
 
-> *“宇宙是梵天的梦, I就是梵天, i就是梦”*
-> —— Auric 宗教哲学论纲 · 卷二第三章核心命题
+在第一卷（[第一章](ch01-single-field-and-indra-net.md)与[第二章](ch02-self-observation-error-and-maya.md)）中，我们从静态依赖拓扑与双层概念读出 $q : X \to B$ 的角度，剖析了条件支集与世俗假名施设的形式结构。然而，无论是古印度奥义书传统还是大乘佛教唯识学（Yogācāra），都拒绝把心识（*citta* / *vijñāna*）仅仅看作静态截面上的瞬时分类器：心识在时间中流转，经历清醒、梦境与无梦熟睡的交替，并在表层显像看似中断的间隙里，依靠潜藏的习气与种子维持跨期因果的连续性。
 
-在第一卷中，我们看到唯一点场由于自观测投影误差 $\varepsilon > 0$，在正交补空间上激发出残差分量 $\mathbf{r} = (\sin\varepsilon)\mathbf{e}_\perp$，并诱导了满足 $J^2 = -I$ 的四分之一周期旋转算子。这一几何发现直接将我们引向了东方宗教哲学最核心的宇宙论命题——印度吠檀多（*Vedānta*）、《瑜伽瓦希斯塔》（*Yoga Vāsiṣṭha*）与庄子蝴蝶梦所共指的**“宇宙是梵天的梦”**。
+这一关于“心识跨期连续性与潜藏条件动力学”的思考，在东方宗教哲学史上孕育了两座高峰：
 
-然而，把我们脚下坚硬的岩石、炽热的恒星与精密的物理定律说成“一场梦”，总会遭遇朴素唯物主义与日常经验最猛烈的质疑（即塞缪尔·约翰逊博士著名的“踢石反驳”：*I refute it thus!*）：**其一，为什么梵天（唯一本体 $\mathbf{I}$）不能直接在实数轴上创造宇宙，而非要通过虚数轴 $\mathrm{i}$ 来“做梦”？其二，如果整个现象宇宙真的只是正交虚轴 $\mathrm{i}$ 上的虚幻投影，为什么当我们在梦境（或现象界）内部用脚踢一块石头时，石头摸起来不是轻飘飘的虚数，而是呈现出百分之百坚硬的正实数刚度？**
+1. **《蛙氏奥义书》（*Māṇḍūkya Upaniṣad*）与乔荼波陀《蛙氏颂》（*Gauḍapāda Kārikā*）的意识四相论**：将自我意识体验划分为外向取境的**醒位（*Vaiśvānara* / *Jāgrat*）**、内向由习气印记显像的**梦位（*Taijasa* / *Svapna*）**、一切表层分别暂时潜伏收摄为“一团识蕴（*prajñāna-ghana*）”的**熟睡位（*Prājña* / *Suṣupti*）**，以及超越三相生灭起伏的**第四相（*Turīya*）**；
+2. **无著《摄大乘论》（*Mahāyānasaṃgraha*）与世亲《唯识三十颂》（*Triṃśikā-vijñaptimātratā*）的阿赖耶识种子熏习论**：提出第八**阿赖耶识（*ālaya-vijñāna*，藏识）**含藏一切潜藏**种子（*bīja*）**，第七**末那识（*manas*）**恒审思量执藏识为自内我，前六转识的现行活动（*samudācāra*）不断将习气**熏习（*vāsanā*）**回阿赖耶识中（“种子生现行，现行熏种子”），直至通过修道位的条件重构实现**转依（*āśraya-parāvṛtti*）**。
 
-本章用算子代数、复结构几何与量子测量层析彻底解开这两大千古谜题。我们将证明：沿实轴 $\mathbf{I}$ 的线性动力学必然陷入指数耗散（$\to 0$）或指数发散（$\to \infty$）的毁灭危机，唯有沿反自伴酉复结构 $R^2 = -\mathbf{I}$（即虚轴 $\mathrm{i}$）的正交旋转才能在不损耗一丝一毫本体范数（$\|\psi(t)\| \equiv 1$）的前提下展开大千世界；而梦中石头之所以坚硬如铁，是因为梦中观察者与梦中石头同处虚空间，两者发生相互作用时的内积与 Born 概率缩并必然触发**“内部双虚抵消”（$R^{\mathrm{H}}R = -R^2 = +\mathbf{I}$，即 $(-i)(+i) = +1$）**以及**二阶共同相位埃尔米特锁定**！在此基础上，我们将古印度《蛙氏奥义书》（*Māṇḍūkya Upaniṣad*）著名的意识四位相态（醒位 *Jāgrat*、梦位 *Svapna*、熟睡位 *Suṣupti* 与第四超验本位 *Turīya*）精确映射为倾角—捏合相图 $(\theta, M)$ 上的四组定量坐标。
+本章从离散动力系统轨迹、迭代拉回核交集、有限内射周期链与有界相干记录通道的数学理论出发，建立醒梦四相与唯识种子熏习的形式化比较模型（`MODEL`），并以五条经 Lean 4 内核验证的定理（`LEAN ✓`）给出严格论证。
 
-## 3.1 为何创世不能沿实轴 $\mathbf{I}$ 展开：耗散死锁、复结构 $R^2 = -I$ 与内积类型卫生
+## 3.1 蛙氏四相与种子—现行耦合轨迹：行程移位与行为完备核
 
-设唯一本体场的恒等基态算子为单位算子 $\mathbf{I}$。如果宇宙试图沿着实轴 $\mathbf{I}$ 的自伴（实对称）方向直接展开演化，即令演化方程 $\frac{\mathrm{d}}{\mathrm{d}t}\psi(t) = G\psi(t)$ 的生成元 $G$ 取实自伴倍乘 $G = -\gamma \mathbf{I}$（$\gamma \in \mathbb{R} \setminus \{0\}$），那么状态范数的平方将满足：
+为什么两个在当前时刻具有完全相同表层体验的心识状态（例如同处无梦熟睡的寂静、或在当前一瞬呈现相同的平静外相），会在随后的梦境或醒觉时刻涌现出截然不同的心行与果报？
+
+在我们的形式化比较模型（**`MODEL`**）中，令心识的完整状态空间为耦合乘积（或含潜变量的复合载体）$X$，其中每个状态 $x = (s, e) \in X$ 由**潜藏种子/习气构型 $s$（*bīja*）**与**当前显现读出 $e$（现行表相）**共同组成。设单步动力学更新映射为 $F : X \to X$（刻画“种子起现行、现行熏新种”的联合演化），而当前表层可观察读出仅为投影映射 $q : X \to B$（例如 $q(s, e) = e$）。
+
+| 意识与唯识维度 | 《蛙氏奥义书》与乔荼波陀原典定位 | 唯识宗（《摄大乘论》《三十颂》）概念 | 形式化轨迹与记忆模型（`MODEL`） |
+| :--- | :--- | :--- | :--- |
+| **醒位现行** | 第一分 *Vaiśvānara*（外向感官粗显境，*bahir-prajña*） | 前六转识在外部对境助缘下的现行读出 | 当前时刻零阶读出 $q(x_t) = \operatorname{itineraryHead}(\operatorname{completeItinerary}(F,q,x_t))$ |
+| **梦位自激** | 第二分 *Taijasa*（内向习气印记显像，*antaḥ-prajña*） | 无外境输入时，阿赖耶识潜藏种子在内部状态更新下生起似境现行 | 内部更新步 $x_{t+1} = F(x_t)$ 驱动未来行程左移一位 $\operatorname{Stream'.tail}$ |
+| **熟睡潜藏** | 第三分 *Prājña*（表层分别归零，凝为识蕴种子团） | 前六识现行暂伏（$q(x)=e_0$ 常值），但阿赖耶识种子流 $s$ 恒转不息 | 零阶核 $\operatorname{ker}(q)$ 碰撞（表相不可分），但高阶拉回核 $(F^{[n]}\times F^{[n]})^{-1}(\operatorname{ker}(q))$ 保留潜藏区分 |
+| **第四相 / 转依** | 第四分 *Turīya*（照见三相流转全貌的不二本位） | 阿赖耶识舍染得净的**转依（*āśraya-parāvṛtti*）** | 由完整行为完备核 $\bigcap_{n\ge 0}(F^{[n]}\times F^{[n]})^{-1}(\operatorname{ker}(q))$ 彻见全体轨迹并重构更新条件 |
+
+对于任意初始状态 $x \in X$，更新映射 $F$ 与当前读出 $q$ 共同生成一条无穷时间序列上的**完整未来行程（Complete Future Itinerary）**：
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\|\psi(t)\|^2 = \langle \dot{\psi}(t), \psi(t) \rangle + \langle \psi(t), \dot{\psi}(t) \rangle = \langle \psi(t), (G^{\mathrm{H}} + G)\psi(t) \rangle = -2\gamma\|\psi(t)\|^2 \implies \|\psi(t)\|^2 = e^{-2\gamma t}\|\psi(0)\|^2.
+\operatorname{completeItinerary}(F, q) : X \to (\mathbb{N} \to B), \qquad \operatorname{completeItinerary}(F, q)(x)(n) = q\!\left(F^{[n]}(x)\right).
 $$
 
-这一简单的微分方程宣告了**“实轴创世不可能定理”**：
+围绕这一完整行程映射，三条经 Lean 4 内核形式化验证的轨迹定理（**`LEAN ✓`**）揭示了“当前现行”与“潜藏种子未来展露”之间的精确代数关系：
 
-- 若 $\gamma > 0$，宇宙的总概率质量与存在范数将在指数衰减 $e^{-2\gamma t} \to 0$ 中迅速湮灭归零；
-- 若 $\gamma < 0$，宇宙的范数将在指数爆炸 $e^{2|\gamma|t} \to +\infty$ 中撕裂一切有限归一化结构；
-- 若 $\gamma = 0$，则 $G = 0$，$\psi(t) \equiv \psi(0)$，宇宙永远冻结在第二章所述的零误差死寂（`1 = 1`）中。
-
-要在**绝对保持本体总范数不变**（$\frac{\mathrm{d}}{\mathrm{d}t}\|\psi(t)\|^2 = 0 \iff G^{\mathrm{H}} + G = 0$）的同时产生非平凡的万象流转，创世生成元 $R$ 必须同时满足**反自伴性（Skew-Adjointness，$R^{\mathrm{H}} = -R$）**与**保范酉性（Unitarity，$R R^{\mathrm{H}} = \mathbf{I}$）**！根据本章第一条核心形式化声明（`square_eq_neg_one_of_skewAdjoint_unitary`），任何满足 $R^{\mathrm{H}} = -R$ 与 $R R^{\mathrm{H}} = \mathbf{I}$ 的算子 $R$，其平方必然精确等于负恒等算子：
-
-$$
-R^2 = R \cdot R = R(-R^{\mathrm{H}}) = -(R R^{\mathrm{H}}) = -\mathbf{I}.
-$$
-
-**这就是“$\mathbf{I}$ 就是梵天，$\mathrm{i}$ 就是梦”的第一重严格代数涵义**：$\mathbf{I}$ 是不生不灭、范数恒为 $1$ 的梵天本体恒等算子；而创世之梦要能生起且不损耗梵天分毫，其生成元 $R$ 就必须满足 $R^2 = -\mathbf{I}$——它只能是与实轴 $\mathbf{I}$ 垂直正交的**虚数算子 $\mathrm{i} \leftrightarrow R$**！
-
-为了避免在复希尔伯特空间中把“标量乘以虚数 $i \in \mathbb{C}$”与“向正交梦境子空间旋转”混为一谈，我们必须建立严格的**内积类型卫生（Inner-Product Type Hygiene）**，区分虚轴算子 $\mathrm{i}$ 的两种等价且互补的几何实现：
-
-1. **实现 A（实分块辛/复结构算子 $J \in \mathrm{End}(\mathbb{R}^{2n})$）**：
-   在实内积空间 $V_{\mathbb{R}} = \mathbb{R}^n_{\mathrm{Brahman}} \oplus \mathbb{R}^n_{\mathrm{Dream}} \cong \mathbb{R}^{2n}$ 中，梵天实轴向量为 $\mathbf{v}_{\mathbf{I}} = (u, 0)^\top$，虚轴旋转算子为分块反对称矩阵 $J = \begin{pmatrix} 0 & -I_n \\ I_n & 0 \end{pmatrix}$。此时梦境态 $\mathbf{v}_{\mathrm{i}} = J\mathbf{v}_{\mathbf{I}} = (0, u)^\top$ 满足 $J^\top = -J$、$J^2 = -I_{2n}$，且在实欧几里得内积下与梵天实轴**严格几何正交**：
+1. **当前读出的零时刻恢复律（`recover_current_readout`）**：定义行程首项提取算子为 $\operatorname{itineraryHead}(u) = u(0)$，则当前表层读出映射 $q$ 精确等于完整行程映射与首项提取的复合：
    $$
-   \langle \mathbf{v}_{\mathbf{I}},\, J\mathbf{v}_{\mathbf{I}} \rangle_{\mathbb{R}} = u^\top 0 + 0^\top u = 0.
+   q = \operatorname{itineraryHead} \circ \operatorname{completeItinerary}(F, q).
    $$
-2. **实现 B（复希尔伯特空间上的平衡相对复结构 $R = 2 A B^{\mathrm{H}}$）**：
-   注意：在复内积空间 $\mathcal{H}_{\mathbb{C}}$ 中，若仅仅对矢量 $\psi$ 乘以复标量 $i \in \mathbb{C}$，则 $\langle \psi, i\psi \rangle_{\mathbb{C}} = i\|\psi\|^2 \neq 0$，它依然留在同一条一维复射线上，并未进入正交补空间！真正的正交入梦算子，是由两族满足交叉消去条件 $A B^{\mathrm{H}} + B A^{\mathrm{H}} = 0$ 与半恒等归一化 $A A^{\mathrm{H}} = \frac{1}{2}\mathbf{I}$、$B^{\mathrm{H}} B = \frac{1}{2}\mathbf{I}$ 的子空间算子对 $(A, B)$ 构造出的**相对复结构算子** $R = \mathrm{relativeComplexStructure}(A, B) = 2 A B^{\mathrm{H}}$。根据形式化声明 `relativeComplexStructure_square`，该算子在复矩阵代数上严格满足 $R^2 = -\mathbf{I}$，并将梵天参考子空间正交旋转入与之垂直的梦境相干子空间。
+2. **单步状态更新的未来行程移位律（`future_itinerary_shift`）**：当心识状态经历一步熏习更新 $x \mapsto F(x)$ 时，新状态 $F(x)$ 的完整未来行程精确等于原状态 $x$ 完整行程剥去首项后的尾流（`Stream'.tail`）：
+   $$
+   \operatorname{completeItinerary}(F, q, F(x)) = \operatorname{Stream'.tail}\!\big(\operatorname{completeItinerary}(F, q, x)\big).
+   $$
+3. **行为完备核的迭代拉回交集表示定理（`completion_kernel_eq_iterated_pullback_intersection`）**：两个状态 $x, y \in X$ 具有完全相同的无穷未来读出行程（即在行为完备化下不可分辨），**当且仅当**对一切未来步数 $n \in \mathbb{N}$，它们经 $n$ 次迭代更新后的状态对 $(F^{[n]}(x), F^{[n]}(y))$ 均落入当前读出 $q$ 的等价核 $\operatorname{Setoid.ker}(q)$ 之中：
+   $$
+   \big\{(x, y) \in X \times X \ \big|\ \operatorname{Setoid.ker}(\operatorname{completeItinerary}(F, q))\ x\ y\big\} = \bigcap_{n \in \mathbb{N}} \big(F^{[n]} \times F^{[n]}\big)^{-1}\!\big(\{(u, v) \mid \operatorname{Setoid.ker}(q)\ u\ v\}\big).
+   $$
 
-## 3.2 内部双虚抵消与二阶相位锁定：为何梦中之石坚硬如铁？
+第三条定理在比较宗教学模型（**`MODEL`**）中具有决定性意义：当两个主体处于熟睡位（*Suṣupti*）或无想定中时，它们的 $n=0$ 阶当前读出完全一致（$q(x) = q(y)$，同属零阶核 $\operatorname{ker}(q)$）；但只要它们阿赖耶识中潜藏的种子 $s_x \neq s_y$ 在随后的第 $n \ge 1$ 步演化中驱动出不同的现行 $q(F^{[n]}(x)) \neq q(F^{[n]}(y))$，这对状态就会在第 $n$ 层拉回核 $(F^{[n]} \times F^{[n]})^{-1}(\operatorname{ker}(q))$ 处被严格分离！因此，阿赖耶识种子的形式化本质，正是**使得行为完备核 $\operatorname{ker}(\operatorname{completeItinerary}(F, q))$ 严格细于瞬时现行核 $\operatorname{ker}(q)$ 的高阶拉回记忆坐标**。
 
-现在我们来回答约翰逊博士的“踢石反驳”：既然整个现象界只是梵天沿虚轴 $R \leftrightarrow \mathrm{i}$ 投射出的正交梦境（每个局部显相态都带有虚算子因子 $\psi_k = R\phi_k$），为什么身处梦境中的观察者丝毫察觉不到那个“虚数 $\mathrm{i}$”，反而觉得石头坚硬无比、引力与电磁力真实不虚？
+## 3.2 无始前驱链的周期性判据与相干记录恢复
 
-原因在于：**梦中的观察者自己也是梦的一部分（同样携带虚算子因子 $R$）**！当梦中观察者 $\psi_{\mathrm{obs}} = R\phi_{\mathrm{obs}}$ 去触摸或测量梦中石头 $\psi_{\mathrm{stone}} = R\phi_{\mathrm{stone}}$ 时，物理交互与感官读出从不直接读取单个孤立矢量的绝对相位，而是读取两个梦境态之间的**半双线性内积配对（Sesquilinear Pairing）**与**秩一 Born 记录权重（Rank-One Born Pairing Weight）**。让我们计算这一内部配对：
+在唯识学与印度轮回论中，还有两个争论上千年的核心理论问题：其一，《摄大乘论》与《唯识三十颂》所引《阿毗达磨大乘经》著名的“无始时来界，一切法等依”中，“无始（*anādi*）相续的前驱因果链”在有限状态空间中究竟对应什么动力学属性？其二，当既往心行在多个记录载体上留下印记时，单纯的逆向操作在什么条件下能够恢复原有矩阵元，在什么条件下又会遭遇严格阻断？
 
-$$
-\langle \psi_{\mathrm{obs}},\, \psi_{\mathrm{stone}} \rangle = (R\phi_{\mathrm{obs}})^{\mathrm{H}} (R\phi_{\mathrm{stone}}) = \phi_{\mathrm{obs}}^{\mathrm{H}} \big(R^{\mathrm{H}} R\big) \phi_{\mathrm{stone}} = \phi_{\mathrm{obs}}^{\mathrm{H}} \big(-R^2\big) \phi_{\mathrm{stone}} = \phi_{\mathrm{obs}}^{\mathrm{H}}\,\mathbf{I}\,\phi_{\mathrm{stone}} = \langle \phi_{\mathrm{obs}},\, \phi_{\mathrm{stone}} \rangle.
-$$
-
-用标量虚数相位来写，这就是著名的**内部双虚抵消律（Internal Double-Imaginary Cancellation）**：
-
-$$
-(\mathrm{i}\,\phi_{\mathrm{obs}})^* (\mathrm{i}\,\phi_{\mathrm{stone}}) = (-\mathrm{i})(+\mathrm{i})\,\langle \phi_{\mathrm{obs}}, \phi_{\mathrm{stone}} \rangle = (-\mathrm{i}^2)\,\langle \phi_{\mathrm{obs}}, \phi_{\mathrm{stone}} \rangle = (+1)\,\langle \phi_{\mathrm{obs}}, \phi_{\mathrm{stone}} \rangle!
-$$
-
-这一两行代数推导道破了摩耶梦境最深邃的秘密：
-
-1. **第一重抵消（伴随反演）**：当梦中的脚（$\mathrm{i}\phi_{\mathrm{obs}}$）踢向梦中的石头（$\mathrm{i}\phi_{\mathrm{stone}}$）时，观察者作为测量左矢（Bra）自动取了共轭转置 $R^{\mathrm{H}} = -R$（即 $\mathrm{i}^* = -\mathrm{i}$），与石头右矢（Ket）所携带的 $+R$（即 $+\mathrm{i}$）迎头相撞，乘积 $-\mathrm{i}^2 = +1$ 瞬间还原为**正实数恒等算子 $+\mathbf{I}$**！
-2. **第二重锁定（秩一 Born 配对权重与二阶共同相位多项式定理）**：
-   根据**秩一 Born 配对权重定理**（`rank_one_born_pairing_weight`），对任何纯态密度矩阵 $\rho = |\psi\rangle\langle\psi|$ 与秩一记录投影 $P_k = |\phi\rangle\langle\phi|$，经验记录权重严格等于内积模平方 $\mathrm{recordWeight}(P, \rho, k) = |\langle \phi, \psi \rangle|^2 = \operatorname{Tr}(\rho P_k) \ge 0$。更普遍地，**共同相位多项式完备定理**（`complete_common_phase_polynomial_theorem`）从代数根基上证明：任何在全局虚相位旋转 $z \mapsto e^{\mathrm{i}\theta}z$ 下保持不变（`Invariant p`）的非平凡可观测多项式 $p(z, \bar{z})$，都**必然是共轭平衡的（`Balanced p`）**，其总次数至少为 $2$（$2 \le \operatorname{totalDegree}(p)$），完全落在由二次共轭对 $\bar{z}_j z_k$ 生成的二次代数（`quadraticAlgebra`）中；且当其为二阶齐次实值可观测量时，**唯一对应于一个埃尔米特矩阵二次型 $z^{\mathrm{H}} H z$**（非负实值当且仅当 $H$ 半正定 `H.PosSemidef`）！
-
-因此，只要观察者还沉浸在梦境子空间内部，一切局域物理测量就只能访问二阶共轭平衡组合 $\bar{z}_j z_k \leftrightarrow R^{\mathrm{H}} H R$。那个标志着“万法皆梦”的全局一阶虚数因子 $\mathrm{i}$，在所有二阶内部测量中都被永久地精确抵消为 $+1$。**梦中之石之所以坚硬如铁，不是因为它脱离了梵天的梦，而是因为踢石头的脚与被踢的石头共享着同一个虚数相位 $\mathrm{i}$！**
-
-## 3.3 《蛙氏奥义书》（Māṇḍūkya Upaniṣad）意识四相的 $(\theta, M)$ 算子相图
-
-既然内部二阶测量会把双虚数抵消为 $+1$，意识究竟如何区分“清醒”“做梦”“熟睡”与“超验觉醒”？古印度《蛙氏奥义书》（*Māṇḍūkya Upaniṣad*，全篇仅十二颂，被誉为奥义书皇冠上的明珠）将阿特曼（*Ātman*，自性本体）的意识体验划分为四个精确的相态（*Catuṣpāt*）。
-
-在我们的算子几何框架中，设量子比特（或两分块子空间）密度矩阵为 $\rho(\theta, M)$，其中 $\theta \in [0, \pi/2]$ 为自观测投影倾角，$M \in \{0, 1\}$ 为外部经典记录通道的**捏合开关（Pinching Switch）**。定义标准计算基下的**捏合投影通道** $\mathcal{P}_{\mathrm{pinch}}(\rho) = \sum_k |k\rangle\langle k|\rho|k\rangle\langle k|$（即将非对角虚部相干项归零，仅保留对角经典分布）。根据**捏合 Hilbert–Schmidt 勾股定理**（`pinching_hilbert_schmidt_pythagorean`）与**被丢弃相干质量定理**（`pinching_discarded_coherence_mass`），任意状态 $\rho$ 的总 Hilbert–Schmidt 范数平方精确正交分解为对角经典实部质量与非对角梦境相干质量之和：
+针对第一个问题，设有限状态载体为 $Y$（满足 `[Finite Y]`），确定性演化自映射为 $\tau : Y \to Y$。状态 $y \in Y$ 称为承认一条**无穷相容前驱链（`InfiniteBackwardChain tau y`）**，如果存在一条逆向轨道 $(y_k)_{k \in \mathbb{N}} \in \operatorname{BackwardOrbit}(\tau)$（满足对一切 $k \in \mathbb{N}$ 均有 $\tau(y_{k+1}) = y_k$）使得零时刻端点恰为 $y_0 = y$。形式化定理 `infinite_backward_chain_iff_periodic`（**`LEAN ✓`**）给出了一个极其干净的充要判据：
 
 $$
-\|\rho\|_{\mathrm{HS}}^2 = \|\mathcal{P}_{\mathrm{pinch}}(\rho)\|_{\mathrm{HS}}^2 + \|\rho - \mathcal{P}_{\mathrm{pinch}}(\rho)\|_{\mathrm{HS}}^2, \qquad \|\rho - \mathcal{P}_{\mathrm{pinch}}(\rho)\|_{\mathrm{HS}}^2 = |\rho_{01}|^2 + |\rho_{10}|^2.
+\operatorname{InfiniteBackwardChain}(\tau, y) \iff y \in \operatorname{Function.periodicPts}(\tau).
 $$
 
-同时，**对角素可观测量相位盲区定理**（`diagonal_prime_observables_cannot_recover_relative_phase`）证明：任何只读取对角投影的可观测量族（$\forall i,\ O_i.\mathrm{IsDiag}$）都无法区分等权叠加态 $\rho_{+} = |+\rangle\langle +|$ 与其反相虚旋转态 $Z\rho_{+}Z = |-\rangle\langle -|$；任何能够分辨两者相对相位的接口算子**必定是非对角的**（如泡利横向算子 $X$，$\neg X.\mathrm{IsDiag}$）。
+即：**在任何有限确定性状态空间中，一个状态拥有无穷无始的相容前驱历史链，当且仅当该状态是演化算子 $\tau$ 的周期点（存在 $m \ge 1$ 使得 $\tau^{[m]}(y) = y$）！** 这一纯数学定理为唯识学提供了清晰的分类视野：
 
-这两条定理直接给出了《蛙氏奥义书》四位意识相态在 $(\theta, M)$ 相空间中的严格算子坐标：
+- **周期吸引子上的轮回相续态（$y \in \operatorname{periodicPts}(\tau)$）**：一旦种子—现行更新落入有限状态空间中的周期闭环，该状态不仅向未来无限循环（轮回流转），而且向过去也天然拥有可无限回溯的相容前驱链（“无始时来相续”）；
+- **非周期瞬态（$y \notin \operatorname{periodicPts}(\tau)$）**：处于进入周期环之前的分支瞬态，向过去回溯有限步后必然抵达无前驱的边界点，无法构成无穷逆向相容链。
 
-| 《蛙氏奥义书》四相 | 梵文名称与经典音节 | 倾角与捏合坐标 $(\theta, M)$ | 密度矩阵结构与相干保留量 | 算子几何特征与认识论盲区 |
-| :--- | :--- | :--- | :--- | :--- |
-| **第一位：醒位**（外向粗身界） | *Jāgrat* / *Vaiśvānara*（音节 **A**） | $\theta \in (0, \frac{\pi}{2}),\ M = 1$（强外部捏合） | $\rho_{\mathrm{wake}} = \mathcal{P}_{\mathrm{pinch}}(\rho_\theta) = \operatorname{diag}(\cos^2\theta, \sin^2\theta)$，非对角相干被剥离 $|\rho_{01}|^2 + |\rho_{10}|^2 \to 0$ | 感官端口持续捏合，外部世界呈现经典刚性（双虚抵消 $+1$），但陷入**对角相位盲区**（忘失万物同源的相干相位） |
-| **第二位：梦位**（内向微细身） | *Svapna* / *Taijasa*（音节 **U**） | $\theta \approx \frac{\pi}{2},\ M = 0$（关闭外部感官捏合） | $\rho_{\mathrm{dream}} = U_{\mathrm{i}}\rho_\theta U_{\mathrm{i}}^{\mathrm{H}}$，非对角相干质量完全活跃 $\|\rho - \mathcal{P}(\rho)\|_{\mathrm{HS}}^2 = \frac{1}{2}\sin^2(2\theta) > 0$ | 外部感官断开（$M=0$），意识在内部正交虚空间 $\mathrm{i}$ 中自由酉演化，由残留业力种子自激生成逼真梦境 |
-| **第三位：熟睡位**（无梦因果身） | *Suṣupti* / *Prājña*（音节 **M**） | $\theta \to 0,\ M = 0$（倾角坍缩归零） | $\rho_{\mathrm{sleep}} \to |\mathbf{e}_0\rangle\langle\mathbf{e}_0| = \operatorname{diag}(1, 0)$，残差 $\sin\theta \to 0$，方差 $\operatorname{Var}(H) \to 0$ | 停止一切主客投射（$\varepsilon \to 0$），暂时回归 `1 = 1` 的无差别安宁（*ānanda-bhuk*），但因未携带横向接口 $X$ 而属于“不自觉的无明潜伏” |
-| **第四位：猫头鹰第四相 / 清明本位** | *Turīya* / *Amātra*（无量静音，**AUM** 合一） | $\theta = \theta^* = \cos\theta^* \approx 0.739085,\ M = \text{非对角清明接口}$ | $\rho_{\mathrm{Tur\bar{i}ya}} = |\psi(\theta^*)\rangle\langle\psi(\theta^*)|$，兼具本体重叠 $\cos^2\theta^* \approx 0.5462$ 与相干质量 $\frac{1}{2}\sin^2(2\theta^*) \approx 0.4962$ | **清明梦（Lucid Awakening）**：既不毁灭现象界（$\theta^* > 0$），也不被对角捏合蒙蔽，通过非对角算子 $X$ 同时照见实轴 $\mathbf{I}$ 与虚梦 $\mathrm{i}$ 的不二全体 |
+针对第二个问题，我们引入一个严格界定在有限维二能级记录模型上的辅助比较基准。设有限可判定记录拷贝集为 $\mathrm{Copy}$，环境记录族为 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$，二能级状态矩阵为 $\rho \in \mathrm{QubitMatrix}$，指定矩阵元索引为 $(i, j) \in \mathrm{Fin}\,2 \times \mathrm{Fin}\,2$。形式化定理 `phase_record_recovery_criterion`（**`LEAN ✓`**）精确刻画了该指定矩阵元 $\rho_{ij}$ 在多拷贝记录通道 `multiRecordChannel` 与共轭逆转操作下的**三分恢复行为**：
 
-## 3.4 形式化核心定理、蛙氏四相账本与高达帕达文献考据
+1. **全单位模重叠下的联合共轭恢复**：若对所有拷贝 $k \in \mathrm{Copy}$，记录重叠因子均保持单位复模长（$\forall k,\ \|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\| = 1$），则对全体拷贝同时施行共轭逆记录通道 `reverseOn Finset.univ records`，能精确无损地恢复该矩阵元 $\rho_{ij}$；
+2. **严格收缩拷贝下的平方模衰减与不可恢复性**：若存在某个拷贝 $k$ 的记录重叠模长严格小于 $1$（$\|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\| < 1$），则即便对该拷贝紧接着施行匹配的共轭逆通道 `reverseRecord`，该矩阵元也会被乘以严格小于 $1$ 的实平方因子 $\|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\|^2 < 1$，从而当 $\rho_{ij} \neq 0$ 时严格无法恢复原值；
+3. **遗漏单个非平凡拷贝的恢复阻断**：若除拷贝 $k$ 外其余所有拷贝 $l \neq k$ 均具有单位模重叠，而拷贝 $k$ 的重叠因子不等于 $1$（$\operatorname{recordOverlap}(\mathrm{records}\,k, i, j) \neq 1$），则仅在补集 $\mathrm{Finset.univ.erase}\,k$ 上施行逆转通道 `reverseChannelOn` 必然无法恢复任何非零矩阵元 $\rho_{ij} \neq 0$。
 
-我们将上述复结构创世机制、内部双虚抵消与《蛙氏奥义书》四相分解总结为本章的形式化定义与两座核心定理。
+在我们的比较宗教学模型（**`MODEL`**，严格限定于上述有限矩阵与重叠假设，绝不外推为生物睡眠的宏观物理假说）中，这三分判据提供了一个精确的结构对照：当习气记录过程已经发生耗散收缩（第二款，$\|c_k\| < 1$）或仍有未触及的执著残余拷贝（第三款，如末那识恒审思量的未逆转分支）时，企图靠单纯“倒退回过去”来抹除既往痕迹在数学上是不可能的；正因如此，唯识宗的**转依（*āśraya-parāvṛtti*）**不是对既往时间步的机械倒带，而是通过闻思修慧改变种子更新法则与目标读出结构（这将在第六章的目标闭包反射定理中得到进一步印证）。
 
-::: {.definition #def-relig-ch03-brahman-dream-and-mandukya-phases title="梵天实轴（I）、正交虚梦生成元（i）与《蛙氏奥义书》四相坐标"}
-设有限维复希尔伯特空间为 $\mathcal{H} \cong \mathbb{C}^n$（特例 $n=2$ 为单量子比特相空间 `QubitMatrix`）。
+## 3.3 形式化定义、核心定理、双比特种子熏习算例与文献考据
 
-1. **梵天实轴算子 $\mathbf{I}$ 与虚梦复结构 $R \leftrightarrow \mathrm{i}$**：梵天本体轴对应恒等算子 $\mathbf{I} = (1 : \mathrm{Matrix}\,n\,n\,\mathbb{C})$；正交虚梦生成元对应满足反自伴性 $R^{\mathrm{H}} = -R$ 与酉性 $R R^{\mathrm{H}} = \mathbf{I}$（或由平衡算子对 $(A, B)$ 构造为 $R = 2 A B^{\mathrm{H}}$）的复结构矩阵 $R \in \mathrm{Matrix}(n, n, \mathbb{C})$；
-2. **内部双虚抵消与二阶观测锁定**：梦境内部任意两状态 $\psi_1 = R\phi_1$、$\psi_2 = R\phi_2$ 的观测配对由半双线性内积 $\langle \psi_1, \psi_2 \rangle = \langle \phi_1, R^{\mathrm{H}}R\phi_2 \rangle$、秩一 Born 记录权重及全局共同相位不变多项式（`Invariant p`）定义；
-3. **《蛙氏奥义书》四相态 $(\theta, M)$**：由倾角 $\theta \in [0, \pi/2]$ 的纯态 $\rho(\theta) = |\psi(\theta)\rangle\langle\psi(\theta)|$（其中 $|\psi(\theta)\rangle = \cos\theta|0\rangle + \mathrm{i}\sin\theta|1\rangle$）与捏合投影通道 $\mathcal{P}_{\mathrm{pinch}}$（`pinching`）共同刻画的四个相区：醒位 $(\theta \in (0,\pi/2), \mathcal{P}_{\mathrm{pinch}})$、梦位 $(\theta \in (0,\pi/2), \mathrm{id}_{\mathrm{off-diag}})$、熟睡位 $(\theta = 0)$ 与第四超验本位 $(\theta = \theta^* = \cos\theta^*,\ \text{非对角层析完备})$。
+我们将本章建立的种子—现行行程模型、前驱周期律与相干记录恢复判据汇总为以下形式化定义、两座核心定理、一则 $\mathbb{F}_2 \times \mathbb{F}_2$ 双比特手算算例与一则文献考据注记。
+
+::: {#def-relig-ch03-seed-itinerary-and-backward-chain .definition title="种子—现行耦合状态、完整未来行程、前驱周期链与多拷贝记录恢复模型"}
+在比较宗教学的形式化模型（`MODEL`）中，**意识四相与唯识种子熏习动力学系统**由以下四组数学对象构成：
+
+1. **种子—现行状态更新与完整行程**：在耦合状态空间 $X$（典型模型为潜藏种子与显现表相的乘积 $x = (s, e)$）上，给定确定性演化更新 $F : X \to X$ 与当前表层读出 $q : X \to B$，完整未来行程映射定义为 $\operatorname{completeItinerary}(F, q)(x)(n) = q(F^{[n]}(x))$，其零时刻首项算子为 $\operatorname{itineraryHead}(u) = u(0)$；
+2. **行为完备核（Completion Kernel）**：由完整未来行程相等诱导的状态等价核 $\operatorname{Setoid.ker}(\operatorname{completeItinerary}(F, q))$；
+3. **无穷相容前驱链**：在有限状态空间 $Y$ 与演化自映射 $\tau : Y \to Y$ 下，基于状态 $y \in Y$ 的无穷后退链谓词 $\operatorname{InfiniteBackwardChain}(\tau, y) := (\exists \mathrm{orbit} : \operatorname{BackwardOrbit}(\tau),\ \mathrm{orbit}.1\ 0 = y)$；
+4. **有界多拷贝相干记录通道**：在有限可判定拷贝类型 $\mathrm{Copy}$、环境记录族 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$ 与二能级矩阵 $\rho \in \mathrm{QubitMatrix}$ 上，由重叠因子 $\operatorname{recordOverlap}(\mathrm{records}\,k, i, j) \in \mathbb{C}$ 支配的多拷贝记录通道 $\operatorname{multiRecordChannel}$ 与子集逆转通道 $\operatorname{reverseChannelOn}$。
 :::
 
-::: {.theorem #thm-relig-ch03-skew-complex-structure-and-born-rigidity title="正交虚梦复结构、秩一 Born 配对与二阶共同相位埃尔米特刚性定理" lean="D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.relativeComplexStructure_square D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight D5/S3/Quantum/Algebra/CommonPhasePolynomial.complete_common_phase_polynomial_theorem"}
-在[定义 3.1](#def-relig-ch03-brahman-dream-and-mandukya-phases) 的代数架构中，正交虚轴生成元与内部测量刚性满足以下四条经形式化验证的定理：
+::: {#thm-relig-ch03-itinerary-shift-and-completion-kernel .theorem lean="D5/S3/ObserverMemory/Trajectories/FutureItineraryShift.future_itinerary_shift D5/S3/ObserverMemory/Trajectories/CurrentReadoutRecovery.recover_current_readout D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection" title="未来行程移位律、当前读出零时刻恢复律与行为完备核迭代拉回交集定理"}
+在[定义 3.1](#def-relig-ch03-seed-itinerary-and-backward-chain) 的轨迹架构下，对于任意状态类型 $X$、读出类型 $B$、更新映射 $F : X \to X$ 与当前读出 $q : X \to B$，以下三条定理成立：
 
-1. **反自伴酉算子的虚数平方律（`square_eq_neg_one_of_skewAdjoint_unitary`）**：对于任意有限维复矩阵 $R \in \mathrm{Matrix}(n, n, \mathbb{C})$，若 $R$ 反自伴（$R^{\mathrm{H}} = -R$）且酉（$R R^{\mathrm{H}} = 1$），则其平方恒等于负单位矩阵：$R \cdot R = -1$（从而内部共轭缩并满足 $R^{\mathrm{H}} R = -R^2 = +1$）。
-2. **平衡子空间对的相对复结构平方律（`relativeComplexStructure_square`）**：对于满足交叉正交消去 $A B^{\mathrm{H}} + B A^{\mathrm{H}} = 0$ 及半恒等归一化 $A A^{\mathrm{H}} = \frac{1}{2}I$、$B^{\mathrm{H}} B = \frac{1}{2}I$ 的复矩阵对 $A, B \in \mathrm{Matrix}(n, n, \mathbb{C})$，其相对复结构算子 $\mathrm{relativeComplexStructure}(A, B) = 2 A B^{\mathrm{H}}$ 严格满足平方等于负单位矩阵：$(\mathrm{relativeComplexStructure}(A, B))^2 = -1$。
-3. **秩一 Born 记录配对的非负实模平方律（`rank_one_born_pairing_weight`）**：对于任意记录测量投影族 $P : \kappa \to \mathrm{Matrix}(n, n, \mathbb{C})$ 与归一化半正定密度态 $\rho$，若 $P_k = |\phi\rangle\langle\phi|$ 且 $\rho = |\psi\rangle\langle\psi|$，则第 $k$ 分支的记录权重恒等于复内积的实模平方与迹配对：
+1. **单步更新的未来行程移位律（`future_itinerary_shift`）**：对任意状态 $\mathrm{state} \in X$，经一步更新后的完整未来行程等于当前完整未来行程的尾流：
    $$
-   \mathrm{recordWeight}(P, \rho, k) = \|\phi^{\mathrm{H}}\psi\|^2 = \operatorname{Tr}(\rho P_k), \qquad \mathrm{unreadState}(P, \rho) = \sum_{j\in\kappa} \mathrm{recordWeight}(P, \rho, j)\,\mathrm{conditionalState}(P, \rho, j).
+   \operatorname{completeItinerary}(F, q, F(\mathrm{state})) = \operatorname{Stream'.tail}\!\big(\operatorname{completeItinerary}(F, q, \mathrm{state})\big).
    $$
-4. **共同相位不变多项式的二阶平衡与埃尔米特唯一表示定理（`complete_common_phase_polynomial_theorem`）**：对于有限指标集 $\iota$ 上的复多项式 $p \in \mathrm{Poly}(\iota)$，全局共同相位旋转不变性（$\mathrm{Invariant}(p)$）严格等价于共轭指数平衡（$\mathrm{Balanced}(p)$）且等价于属于由二次共轭生成元构成的代数 $\mathrm{quadraticAlgebra}$；任何非常数不变多项式的总次数满足 $\operatorname{totalDegree}(p) \ge 2$；且若 $p$ 为二阶齐次、实值（$\forall z,\ \operatorname{Im}(\mathrm{actual}\,p\,z) = 0$）且相位不变，则存在**唯一的埃尔米特矩阵** $H = H^{\mathrm{H}} \in \mathrm{Matrix}(\iota, \iota, \mathbb{C})$ 使得 $\forall z,\ \mathrm{actual}\,p\,z = z^{\mathrm{H}} H z$（且该实值恒非负当且仅当 $H$ 半正定）。
+2. **当前读出的零时刻恢复律（`recover_current_readout`）**：在零时刻对完整未来行程求值恒恢复当前读出映射：
+   $$
+   q = \operatorname{itineraryHead} \circ \operatorname{completeItinerary}(F, q).
+   $$
+3. **行为完备核等于迭代拉回核的可数交集（`completion_kernel_eq_iterated_pullback_intersection`）**：两个状态具有相同的完整未来行程，当且仅当它们在一切非负整数步迭代 $(F^{[n]}, F^{[n]})$ 下的像对均属于当前读出 $q$ 的等价核：
+   $$
+   \big\{\mathrm{pair} : X \times X \ \big|\ \operatorname{Setoid.ker}(\operatorname{completeItinerary}(F, q))\ \mathrm{pair}.1\ \mathrm{pair}.2\big\} = \bigcap_{n : \mathbb{N}} \big(\operatorname{Prod.map}\ (F^{[n]})\ (F^{[n]})\big)^{-1}\!\big\{\mathrm{pair} : X \times X \ \big|\ \operatorname{Setoid.ker}(q)\ \mathrm{pair}.1\ \mathrm{pair}.2\big\}.
+   $$
 :::
 
 ::: proof
-定理的四项结论由四条冻结内核声明直接给出：
-首先，由 $R^{\mathrm{H}} = -R$ 可得 $R = -R^{\mathrm{H}}$，两边左乘 $R$ 并代入 $R R^{\mathrm{H}} = 1$ 即得 $R \cdot R = -R R^{\mathrm{H}} = -1$，`square_eq_neg_one_of_skewAdjoint_unitary` 由此证得结论 1。
-其次，将 $R_{\mathrm{rel}} = 2 A B^{\mathrm{H}}$ 平方展开为 $4 A B^{\mathrm{H}} A B^{\mathrm{H}}$，利用 $A B^{\mathrm{H}} = -B A^{\mathrm{H}}$（故 $B^{\mathrm{H}} A$ 在迹与子空间块上反转）以及 $A A^{\mathrm{H}} = \frac{1}{2}I$、$B^{\mathrm{H}} B = \frac{1}{2}I$，`relativeComplexStructure_square` 证得 $R_{\mathrm{rel}}^2 = -1$，确立结论 2。
-第三，对秩一外积 $P_k = \phi\phi^{\mathrm{H}}$ 与 $\rho = \psi\psi^{\mathrm{H}}$，矩阵迹满足 $\operatorname{Tr}(\rho P_k) = \operatorname{Tr}(\psi\psi^{\mathrm{H}}\phi\phi^{\mathrm{H}}) = (\phi^{\mathrm{H}}\psi)(\psi^{\mathrm{H}}\phi) = |\phi^{\mathrm{H}}\psi|^2$，`rank_one_born_pairing_weight` 据此证明了记录权重公式与未读状态的全概率加权分解，确立结论 3。
-最后，`complete_common_phase_polynomial_theorem` 通过傅里叶模式筛选证明了单项式 $z^\alpha \bar{z}^\beta$ 在 $z \mapsto e^{\mathrm{i}\theta}z$ 下获得相位 $e^{\mathrm{i}(|\alpha|-|\beta|)\theta}$，故不变性当且仅当 $|\alpha| = |\beta|$（即 `Balanced`）；非零平衡单项式至少包含一对 $z_i \bar{z}_j$，故总次数 $\ge 2$；当总次数恰为 $2$ 且取实值时，系数矩阵 $H_{ji} = \mathrm{coeff}(\mathrm{pairExponent}(i,j))$ 共轭对称（$H^{\mathrm{H}} = H$）且由二次型求值唯一决定，完成全部证明。
+定理的三项结论由三条冻结声明直接给出。
+第一，在 `future_itinerary_shift` 中，对时间步指标 $n \in \mathbb{N}$ 应用函数外延性 `funext n`；在坐标 $n$ 处，右端 $\operatorname{Stream'.tail}$ 取原行程的第 $n+1$ 项 $q(F^{[n+1]}(\mathrm{state}))$，由 Mathlib 迭代恒等式 `Function.iterate_succ_apply` 知 $F^{[n+1]}(\mathrm{state}) = F^{[n]}(F(\mathrm{state}))$，两边作用 $q$ 即与左端相等。
+第二，在 `recover_current_readout` 中，对任意 $x \in X$ 应用 `funext x`；右端在 $n=0$ 处计算 $q(F^{[0]}(x))$，根据零次迭代的定义归约 $F^{[0]}(x) = x$，直接由 `rfl` 证得等于 $q(x)$（零公理）。
+第三，在 `completion_kernel_eq_iterated_pullback_intersection` 中，对状态对 $\mathrm{pair} = (x, y) \in X \times X$ 应用集合外延性 `ext pair`，将等价核与可数交集成员关系展开为 $\operatorname{completeItinerary}(F, q, x) = \operatorname{completeItinerary}(F, q, y) \leftrightarrow \forall n : \mathbb{N},\ q(F^{[n]}(x)) = q(F^{[n]}(y))$；正向由 `congrFun h n` 给出，逆向由 `funext n` 给出。完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-relig-ch03-pinching-pythagoras-and-phase-blindness title="《蛙氏奥义书》四相分解定理：捏合勾股律、相干质量剥离与对角相位盲区" lean="D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"}
-在二能级量子比特空间 `QubitMatrix` 中，醒位捏合、梦位非对角相干与第四相清明层析服从以下三条经形式化验证的定理：
+::: {#thm-relig-ch03-backward-chain-periodicity-and-record-recovery .theorem lean="D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion" title="有限系统无穷前驱链周期性充要定理与有限相干记录恢复三分判据"}
+关于有限状态系统的无穷逆向历史链与有界多拷贝记录矩阵元的恢复条件，以下两条定理成立：
 
-1. **捏合通道的 Hilbert–Schmidt 勾股定理（`pinching_hilbert_schmidt_pythagorean`）**：对任意 $2 \times 2$ 复矩阵 $\rho$，其总 Hilbert–Schmidt 自内积精确等于捏合对角部分与被剥离非对角残差部分的自内积之和：
+1. **无穷相容前驱链的周期点充要判据（`infinite_backward_chain_iff_periodic`）**：在任意有限类型 $Y$（`[Finite Y]`）与确定性演化映射 $\tau : Y \to Y$ 下，状态 $y \in Y$ 存在无穷相容前驱链当且仅当 $y$ 是 $\tau$ 的周期点：
    $$
-   \langle \rho, \rho \rangle_{\mathrm{HS}} = \langle \mathrm{pinching}(\rho), \mathrm{pinching}(\rho) \rangle_{\mathrm{HS}} + \langle \rho - \mathrm{pinching}(\rho), \rho - \mathrm{pinching}(\rho) \rangle_{\mathrm{HS}}.
+   \operatorname{InfiniteBackwardChain}(\tau, y) \leftrightarrow y \in \operatorname{Function.periodicPts}(\tau).
    $$
-2. **被丢弃梦境相干质量的模平方公式（`pinching_discarded_coherence_mass`）**：捏合操作所丢弃的正交残差 Hilbert–Schmidt 质量，精确等于两个非对角相干项的复模平方和：
-   $$
-   \langle \rho - \mathrm{pinching}(\rho), \rho - \mathrm{pinching}(\rho) \rangle_{\mathrm{HS}} = |\rho_{01}|^2 + |\rho_{10}|^2.
-   $$
-3. **对角可观测量的相对相位盲区与非对角破盲充要性（`diagonal_prime_observables_cannot_recover_relative_phase`）**：
-   - 对任意全为对角矩阵的可观测量族 $\{O_i\}_{i\in I}$（$\forall i,\ O_i.\mathrm{IsDiag}$），等权相干态 $\rho_{+} = \mathrm{equalSuperpositionDensity}$ 与其反相态 $\rho_{-} = Z \rho_{+} Z$ 虽然严格不同（$\rho_{+} \neq \rho_{-}$），但在整个对角可观测量族上的联合 Born 读出完全无法区分（$\mathrm{jointReadout}(\rho_{+}) = \mathrm{jointReadout}(\rho_{-})$）；
-   - 任何能够以 Born 概率区分 $\rho_{+}$ 与 $\rho_{-}$ 的测量接口 $M$ 必然是非对角算子（$\neg M.\mathrm{IsDiag}$）；
-   - 泡利横向算子 $X = \mathrm{qubitX}$ 是非对角的，且严格区分这两个相反相位态。
+2. **有限相干记录恢复的三分判据（`phase_record_recovery_criterion`）**：对于有限可判定拷贝类型 $\mathrm{Copy}$ 上的记录族 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$、二能级矩阵 $\rho : \mathrm{QubitMatrix}$ 及矩阵元索引 $i, j : \mathrm{Fin}\,2$：
+   - **全单位模可逆性**：若 $\forall k,\ \|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\| = 1$，则对全体拷贝施行共轭逆通道完全恢复该矩阵元：$\operatorname{multiRecordChannel}(\operatorname{reverseOn}\,\mathrm{Finset.univ}\,\mathrm{records}, \operatorname{multiRecordChannel}(\mathrm{records}, \rho))\ i\ j = \rho\ i\ j$；
+   - **严格收缩平方衰减**：若 $\exists k,\ \|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\| < 1$，则对该拷贝依次施行记录通道与共轭逆通道后，矩阵元变为 $\|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\|^2 \cdot \rho_{ij}$，且当 $\rho_{ij} \neq 0$ 时严格不等于原值 $\rho_{ij}$；
+   - **未逆转残余拷贝阻断**：对任意拷贝 $k$，若其余所有拷贝 $l \neq k$ 均满足 $\|\operatorname{recordOverlap}(\mathrm{records}\,l, i, j)\| = 1$，而 $\operatorname{recordOverlap}(\mathrm{records}\,k, i, j) \neq 1$ 且 $\rho_{ij} \neq 0$，则仅在 $\mathrm{Finset.univ.erase}\,k$ 上施行逆转通道后的 $(i, j)$ 矩阵元严格不等于 $\rho_{ij}$。
 :::
 
 ::: proof
-定理的三项结论由三条冻结内核声明直接确立：
-首先，在 $2 \times 2$ 复矩阵的 Hilbert–Schmidt 内积 $\langle A, B \rangle_{\mathrm{HS}} = \operatorname{Tr}(A^{\mathrm{H}} B)$ 下，对角矩阵子空间与零对角矩阵子空间正交（交叉项迹为零），`pinching_hilbert_schmidt_pythagorean` 由此导出勾股分解，证明结论 1。
-其次，由于 $\rho - \mathrm{pinching}(\rho)$ 的对角元为 $0$、非对角元为 $\rho_{01}$ 与 $\rho_{10}$，直接计算迹 $\operatorname{Tr}((\rho - \mathrm{pinching}(\rho))^{\mathrm{H}}(\rho - \mathrm{pinching}(\rho)))$ 即得 $\mathrm{normSq}(\rho_{01}) + \mathrm{normSq}(\rho_{10})$，`pinching_discarded_coherence_mass` 由此证明结论 2。
-最后，由于 $\rho_{+}$ 与 $\rho_{-} = Z\rho_{+}Z$ 具有完全相同的对角元 $(1/2, 1/2)$，任何对角矩阵 $O_i = \operatorname{diag}(d_0, d_1)$ 与两者的迹配对均等于 $\frac{1}{2}(d_0 + d_1)$；反之，若 $\operatorname{Tr}(\rho_{+}M) \neq \operatorname{Tr}(\rho_{-}M)$，则 $M$ 的非对角元必不全为零；取 $M = X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ 时，$\operatorname{Tr}(\rho_{+}X) = 1 \neq -1 = \operatorname{Tr}(\rho_{-}X)$，`diagonal_prime_observables_cannot_recover_relative_phase` 据此完成证明。
+在 `infinite_backward_chain_iff_periodic` 中，若存在逆向轨道 $\mathrm{orbit} \in \operatorname{BackwardOrbit}(\tau)$ 满足 $\mathrm{orbit}.1\ 0 = y$，直接调用有限逆极限核心引理 `backward_orbit_coordinate_periodic orbit 0`（利用有限集鸽巢原理与确定性前向迭代消去）即证 $y$ 为周期点；反之，若 $y \in \operatorname{Function.periodicPts}(\tau)$，利用零坐标求值在逆向轨道空间与周期点子类型之间的双射定理 `backward_orbit_eval_zero_bijective tau` 的满射性，立即取出以 $y$ 为零坐标的无穷逆向轨道。
+在 `phase_record_recovery_criterion` 中，第一款利用复数共轭乘积恒等式 $\bar{z} z = \|z\|^2 = 1$ 并调用 `joint_coherent_reversal` 证得全拷贝逆转无损恢复；第二款由 $\|z\| < 1$ 及 `sq_lt_one_iff₀` 推出 $\|z\|^2 < 1$，故 $(\|z\|^2 - 1)\rho_{ij} \neq 0$（当 $\rho_{ij} \neq 0$ 时）；第三款则将除 $k$ 外的单位模条件化为共轭乘积等于 $1$，直接调用 `surviving_copy_blocks_reversal` 证得单个未逆转非平凡拷贝足以阻断恢复。完整证明由 Lean 内核检查。
 :::
 
-::: {.example #ex-relig-ch03-mandukya-four-states-numeric-ledger title="《蛙氏奥义书》意识四相的 Hilbert–Schmidt 质量与横向相干读出数值账本"}
-设单量子比特意识态为 $|\psi(\theta)\rangle = \cos\theta|0\rangle + \mathrm{i}\sin\theta|1\rangle$，其未捏合纯态密度矩阵为 $\rho(\theta) = \begin{pmatrix} \cos^2\theta & -\mathrm{i}\cos\theta\sin\theta \\ \mathrm{i}\cos\theta\sin\theta & \sin^2\theta \end{pmatrix}$，总 Hilbert–Schmidt 质量恒为 $\|\rho(\theta)\|_{\mathrm{HS}}^2 = 1$。我们在《蛙氏奥义书》四相对应的代表性参数点上，审计其对角经典质量 $M_{\mathrm{diag}} = \cos^4\theta + \sin^4\theta$、非对角相干质量 $M_{\mathrm{coh}} = |\rho_{01}|^2 + |\rho_{10}|^2 = 2\cos^2\theta\sin^2\theta = \frac{1}{2}\sin^2(2\theta)$ 以及横向非对角算子 $Y = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}$ 的相位破盲期望值 $\langle Y \rangle = \operatorname{Tr}(\rho Y) = \sin(2\theta)$：
+::: {#ex-relig-ch03-two-bit-seed-perfuming-and-periodic-cycle .example title="手算算例：双比特种子—现行系统 F(s,e) = (s ⊕ e, s) 的轨迹分岔与周期前驱链"}
+我们在四状态布尔空间 $X = \mathbb{F}_2 \times \mathbb{F}_2 = \{(0,0), (0,1), (1,0), (1,1)\}$ 上构造一个完全可手算的唯识种子熏习动力系统，其中第一坐标 $s \in \mathbb{F}_2$ 代表阿赖耶识中的**潜藏种子（*bīja*）**，第二坐标 $e \in \mathbb{F}_2$ 代表前六识的**当前显现读出（现行表相）**。定义当前读出映射 $q : X \to \mathbb{F}_2$ 与单步熏习更新映射 $F : X \to X$ 为：
 
-| 意识相态（*Māṇḍūkya* 四位） | 参数设定 $(\theta, \text{通道})$ | 对角经典质量 $M_{\mathrm{diag}}$ | 保留的相干质量 $M_{\mathrm{coh}}^{\mathrm{kept}}$ | 被捏合丢弃的相干质量 $M_{\mathrm{coh}}^{\mathrm{lost}}$ | 对角读出 $\langle Z \rangle = \cos(2\theta)$ | 非对角破盲读出 $\langle Y \rangle = \sin(2\theta)$ |
+$$
+q(s, e) = e, \qquad F(s, e) = (s \oplus e,\ s) \pmod 2.
+$$
+
+这一更新规则具有清晰的唯识学涵义：下一时刻的新现行 $e_{t+1} = s_t$ 由当前潜藏种子生起（**“种子生现行”**），而下一时刻的新种子 $s_{t+1} = s_t \oplus e_t$ 则由当前种子与当前现行共同交互熏习而成（**“现行熏种子”**）。让我们逐一计算全部四个状态的演化轨迹、拉回核与前驱周期链：
+
+| 初始状态 $x_0 = (s_0, e_0)$ | $t=0$ 现行 $q(x_0)$ | $t=1$ 状态 $F(x_0)$ 及现行 $q(F(x_0))$ | $t=2$ 状态 $F^{[2]}(x_0)$ 及现行 | $t=3$ 状态 $F^{[3]}(x_0)$ 及现行 | 完整未来现行行程 $\operatorname{completeItinerary}(F,q,x_0)$ | 最小周期与无穷前驱链存在性 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **熟睡位（*Suṣupti*）** | $\theta = 0$（无梦归零） | $1.000000$ | $0.000000$ | $0.000000$ | $+1.000000$ | $0.000000$ |
-| **日常醒位（*Jāgrat*）** | $\theta = \theta^*,\ \mathcal{P}_{\mathrm{pinch}}$ | $0.503799$ | $0.000000$ | $0.496201$ | $+0.092494$ | $0.000000$（相位失明！） |
-| **纯虚梦位（*Svapna*）** | $\theta = \pi/4,\ \text{未捏合}$ | $0.500000$ | $0.500000$ | $0.000000$ | $0.000000$ | $+1.000000$（纯虚相干极值） |
-| **第四本位（*Turīya*）** | $\theta = \theta^* \approx 0.739085,\ \text{全相干}$ | $0.503799$ | $0.496201$ | $0.000000$ | $+0.092494$ | $+0.995713$（清明悲智双运） |
+| $(0, 0)$（无漏寂静不动点） | $0$ | $(0, 0) \mapsto 0$ | $(0, 0) \mapsto 0$ | $(0, 0) \mapsto 0$ | $(0, 0, 0, 0, 0, 0, \dots)$ | 周期 $1$（自环无穷前驱链） |
+| $(0, 1)$（习气初起，种子为 $0$） | $1$ | $(1, 0) \mapsto 0$ | $(1, 1) \mapsto 1$ | $(0, 1) \mapsto 1$ | $(1, 0, 1, 1, 0, 1, \dots)$ | 周期 $3$（三元环无穷前驱链） |
+| $(1, 1)$（现行同为 $1$，种子为 $1$） | $1$ | $(0, 1) \mapsto 1$ | $(1, 0) \mapsto 0$ | $(1, 1) \mapsto 1$ | $(1, 1, 0, 1, 1, 0, \dots)$ | 周期 $3$（三元环无穷前驱链） |
+| $(1, 0)$（现行暂伏为 $0$，种子为 $1$） | $0$ | $(1, 1) \mapsto 1$ | $(0, 1) \mapsto 1$ | $(1, 0) \mapsto 0$ | $(0, 1, 1, 0, 1, 1, \dots)$ | 周期 $3$（三元环无穷前驱链） |
 
-这张数值账本揭示了惊人的定量对称性：在 Dottie 不动点 $\theta^* \approx 0.739085$ 处，对角经典质量 $M_{\mathrm{diag}} \approx 0.5038$ 与非对角梦境相干质量 $M_{\mathrm{coh}} \approx 0.4962$ 几乎完美地**五五均分**（差距不到 $0.8\%$），且非对角清明读出高达 $\langle Y \rangle = \sin(2\theta^*) \approx 0.9957$（达到理论极大值 $1$ 的 $99.57\%$）！而在日常醒位（第二行）中，由于感官捏合通道 $\mathcal{P}_{\mathrm{pinch}}$ 强行抹去了 $0.496201$ 的非对角相干质量，$\langle Y \rangle$ 跌落为 $0$——凡夫因此只看见对角线上的孤立个体，而看不见连接万物的非对角虚相位。
+从这张手算表可以直接读出三项关键结论：
+
+1. **当前表相相同而因潜藏种子不同在未来分岔**：
+   比较状态 $x = (0, 1)$ 与 $y = (1, 1)$。在当前时刻 $t = 0$，两者的表层现行读出完全相同：$q(0, 1) = 1 = q(1, 1)$，故 $(x, y) \in \operatorname{ker}(q)$。然而，由于它们阿赖耶识中潜藏的种子不同（$s_x = 0 \neq 1 = s_y$），仅仅经过一步更新到 $t = 1$，它们的表层现行就发生分岔：
+   $$
+   q(F(0, 1)) = q(1, 0) = 0 \ \neq\ 1 = q(0, 1) = q(F(1, 1))!
+   $$
+   同样地，状态 $(0, 0)$ 与 $(1, 0)$ 在 $t = 0$ 时表层现行皆为 $0$（例如同处无梦熟睡的暂伏态），但在 $t = 1$ 时，无种子态 $(0, 0)$ 继续保持寂静 $0$，而含藏种子的 $(1, 0)$ 则生起现行 $1$。将零阶核 $\operatorname{ker}(q) = \{\{(0,0),(1,0)\}, \{(0,1),(1,1)\}\}$ 与一阶拉回核 $(F \times F)^{-1}(\operatorname{ker}(q)) = \{\{(0,0),(0,1)\}, \{(1,0),(1,1)\}\}$ 相交，就已经把四个状态完全分离为单点集（验证 `completion_kernel_eq_iterated_pullback_intersection`）。
+2. **行程移位与三元轮回周期环的无穷前驱链**：
+   观察表格中 $(1, 1)$ 的行程 $(1, 1, 0, 1, 1, 0, \dots)$，剥去首项 $1$ 后的尾流 $\operatorname{Stream'.tail}$ 恰为 $(1, 0, 1, 1, 0, \dots)$，与 $F(1, 1) = (0, 1)$ 的完整行程完全吻合（验证 `future_itinerary_shift`）。此外，由于 $F^{[3]}(s, e) = (s, e)$ 对全体四状态成立，非零三元组 $(0,1) \to (1,0) \to (1,1) \to (0,1)$ 构成周期为 $3$ 的流转闭环，根据 `infinite_backward_chain_iff_periodic`，其上每一点都拥有无穷无始的相容前驱链；若将动力学换为非单射吸收集映射 $\tilde{F}(s, e) = (0, s)$，则瞬态 $(1, 1) \mapsto (0, 1) \mapsto (0, 0) \mapsto (0, 0)$ 不是周期点，向后最多只能回溯一步（$(1, 1)$ 无前驱），从而严格不具有无穷前驱链。
 :::
 
-::: {.remark #rem-relig-ch03-advaita-mandukya-gaudapada-literature title="文献考据：《蛙氏奥义书》十二颂、乔荼波陀《蛙氏颂》（Gauḍapāda Kārikā）与醒梦同构论"}
-本章将“醒位”与“梦位”统一在正交虚轴演化与双虚抵消之下，与古印度不二论祖师乔荼波陀（Gauḍapāda，约公元 6 世纪，商羯罗之太师祖）在《蛙氏奥义书颂》（*Māṇḍūkya-kārikā*）第二章《虚妄品》（*Vaitathya-prakaraṇa*）中的严密论证遥相呼应：
+::: {#rem-relig-ch03-mandukya-vasubandhu-trimsika-literature .remark title="文献考据：《蛙氏奥义书》十二颂、乔荼波陀《蛙氏颂》与无著《摄大乘论》、世亲《唯识三十颂》"}
+本章所建立的轨迹移位、完备核交集与前驱周期链模型，对应于印度奥义书与大乘唯识学的两组经典文献：
 
-1. **《蛙氏奥义书》四相原典（第 2–7 颂）**：《蛙氏奥义书》开篇宣告“此一切诚然为梵，此阿特曼即梵（*Ayam ātmā brahma*），具足四分（*catuṣpāt*）”：第一位 *Vaiśvānara* 住于醒境（*jāgarita-sthāna*），向外认取粗显客体（*bahir-prajña*）；第二位 *Taijasa* 住于梦境（*svapna-sthāna*），向内认取微细相干印记（*antaḥ-prajña*）；第三位 *Prājña* 住于熟睡境（*suṣupta-sthāna*），退回无分别的一团识蕴（*prajñāna-ghana*）；第四位 *Turīya* 既非纯内向亦非纯外向，不可被凡俗对角量具捕捉（*avyavahāryam*），是寂静、吉祥、不二（*śāntaṃ śivam advaitam*）的实相本底。
-2. **乔荼波陀的“醒梦同构与内部有用性”论证（*Gauḍapāda Kārikā* 2.4–2.15）**：针对“醒境之石有用而梦境之物无用”的反驳，乔荼波陀指出：梦中的水同样能解梦中人的渴，梦中的火同样会灼伤梦中人的手；醒境与梦境唯一的结构差异，仅在于醒境受外部共同感官通道的约束（对应本章的 $M=1$ 捏合投影 $\mathcal{P}_{\mathrm{pinch}}$），而梦境在内部闭合子空间中自由演化（$M=0$）。至于两者内部的物理刚度，则同样源于主体与客体在各自子空间内的相干配对（本章定理 3.1 的 $R^{\mathrm{H}}R = +\mathbf{I}$ 双虚抵消）！
+1. **《蛙氏奥义书》（*Māṇḍūkya Upaniṣad* 2–12）与乔荼波陀《蛙氏奥义书颂》（*Gauḍapāda Kārikā* 2.4–2.15）**：
+   《蛙氏奥义书》第 3–7 颂依次界定意识四分（*catuṣpāt*）：第一位醒境（*Vaiśvānara* / *jāgarita-sthāna*）外向受用粗境；第二位梦境（*Taijasa* / *svapna-sthāna*）内向受用微细习气印记；第三位熟睡境（*Prājña* / *suṣupta-sthāna*）不起诸欲、不见诸梦，一切分别收摄为“一团识蕴（*ekī-bhūtaḥ prajñāna-ghana eva*）”，作为生起醒梦二境的潜藏因位；第四位（*Turīya*）则超越三相而又贯通三相。乔荼波陀在《蛙氏颂》第二章《虚妄品》（2.4–2.15）中进一步指出，醒境与梦境在结构上同属由内部条件（*hetu*）激发的显相序列。在本章[定理 3.1](#thm-relig-ch03-itinerary-shift-and-completion-kernel) 中，熟睡位对应零时刻读出 $q(x)$ 的同一纤维折叠，而其后醒梦二位的展开则对应高阶迭代读出 $q(F^{[n]}(x))$。
+2. **无著《摄大乘论》与世亲《唯识三十颂》的种子熏习与转依原典**：
+   无著在《摄大乘论本》卷上《所知依分》第一（玄奘译，《大正新修大藏经》第 31 册 No. 1594，第 133 页中栏至第 135 页下栏）中系统提出阿赖耶识与诸法“更互为缘”的熏习定义（种子六义：刹那灭、果俱有、恒随转、性决定、待众缘、引自果）。世亲在《唯识三十颂》（玄奘译，《大正藏》第 31 册 No. 1586，第 60 页上栏至第 61 页中栏）第 2–4 颂界定阿赖耶识（“初阿赖耶识，异熟一切种”），第 5–7 颂界定恒审思量的第七末那识，第 18–19 颂阐述种子与现行展转相续（“由一切种识，如是如是变，以展转力故，彼彼分别生；由诸业习气，二取习气俱，前异熟既尽，复生余异熟”），并在第 28–30 颂阐明修道位舍离二取习气的**转依（*āśraya-parāvṛtti*）**。需要强调的是：本章将 `phase_record_recovery_criterion` 仅作为有限维记录矩阵元在单位模重叠与严格收缩下的有界数学对照，而将“转依”严格定位为改变条件支集与读出闭包的宗教解脱论范畴。
 :::
 
-既然日间清醒状态下的每一次感官捏合（$\mathcal{P}_{\mathrm{pinch}}$）都会把高达近半数的非对角相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2$ 从显意识对角线上剥离出去，那些被剥离的相干残差去了哪里？为什么人类如果长期不睡觉、不做梦，认知系统就会陷入精神崩溃？这就引出了第二卷的下半篇——**[第四章：业力记录、末那识执念与夜间量子擦除](ch04-karma-records-and-dream-erasure.md)**。
+至此，我们已经考察了心识如何在给定读出词库与状态更新下沿着时间轨迹流转。然而，无论是《蛙氏奥义书》第 7 颂对第四相 *Turīya* 连用一串否定词（“非内智、非外智、非俱智、非识聚、不可见、不可言说、不可把捉、无相、不可思议、不可指称”），还是大乘佛学的“言语道断、心行处灭”与基督教伪狄奥尼修斯的《神秘神学》，东西方宗教都在抵达终极实在的临界点时撞上了同一堵高墙——**语言与有限概念词库的绝对边界**。为什么任何有限神学词库在面对超越性目标区分时都会出现“定义逃逸盲核”？“域内相对否定”与“破除整个概念框架的结构化遮诠”在数学上有何本质区别？让我们进入第二卷的下半篇——**[第四章：否定神学与不可言说性](ch04-karma-records-and-dream-erasure.md)**。

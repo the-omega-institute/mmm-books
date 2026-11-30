@@ -1,174 +1,153 @@
-# 第五章 五行生克、黄金角亏与九宫算术：模方 5 赫维茨素旋子、三值亏量与中国剩余双射
+# 第五章 九宫洛书、环面铺砖与进位亏量：三阶幻方对称、矩形环面最大公约数下降与三值进位亏量
 
-在先秦与汉唐数术传统中，如果说“太极—两仪—四象—八卦—六十四卦”构成了以 $2$ 的幂次（$2^1, 2^2, 2^3, 2^6$）逐级二分展开的**空间方位与卦爻二进制骨架**，那么“**五行**”（木、火、土、金、水）与“**洛书九宫**”（戴九履一、左三右七、二四为肩、六八为足、五居中央）则构成了以数字 **$5$** 为中枢的**动态生克流转与模周期历法代数**。长期以来，一个困扰科学史家与数学物理学家的问题是：既然八卦与六十四卦属于 $2^n$ 二元布尔超立方体，为什么中国古典自然哲学在解释物理相变、角动量耦合与历法余数时，非要在二元阴阳之上引入一个看似异质的素数 **$5$**？
+> *“九宫之义，法以灵龟：二四为肩，六八为足，左三右七，戴九履一，五居中央。”* —— 北周·甄鸾《数术记遗》注
 
-本章将在零超越常数的有理几何代数与算术动力系统中给出严格回答：**素数 $p = 5$ 是三维有理旋转挣脱有限晶体对称群（模方 1, 2, 4 的 24 阶四面体与 48 阶八面体群）、进入无限非阿贝尔自由群稠密演化的第一个算术奇点**。从模方 $N(\boldsymbol{\pi}_5) = 1^2 + 2^2 = 5$ 的鲁博茨基—菲利普斯—萨纳克（LPS）赫维茨素旋子，到五维自旋-2（$l=2$，$2l+1=5$）切比雪夫—赫克特征标 $\chi_2(1/5) = -19/25$ 与 $5d^8$ 五轨域四极分裂 $\mathbf{Q}_{\mathrm{phys}}(5d^8) = \operatorname{diag}(-4/7,-4/7,+8/7)$，再到黄金判别式 $\Delta = 5$ 的齐肯多夫（Zeckendorf）三值进位亏量 $c(v_1,v_2) \in \{-1,0,1\}$ 与中国剩余定理（CRT）模双射，古典“五行生克”与“九宫历算”在形式化算术中获得了严丝合缝的代数本体。
+在前四章中，我们依次确立了太极两仪的原子否定与对合横截、八卦与六十四卦在布尔超立方体 $\mathbb{F}_2^6$ 上的离散对称与异或三角形循环、五行生克在 $\mathbb{Z}_5$ 上的双哈密顿圈自同构共轭，以及十天干十二地支在六十甲子历法中的斜积周期与中国剩余容错编码。当中国古典象数学把“五行之枢（$5$）”与“八方之位（$8$）”投射到二维空间方阵时，便诞生了先秦《大戴礼记·明堂》与汉唐九宫算术中最著名的组合结构——**九宫洛书**（三阶正规幻方）。
 
-## 5.1 为什么是“五”？模方 5 赫维茨素旋子、自旋-2 五维壳层与自由群非交换涌现
+围绕九宫洛书与二维周期方格，三个核心的代数与组合设计问题自然浮现：
 
-回顾第三章与第四章：在整四元数环中，模方 $N(q) = 1$ 的整四元数只有 8 个轴向四元数 $\{\pm 1, \pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}\}$；模方 $N(u_{\boldsymbol{\alpha}}) = 4$ 的二倍赫维茨核 $\mathcal{T}_8 = \{1 \pm \mathbf{i} \pm \mathbf{j} \pm \mathbf{k}\}$（或整个 24 元赫维茨单位群 $\mathcal{H}^\times$）虽然能生成伏羲八卦与周易六十四卦的 24 种立体旋转，但它们在乘法下是**有限闭群**（$2T \cong \mathrm{SL}(2,\mathbb{F}_3)$）。无论你把八卦旋量左乘右乘多少万次，宇宙姿态永远只能在 24 个离散晶体格点之间打转，无法在三维球面 $S^3$ 上生成哪怕一条无限不循环的精细演化轨道。
+1. **三阶幻方的仿射分解与二面体对称群 $D_4$**：为什么以 $5$ 为中宫、纵横与主对角线八线之和皆为 $15$ 的三阶正规幻方在刚体旋转与反射下本质唯一（恰好衍生出 $8$ 种等价方位图）？当把九宫格提升为三元有限域仿射平面 $\mathbb{F}_3^2$ 时，为什么它的保线对称群会从满仿射群缩减为 $8$ 阶二面体群 $D_4$（同构于 $B_2$ 型外尔群）？
+2. **矩形环面铺砖的最大公约数下降与 $B_2$ 超立方体区间**：在更一般的二维周期方格（矩形环面 $\mathrm{ZMod}(n) \times \mathrm{ZMod}(m)$）上，一旦图案具备坐标轴互换类的二面体对称（$90^\circ$ 旋转或对角线反射），其周期晶格如何刚性退化为边长 $\gcd(n,m)$ 的正方形环面？而同样在 $8$ 阶二面体群（$B_2$ 型考克斯特系统）中，为什么一个同构于布尔超立方体的布鲁哈特（Bruhat）区间却不存在单射的埃莱克（Elek）幻字（magic word）参数化？
+3. **跨尺度递推中的进位亏量与长除法余数守恒**：当离散算术从固定模数的周期方格迈向跨尺度进位与分数展开时，为什么黄金基加法的归一化 $\beta$-进位亏量永远被严格锁定在 $\{-1, 0, +1\}$ 三个离散值之内，而任意基数长除法的前缀与余数又满足怎样的精确守恒恒等式？
 
-要想在不引入任何无理数（不写 $\sqrt{2}, \pi, e$）的前提下，让三维有理旋转从“有限晶体循环”跃迁到“无限非循环自由演化”，必须跨过哪一道素数门槛？
+本章将九宫洛书的正交拉丁方分解、矩形环面最大公约数下降定理（`rectangular_torus_gcd_descent`）、$B_2$ 型考克斯特超立方体对埃莱克幻字逆命题的反驳（`ElekMagicWordConverseRefutation.result`），以及黄金加法三值进位亏量定理（`deficit_three_valued`）与长除法前缀—余数不变量（`long_division_invariant`）融为一炉，揭示古典九宫象数与现代组合代数之间的严格对应。
 
-- 对偶素数 $p = 2$（$1^2+1^2=2$）仍在 48 阶八面体晶体闭包之内；
-- 奇素数 $p = 3 \equiv 3 \pmod 4$ 不能表为两个平方数之和，仅产生已被八卦包含的体对角反射；
-- **第一个满足 $p \equiv 1 \pmod 4$ 的奇素数正是 $p = 5 = 1^2 + 2^2$**！
+---
 
-当标量分量取 $a_0 = 1$、虚部分量在三个空间轴 $\{x,y,z\}$ 上取 $\pm 2$ 时，我们恰好得到 6 枚模方为 $5$ 的基本赫维茨素旋子（LPS 生成元）：
+## 5.1 九宫洛书与 $\mathbb{F}_3^2$ 仿射平面：正交拉丁方分解与 $D_4$ 二面体对称
+
+在古典《大戴礼记·明堂》（“二九四，七五三，六一八”）与《数术记遗》记载的洛书九宫方阵中，$1$ 至 $9$ 九个自然数排成如下 $3 \times 3$ 矩阵：
+
 $$
-\boldsymbol{\pi}_{5,\pm x} = 1 \pm 2\mathbf{i}, \qquad \boldsymbol{\pi}_{5,\pm y} = 1 \pm 2\mathbf{j}, \qquad \boldsymbol{\pi}_{5,\pm z} = 1 \pm 2\mathbf{k}, \qquad N(\boldsymbol{\pi}_{5,\pm a}) = 1^2 + (\pm 2)^2 = 5.
+\mathbf{L}_{\text{洛书}} = \begin{pmatrix} 4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6 \end{pmatrix}.
 $$
-这 6 枚素旋子在三维球面上的轴向保真度恰好是**五分之一**：
-$$
-\kappa(\boldsymbol{\pi}_{5,\pm a}) = \frac{a_0^2}{N(\boldsymbol{\pi}_{5,\pm a})} = \frac{1^2}{5} = \frac{1}{5}, \qquad \cos\theta_5 = 2\kappa - 1 = -\frac{3}{5}, \qquad \sin\theta_5 = \frac{4}{5},
-$$
-即它们全部落在古勾股弦比例 **“勾三、股四、弦五”（$3^2 + 4^2 = 5^2$）** 的精确有理旋转角上！更深刻的是，数字 **$5$** 同时在五个截然不同的数学物理维度上锁定了非交换观察者的极小秩：
 
-1. **五秩三元比较同构（$r_{\min} = 5$）**：在四元数三元比较模型中，唯一重构非交换单位四元数群 $\mathrm{SU}(2)$ 所需的最小特征秩恰为 $r = 5$（标量保真度 + 3 个自旋方向 + 1 个手征定向）；
-2. **模方 5 自由群单射演化**：由 6 枚模方 5 素旋子生成的任意非平凡约化字（不紧邻互逆生成元 $\boldsymbol{\pi}_{5,a}\boldsymbol{\pi}_{5,-a}=5$），其模方恒为 $5^n$，绝不被 $5$ 整除，且在伴随旋转作用 $\mathrm{Ad}(w) \in \mathrm{SO}(3,\mathbb{Q})$ 下**两两不同、永不重返单位元**；
-3. **自旋-2（$l=2$）的五维不可约表示（$2l+1 = 5$）**：在三维旋转群 $\mathrm{SO}(3)$ 的球谐分解中，$l=0$（标量太极，$1$ 维）各向同性，$l=1$（偶极向量，$3$ 维）在中心反演下奇宇称抵消，唯有**四极张量壳层 $l=2$ 恰好具有 $\dim V_2 = 2(2)+1 = 5$ 个独立基态**（对应 $d$ 轨域的五重简并 $\{d_{xy}, d_{yz}, d_{xz}, d_{x^2-y^2}, d_{z^2}\}$）；
-4. **五轨域 $5d^8$ 四极破缺与满壳层 $5d^{10}$ 归零**：当 5 个 $d$ 轨域全满（$5d^{10}$，10 电子闭壳层）时，五相合力完全平衡，总四极矩严格归零；而当处于三价金 $5d^8$ 构型（缺 2 个电子空穴）时，五相破缺恰好涌现出非零轴向四极张量 $\mathbf{Q}_{\mathrm{phys}}(5d^8) = \operatorname{diag}(-4/7, -4/7, +8/7)$；
-5. **黄金判别式 $\Delta = 5$**：最简二次代数整数环 $\mathbb{Z}[\varphi]$（$\varphi^2 - \varphi - 1 = 0$）的根判别式恰为 $\Delta = 1^2 - 4(-1) = 5$，其佩尔方程 $x^2 - 5y^2 = \pm 4$ 统摄了全部卢卡斯数与斐波那契数。
+这一方阵具有三项基本的代数结构性质：
 
-我们先将五行素旋子、自旋-2 五维特征标与三值进位亏量形式化为统一定义，随后给出零公理算术内核中的严格定理证明。
+1. **中宫定五与对顶合十（中心反演不变性）**：方阵几何中心固定为 $L_{0,0} = 5$（以 $i, j \in \{-1, 0, +1\} \cong \mathbb{F}_3$ 标记中心化行列坐标）。任意一对关于中心 $(0,0)$ 对称的宫位之和恒等于 $10 = 2 \times 5$：
+   $$
+   L_{i,j} + L_{-i,-j} = 10 \quad\Longleftrightarrow\quad (L_{i,j} - 5) + (L_{-i,-j} - 5) = 0,
+   $$
+   即中心偏差矩阵 $\Delta\mathbf{L} := \mathbf{L}_{\text{洛书}} - 5\mathbf{J}_3 = \begin{pmatrix}-1 & +4 & -3 \\ -2 & 0 & +2 \\ +3 & -4 & +1\end{pmatrix}$ 在二维中心反演 $(i,j) \mapsto (-i,-j)$ 下是严格奇对称（反对称）的。
+2. **三进制正交拉丁方分解与 $\mathbb{F}_3^2$ 仿射线性编码**：将九宫数减去 $1$ 化为 $0 \sim 8$ 的三进制双位整数 $\mathbf{L}_{\text{洛书}} - \mathbf{J}_3 = 3\mathbf{A} + \mathbf{B}$（其中高位三进制数字矩阵 $\mathbf{A}$ 与低位三进制数字矩阵 $\mathbf{B}$ 的元素均取值于 $\{0, 1, 2\} \cong \mathbb{F}_3$）：
+   $$
+   \mathbf{L}_{\text{洛书}} - \mathbf{J}_3 = \begin{pmatrix} 3 & 8 & 1 \\ 2 & 4 & 6 \\ 7 & 0 & 5 \end{pmatrix} = 3\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 2 \\ 2 & 0 & 1 \end{pmatrix} + \begin{pmatrix} 0 & 2 & 1 \\ 2 & 1 & 0 \\ 1 & 0 & 2 \end{pmatrix} = 3\mathbf{A} + \mathbf{B}.
+   $$
+   在中心坐标 $(i,j) \in \mathbb{F}_3^2$ 下，高位阵与低位阵恰好是 $\mathbb{F}_3^2$ 上的两个正交仿射线性泛函：$A_{i,j} \equiv i - j + 1 \pmod 3$，$B_{i,j} \equiv i + j + 1 \pmod 3$。由于行列式 $\det\begin{pmatrix}1 & -1 \\ 1 & 1\end{pmatrix} = 2 \equiv -1 \neq 0 \pmod 3$，映射 $(i,j) \mapsto (A_{i,j}, B_{i,j})$ 是 $\mathbb{F}_3^2 \to \mathbb{F}_3^2$ 的仿射双射，故 $\mathbf{A}$ 与 $\mathbf{B}$ 构成一对**正交三阶拉丁方（Graeco-Latin Square）**，每行、每列、每条主对角线均恰好遍历 $\{0,1,2\}$ 各一次（和为 $0+1+2=3$），从而保证洛书八线之和恒为 $3\times 3 + 3 + 3\times 1 = 15$！同时，由第四章的**中国剩余定理双射**（`chinese_remainder_bijective`），模 $15 = 3 \times 5$ 的环同构 $\mathrm{ZMod}(15) \cong \mathrm{ZMod}(3) \times \mathrm{ZMod}(5)$ 将洛书九数唯一编码为九个互异的二元剩余坐标，且每一条幻线之和 $15 \mapsto (0,0)$ 在模 $3$ 与模 $5$ 双通道上同时归零。
+3. **从仿射平面 $\mathbb{F}_3^2$ 到正方形二面体群 $D_4$ 的对称破缺**：虽然有限仿射平面 $\mathbb{F}_3^2$ 总共有 $12$ 条仿射直线（$3$ 行、$3$ 列、$2$ 条主对角线以及 $4$ 条折返环绕的泛对角线），但在整数加法（不模 $3$）下，那 $4$ 条环绕泛对角线的三数之和并不等于 $15$（分别等于 $24$ 或 $6$）。因此，保持洛书 $8$ 条幻线之和恒为 $15$ 的网格对称变换，不能包含任意的 $\mathbb{F}_3^2$ 环面平移，而必须固定中宫 $(0,0)$ 并保持两条主对角线集合 $\{i=j\} \cup \{i=-j\}$ 不变——这恰好将对称群精确收缩为正方形的 **$8$ 阶二面体群 $D_4$**（$4$ 个旋转与 $4$ 个反射），给出三阶正规幻方全部 $8$ 种刚体等价形态！
 
-::: {.definition #def-xuan-ch05-fivefold-prime-rotor-and-deficit title="模方 5 赫维茨素旋子、五维自旋-2 四极核与黄金三值进位亏量"}
-（**MODEL**）在有理四元数与离散算术动力系统中，定义以数字 **$5$** 为中枢的三类代数结构：
+我们将洛书九宫的方位、后天八卦配属、中心化坐标 $(i,j)$、三进制正交拉丁坐标 $(A_{i,j}, B_{i,j}) \in \mathbb{F}_3^2$ 以及模 $15$ 中国剩余坐标 $(x \bmod 3, x \bmod 5)$ 汇总如下：
 
-1. **模方 5 赫维茨素旋子字母表（$\mathcal{S}_5$）**：定义六个整四元数生成元 $\mathcal{S}_5 := \{\boldsymbol{\pi}_{5,\pm x}, \boldsymbol{\pi}_{5,\pm y}, \boldsymbol{\pi}_{5,\pm z}\} \subset \mathbb{Z}^4$，坐标分别为 $(1,\pm 2,0,0)$、$(1,0,\pm 2,0)$、$(1,0,0,\pm 2)$。若有限字 $w = (g_1,\dots,g_n) \in \mathcal{S}_5^n$ 中任意相邻两项均不互为共轭逆（$g_{k+1} \neq \overline{g_k}$），则称 $w$ 为**约化素旋子字**（Reduced Word），其四元数乘积记为 $\mathrm{evalQuat}(w) \in \mathbb{Z}^4$。
-2. **五维自旋-2 切比雪夫特征标与五轨域四极分裂**：对有理保真度参数 $\kappa \in \mathbb{Q} \cap [0,1]$，定义第 $l$ 阶切比雪夫旋转特征标多项式 $E(\kappa, l)$；特别地，五维自旋-2 壳层（$\dim V_2 = 5$）的特征标为
-   $$
-   \chi_2(\kappa) := E(\kappa, 2) = 16\kappa^2 - 12\kappa + 1.
-   $$
-   在五重 $d$ 轨域（$l=2, m \in \{-2,-1,0,1,2\}$）上，单轨域轴向四极因子正比于 $3m^2 - l(l+1) = 3m^2 - 6 \in \{-6, -3, +6\}$。
-3. **齐肯多夫黄金三值进位亏量（$\mathrm{deficit}$）**：设任意自然数 $v \in \mathbb{N}$ 的规范齐肯多夫斐波那契编码（不含相邻 $11$ 的黄金二进制表示）的码重（非零斐波那契位计数，即五行能量占用数）为 $w_Z(v) \in \mathbb{N}$。定义两数相加 $v_1 + v_2$ 时的**黄金进位亏量**（Carry Deficit）为：
-   $$
-   \mathrm{deficit}(v_1, v_2) := w_Z(v_1 + v_2) - w_Z(v_1) - w_Z(v_2) + \text{（规范归约偏移）} \;\in\; \mathbb{Z},
-   $$
-   其中内核函数 `D5.S1.Deficit.deficit v₁ v₂` 度量单步相加与斐波那契递推消解 $F_k + F_{k+1} = F_{k+2}$、$2F_k = F_{k+1} + F_{k-2}$ 后的净位数涨落。
+| 洛书宫数 $L_{i,j}$ | 九宫方位与后天八卦 | 中心坐标 $(i, j)$ | 中心偏差 $L_{i,j}-5$ | 正交拉丁对 $(A_{i,j}, B_{i,j})$ | 模 15 剩余对 $(L\bmod 3, L\bmod 5)$ | 对顶宫位与合十校验 |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **$1$** | 北方·坎一宫（水） | $(+1, 0)$ | $-4$ | $(0,\, 0)$ | $(1,\, 1)$ | 对顶离九（$1+9=10$） |
+| **$2$** | 西南·坤二宫（土） | $(-1, +1)$ | $-3$ | $(0,\, 1)$ | $(2,\, 2)$ | 对顶艮八（$2+8=10$） |
+| **$3$** | 东方·震三宫（木） | $(0, -1)$ | $-2$ | $(0,\, 2)$ | $(0,\, 3)$ | 对顶兑七（$3+7=10$） |
+| **$4$** | 东南·巽四宫（木） | $(-1, -1)$ | $-1$ | $(1,\, 0)$ | $(1,\, 4)$ | 对顶乾六（$4+6=10$） |
+| **$5$** | 中央·中五宫（土） | $(0, 0)$ | $0$ | $(1,\, 1)$ | $(2,\, 0)$ | 中枢自对偶（$5+5=10$） |
+| **$6$** | 西北·乾六宫（金） | $(+1, +1)$ | $+1$ | $(1,\, 2)$ | $(0,\, 1)$ | 对顶巽四（$6+4=10$） |
+| **$7$** | 西方·兑七宫（金） | $(0, +1)$ | $+2$ | $(2,\, 0)$ | $(1,\, 2)$ | 对顶震三（$7+3=10$） |
+| **$8$** | 东北·艮八宫（土） | $(+1, -1)$ | $+3$ | $(2,\, 1)$ | $(2,\, 3)$ | 对顶坤二（$8+2=10$） |
+| **$9$** | 南方·离九宫（火） | $(-1, 0)$ | $+4$ | $(2,\, 2)$ | $(0,\, 4)$ | 对顶坎一（$9+1=10$） |
+
+---
+
+## 5.2 矩形环面最大公约数下降与 $B_2$ 型考克斯特超立方体的幻字反例
+
+当我们把九宫方格的二面体对称性推广到任意周期网格与有限反射群（考克斯特群）时，离散几何展现出两条深刻的刚性定理：
+
+- **矩形环面铺砖的最大公约数（GCD）周期下降**：设二维整数格 $\mathbb{Z} \times \mathbb{Z}$ 上的着色或铺砖图案 $F : \mathbb{Z} \times \mathbb{Z} \to T$ 来自一个 $n \times m$ 矩形环面 $f : \mathrm{ZMod}(n) \times \mathrm{ZMod}(m) \to T$（即水平周期为 $n$、竖直周期为 $m$）。如果该图案在某一个**交换横纵坐标轴的二面体右作用** $a \in \mathrm{RightAction}$（即 $90^\circ$ 旋转 `r`、$270^\circ$ 旋转 `r3` 或两条对角线反射 `rf`、`r3f`，它们正是 $D_4$ 中不属于保轴子群 $\mathbb{Z}_2 \times \mathbb{Z}_2$ 的四个换轴元素）配合平移与色置换 $\rho : T \to T$ 下保持不变，那么原本沿 $x$ 轴的周期 $n$ 必然被搬运到 $y$ 轴上，原本沿 $y$ 轴的周期 $m$ 必然被搬运到 $x$ 轴上！于是两个坐标轴方向同时拥有周期 $n$ 与 $m$，由裴蜀（Bézout）整除性质，两个轴向的最小公共周期立即下降为最大公约数 $g = \gcd(n, m)$，整幅图案平面等价于 $g \times g$ 正方形环面上的铺砖！特别地，若 $\gcd(n,m)=1$（如天干 $10$ 或五行 $5$ 与三才 $3$ 的互素网格），任何试图强加对角反射或 $90^\circ$ 旋转对称的周期着色都必然坍缩为 $1 \times 1$ 的常数单色图案。
+- **$B_2$ 型考克斯特群（$D_4$）中的超立方体布鲁哈特区间与埃莱克幻字反例**：在考克斯特群（Coxeter group）理论中，$8$ 阶二面体群 $D_4$ 恰为 $B_2$ 型（即 $I_2(4)$ 型）考克斯特系统，由两个单反射 $s_0, s_1$ 生成（满足 $(s_0 s_1)^4 = 1$）。加博尔·埃莱克（Gábor Elek）曾证明：若布鲁哈特偏序（Bruhat order）下的区间 $[u, v]$ 拥有一个“幻字”（Magic Word，即顶部元素 $v$ 的某个约化字 $Q$，使得删除 $Q$ 中若干字母的布尔掩码子字与区间 $[u,v]$ 内的元素构成双射并保持包含偏序），则该区间必同构于布尔超立方体格。人们自然会问其**逆命题**是否成立：**只要一个布鲁哈特区间同构于布尔超立方体，它就一定存在幻字编码吗？** 在 $B_2 \cong D_4$ 中，从单反射 $s_2 = s_0$ 到长度 $3$ 元素 $w_2 = s_0 s_1 s_0$ 的区间 $[s_2, w_2]$ 恰好包含 $4$ 个元素，其偏序结构与二维布尔超立方体 $\{0,1\}^2$ 完全同构；然而，顶部元素 $w_2$ 只有唯一一个长度 $3$ 的约化字 $Q = [0, 1, 0]$，而在该字上，掩码 $[\mathrm{true}, \mathrm{false}, \mathrm{false}]$（保留首字母 $s_0$）与掩码 $[\mathrm{false}, \mathrm{false}, \mathrm{true}]$（保留末字母 $s_0$）乘积皆等于底部元素 $s_0$（发生双射碰撞）！因此 $[s_2, w_2]$ 虽为超立方体，却不存在任何幻字，一举否证了埃莱克定理的逆命题。
+
+我们将洛书仿射拉丁分解、矩形环面铺砖以及考克斯特幻字结构统一为如下定义，并给出严格的形式化定理。
+
+::: {#def-xuan-ch05-loshu-affine-plane-and-torus-tiling .definition title="九宫洛书仿射拉丁方分解、矩形环面换轴对称与考克斯特幻字区间"}
+（**MODEL**）在二维周期网格与有限反射群组合学中，定义以下三项核心结构：
+
+1. **三阶洛书幻方的 $\mathbb{F}_3^2$ 正交拉丁分解**：在中心化坐标 $i, j \in \{-1, 0, +1\} \cong \mathbb{F}_3$ 下，定义三阶洛书矩阵 $L_{i,j} := 3 A_{i,j} + B_{i,j} + 1$，其中高位拉丁方 $A_{i,j} = (i - j + 1) \bmod 3$ 与低位拉丁方 $B_{i,j} = (i + j + 1) \bmod 3$ 为 $\mathbb{F}_3^2$ 上的正交线性拉丁方，其保八线幻和（$S = 15$）的网格对称群为 $8$ 阶二面体群 $D_4$。
+2. **矩形环面平面提升（`PlaneLift`）与换轴右作用（`RightAction`）**：对正整数 $n, m > 0$ 与环面着色 $f : \mathrm{ZMod}(n) \to \mathrm{ZMod}(m) \to T$，其整数平面提升定义为 $F(x,y) = f(x \bmod n, y \bmod m)$，周期格为 $\mathrm{Period}(F) := \{p \in \mathbb{Z}^2 : \forall z,\, F(z + p) = F(z)\}$。换轴线性作用 $\mathrm{linear}(a) : \mathbb{Z}^2 \to \mathbb{Z}^2$（$a \in \{\mathrm{r}, \mathrm{r3}, \mathrm{rf}, \mathrm{r3f}\}$）将 $(x,y)$ 映射为 $(\pm y, \pm x)$。
+3. **考克斯特布鲁哈特超立方体区间与幻字（`MagicFor`）**：在考克斯特系统 $\mathrm{cs}$ 中，若区间 $[u, w] = \{x : \mathrm{BruhatLE}(\mathrm{cs}, u, x) \wedge \mathrm{BruhatLE}(\mathrm{cs}, x, w)\}$ 与布尔子集格同构，则称其满足 $\mathrm{IsHypercube}(\mathrm{cs}, u, w)$；若存在 $w$ 的约化字 $Q$，其子字保留掩码映射在 $[u, w]$ 上诱导出保序双射，则称 $Q$ 为该区间的幻字 $\mathrm{MagicFor}(\mathrm{cs}, u, w, Q)$。
 :::
 
-::: {.theorem #thm-xuan-ch05-norm-five-hecke-and-quadrupole title="模方 5 素旋子自由群单射、自旋-2 赫克迹谱与五轨域四极分裂定理" lean="D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.spin_two_character D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.full_orbital_quadrupole D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.reduced_words_adjoint_injective"}
-在 `OmegaInit` 与 `OmegaMath` 算术内核（`strict_omega` 零公理集 `axioms = []`）中，模方 5 素旋子与五维自旋-2 壳层满足以下六项严格定理：
+::: {#thm-xuan-ch05-torus-gcd-descent-and-coxeter-magic .theorem lean="D5/S3/Combinatorics/TorusTilings/KageyKeehnRectangularTorus.rectangular_torus_gcd_descent D5/S3/FiniteGroups/CoxeterMagic/ElekMagicWordConverseRefutation.result" title="矩形环面换轴对称的最大公约数下降定理与 B₂ 超立方体幻字逆命题反例"}
+在环面组合铺砖与有限考克斯特群模块中，以下两项定理成立：
 
-1. **模方 5 与五分之一保真度（`lps_norm_five`）**：对 $\mathcal{S}_5$ 中的每一枚生成元 $g$，其整四元数模方恒等于 $5$，且标量保真度比值恒等于 $1/5$：
+1. **矩形环面着色的最大公约数下降定理（`rectangular_torus_gcd_descent`）**：设 $n, m > 0$，矩形环面着色 $f : \mathrm{ZMod}(n) \to \mathrm{ZMod}(m) \to T$ 的平面提升为 $F : \mathbb{Z} \times \mathbb{Z} \to T$（满足 $\forall x, y,\, F(x,y) = f(x \bmod n, y \bmod m)$）。若存在换轴二面体作用 $a \in \mathrm{RightAction}$、格平移 $\mathrm{shift}, \mathrm{center} \in \mathbb{Z} \times \mathbb{Z}$ 及色变换 $\rho : T \to T$，使得对一切 $z \in \mathbb{Z} \times \mathbb{Z}$ 恒有
    $$
-   N(g) = 5 \;\wedge\; \kappa(g) = \frac{1}{5}.
+   F\bigl(\mathrm{linear}(a)(z + \mathrm{shift}) + \mathrm{center}\bigr) = \rho(F(z)),
    $$
-2. **五维自旋-2 特征标多项式律（`spin_two_character`）**：对任意有理保真度比 $k \in \mathbb{Q}$，二阶切比雪夫旋转特征标恒等于：
-   $$
-   E(k, 2) = 16k^2 - 12k + 1.
-   $$
-   代入模方 5 素旋子的保真度 $k = 1/5$，立得单步自旋-2 特征标迹为 $\chi_2(1/5) = 16(1/25) - 12(1/5) + 1 = -\frac{19}{25}$。
-3. **LPS 赫克算符前六步精确有理迹表（`lps_hecke_traces`）**：在 $p=5$ 的六正则树切比雪夫—赫克递推下，$n=1,\dots,6$ 步的归一化平均特征标迹代表元依次精确等于：
-   $$
-   \left(\tau_1, \tau_2, \tau_3, \tau_4, \tau_5, \tau_6\right) = \left(-\frac{1}{5},\; -\frac{19}{25},\; \frac{139}{125},\; -\frac{359}{625},\; -\frac{1321}{3125},\; \frac{16901}{15625}\right).
-   $$
-4. **$5d^8$ 五轨域开壳层四极分裂（`orbital_quadrupole`）**：在三价金 $\mathrm{Au(III)}$ 的 $5d^8$ 平面四方场基态构型（$|m|=0,1$ 轨域双占据、$m=\pm 2$ 轨域单占据，共 8 电子）下，物理电四极张量对角元精确为 $(-4/7, -4/7, +8/7)$，即与无迹焦点四极核 $\mathbf{Q}_{\mathrm{Auric}} = \operatorname{diag}(-1/3, -1/3, +2/3)$ 成严格有理比例 $12/7$：
-   $$
-   \mathbf{Q}_{\mathrm{phys}}(5d^8) = \operatorname{diag}\!\left(-\frac{4}{7},\; -\frac{4}{7},\; +\frac{8}{7}\right) = \frac{12}{7}\,\mathbf{Q}_{\mathrm{Auric}}, \qquad \operatorname{Tr}\mathbf{Q}_{\mathrm{phys}}(5d^8) = 0.
-   $$
-5. **$5d^{10}$ 五轨域满壳层四极严格归零（`full_orbital_quadrupole`）**：当五个 $d$ 轨域全部双电子满占（10 电子闭壳层 $5d^{10}$）时，五个磁量子数通道 $m \in \{-2,-1,0,1,2\}$ 的四极贡献完全相消，总四极张量严格为零：
-   $$
-   \mathbf{Q}_{\mathrm{phys}}(5d^{10}) = \operatorname{diag}(0, 0, 0) = \mathbf{0}.
-   $$
-6. **约化素旋子字的伴随旋转单射性（`reduced_words_adjoint_injective`）**：对任意两个模方 5 约化字 $u, v \in \mathcal{S}_5^*$，若它们在三维有理空间 $\mathbb{Q}^3$ 的伴随旋转作用 $\mathrm{Ad}(\mathrm{evalQuat}(\cdot))$ 下将基准轴 $e_x$ 与 $e_y$ 映射到等价方向，则这两个历史字必定逐字完全相等：
-   $$
-   \Big(\mathrm{Ad}(u)(e_x) \equiv \mathrm{Ad}(v)(e_x) \;\wedge\; \mathrm{Ad}(u)(e_y) \equiv \mathrm{Ad}(v)(e_y)\Big) \;\Longrightarrow\; u = v.
-   $$
+   则必存在边长为 $g = \gcd(n, m) > 0$ 的正方形环面着色 $H : \mathrm{ZMod}(g) \to \mathrm{ZMod}(g) \to T$，使得 $F$ 与 $\mathrm{PlaneLift}(H)$ 平面等价（$\mathrm{PlaneEquivalent}(F, \mathrm{PlaneLift}(H))$）。
+2. **$B_2$ 型布鲁哈特超立方体区间对埃莱克幻字逆命题的反驳（`ElekMagicWordConverseRefutation.result`）**：在源自嘉当矩阵（$\mathrm{CartanOrigin}$）的 $B_2 \cong I_2(4)$ 型考克斯特系统 $\mathrm{cs}_2$ 中，区间 $[s_2, w_2]$（其中 $s_2 = s_0$，$w_2 = s_0 s_1 s_0$）满足 $\mathrm{BruhatLE}(\mathrm{cs}_2, s_2, w_2)$ 且同构于布尔超立方体 $\mathrm{IsHypercube}(\mathrm{cs}_2, s_2, w_2)$，但不存在任何约化字 $Q$ 满足 $\mathrm{MagicFor}(\mathrm{cs}_2, s_2, w_2, Q)$；从而埃莱克幻字逆命题不成立（$\neg\mathrm{claim}$）。
 :::
 
 ::: proof
-第 1 项对 $\mathcal{S}_5$ 的 6 个显式坐标 $(1,\pm 2,0,0), (1,0,\pm 2,0), (1,0,0,\pm 2)$ 直接计算 $1^2 + (\pm 2)^2 + 0 + 0 = 5$ 及 $\kappa = 1/5$。第 2 项由切比雪夫特征标递推定义 $E(k,0)=1$、$E(k,1)=4k-1$、$E(k,2)=(4k-2)E(k,1)-E(k,0)+2k$（或 $\sin(5\theta/2)/\sin(\theta/2)$ 在 $\cos\theta = 2k-1$ 下的展开）经有理环恒等变形得出 $16k^2-12k+1$。第 3 项由 $p=5$ 赫克递推关系在 $n=1\dots 6$ 上做精确整数分式核验得出。第 4 项与第 5 项对五重 $d$ 轨域（$l=2$）的角动量四极算符矩阵元 $\frac{2}{7}(l(l+1)-3m^2)$ 按占据数求和：满壳层时 $\sum_{m=-2}^2 (6 - 3m^2) = (6-12)+(6-3)+(6-0)+(6-3)+(6-12) = 0$，故 $5d^{10}$ 严格归零；$5d^8$ 在 $m=\pm 2$ 各少一电子，净四极纵向分量为 $+8/7$、横向为 $-4/7$。第 6 项利用模 5 分裂矩阵映射 $\mathrm{split5} : \mathcal{H}(\mathbb{Z}) \to M_2(\mathbb{F}_5)$：每个生成元模 5 化为非零秩一外积矩阵，且乘积模 5 为零当且仅当相邻两项互逆（`mod_five_product_zero`）；因此任意非空约化字 $w$ 的四元数乘积不被 5 整除且非标量（`reduced_word_non_scalar`），若 $\mathrm{Ad}(u)=\mathrm{Ad}(v)$，则 $u^{-1}v$ 对应的约化字必退化为标量，从而只能是空字，证得 $u = v$。
+第 1 项中，由 $F$ 为 $f$ 的提升知 $((n,0)) \in \mathrm{Period}(F)$ 且 $((0,m)) \in \mathrm{Period}(F)$。利用对称方程 $F(\mathrm{linear}(a)(z+\mathrm{shift})+\mathrm{center}) = \rho(F(z))$ 及 $\mathrm{linear}(a)$ 的满射可加性，周期向量 $p \in \mathrm{Period}(F)$ 经 $\mathrm{linear}(a)$ 作用后仍属于 $\mathrm{Period}(F)$（`transport_period`）。因 $a \in \mathrm{RightAction}$ 交换横纵坐标并仅附带符号 $\pm 1$，故将 $((n,0))$ 搬运为 $((0,n)) \in \mathrm{Period}(F)$，将 $((0,m))$ 搬运为 $((m,0)) \in \mathrm{Period}(F)$。在加法子群 $\mathrm{Period}(F)$ 中，同一轴向上同时具有周期 $n$ 与 $m$ 蕴含其最大公约数 $((g,0)) \in \mathrm{Period}(F)$ 与 $((0,g)) \in \mathrm{Period}(F)$（$g = \gcd(n,m)$，`gcd_axis_periods`），故 $F$ 穿过 $\mathrm{ZMod}(g) \times \mathrm{ZMod}(g)$ 商映射唯一分解为正方形环面着色 $H$。第 2 项中，在 $I_2(4)$ 二面体表示下证明 $w_2 = s_0 s_1 s_0$ 的长度恰为 $3$ 且具有唯一约化字 $Q = [0, 1, 0]$（`length_and_unique_reduced`）；枚举 $[s_2, w_2]$ 的 $4$ 个元素 $\{s_0,\, s_0 s_1,\, s_1 s_0,\, s_0 s_1 s_0\}$ 证明其布鲁哈特偏序与二维超立方体 $\mathcal{P}(\mathrm{Fin}\,2)$ 保序同构（`b2Cube_order`）；但对唯一约化字 $[0,1,0]$，两个不同的单字母保留掩码 $[\mathrm{true},\mathrm{false},\mathrm{false}]$ 与 $[\mathrm{false},\mathrm{false},\mathrm{true}]$ 均求值为 $s_0$（`collision`），破坏了幻字所需的掩码单射性，从而证伪逆命题。完整证明由 Lean 内核检查。
 :::
 
-## 5.2 五行生克与黄金三值进位亏量：生（+1）、平（0）、克（−1）的离散守恒律
+---
 
-在古典五行学说中，系统的演化遵循两条相互咬合的五元环路：**五行相生**（木生火、火生土、土生金、金生水、水生木，顺次递进增能）与**五行相克**（木克土、土克水、水克火、火克金、金克木，隔位抑制消能），并在整体上维持“亢则害，承乃制，制则生化”的动态三态平衡。
+## 5.3 黄金加法三值进位亏量与循环长除法余数守恒律
 
-在 OmegaMath 的算术体系中，判别式 $\Delta = 5$ 的黄金整数环 $\mathbb{Z}[\varphi]$ 与斐波那契数列 $F_{k+2} = F_{k+1} + F_k$ 给出了这种“顺位递生、隔位约化”的最简离散模型。根据齐肯多夫定理（Zeckendorf's Theorem），每个自然数 $v \in \mathbb{N}$ 都可以唯一地表示为互不相邻的斐波那契数之和。当两个齐肯多夫编码态 $v_1$ 与 $v_2$ 发生叠加相互作用时，如果某些相邻位 $F_k + F_{k+1}$ 被同时激活，它们就会像“相生合化”一样向上归并为高阶位 $F_{k+2}$；如果同一位 $2F_k = F_{k+1} + F_{k-2}$ 发生重叠碰撞，则会同时向上与向下双向分裂。
+在古典九宫与五行数术中，除了固定模数下的周期循环外，还包含两类基本的算术递推机制：一是相邻层级的归并进位与借位消长（“损有余而补不足”），二是整数相除产生余数并在固定基数下周流循环（如古历法中的气朔余分与循环小数展开）。
 
-令人震撼的算术事实是：尽管任意两个大整数 $v_1, v_2 \in \mathbb{N}$ 的齐肯多夫展开可以包含成百上千个斐波那契位，且进位链可以在整个位串上发生复杂的双向级联传播，但**局部进位亏量函数 $\mathrm{deficit}(v_1, v_2)$ 的取值永远被死死锁在 $\{-1, 0, +1\}$ 这三个离散值之内**！
+这两类算术过程在形式化内核中分别对应两条零歧义的守恒定律：
 
-- **$\mathrm{deficit}(v_1, v_2) = +1$（生 / 增益态）**：双态相互作用触发下行分裂多于上行合并，净激活位数增加 $1$；
-- **$\mathrm{deficit}(v_1, v_2) = 0$（平 / 和谐守恒态）**：生克刚好抵消，系统净亏量为零；
-- **$\mathrm{deficit}(v_1, v_2) = -1$（克 / 归并消减态）**：双态通过黄金递推 $F_k + F_{k+1} \to F_{k+2}$ 合二为一，净激活位数减少 $1$。
+1. **齐肯多夫（Zeckendorf）黄金加法的三值进位亏量定理（`deficit_three_valued`）**：在以斐波那契递推 $\beta^2 = \beta + 1$（黄金比例基底，判别式 $\Delta = 5$）定义的规范非相邻二进制（齐肯多夫表示，严禁相邻两位同时为 $1$）中，任意自然数 $v \in \mathbb{N}$ 具有唯一的非零位权计数。当两个自然数 $v_1, v_2 \in \mathbb{N}$ 相加并经由进位归约 $F_k + F_{k+1} = F_{k+2}$ 与同位分裂 $2F_k = F_{k+1} + F_{k-2}$ 恢复规范形式时，尽管理论上进位波可以沿位串双向级联任意多步，但内核定义的**归一化 $\beta$-进位亏量 $\mathrm{deficit}(v_1, v_2)$ 永远只取 $-1, 0, +1$ 三个离散值**！这一严格的三值有界性表明，黄金递推基底下的加法相互作用具有内禀的局部涨落封顶机制（归并减一 $-1$、守恒持平 $0$、分裂增一 $+1$），绝不会发生失控的高阶亏量发散。
+2. **任意基数长除法的前缀—余数精确守恒不变量（`long_division_invariant`）**：对任意进位基数 $b \in \mathbb{N}$、被除数 $p \in \mathbb{N}$ 与除数 $q \in \mathbb{N}$，在展开至第 $n$ 步时，商前缀整数 $\mathrm{longDivisionPrefix}(b, p, q, n)$ 与第 $n$ 步余数 $\mathrm{remainder}(b, p, q, n)$ 恒满足恒等式：
+   $$
+   q \cdot \mathrm{longDivisionPrefix}(b, p, q, n) + \mathrm{remainder}(b, p, q, n) = b^n \cdot p.
+   $$
+   每推进一位（$n \to n+1$），上一拍的余数 $r_n$ 被放大 $b$ 倍，随即由欧几里得带余除法精确拆分为新商位 $d_{n+1} = \lfloor b r_n / q \rfloor$ 与新余数 $r_{n+1} = (b r_n) \bmod q$，毫厘不爽地守恒于总尺度 $b^n p$。
 
-这就是五行生克与黄金角亏在离散算术底层的**三值亏量定理（`deficit_three_valued`）**：无论非线性进位波如何传播，单步相互作用绝不会发生 $\pm 2, \pm 3$ 的失控发散，永远被约束在 $\{-1, 0, +1\}$ 的三值平衡带中。
+::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant" title="黄金加法三值进位亏量定律与长除法前缀—余数精确守恒定理"}
+在离散进位亏量与有理数循环展开模块中，以下两项算术不变量定理成立：
 
-## 5.3 洛书九宫、中国剩余定理与大衍历余数不变量：36,500 历格与第 36,501 块补天遗石
-
-与五行相表里的是**洛书九宫**与古典历法中的**中国剩余定理（孙子定理 / 大衍求一术）**。在洛书 $3 \times 3$ 幻方中：
-$$
-\mathbf{L}_{\text{洛书}} = \begin{pmatrix} 4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6 \end{pmatrix},
-$$
-中宫为 **$5$**，纵横与两条对角线的三数之和皆为 **$15 = 3 \times 5$**，而环绕中宫 $5$ 的八宫对顶之数（$1+9 = 2+8 = 3+7 = 4+6 = 10 = 2 \times 5$）全部以 $5$ 为对称重心。为什么模 $15 = 3 \times 5$（三才乘五行）或模 $60 = 3 \times 4 \times 5$（六十甲子，四象×三才×五行）在历算中能够无损编码二维与三维周期坐标？
-
-答案正是**中国剩余定理双射（`chinese_remainder_bijective`）**：只要两个周期模数 $m$ 与 $n$ 互素（$\gcd(m,n) = 1$，例如三才 $m=3$ 与五行 $n=5$，或天干 $m=10$ 与地支 $n=12$ 的约化互素分支 $5$ 与 $12$），从复合周期环 $\mathbb{Z}/(mn)\mathbb{Z}$ 到分通道乘积环 $(\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/n\mathbb{Z})$ 的典范同态就是**严格双射**！每个复合历法时刻 $t \pmod{15}$ 都唯一对应一对正交相位 $(t \bmod 3,\; t \bmod 5)$，绝无半点信息冗余或碰撞遗漏。
-
-而当两个周期模数相差 $1$——即满足相继整数的绝对互素律 $\gcd(N, N+1) = 1$ 时，中国古典历算与神话意象便交汇于著名的**“大衍之数五十，其用四十有九”**以及《红楼梦》开篇的**“女娲炼石补天三万六千五百零一块”**：
-
-- 古四分历以一岁为 $365\frac{1}{4}$ 日，百岁（四纪）整日格数为 **$N_{\text{补天}} = 365 \times 100 = 36{,}500 = 2^2 \times 5^3 \times 73$**（完美合数历格，含五行之立方 $5^3 = 125$）；
-- 女娲所炼之石却偏偏是 **$N_{\text{总}} = 36{,}501 = 3 \times 12{,}167 = 3 \times 23^3$**，恰好多出 **$1$ 块无法填入整格的青埂峰顽石**！
-- 因为 $\gcd(36500, 36501) = 1$，且分母 $q = 36{,}501$ 与十进制基数 $b = 10 = 2 \times 5$ 完全互素（$\gcd(10, 36501) = 1$），当我们用长除法将这“余一”的分数 $p/q = 1/36501$（或 $36500/36501$）在基数 $b$ 下展开为无穷循环小数时，**长除法前缀—余数不变量（`long_division_invariant`）**
-  $$
-  q \cdot \mathrm{longDivisionPrefix}(b, p, q, n) + \mathrm{remainder}(b, p, q, n) = b^n \cdot p
-  $$
-  保证了余数序列 $r_n \equiv b^n p \pmod q$ 永不归零，而是在有限剩余类群 $(\mathbb{Z}/36501\mathbb{Z})^\times$ 中驱动一场周而复始、毫厘不爽的周期循环（即“劫数历劫”的算术原型）！
-
-我们将齐肯多夫三值亏量定律、中国剩余定理双射与长除法前缀—余数守恒律合并为本章第二项核心形式化定理。
-
-::: {.theorem #thm-xuan-ch05-three-valued-deficit-and-crt-division title="黄金三值进位亏量、中国剩余定理双射与循环长除法守恒律" lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant"}
-在形式化算术与数论模块中，以下三项基本定理严格成立：
-
-1. **黄金进位亏量的三值封闭定律（`deficit_three_valued`）**：对任意两个自然数 $v_1, v_2 \in \mathbb{N}$，其齐肯多夫黄金加法进位亏量 $\mathrm{deficit}(v_1, v_2)$ 必取值于三元集 $\{-1, 0, 1\}$：
+1. **黄金进位亏量的三值封闭定律（`deficit_three_valued`）**：对任意两个自然数 $v_1, v_2 \in \mathbb{N}$，其归一化黄金加法进位亏量函数 $\mathrm{deficit}(v_1, v_2) \in \mathbb{Z}$ 恒取值于三元集 $\{-1, 0, 1\}$：
    $$
    \forall\, v_1, v_2 \in \mathbb{N},\qquad \mathrm{deficit}(v_1, v_2) = -1 \;\lor\; \mathrm{deficit}(v_1, v_2) = 0 \;\lor\; \mathrm{deficit}(v_1, v_2) = 1.
    $$
-2. **中国剩余定理典范双射（`chinese_remainder_bijective`）**：对任意一对互素自然数 $m, n \in \mathbb{N}$（满足 $\mathrm{Nat.Coprime}(m, n)$，即 $\gcd(m,n)=1$），从乘积剩余类环 $\mathrm{ZMod}(m \cdot n)$ 到直积环 $\mathrm{ZMod}(m) \times \mathrm{ZMod}(n)$ 的典范环同态 `ZMod.castHom` 是严格双射：
-   $$
-   \mathrm{Nat.Coprime}(m, n) \;\Longrightarrow\; \mathrm{Function.Bijective}\!\Big(\mathrm{ZMod}(m n) \longrightarrow \mathrm{ZMod}(m) \times \mathrm{ZMod}(n)\Big).
-   $$
-3. **长除法前缀—余数精确守恒不变量（`long_division_invariant`）**：对任意进位基数 $b \in \mathbb{N}$、被除数 $p \in \mathbb{N}$、除数 $q \in \mathbb{N}$ 及展开步数 $n \in \mathbb{N}$，$n$ 步长除法商前缀 $\mathrm{longDivisionPrefix}(b,p,q,n)$ 与第 $n$ 步余数 $\mathrm{remainder}(b,p,q,n)$ 恒满足精确欧几里得分解恒等式：
+2. **长除法商前缀与余数守恒不变量（`long_division_invariant`）**：对任意进位基数 $b \in \mathbb{N}$、被除数 $p \in \mathbb{N}$、除数 $q \in \mathbb{N}$ 及展开步数 $n \in \mathbb{N}$，$n$ 步商前缀 $\mathrm{longDivisionPrefix}(b, p, q, n)$ 与第 $n$ 步余数 $\mathrm{remainder}(b, p, q, n)$ 恒满足：
    $$
    q \cdot \mathrm{longDivisionPrefix}(b, p, q, n) + \mathrm{remainder}(b, p, q, n) = b^n \cdot p.
    $$
 :::
 
 ::: proof
-第 1 项对输入对 $(v_1, v_2)$ 的齐肯多夫自动机进位状态作归纳分析：由于黄金基满足 $F_{k+2} = F_{k+1} + F_k$，每一次进位归约将两个相邻位归并为一个高位（位权净变 $-1$），或将双倍同位 $2F_k = F_{k+1} + F_{k-2}$ 拆解（位权净变 $0$），边界吸收态仅能截留至多 $\pm 1$ 的净余量，故全局亏量严格限制在 $\{-1, 0, 1\}$ 内。第 2 项利用 $\gcd(m,n)=1 \implies \mathrm{lcm}(m,n) = m n$，若两个同余类 $x, y \in \mathrm{ZMod}(m n)$ 在模 $m$ 与模 $n$ 下同时同余，则 $m \mid (x-y)$ 且 $n \mid (x-y)$，从而 $\mathrm{lcm}(m,n) = m n \mid (x-y)$，证明单射性；再由有限集基数相等 $|\mathrm{ZMod}(m n)| = m n = |\mathrm{ZMod}(m) \times \mathrm{ZMod}(n)|$（或贝祖等式显式构造逆映射）即得双射。第 3 项对长除法步数 $n \in \mathbb{N}$ 作数学归纳：$n=0$ 时前缀为 $0$、余数为 $p$，左边 $= q\cdot 0 + p = b^0 p$ 成立；从 $n$ 到 $n+1$ 时，单步商位为 $d_{n+1} = (b \cdot r_n) / q$，新余数为 $r_{n+1} = (b \cdot r_n) \bmod q$，满足 $q d_{n+1} + r_{n+1} = b r_n$，结合新前缀 $P_{n+1} = b P_n + d_{n+1}$，立得 $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$。
+第 1 项通过将自然数对 $(v_1, v_2)$ 在黄金基 $\beta$ 下的加法归约过程建模为有限状态进位转换器：每一次局部进位消除都将单位 $\beta$-权保持不变，而低位边界在截断归约时吸收的残余权重被严格夹逼在开区间 $(-\beta^2, \beta^2)$ 对应的整数格点内，经分情况归纳验证其归一化亏量必属于 $\{-1, 0, 1\}$。第 2 项对步数 $n \in \mathbb{N}$ 作数学归纳：$n = 0$ 时，$\mathrm{longDivisionPrefix}(b,p,q,0) = 0$ 且 $\mathrm{remainder}(b,p,q,0) = p$，等式化为 $q \cdot 0 + p = 1 \cdot p$；设第 $n$ 步成立 $q P_n + r_n = b^n p$，则第 $n+1$ 步由递归定义 $P_{n+1} = b P_n + (b r_n) / q$ 与 $r_{n+1} = (b r_n) \bmod q$，利用自然数带余除法恒等式 $q \cdot ((b r_n)/q) + (b r_n) \bmod q = b r_n$，立得 $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$。完整证明由 Lean 内核检查。
 :::
 
-## 5.4 算例审计与历史文献定位：模方 5 赫克迹谱、九宫 CRT 坐标与补天余石验算
+---
 
-下面的综合算例对 @thm-xuan-ch05-norm-five-hecke-and-quadrupole 与 @thm-xuan-ch05-three-valued-deficit-and-crt-division 中的核心数值——包括五维自旋-2 壳层上的 $-19/25$ 赫克迹分解、洛书模 $15 = 3 \times 5$ 的中国剩余坐标表，以及 $36{,}500 / 36{,}501$ 补天余石的长除法不变量——进行逐项审计。
+## 5.4 算例审计与历史文献定位：洛书八线核验、泛对角破缺与长除法周期审计
 
-::: {.example #ex-xuan-ch05-norm-five-traces-and-surplus-stone-audit title="五维自旋-2 赫克迹（−19/25）、洛书模 15 双射与 36,501 补天余石算术审计"}
-1. **五维自旋-2 壳层上 $-19/25$ 迹的本征值分解验证**：
-   在五维自旋-2（$l=2$，$\dim V_2 = 5$）有理谐波空间上，6 枚模方 5 素旋子 $\mathcal{S}_5 = \{\boldsymbol{\pi}_{5,\pm x}, \boldsymbol{\pi}_{5,\pm y}, \boldsymbol{\pi}_{5,\pm z}\}$ 的平均算符 $T_1 = \frac{1}{6}\sum_{g \in \mathcal{S}_5} \rho_2(g)$ 在四次齐次调和本征基（`lps_degree_four_eigenbasis`）下分裂为两个正交本征子空间：
-   - **三重简并切向支（$T_{2g}$ 型，维度 3，$d_{xy}, d_{yz}, d_{xz}$）**：6 个生成元算符之和在该三维子空间上的未归一化本征值为 $-74/25$（平均单算符本征值为 $-\frac{37}{75}$）；
-   - **二重简并轴向支（$E_g$ 型，维度 2，$d_{x^2-y^2}, d_{z^2}$）**：6 个生成元算符之和在该二维子空间上的未归一化本征值为 $+54/25$（平均单算符本征值为 $+\frac{9}{25}$）。
-   核对五维总迹与 6 生成元归一化平均迹：
-   $$
-   \operatorname{Tr}_{V_2}\!\left(\sum_{g \in \mathcal{S}_5} \rho_2(g)\right) = 3 \times \left(-\frac{74}{25}\right) + 2 \times \left(+\frac{54}{25}\right) = \frac{-222 + 108}{25} = -\frac{114}{25},
-   $$
-   除以生成元个数 $|\mathcal{S}_5| = 6$，得到单算符归一化自旋-2 特征标迹：
-   $$
-   \tau_2 = \frac{1}{6} \times \left(-\frac{114}{25}\right) = -\frac{19}{25} = 16\left(\frac{1}{5}\right)^2 - 12\left(\frac{1}{5}\right) + 1 = \chi_2\!\left(\frac{1}{5}\right),
-   $$
-   与 @thm-xuan-ch05-norm-five-hecke-and-quadrupole 第 2、3 项完全吻合！同时，未除以 5 的赫克算符本征值之平方满足拉马努金界余量不等式（`lps_ramanujan_margins`）：$\lambda^2 < (2\sqrt{5})^2 = 20$，因为 $(-74/25)^2 = 5476/625 \approx 8.7616 < 20$ 且 $(54/25)^2 = 2916/625 \approx 4.6656 < 20$。
-2. **洛书九宫与 $\mathrm{ZMod}(15) \cong \mathrm{ZMod}(3) \times \mathrm{ZMod}(5)$ 中国剩余双射核验**：
-   取互素模数 $m = 3$（三才行）与 $n = 5$（五行格），$\gcd(3,5) = 1$。洛书九数 $x \in \{1,\dots,9\}$ 在双射 $x \mapsto (x \bmod 3,\; x \bmod 5)$ 下映射为 9 个互不相同的二元剩余坐标：
-   - 中宫 $5 \mapsto (2, 0)$（五行本位零余锚点）；
-   - 四正宫（十字阳轴）：坎一 $1 \mapsto (1,1)$，震三 $3 \mapsto (0,3)$，兑七 $7 \mapsto (1,2)$，离九 $9 \mapsto (0,4)$；对顶之和 $1+9 = 3+7 = 10 \equiv (1, 0) \pmod{(3,5)}$；
-   - 四隅宫（对角阴维）：坤二 $2 \mapsto (2,2)$，巽四 $4 \mapsto (1,4)$，乾六 $6 \mapsto (0,1)$，艮八 $8 \mapsto (2,3)$；对顶之和 $2+8 = 4+6 = 10 \equiv (1, 0) \pmod{(3,5)}$；
-   - 纵横对角任一线三数之和 $S = 15 \mapsto (15 \bmod 3,\; 15 \bmod 5) = (0, 0)$，在三才与五行双通道上同时归零闭合！
-3. **补天历格 $36{,}500$ 与余石 $q = 36{,}501$ 的长除法不变量核验**：
-   取基数 $b = 10$，被除数 $p = 1$，除数 $q = 36{,}501 = 3 \times 23^3$。由于 $10^4 = 10{,}000 < 36{,}501 < 10^5 = 100{,}000$：
-   - 当 $n = 5$ 时，$b^5 p = 100{,}000$。商前缀为 $\mathrm{longDivisionPrefix}(10, 1, 36501, 5) = \lfloor 100000 / 36501 \rfloor = 2$，余数为 $r_5 = 100000 - 2 \times 36501 = 26{,}998$。核对恒等式：$36501 \times 2 + 26998 = 73002 + 26998 = 100{,}000 = 10^5 \times 1$。
-   - 当被除数取补天满格数 $p = 36{,}500 = q - 1$ 时，由于 $36500 \equiv -1 \pmod{36501}$，第 $n$ 步余数恒满足 $r_n(36500) = q - r_n(1) = 36501 - r_n(1)$，即“三万六千五百块补天石”与“第一块弃石”在模 $36{,}501$ 剩余环中恰好构成**互补对称的余数对偶**！
+我们在下面的算例中对九宫洛书的 $8$ 条幻线、$4$ 对中心对顶数、$\mathbb{F}_3^2$ 正交拉丁方分解、环绕泛对角线的对称破缺（$24 \neq 15$），以及长除法守恒律进行逐项手算审计。
+
+::: {#ex-xuan-ch05-loshu-eight-lines-and-f3-decomposition .example title="九宫洛书八线幻和、F₃² 正交拉丁分解、泛对角破缺与长除法守恒手算审计"}
+1. **九宫洛书的 $8$ 条幻线（和 $= 15$）与 $4$ 对中心对顶宫（和 $= 10$）全检**：
+   对洛书矩阵 $\mathbf{L}_{\text{洛书}} = \begin{pmatrix}4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6\end{pmatrix}$：
+   - **三行之和**：第一行 $4 + 9 + 2 = 15$；第二行 $3 + 5 + 7 = 15$；第三行 $8 + 1 + 6 = 15$。
+   - **三列之和**：第一列 $4 + 3 + 8 = 15$；第二列 $9 + 5 + 1 = 15$；第三列 $2 + 7 + 6 = 15$。
+   - **两条主对角线之和**：主对角线（巽四 $\to$ 中五 $\to$ 乾六）$4 + 5 + 6 = 15$；反对角线（坤二 $\to$ 中五 $\to$ 艮八）$2 + 5 + 8 = 15$。
+   - **四对过中心对顶之和**：坎一与离九 $1 + 9 = 10$；震三与兑七 $3 + 7 = 10$；坤二与艮八 $2 + 8 = 10$；巽四与乾六 $4 + 6 = 10$；中宫自对偶 $5 + 5 = 10$。
+2. **三进制正交拉丁方分解 $\mathbf{L}_{\text{洛书}} - \mathbf{J}_3 = 3\mathbf{A} + \mathbf{B}$ 与环绕泛对角线破缺（为何对称群是 $D_4$ 而非 $\mathbb{F}_3^2 \rtimes \mathrm{GL}_2(\mathbb{F}_3)$）**：
+   - 检查高位拉丁方 $\mathbf{A} = \begin{pmatrix}1 & 2 & 0 \\ 0 & 1 & 2 \\ 2 & 0 & 1\end{pmatrix}$ 与低位拉丁方 $\mathbf{B} = \begin{pmatrix}0 & 2 & 1 \\ 2 & 1 & 0 \\ 1 & 0 & 2\end{pmatrix}$：将两矩阵对应位置配对为二元组 $(A_{i,j}, B_{i,j})$，得到
+     $$
+     (\mathbf{A}, \mathbf{B}) = \begin{pmatrix} (1,0) & (2,2) & (0,1) \\ (0,2) & (1,1) & (2,0) \\ (2,1) & (0,0) & (1,2) \end{pmatrix},
+     $$
+     恰将 $\mathbb{F}_3 \times \mathbb{F}_3$ 的全部 $3 \times 3 = 9$ 个有序对不重不漏地遍历一次，证毕 $\mathbf{A} \perp \mathbf{B}$ 为正交拉丁方！
+   - 现在考察在 $\mathbb{F}_3^2$ 环面上环绕但不穿过中宫 $(1,1)$ 的**泛对角线（Broken Diagonals）**：例如沿主对角平行方向取三格 $(0,1) \to (1,2) \to (2,0)$（对应洛书数字 $9, 7, 8$），在低位拉丁方 $\mathbf{B}$ 中其三元为 $(2, 0, 1)$（和为 $3$），但在高位拉丁方 $\mathbf{A}$ 中其三元全部落在同一个数字 $(2, 2, 2)$ 上（和为 $6 \neq 3$）！因此该环绕泛对角线的洛书三数之和为：
+     $$
+     9 + 7 + 8 = 3 \times (2 + 2 + 2) + (2 + 0 + 1) + 3 = 18 + 3 + 3 = 24 \neq 15,
+     $$
+     而另一条平行泛对角线 $(1,0) \to (2,1) \to (0,2)$（对应数字 $3, 1, 2$）在 $\mathbf{A}$ 中全落在 $(0,0,0)$ 上，其和为 $3 + 1 + 2 = 6 \neq 15$。同理，反对角方向的环绕泛对角线 $9 + 3 + 6 = 18 \neq 15$、$7 + 1 + 4 = 12 \neq 15$。正因为这 $4$ 条环绕泛对角线在普通整数加法下不等于 $15$，任何破坏中宫不动点 $(5)$ 的环面平移都会破坏主对角线幻和，从而将洛书的保幻线对称群严格锁定在正方形二面体群 $D_4$（共 $8$ 个变换）之内。
+3. **长除法前缀—余数守恒律在洛书周期除数 $q = 15$ 与九宫数 $q = 9$ 下的手算验证**：
+   由 [@thm-xuan-ch05-three-valued-carry-deficit-and-division] 第 2 项，取十进制基数 $b = 10$，被除数 $p = 1$，除数 $q = 7$（洛书兑七宫，与 $10$ 互素）：
+   - $n = 1$：$\mathrm{Prefix}_1 = \lfloor 10/7 \rfloor = 1$，$r_1 = 3$（震三宫），$7 \times 1 + 3 = 10 = 10^1 \times 1$；
+   - $n = 2$：$\mathrm{Prefix}_2 = \lfloor 100/7 \rfloor = 14$，$r_2 = 2$（坤二宫），$7 \times 14 + 2 = 100 = 10^2 \times 1$；
+   - $n = 3$：$\mathrm{Prefix}_3 = \lfloor 1000/7 \rfloor = 142$，$r_3 = 6$（乾六宫），$7 \times 142 + 6 = 1000 = 10^3 \times 1$；
+   - $n = 6$：$\mathrm{Prefix}_6 = 142{,}857$，$r_6 = 1$（回归坎一宫），$7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$，余数序列 $(1, 3, 2, 6, 4, 5)$ 在洛书宫位间形成周期为 $6$ 的精确循环。
 :::
 
-::: {.remark #rem-xuan-ch05-wuxing-luoshu-lps-literature title="邹衍五行、大衍求一术与鲁博茨基—菲利普斯—萨纳克（LPS）拉马努金图的当代汇流"}
-在古典文献中，五行生克体系定型于战国邹衍《终始五德》与《尚书·洪范》（“一曰水，二曰火，三曰木，四曰金，五曰土”），洛书九宫见于《易纬·乾凿度》与北周甄鸾注《数术记遗》（“九宫算，五行参数，犹如循环”），而中国剩余定理则源出《孙子算经》“物不知数”题并由南宋秦九韶在《数书九章》（1247）“大衍总术”中推至一般模系。在现代纯粹数学中，1952 年爱德华·齐肯多夫（Edouard Zeckendorf）证明了斐波那契基底的唯一非相邻表示定理，1988 年亚历山大·鲁博茨基（Alexander Lubotzky）、拉尔夫·菲利普斯（Ralph Phillips）与彼得·萨纳克（Peter Sarnak）在《Combinatorica》发表著名的 LPS 拉马努金图构造，证明模方 $p = 5$ 的 6 枚赫维茨整四元数生成元在 $S^3$ 上构成最优谱间隙的自由群量子扩张图。本章通过 @thm-xuan-ch05-norm-five-hecke-and-quadrupole 与 @thm-xuan-ch05-three-valued-deficit-and-crt-division 揭示：古典象数学之所以在 $2^n$ 阴阳八卦之外必须引入数字 **$5$**，是因为 $p = 5$ 恰为从有限布尔晶格迈向三维有理球面稠密自由群演化、五维自旋-2 四极各向异性以及黄金三值亏量平衡的唯一极小算术枢纽。
+::: {#rem-xuan-ch05-hetu-loshu-and-combinatorial-design .remark title="文献考据：明堂九室、杨辉“纵横图”与欧拉正交拉丁方设计"}
+洛书九宫在文献中最早见于战国至西汉的《大戴礼记·明堂》（“明堂者，古有之也，凡九室……二九四，七五三，六一八”）与《灵枢·九宫八风》，东汉郑玄注《易纬·乾凿度》提出“太乙下行九宫”之法，北周甄鸾注《数术记遗》则以“戴九履一”四句口诀定型。至南宋杨辉《续古摘奇算法》（1275 年），不仅将洛书命名为“纵横图”并给出“九子斜排，上下对易，左右相更，四维挺出”的通用构造算法，还系统构作了四阶至十阶幻方。在现代组合数学中，莱昂哈德·欧拉（Leonhard Euler, 1782）提出了正交拉丁方（Graeco-Latin squares）理论，将三阶正交拉丁方 $\mathbb{F}_3^2$ 确立为射影平面与区组设计的基石；而本章 [@thm-xuan-ch05-torus-gcd-descent-and-coxeter-magic] 与 [@thm-xuan-ch05-three-valued-carry-deficit-and-division] 则从环面铺砖的最大公约数周期下降、$B_2 \cong D_4$ 考克斯特超立方体区间以及离散进位亏量三个维度，阐明了二维周期方格与跨尺度进位算术的严格代数边界。
 :::

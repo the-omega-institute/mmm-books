@@ -1,218 +1,168 @@
-# 第三章 伏羲八卦体对角旋量与周易六十四卦双侧有理旋转：变爻汉明壳层与哈尔均值
+# 第三章 五行生克与循环群代数：五阶循环置换、群阶素因子剥离与幂映射分离
 
-> *“易有太极，是生两仪，两仪生四象，四象生八卦，八卦定吉凶，吉凶生大业。”* —— 《周易·系辞上》
->
-> *“八卦相错……因而重之，爻在其中矣。”* —— 《周易·说卦 / 系辞下》
+中国古典术数与自然哲学的第二座核心支柱是**五行学说**。《尚书·洪范》首列“五行：一曰水，二曰火，三曰木，四曰金，五曰土”，规定了五种基本范畴的质感与功能；战国邹衍至西汉董仲舒《春秋繁露·五行相生／五行相胜》进一步将其定型为两条相互交织的闭合有向循环——**“五行相生”**（木生火、火生土、土生金、金生水、水生木）与**“五行相克（相胜）”**（木克土、土克水、水克火、火克金、金克木）。
 
-在前两章中，我们从“无极而太极”的三维克利福德—霍普夫流形出发，沿着《老子》“道生一，一生二，二生三”的维数阶梯，证明了切空间内两条半平衡二元射线 $p_{1/2} = 1+\mathbf{i}$ 与 $q_{1/2} = 1+\mathbf{j}$ 的非交换三元合成必然激发出第三维正交轴 $\pm\mathbf{k}$，从而生成形如 $1 \pm \mathbf{i} \pm \mathbf{j} \pm \mathbf{k}$ 的体对角四元数。
+长期以来，五行生克常被误解为某种粗糙的朴素化学反应分类；然而，一旦从有限群论与图论的视角加以审视，五行体系实际上是一个高度凝练的离散代数结构：**它是素数阶循环群 $\mathbb{Z}_5$ 上由单位步长平移 $g(x) = x + 1 \pmod 5$ 与倍步平移 $k(x) = x + 2 \pmod 5$ 构成的双哈密顿圈正交分解，且相生圈与相克圈在有限域乘法自同构群 $\mathrm{Aut}(\mathbb{Z}_5) \cong \mathbb{F}_5^\times \cong \mathbb{Z}_4$ 的生成元 $A(x) = 2x \pmod 5$ 下严格共轭等价（$A \circ g \circ A^{-1} = k$）**。
 
-这一章我们将揭示一个令古典易学与现代四元数算术交相辉映的发现：**在四维整四元数环中，除去四个坐标轴基准单位元后，射影赫维茨核心群（`Hurwitz.Core`）所余下的 $2^3 = 8$ 个象限体对角半整数单位旋量 $u_{\boldsymbol{\sigma}} = \frac{1+\sigma_1\mathbf{i}+\sigma_2\mathbf{j}+\sigma_3\mathbf{k}}{2}$（$\boldsymbol{\sigma} \in \{\pm 1\}^3$），恰好构成伏羲先天八卦的唯一旋量实现；而《周易》六十四卦由下卦（内卦）$\boldsymbol{\alpha}$ 与上卦（外卦）$\boldsymbol{\beta}$ 相重而成的“重卦”结构，在几何上严格同构于四维有理正交群 $\mathrm{SO}(4,\mathbb{Q})$ 上的 $8 \times 8 = 64$ 个双侧有理旋转算子 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}}\,q\,\overline{u_{\boldsymbol{\beta}}}$！**
+本章将五行生克置于有限循环群代数的严格框架下，并结合 Lean 4 形式化库中的**群阶素因子剥离验证定理**、**直积循环群半阶对合同步上界定理**、**整数幂映射分别共轭与联合共轭分离定理**以及**恒等表示与幂幺若尔当（Jordan）循环生成元对比定理**，阐明五阶循环与一般有限群周期动力学的不变法则。
 
 ---
 
-## 3.1 从十二元射影赫维茨核心（`Hurwitz.Core`）到伏羲八卦体对角旋量
+## 3.1 五行循环群 $\mathbb{Z}_5$、生克双哈密顿分解与自同构共轭
 
-为什么八卦必须是三爻（$2^3 = 8$），且每一卦都能在三维真太极球面 $\mathbb{T}_3 \cong S^3$ 上找到唯一的离散有理格点？
-
-在四元数数论中，阿道夫·赫维茨（A. Hurwitz）证明了四维欧氏空间中最稠密的整四元数自对偶格——赫维茨整四元数环 $\mathcal{H} = \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}, \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}]$——拥有整整 $24$ 个单位元（模方为 $1$ 的可逆元），它们构成二元四面体群 $2T \cong \mathrm{SL}(2,\mathbb{F}_3)$：
-
+我们将木、火、土、金、水五相按相生次序依次编码为模 $5$ 剩余类环（亦即五元有限域 $\mathbb{F}_5$）的五个元素：
 $$
-\mathcal{Q}_{24} = \bigl\{\pm 1,\, \pm\mathbf{i},\, \pm\mathbf{j},\, \pm\mathbf{k}\bigr\} \;\cup\; \left\{\frac{\pm 1 \pm \mathbf{i} \pm \mathbf{j} \pm \mathbf{k}}{2}\right\}.
+\mathbb{Z}_5 = \{0:\text{木},\; 1:\text{火},\; 2:\text{土},\; 3:\text{金},\; 4:\text{水}\}.
 $$
 
-在齐次射影几何中，相位反号 $q$ 与 $-q$ 代表同一条射影射线（并在三维旋转群 $\mathrm{SO}(3)$ 中诱导完全相同的旋转）。将 24 元赫维茨单位群对中心反号 $\{\pm 1\}$ 取商，便得到 `OmegaMath` 中的**十二元射影赫维茨核心（`Hurwitz.Core`，同构于正四面体旋转群 $A_4$）**。每个代表元 $u \in \mathrm{Hurwitz.Core}$ 通过乘以 $2$ 表示为倍化整四元数 $u.\mathrm{doubled} \in \mathbb{H}[\mathbb{Z}]$，其倍化模方恒等于 $2 \times 2 = 4$（从而原四元数模方恒为 $4/4 = 1$）。
+在这一自然编码下，相生与相克不再是两条孤立的经验规则，而是同一个五阶循环群生成元的一阶平移与二阶复合，并通过倍乘自同构紧密锁合。
 
-这 $12$ 个射影核心单位元自然分裂为两个几何角色截然不同的子集：
+::: {#def-xuan-ch03-wuxing-cyclic-group-and-automorphism .definition title="五行循环群 Z₅、相生相克平移置换、自同构共轭与素因子剥离算子"}
+在五阶循环群 $\mathbb{Z}_5 = \mathbb{Z}/5\mathbb{Z}$ 及一般有限可判定幺半群／循环群上，定义以下代数结构：
 
-1. **四象/四正坐标轴基准元（4 个）**：$\{1, \mathbf{i}, \mathbf{j}, \mathbf{k}\}$（倍化坐标为 $(2,0,0,0)$、$(0,2,0,0)$、$(0,0,2,0)$、$(0,0,0,2)$），对应实标量基准轴与三维切空间的三条正交虚坐标轴；
-2. **伏羲八卦象限体对角旋量（$12 - 4 = 8 = 2^3$ 个）**：实部固定为 $+1/2$、三个虚部在三维切空间的八个卦限（octants）中独立取 $\pm 1/2$ 的八个半整数体对角单位四元数！
-
-::: {.definition #def-xuan-ch03-trigram-spinors-and-hexagram-rotors title="伏羲八卦体对角赫维茨旋量集与周易六十四卦双侧有理旋转算子"}
-在四元数代数 $\mathbb{H}[\mathbb{Q}]$ 中，固定虚轴基 $(\mathbf{i}, \mathbf{j}, \mathbf{k})$ 分别对应三画卦的**初爻（地爻）、二爻（人爻）、三爻（天爻）**，并以符号 $\sigma_a = +1$ 代表阳爻（`—`）、$\sigma_a = -1$ 代表阴爻（`--`）：
-
-1. **伏羲八卦体对角旋量集（Octant Trigram Spinors）**：对任意三爻符号三元组 $\boldsymbol{\sigma} = (\sigma_1, \sigma_2, \sigma_3) \in \{\pm 1\}^3$，定义八卦单位旋量 $u_{\boldsymbol{\sigma}}$ 及其倍化整四元数代表元 $\widetilde{u}_{\boldsymbol{\sigma}} = 2 u_{\boldsymbol{\sigma}}$ 为：
-
-$$
-u_{\boldsymbol{\sigma}} := \frac{1 + \sigma_1\mathbf{i} + \sigma_2\mathbf{j} + \sigma_3\mathbf{k}}{2} \in \mathcal{O}_8 \subset \mathrm{unitary}\,\mathbb{H}[\mathbb{Q}], \qquad \widetilde{u}_{\boldsymbol{\sigma}} = (1,\, \sigma_1,\, \sigma_2,\, \sigma_3) \in \mathbb{H}[\mathbb{Z}].
-$$
-
-2. **周易六十四卦双侧有理旋转算子（Bilateral Hexagram Rotors）**：对任意下卦（内卦）$\boldsymbol{\alpha} \in \{\pm 1\}^3$ 与上卦（外卦）$\boldsymbol{\beta} \in \{\pm 1\}^3$，定义重卦 $(\boldsymbol{\alpha}, \boldsymbol{\beta})$ 在四维有理四元数空间 $\mathbb{H}[\mathbb{Q}] \cong \mathbb{Q}^4$ 上的双侧共轭旋转算子 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}} \in \mathrm{SO}(4,\mathbb{Q})$ 为：
-
-$$
-H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) := u_{\boldsymbol{\alpha}}\,q\,u_{\boldsymbol{\beta}}^{-1} = u_{\boldsymbol{\alpha}}\,q\,\overline{u_{\boldsymbol{\beta}}}, \qquad q \in \mathbb{H}[\mathbb{Q}].
-$$
+1. **五行相生置换（Mutual Generation Cycle）**：定义为模 $5$ 加群上的单位步长平移 $g : \mathbb{Z}_5 \to \mathbb{Z}_5$，
+   $$
+   g(x) := x + 1 \pmod 5,
+   $$
+   其有向五阶循环轨道为 $0(\text{木}) \to 1(\text{火}) \to 2(\text{土}) \to 3(\text{金}) \to 4(\text{水}) \to 0(\text{木})$。
+2. **五行相克置换（Mutual Overcoming Cycle）**：定义为模 $5$ 加群上的步长 $2$ 平移（即“隔一相克”或相生算子的平方复合）$k : \mathbb{Z}_5 \to \mathbb{Z}_5$，
+   $$
+   k(x) := g(g(x)) = x + 2 \pmod 5,
+   $$
+   其有向五阶循环轨道为 $0(\text{木}) \to 2(\text{土}) \to 4(\text{水}) \to 1(\text{火}) \to 3(\text{金}) \to 0(\text{木})$。
+3. **生克自同构共轭算子（Automorphism Conjugator）**：定义为加群自同构群 $\mathrm{Aut}(\mathbb{Z}_5) \cong \mathbb{F}_5^\times = \{1, 2, 3, 4\} \cong \mathbb{Z}_4$ 的四阶生成元 $A : \mathbb{Z}_5 \to \mathbb{Z}_5$，
+   $$
+   A(x) := 2x \pmod 5, \qquad A^{-1}(x) = 3x \pmod 5 \qquad (\text{因 } 2 \times 3 = 6 \equiv 1 \pmod 5).
+   $$
+4. **群阶素因子剥离算子（`stripFactor` 与 `stripFactors`）**：在任意可判定相等的幺半群 $G$ 中，给定元素 $x \in G$、正指数 $m > 0$（满足 $x^m = 1$）及候选素因子列表 $P \in \mathrm{List}\;\mathbb{N}$：单素数剥离 $\mathrm{stripFactor}\;x\;p\;m$ 在 $p > 1$、$p \mid m$ 且 $x^{m/p} = 1$ 时递归将 $m$ 除以 $p$，列表剥离 $\mathrm{stripFactors}\;x\;P\;m$ 则沿列表 $P$ 依次剥离所有冗余素因子以求取 $x$ 的精确阶 $\mathrm{orderOf}\;x$。
 :::
 
-这八枚体对角八卦旋量 $\mathcal{O}_8 = \{u_{\boldsymbol{\sigma}} : \boldsymbol{\sigma} \in \{\pm 1\}^3\}$ 具有惊人的几何对称性——**每一枚八卦旋量都同时满足两条有理太极恒等式与六拍三阶周期律**：
+观察定义 `[@def-xuan-ch03-wuxing-cyclic-group-and-automorphism]` 中的 $g$、$k$ 与 $A$：
 
-- **第一太极恒等式（克利福德自对偶环面驻留律）**：按第一章的复旋量分解 $z_+ = \frac{1+\sigma_1 i}{2}$、$z_- = \frac{\sigma_2+\sigma_3 i}{2}$，因为 $\sigma_a^2 = 1$，全部八枚八卦旋量的阳模方读数与阴模方读数恒为：
+- **生克正交补图律**：五阶完全图 $K_5$ 共有 $\binom{5}{2} = 10$ 条无向边。步长为 $\pm 1 \pmod 5$ 的 $5$ 条弦构成相生外五边形圈，步长为 $\pm 2 \pmod 5$ 的 $5$ 条弦构成相克内五角星圈；两者边集完全不相交且并集恰为 $K_5$，即**任意两个不同五行之间，必有且仅有“相生”或“相克”二者居其一**。
+- **生克共轭同构律**：虽然平移 $g$ 与 $k$ 本身不固定原点 $0$（属于仿射对称群 $\mathrm{AGL}(1, \mathbb{F}_5) \cong \mathbb{Z}_5 \rtimes \mathbb{Z}_4$），但固定原点 $0(\text{木})$ 的线性倍乘自同构 $A(x) = 2x \pmod 5$ 满足：
+  $$
+  (A \circ g \circ A^{-1})(x) = 2\bigl(3x + 1\bigr) = 6x + 2 \equiv x + 2 = k(x) \pmod 5.
+  $$
+  这表明相生循环 $g$ 与相克循环 $k$ 在对称群 $S_5$（乃至仿射群 $\mathrm{AGL}(1, \mathbb{F}_5)$）中属于同一个共轭类：通过自同构重标号 $A$，“顺生”在代数结构上完全同构于“隔克”。
 
-$$
-\kappa_+(u_{\boldsymbol{\sigma}}) = \frac{1^2 + \sigma_1^2}{4} = \frac{2}{4} = \frac{1}{2}, \qquad \kappa_-(u_{\boldsymbol{\sigma}}) = \frac{\sigma_2^2 + \sigma_3^2}{4} = \frac{2}{4} = \frac{1}{2}.
-$$
+---
 
-  换言之，**伏羲八卦的全部八个旋量无一例外地精确坐落在三维真太极的自对偶克利福德分界环面 $\mathcal{T}_{\mathrm{Clifford}} = \{\kappa_+ = \kappa_- = 1/2\}$ 之上！**
+## 3.2 精确群阶的素因子剥离验证与多通道循环群半阶对合同步
 
-- **第二太极恒等式（四分之一鱼眼保真度与 $120^\circ$ 六拍旋量/三拍射影轨道）**：每一枚八卦旋量 $u_{\boldsymbol{\sigma}}$ 与参考单位元 $\mathbf{1}$ 的欧氏内积恒为 $\langle \mathbf{1}, u_{\boldsymbol{\sigma}}\rangle = 1/2 = \cos 60^\circ$，故其射影保真度恒等于鱼眼分位值：
+在从五阶循环群 $\mathbb{Z}_5$ 推广到一般有限循环群或复合周期系统（如天干 $\mathbb{Z}_{10}$、地支 $\mathbb{Z}_{12}$ 或多通道直积群 $\prod_{i \in I} G_i$）时，我们面临两个核心代数问题：
 
-$$
-\kappa(\mathbf{1}, u_{\boldsymbol{\sigma}}) = \langle \mathbf{1}, u_{\boldsymbol{\sigma}}\rangle^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4}.
-$$
+第一，已知某元素在正周期 $m > 0$ 处回归单位元（$x^m = 1$），如何不靠暴力遍历 $1$ 到 $m$ 的所有整数，而仅通过测试 $m$ 的素因子列表 $P$ 就机械化地锁定 $x$ 的精确最小正周期 $\mathrm{orderOf}\;x$？
 
-  同时，记纯虚体对角轴向量 $v_{\boldsymbol{\sigma}} := \sigma_1\mathbf{i} + \sigma_2\mathbf{j} + \sigma_3\mathbf{k}$，则 $v_{\boldsymbol{\sigma}}^2 = -(\sigma_1^2+\sigma_2^2+\sigma_3^2) = -3$，从而 $u_{\boldsymbol{\sigma}}^2 = \frac{1 + 2v_{\boldsymbol{\sigma}} - 3}{4} = u_{\boldsymbol{\sigma}} - 1$。由此递推得出 $u_{\boldsymbol{\sigma}}$ 的整数次幂构成**六拍有符号旋量周期轨道（Six-Beat Spinor Orbit）**：
+第二，当系统由多个有限偶数阶循环群通道 $G_i$ 并联而成（每个通道各自拥有唯一的二阶阴阳对合元 $\epsilon_i \in G_i$，满足 $\mathrm{orderOf}\;\epsilon_i = 2$）时，在直积群 $\prod_{i \in I} G_i$ 中任取一个联合状态 $x = (x_i)_{i \in I}$，在什么条件下 $x$ 经半周期演化 $x^{\mathrm{orderOf}(x)/2}$ 能够使**所有通道同时精准同步翻转到各自的二阶对合元** $\epsilon = (\epsilon_i)_{i \in I}$？这种全局半阶对合同步态在全空间中占多大比例？
 
-$$
-u_{\boldsymbol{\sigma}}^1 = u_{\boldsymbol{\sigma}}, \quad u_{\boldsymbol{\sigma}}^2 = u_{\boldsymbol{\sigma}} - 1, \quad u_{\boldsymbol{\sigma}}^3 = -1, \quad u_{\boldsymbol{\sigma}}^4 = -u_{\boldsymbol{\sigma}}, \quad u_{\boldsymbol{\sigma}}^5 = 1 - u_{\boldsymbol{\sigma}}, \quad u_{\boldsymbol{\sigma}}^6 = +1.
-$$
+以下两条 Lean 4 冻结定理给出了严格的数学回答。
 
-  在三维旋转群 $\mathrm{SO}(3)$ 与齐次射影射线流形 $\mathbb{T}_3$ 中，第 3 拍 $u_{\boldsymbol{\sigma}}^3 = -1 \sim +1$ 已完成 $3 \times 120^\circ = 360^\circ$ 的**三拍射影闭合**（三爻成卦）；而在自旋双覆盖群 $\mathrm{Spin}(3) \cong S^3$ 中，必须历经第 6 拍 $u_{\boldsymbol{\sigma}}^6 = +1$ 方能消除费米子式的 $-1$ 相位反转，完成 $6 \times 120^\circ = 720^\circ$ 的**六拍旋量闭合**（六爻成重卦）！
+::: {#thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization .theorem lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.failure_count_le" title="群阶素因子剥离精确性定理与循环群直积半阶对合同步上界定理"}
+在有限循环群形式化模块 `VerifiedPrimeFactorStripping` 与 `HalfOrderSynchronization` 中，以下两条定理成立：
 
-::: {.theorem #thm-xuan-ch03-hurwitz-core-and-six-beat-orbit title="赫维茨核心倍化模方定理、体对角旋量六拍周期轨道与球面哈尔偶特征零均值定理" lean="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"}
-在 `OmegaMath` 零公理内核（`strict_omega` 后端，`axioms = []`）中，赫维茨核心群、体对角乾卦生成元 $g_{120} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与三维球面 $S^3$ 的无 $\pi$ 哈尔测度泛函无条件满足以下三条定理：
-
-1. **射影赫维茨核心倍化模方恒为四（`hurwitz_core_unit`）**：对十二元射影赫维茨核心类型 `Hurwitz.Core` 中的任意代表元 $u$（含 4 个坐标轴元与 8 个象限体对角八卦元），其倍化整四元数 $u.\mathrm{doubled}$ 的模方恒等于 $2 \times 2 = 4$：
-
-$$
-\forall u \in \mathrm{Hurwitz.Core}, \qquad \|u.\mathrm{doubled}\|^2 = 2 \times 2 = 4.
-$$
-
-2. **体对角旋量六拍周期轨道定理（`g120_spin_six_beat_orbit`）**：体对角旋量生成元 `g120_spin`（倍化代表元 $(1,1,1,1)$，对应乾卦旋量 $u_{(+,+,+)}$）精确满足六拍旋量轨道谓词 `PythSpinor.SixBeatOrbit`：其第 3 拍为符号反转 $-1$（射影保真度回升至 $\kappa = 1$，有符号仿射读数为 $0$），第 6 拍精确回归恒等旋量 $+1$。
-3. **三维球面哈尔偶特征多项式零均值定理（`haar_evenChar_expectation`）**：对任意自然数阶数 $r \in \mathbb{N}$，$S^3$ 上的无 $\pi$ 有理哈尔矩泛函 `haarKappaPoly` 作用在偶次特征多项式 `evenCharPoly r` 上，在有理等价 `Equivalent` 下恒等于克罗内克零脉冲 `zeroDelta r`（当 $r=0$ 时为 $1$，当 $r \ge 1$ 时恒为 $0$）：
-
-$$
-\forall r \in \mathbb{N}, \qquad \mathbb{E}_{\mathrm{Haar}}^{S^3}\bigl[\mathrm{evenCharPoly}_r(\kappa)\bigr] \equiv \delta_{r,0}.
-$$
+1. **素因子剥离求精确群阶定理（`stripFactors_correct`）**：设 $G$ 为具有可判定相等性（`DecidableEq G`）的幺半群，$x \in G$，$m > 0$ 为满足 $x^m = 1$ 的回归指数，$P \in \mathrm{List}\;\mathbb{N}$ 为覆盖 $m$ 的全部素因子的列表（即 $\forall p \in \mathbb{N},\; p.\mathrm{Prime} \to p \mid m \to p \in P$）。记剥离输出 $M := \mathrm{stripFactors}\;x\;P\;m$，则 $M$ 必为正整数、整除 $m$、满足 $x^M = 1$，且精确等于 $x$ 的真实阶：
+   $$
+   0 < M \;\wedge\; M \mid m \;\wedge\; x^M = 1 \;\wedge\; M = \mathrm{orderOf}\;x.
+   $$
+2. **循环群直积的半阶对合同步指数上界定理（`failure_count_le`）**：设 $I$ 为非空有限指标集，$G : I \to \mathrm{Type}^*$ 为一族有限循环群，且每个分量群 $G_i$ 均给定一个二阶对合元 $\epsilon_i \in G_i$（$\forall i \in I,\; \mathrm{orderOf}(\epsilon_i) = 2$）。对于直积群 $\prod_{i \in I} G_i$ 中满足“阶为奇数，或阶为偶数且半周期幂恰好同步命中全局二阶对合元 $x^{\mathrm{orderOf}(x)/2} = \epsilon$”的子集（即不发生偶数阶半周期失步 $\neg(\mathrm{Even}(\mathrm{orderOf}\;x) \wedge x^{\mathrm{orderOf}(x)/2} \neq \epsilon)$ 的全体状态），其基数受如下指数级上界约束：
+   $$
+   \mathrm{Nat.card}\bigl\{x \in \textstyle\prod_{i \in I} G_i \;\big|\; \neg\bigl(\mathrm{Even}(\mathrm{orderOf}\;x) \wedge x^{\mathrm{orderOf}(x)/2} \neq \epsilon\bigr)\bigr\} \cdot 2^{|I| - 1} \;\le\; \mathrm{Nat.card}\Bigl(\textstyle\prod_{i \in I} G_i\Bigr).
+   $$
 :::
 
 ::: proof
-在 `OmegaMath` 的 `strict_omega` 零公理内核中：第 1 项对 `Hurwitz.Core` 的全部 12 个归纳构造子逐一计算倍化整数四元组平方和（4 个轴元为 $2^2+0+0+0=4$，8 个八卦体对角元为 $1^2+(\pm 1)^2+(\pm 1)^2+(\pm 1)^2=4$），均归约为 `Int.two.mul Int.two`；第 2 项对倍化旋量 $(1,1,1,1)$ 连续作六次四元数乘法并追踪 $2^k$ 缩放因子，验证第 3 拍为 $(-8,0,0,0) = -2^3\cdot\mathbf{1}$、第 6 拍为 $(64,0,0,0) = +2^6\cdot\mathbf{1}$；第 3 项由 $S^3$ 球面哈尔单项式有理矩公式 $\mathbb{E}_{\mathrm{Haar}}[\kappa^m] = \frac{2m-1}{2m+2}\mathbb{E}_{\mathrm{Haar}}[\kappa^{m-1}]$（初值 $\mathbb{E}[1]=1, \mathbb{E}[\kappa]=1/4, \mathbb{E}[\kappa^2]=1/8$）对偶次切比雪夫特征多项式展开求值，在零公理下证得一切 $r \ge 1$ 阶偶特征均值为 $0$。
+第 1 项在 `stripFactors_correct` 中：首先对单素数剥离 `stripFactor x p m` 归纳证明输出 $M$ 满足 $m = p^k M$、$x^M = 1$，且当 $p > 1$ 时 $p \nmid (M / \mathrm{orderOf}\;x)$；接着对列表 $P$ 归纳证明 `stripFactors x P m` 输出的 $M$ 满足 $x^M = 1$（从而 $\mathrm{orderOf}\;x \mid M$）且 $P$ 中任何大于 $1$ 的数均不整除商 $M / \mathrm{orderOf}\;x$；由于 $M \mid m$ 且 $P$ 覆盖 $m$ 的全部素因子，商 $M / \mathrm{orderOf}\;x$ 不含任何素因子，必等于 $1$，即 $M = \mathrm{orderOf}\;x$。第 2 项在 `failure_count_le` 中：首先证明在单个循环群中 $g^{m/2} = \epsilon_i$ 当且仅当 $\mathrm{orderOf}(g)$ 与 $m$ 具有完全相同的 $2$-adic 赋值（因子 $2$ 的重数相等），从而导出直积元素 $x$ 属于该同步子集当且仅当存在公共自然数 $t \in \mathbb{N}$ 使得所有坐标 $i \in I$ 的阶的 $2$-adic 赋值完全相等：$(\mathrm{orderOf}\;x_i).\mathrm{factorization}\;2 = t$；再利用乘生成元必改变 $2$-adic 赋值的性质（`valuation_mul_generator_ne`），证明在除首个坐标外的其余 $|I|-1$ 个坐标上各自至少二分之一陪集失配，从而得出因子 $2^{|I|-1}$ 的精确基数上界。完整证明由 Lean 内核检查。
 :::
+
+定理 `[@thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization]` 对理解周期系统有重要启示：在五阶群 $\mathbb{Z}_5$ 中，因为 $m = 5$ 是奇素数，$P = [5]$，任何非零元素 $x \neq 0$ 都满足 $x^{5/5} = x^1 \neq 0$，由 `stripFactors_correct` 知全部四个非零相位（无论步长是 $+1$ 相生还是 $+2$ 相克）的精确阶皆为 $5$，不存在任何真子周期退化；而在包含多个偶数周期通道的复合历法或节律系统（$|I| \ge 2$）中，定理 `failure_count_le` 证明了“各通道在半周期处同时翻转极性”要求各分量的 $2$-幂次阶严格对齐，其容许状态比例随通道数 $|I|$ 以 $2^{-( |I|-1 )}$ 指数衰减。
 
 ---
 
-## 3.2 六十四卦双侧有理旋转算子 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}} \in \mathrm{SO}(4,\mathbb{Q})$ 与完备可辨性定理
+## 3.3 幂映射共轭分离定理与恒等—若尔当生成元对比
 
-为什么《周易》要将两个三画八卦（下卦 $\boldsymbol{\alpha}$ 与上卦 $\boldsymbol{\beta}$）重叠为六画的六十四卦？如果仅仅把上卦和下卦在同一个四元数一侧连乘（例如单侧左乘 $q \mapsto (u_{\boldsymbol{\alpha}}u_{\boldsymbol{\beta}})q$），由于 24 元赫维茨群 $\mathcal{Q}_{24}$ 对乘法封闭，任意两个八卦旋量的单侧乘积仍落在 $\mathcal{Q}_{24}$（射影上仅 12 个方向）之内，根本不可能张成 $64$ 个独立的变换！
+在五阶循环群 $\mathbb{Z}_5$ 中，相克算子是相生算子的二阶复合（在乘法记号下即平方幂映射 $g \mapsto g^2$），而反克／逆生算子对应三阶复合（立方幂映射 $g \mapsto g^3$），且由于 $\mathrm{Aut}(\mathbb{Z}_5) \cong \mathbb{Z}_4$ 是传递的，平方幂与立方幂在 $\mathbb{Z}_5$ 上可以通过自同构自由共轭转换。
 
-《周易》“八卦相重”在四维四元数几何中的唯一忠实实现，是**左乘下卦旋量 $u_{\boldsymbol{\alpha}}$、右乘上卦共轭旋量 $\overline{u_{\boldsymbol{\beta}}}$ 的双侧旋转作用（Bilateral Rotation Action）**：
+然而，数学上必须严防一种未经证明的外推：**在更一般的有限群或高维线性表示中，“每一个单独的整数次幂映射 $p \mapsto p^m$ 都能在两个系统间找到共轭双射”是否意味着“存在同一个全局同构同时共轭平方映射 $p \mapsto p^2$ 与立方映射 $p \mapsto p^3$”？同样地，在线性表示中，“两个循环生成元拥有完全相同的特征多项式 $(X-1)^2$”是否意味着这两个循环动力学共轭等价？**
 
-$$
-H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}}\,q\,\overline{u_{\boldsymbol{\beta}}}, \qquad (\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \{\pm 1\}^3 \times \{\pm 1\}^3.
-$$
+以下两条 Lean 4 反例与对比定理为这两类外推划定了严格的代数边界。
 
-在李群表示论中，四维旋转群的旋量双覆盖恰好是左右两个三维球面的直积 $\mathrm{Spin}(4) \cong S_+^3 \times S_-^3$，其到 $\mathrm{SO}(4)$ 的满同态正是双侧乘法 $(p, r) \mapsto (q \mapsto p q r)$，且核为对角反号子群 $\{(\mathbf{1},\mathbf{1}), (-\mathbf{1},-\mathbf{1})\}$。由于每个 $u_{\boldsymbol{\sigma}} \in \mathcal{O}_8$ 的分量均为半整数（分母为 $2$），双侧乘积 $u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$ 在标准基 $\{1,\mathbf{i},\mathbf{j},\mathbf{k}\}$ 下给出的 $4\times 4$ 矩阵元素全部是有理数（实为整数或半整数），且保持范数 $\|H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q)\|^2 = \|u_{\boldsymbol{\alpha}}\|^2\|q\|^2\|u_{\boldsymbol{\beta}}\|^2 = \|q\|^2$ 与正向行列式 $\det H_{\boldsymbol{\alpha},\boldsymbol{\beta}} = +1$，故 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}} \in \mathrm{SO}(4,\mathbb{Q})$。
+::: {#thm-xuan-ch03-power-map-separation-and-jordan-contrast .theorem lean="D5/S3/FiniteGroups/PowerMaps/PowerMapSeparation.result D5/S3/ConceptDynamics/Representation/IdentityJordanGeneratorContrastPackage.identity_jordan_generator_contrast_package" title="平方与立方幂映射联合共轭分离定理及恒等—若尔当循环生成元对比定理"}
+在有限群幂映射模块 `PowerMapSeparation` 与概念动力学表示论模块 `IdentityJordanGeneratorContrastPackage` 中，以下两条定理严格成立：
 
-现在我们证明本章最关键的代数刚性结论：**这 $8 \times 8 = 64$ 个六十四卦双侧旋转算子在 $\mathrm{SO}(4,\mathbb{Q})$ 中两两严格不相等，没有任何两卦发生退化碰撞！**
-
-::: {.theorem #thm-xuan-ch03-bilateral-distinctness-and-automorphism title="四元数三元流群双侧自同构刚性定理与六十四卦算子完备可辨性" lean="D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.preserves_iff_exists_mul_mul"}
-在实单位四元数比较模型 `quaternionModel`（载体为 $\mathrm{unitary}\,\mathbb{H}[\mathbb{R}] \cong S^3$）的自同构模块 `QuaternionModelAutomorphism` 中，双侧乘法算子满足以下两条基本刚性定理：
-
-1. **三元对比流群自同构的双侧乘法刻画（`preserves_iff_exists_mul_mul`）**：设 $(M, C)$ 为三元对比流形，$u : M \to \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$ 为保持三元运算 $\mathrm{tri}$ 与比较核 $\kappa$ 的基准嵌入，则任意映射 $v : M \to \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$ 同样保持三元运算与比较核，当且仅当存在一对单位四元数 $p, r \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$ 使得：
-
-$$
-\forall x \in M, \qquad v(x) = p \cdot u(x) \cdot r.
-$$
-
-2. **双侧旋转算子相等的共号充要判据（`mul_mul_eq_mul_mul_iff`）**：对任意两对单位四元数 $(p, r)$ 与 $(p', r') \in (\mathrm{unitary}\,\mathbb{H}[\mathbb{R}])^2$，它们在 $S^3$ 上诱导相同的双侧变换，当且仅当两对因子完全相等或同时取负号：
-
-$$
-\bigl(\forall x \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}],\; p\,x\,r = p'\,x\,r'\bigr) \;\Longleftrightarrow\; (p' = p \;\wedge\; r' = r) \;\lor\; (p' = -p \;\wedge\; r' = -r).
-$$
-
-**推论（六十四卦双侧有理旋转算子两两可辨定理）**：当左右因子取自伏羲八卦体对角旋量集 $p = u_{\boldsymbol{\alpha}} \in \mathcal{O}_8$、$r = \overline{u_{\boldsymbol{\beta}}} \in \overline{\mathcal{O}_8}$ 时，全部 $8 \times 8 = 64$ 个双侧旋转算子 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}$ 两两互不相同：
-
-$$
-H_{\boldsymbol{\alpha},\boldsymbol{\beta}} = H_{\boldsymbol{\alpha}',\boldsymbol{\beta}'} \;\Longleftrightarrow\; (\boldsymbol{\alpha}, \boldsymbol{\beta}) = (\boldsymbol{\alpha}', \boldsymbol{\beta}').
-$$
+1. **逐个整数幂映射分别共轭不蕴含平方与立方联合共轭（`PowerMapSeparation.result`）**：存在两个基数均为 $4374$（$= 2 \times 3^7$）的有限代数载体 $S(\mathrm{false})$ 与 $S(\mathrm{true})$，它们满足：对每一个整数指数 $m \in \mathbb{Z}$，均存在双射 $f_m : S(\mathrm{false}) \simeq S(\mathrm{true})$ 使得 $\forall p,\, f_m(p^m) = (f_m(p))^m$（即所有单指数幂映射分别共轭同构）；但**不存在**任何双射 $f : S(\mathrm{false}) \simeq S(\mathrm{true})$ 能够同时共轭平方映射与立方映射：
+   $$
+   \neg\;\exists f : S(\mathrm{false}) \simeq S(\mathrm{true}), \quad \forall p \in S(\mathrm{false}), \quad f(p^2) = (f(p))^2 \;\wedge\; f(p^3) = (f(p))^3.
+   $$
+2. **同特征多项式下恒等生成元与幂幺若尔当生成元的不可共轭对比（`identity_jordan_generator_contrast_package`）**：在有理数域 $\mathbb{Q}$ 上的二维矩阵空间 $\mathrm{Matrix}(\mathrm{Fin}\;2,\mathrm{Fin}\;2,\mathbb{Q})$ 中，设自由循环群生成元 $\gamma = \mathrm{cycleGenerator}$ 在平凡恒等表示下为 $\rho_0(\gamma) = \begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}$，在幂幺若尔当（Jordan）表示下为 $\rho_{\mathrm{uni}}(\gamma) = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$。则两者具有完全相同的特征多项式 $(X-1)^2$，但极小多项式不同且严格不共轭：
+   $$
+   \begin{aligned}
+   &\mathrm{minpoly}_{\mathbb{Q}}\bigl(\rho_0(\gamma)\bigr) = X - 1 \;\neq\; (X - 1)^2 = \mathrm{minpoly}_{\mathbb{Q}}\bigl(\rho_{\mathrm{uni}}(\gamma)\bigr), \\
+   &\neg\,\mathrm{IsConj}\bigl(\rho_0(\gamma),\, \rho_{\mathrm{uni}}(\gamma)\bigr), \qquad \mathrm{charpoly}\bigl(\rho_0(\gamma)\bigr) = \mathrm{charpoly}\bigl(\rho_{\mathrm{uni}}(\gamma)\bigr) = (X - 1)^2.
+   \end{aligned}
+   $$
 :::
 
 ::: proof
-定理 1 与定理 2 在 `QuaternionModelAutomorphism` 中通过固定基点将三元流群自同构分解为左平移与正交李群自同构 $\mathrm{SO}(4) \cong (\mathrm{Sp}(1)\times\mathrm{Sp}(1))/\{\pm(1,1)\}$ 完成内核验证。对于六十四卦推论，将 `mul_mul_eq_mul_mul_iff` 应用于 $(p, r) = (u_{\boldsymbol{\alpha}}, \overline{u_{\boldsymbol{\beta}}})$ 与 $(p', r') = (u_{\boldsymbol{\alpha}'}, \overline{u_{\boldsymbol{\beta}'}})$：按定义，八卦旋量集 $\mathcal{O}_8$ 中每一个元素 $u_{\boldsymbol{\sigma}} = \frac{1+\sigma_1\mathbf{i}+\sigma_2\mathbf{j}+\sigma_3\mathbf{k}}{2}$ 的实标量部恒为 $\mathrm{Re}(u_{\boldsymbol{\sigma}}) = +1/2 > 0$，而其负元 $-u_{\boldsymbol{\sigma}}$ 的实标量部为 $-1/2 < 0$，因此 $-\mathcal{O}_8 \cap \mathcal{O}_8 = \varnothing$！这彻底排除了共取负号分支 $(p', r') = (-p, -r)$，故必有 $u_{\boldsymbol{\alpha}'} = u_{\boldsymbol{\alpha}}$ 且 $\overline{u_{\boldsymbol{\beta}'}} = \overline{u_{\boldsymbol{\beta}}}$，即 $(\boldsymbol{\alpha}, \boldsymbol{\beta}) = (\boldsymbol{\alpha}', \boldsymbol{\beta}')$。此外，由于 $\mathbb{H}[\mathbb{Q}]$ 的四个有理基向量 $\{1, \mathbf{i}, \mathbf{j}, \mathbf{k}\} \subset \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$ 张成全空间，64 个算子在有理四维空间 $\mathbb{H}[\mathbb{Q}]$ 上的 $4\times 4$ 有理旋转矩阵亦两两严格不同。
+第 1 项在 `PowerMapSeparation.result` 中：在五维模算术载体 $\mathbb{Z}_3^4 \times \mathbb{Z}_{54}$ 上构造带有不同三次幂邻域耦合项的两个 $4374$ 元群结构 $S(\mathrm{false})$ 与 $S(\mathrm{true})$；对任意固定整数 $m \in \mathbb{Z}$ 显式给出保持 $m$ 次幂的双射 `separate_powers`，但若存在同时保持平方 $p^2$（锁定对合点集 `powerInvolution`）与立方 $p^3$（锁定对合点处的幂邻域类 `powerNeighborhoodClass`）的联合双射 $f$，则基点对合元 $t_0$ 在 $S(\mathrm{false})$ 与 $S(\mathrm{true})$ 中的幂邻域类基数经计算严格不相等（`class_zero_card` 与 `class_one_card`），产生矛盾。第 2 项在 `identity_jordan_generator_contrast_package` 中：直接计算二维单位阵的极小多项式为一次多项式 $X-1$，而含非零上三角幂零元的若尔当阵 $\begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$ 不属于标量阵子代数故极小多项式次数至少为 $2$，由整除特征多项式 $(X-1)^2$ 得其极小多项式恰为 $(X-1)^2$；由于共轭矩阵必有相同的极小多项式（`minpoly_eq_of_isConj`），次数 $1 \neq 2$ 直接证明两者不共轭。完整证明由 Lean 内核检查。
+:::
+
+定理 `[@thm-xuan-ch03-power-map-separation-and-jordan-contrast]` 在方法论上给出了两条重要警示：其一，$\mathbb{Z}_5$ 上“倍步（平方）与三步（立方）可由同一自同构联合控制”是阿贝尔素数循环群的优良特例，在非交换复杂状态群（如 $4374$ 阶反例群）中，二阶演化图与三阶演化图可以存在联合共轭阻塞；其二，仅仅观察系统的特征值谱（如特征多项式同为 $(X-1)^2$）不足以区分“静止恒等平衡”（$\rho_0(\gamma^n) = I_2$）与“带线性漂移的剪切演化”（$\rho_{\mathrm{uni}}(\gamma^n) = \begin{pmatrix}1 & n\\ 0 & 1\end{pmatrix}$），必须检验极小多项式与非对角幂零耦合项。
+
+---
+
+## 3.4 五行生克共轭变换与完全图 $K_5$ 边分解手工算例
+
+我们在 $\mathbb{Z}_5 = \{0, 1, 2, 3, 4\}$ 上对五行生克的自同构共轭恒等式 $A \circ g \circ A^{-1} = k$ 进行逐相位的完整算术核验。
+
+::: {#ex-xuan-ch03-z5-generation-overcoming-conjugacy .example title="五行循环群 Z₅ 上相生与相克的自同构共轭 A ∘ g ∘ A⁻¹ = k 及 K₅ 双圈分解核验（NUM）"}
+取五行编码 $0:\text{木},\; 1:\text{火},\; 2:\text{土},\; 3:\text{金},\; 4:\text{水}$，相生映射 $g(x) = x + 1 \pmod 5$，相克映射 $k(x) = x + 2 \pmod 5$，以及自同构 $A(x) = 2x \pmod 5$、逆自同构 $A^{-1}(x) = 3x \pmod 5$。
+
+1. **代数恒等式推导**：
+   对任意相位 $x \in \mathbb{Z}_5$，依次作用 $A^{-1}$、$g$ 与 $A$：
+   $$
+   A\bigl(g\bigl(A^{-1}(x)\bigr)\bigr) = A\bigl((3x + 1) \bmod 5\bigr) \equiv 2(3x + 1) = 6x + 2 \equiv x + 2 = k(x) \pmod 5.
+   $$
+   同理，因为 $A^2(x) = 4x \equiv -x \pmod 5$ 是逆序反演自同构，将 $A$ 再作用一次即得逆生（“母生子”反推）与逆克（“被克”反推）：
+   $$
+   (A^2 \circ g \circ A^{-2})(x) \equiv -( -x + 1 ) = x - 1 = g^{-1}(x) \pmod 5, \qquad (A^3 \circ g \circ A^{-3})(x) \equiv x - 2 = k^{-1}(x) \pmod 5.
+   $$
+
+2. **五行逐相共轭核验总表**：
+
+| 五行相位 $x \in \mathbb{Z}_5$ | 相生后继 $g(x) = x+1$ | 逆重标号 $y = A^{-1}(x) = 3x$ | 在 $y$ 上顺生 $g(y) = 3x+1$ | 正重标号返回 $A(g(y)) = 2(3x+1) \bmod 5$ | 相克后继 $k(x) = x+2$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **$0$（木）** | $1$（木生火） | $3 \times 0 \equiv 0$（木） | $0 + 1 \equiv 1$（火） | $2 \times 1 \equiv \mathbf{2}$（土） | $\mathbf{2}$（木克土 ✓） |
+| **$1$（火）** | $2$（火生土） | $3 \times 1 \equiv 3$（金） | $3 + 1 \equiv 4$（水） | $2 \times 4 = 8 \equiv \mathbf{3}$（金） | $\mathbf{3}$（火克金 ✓） |
+| **$2$（土）** | $3$（土生金） | $3 \times 2 = 6 \equiv 1$（火） | $1 + 1 \equiv 2$（土） | $2 \times 2 \equiv \mathbf{4}$（水） | $\mathbf{4}$（土克水 ✓） |
+| **$3$（金）** | $4$（金生水） | $3 \times 3 = 9 \equiv 4$（水） | $4 + 1 = 5 \equiv 0$（木） | $2 \times 0 \equiv \mathbf{0}$（木） | $\mathbf{0}$（金克木 ✓） |
+| **$4$（水）** | $0$（水生木） | $3 \times 4 = 12 \equiv 2$（土） | $2 + 1 \equiv 3$（金） | $2 \times 3 = 6 \equiv \mathbf{1}$（火） | $\mathbf{1}$（水克火 ✓） |
+
+3. **完全有向图 $5 \times 4 = 20$ 条有向关系的四轨道完备分解**：
+   在五行的 $5 \times 4 = 20$ 对有序异相配对 $(x, y)$（$x \neq y$）中，非零差值 $y - x \in \mathbb{F}_5^\times = \{1, 2, 3, 4\}$ 恰好对应四阶自同构群 $\mathrm{Aut}(\mathbb{Z}_5) = \{I, A, A^2, A^3\}$ 作用下的四个五阶有向哈密顿圈：
+   - $y - x \equiv +1 \pmod 5$（$5$ 对）：**我生（生出）**圈 $g$（木$\to$火$\to$土$\to$金$\to$水$\to$木）；
+   - $y - x \equiv +2 \pmod 5$（$5$ 对）：**我克（克出）**圈 $k = g^2$（木$\to$土$\to$水$\to$火$\to$金$\to$木）；
+   - $y - x \equiv +3 \equiv -2 \pmod 5$（$5$ 对）：**克我（被克）**圈 $k^{-1} = g^3$（木$\to$金$\to$火$\to$水$\to$土$\to$木）；
+   - $y - x \equiv +4 \equiv -1 \pmod 5$（$5$ 对）：**生我（被生）**圈 $g^{-1} = g^4$（木$\to$水$\to$金$\to$土$\to$火$\to$木）。
+   传统命理与六亲体系中的“生我（父母／印）、我生（子孙／食伤）、克我（官鬼）、我克（妻财）、同我（兄弟／比劫，$y-x\equiv 0$）”五类关系，不多不少正好穷尽了循环群 $\mathbb{Z}_5$ 的全部 $5$ 个剩余类！
 :::
 
 ---
 
-## 3.3 变爻汉明壳层（$8+24+24+8=64$）与无需积分的三维球面哈尔第一矩 $\langle\kappa\rangle_{64} = 1/4$
+## 3.5 五行生克范畴与有限循环群代数对照表
 
-现在，我们用单位探针态 $q = \mathbf{1}$ 检测每一个六十四卦双侧旋转算子 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}$ 的真空响应像：
+| 序号 | 传统五行与术数范畴 | 有限循环群与表示论对象 | 核心方程或定理不等式 | Lean 4 冻结定理或核验依据 | 证据层级 |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **五行相生与五行相克** | $\mathbb{Z}_5$ 上的平移 5-圈 $g(x)=x+1$ 与 $k(x)=x+2$ | $k = g^2$，$K_5 = C_5^{(+1)} \sqcup C_5^{(+2)}$ | 有限群 $\mathbb{Z}_5$ 初等模算术核验 | `NUM` + `MODEL` |
+| **2** | **生克同源（顺生与隔克转换）** | 自同构群 $\mathrm{Aut}(\mathbb{Z}_5) \cong \mathbb{Z}_4$ 生成元 $A(x)=2x$ 共轭 | $A \circ g \circ A^{-1} = k$，$A^{-1}(x) = 3x \pmod 5$ | `ex-xuan-ch03-z5-generation-overcoming-conjugacy` | `NUM` + `MODEL` |
+| **3** | **周期回归与最小真周期核验** | 幺半群元素阶的素因子剥离算法 `stripFactors` | $x^m=1 \Longrightarrow \mathrm{stripFactors}\;x\;P\;m = \mathrm{orderOf}\;x$ | `VerifiedPrimeFactorStripping.stripFactors_correct` | `LEAN ✓` |
+| **4** | **多通道节律半周期对合同步** | 有限循环群直积 $\prod_{i\in I} G_i$ 上的 $2$-adic 阶对齐 | 同步子集基数 $\times 2^{|I|-1} \le \prod_{i\in I} |G_i|$ | `HalfOrderSynchronization.failure_count_le` | `LEAN ✓` |
+| **5** | **高阶幂映射与剪切演化的不可约性** | 平方／立方幂共轭分离与恒等／若尔当极小多项式对比 | $\neg\exists f$ 联合共轭 $p^2,p^3$；$\mathrm{minpoly}(\rho_0)\neq\mathrm{minpoly}(\rho_{\mathrm{uni}})$ | `PowerMapSeparation.result`、`identity_jordan_generator_contrast_package` | `LEAN ✓` |
 
-$$
-H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(\mathbf{1}) = u_{\boldsymbol{\alpha}}\,\mathbf{1}\,\overline{u_{\boldsymbol{\beta}}} = u_{\boldsymbol{\alpha}}\,\overline{u_{\boldsymbol{\beta}}}.
-$$
+::: {#rem-xuan-ch03-hongfan-zouyan-and-prime-five-minimality .remark title="数理评注：为什么“五行”必须是素数 p = 5？最小双哈密顿圈素数定理"}
+从《尚书·洪范》到董仲舒《春秋繁露》，中国古典自然哲学为何不取“三行”“四行”或“六行”，而独取**五**行来构建“相生”与“相克”的双重反馈循环？有限循环群论为此提供了一个极为干净的算术充要解释：
 
-该响应四元数的实标量部正是下卦旋量 $u_{\boldsymbol{\alpha}}$ 与上卦旋量 $u_{\boldsymbol{\beta}}$ 的四维欧氏内积 $\mathrm{Re}\bigl(H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(\mathbf{1})\bigr) = \langle u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}\rangle$，而其射影保真度读数则为 $\kappa(u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}) = \langle u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}\rangle^2$。
-
-定义下卦 $\boldsymbol{\alpha} = (\alpha_1,\alpha_2,\alpha_3)$ 与上卦 $\boldsymbol{\beta} = (\beta_1,\beta_2,\beta_3)$ 之间的**上下卦变爻汉明距离（Line-Change Hamming Distance）**为对应爻位阴阳相反的爻数：
-
-$$
-h := d_H(\boldsymbol{\alpha}, \boldsymbol{\beta}) = \#\bigl\{a \in \{1,2,3\} : \alpha_a \neq \beta_a\bigr\} \in \{0, 1, 2, 3\}.
-$$
-
-由于相同爻位贡献 $\alpha_a \beta_a = +1$（共 $3-h$ 爻），相反爻位贡献 $\alpha_a \beta_a = -1$（共 $h$ 爻），故 $\sum_{a=1}^3 \alpha_a \beta_a = (3-h) - h = 3 - 2h$。代入 $u_{\boldsymbol{\alpha}}$ 与 $u_{\boldsymbol{\beta}}$ 的坐标展开式，我们立即得到**变爻汉明保真度闭式公式**：
-
-$$
-\langle u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}\rangle = \frac{1 + \sum_{a=1}^3 \alpha_a \beta_a}{4} = \frac{1 + (3 - 2h)}{4} = 1 - \frac{h}{2}, \qquad \kappa(u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}) = \left(1 - \frac{h}{2}\right)^2.
-$$
-
-对任意固定的下卦 $\boldsymbol{\alpha} \in \{\pm 1\}^3$（共 $8$ 种选择），与之相差 $h$ 爻的上卦 $\boldsymbol{\beta}$ 恰有 $\binom{3}{h}$ 个。因此，全部 $64$ 卦按上下卦变爻数 $h \in \{0,1,2,3\}$ 自然分层为四个二项式汉明壳层（Binomial Hamming Shells），卦数分布为：
-
-$$
-N_h = 8\binom{3}{h} \quad\Longrightarrow\quad N_0 + N_1 + N_2 + N_3 = 8\binom{3}{0} + 8\binom{3}{1} + 8\binom{3}{2} + 8\binom{3}{3} = 8 + 24 + 24 + 8 = 64.
-$$
-
-更令人惊叹的是，当我们对全部 $64$ 卦的保真度读数 $\kappa(u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}})$ 取有限集算术平均时，各壳层权重恰好给出：
-
-$$
-\langle \kappa \rangle_{64} := \frac{1}{64}\sum_{\boldsymbol{\alpha},\boldsymbol{\beta} \in \{\pm 1\}^3} \kappa(u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}) = \frac{8 \times 1 + 24 \times \frac{1}{4} + 24 \times 0 + 8 \times \frac{1}{4}}{64} = \frac{8 + 6 + 0 + 2}{64} = \frac{16}{64} = \frac{1}{4}.
-$$
-
-将此结果与定理 `haar_evenChar_expectation` 对照：在三维球面 $S^3$ 的连续哈尔测度下，$r=1$ 阶偶次特征多项式为 $\mathrm{evenCharPoly}_1(\kappa) = 4\kappa - 1$；由于 $\mathbb{E}_{\mathrm{Haar}}^{S^3}[4\kappa - 1] = 0$，连续三维球面上的哈尔第一矩同样严格等于：
-
-$$
-\langle \kappa \rangle_{\mathrm{Haar}}^{S^3} = \frac{1}{4} \quad\Longrightarrow\quad \langle \kappa \rangle_{64} \equiv \langle \kappa \rangle_{\mathrm{Haar}}^{S^3} = \frac{1}{4} \quad (\text{零 }\pi\text{、零微积分精确重合！}).
-$$
-
-这意味着，**周易六十四卦的体对角双侧旋量系综在三维球面 $S^3$ 上构成了一个关于保真度 $\kappa$ 的精确有理球面一阶设计（Spherical 1-Design in $\kappa$）**：无需任何超越数 $\pi$ 或流形积分，仅凭 $8+24+24+8=64$ 的离散变爻算术，就能一字不差地重构三维真太极球面的哈尔平衡第一矩 $1/4$！
-
-::: {.example #ex-xuan-ch03-sixty-four-hexagram-hamming-ledger title="周易六十四卦四层变爻汉明壳层（8+24+24+8）与一阶、二阶矩完整算术审计"}
-我们对六十四卦四个变爻汉明壳层 $h \in \{0,1,2,3\}$ 的几何意义、代表卦例与矩贡献进行逐层审计（注意：若改用直接右乘约定 $q \mapsto u_{\boldsymbol{\alpha}} q u_{\boldsymbol{\beta}}$，因 $\overline{u_{\boldsymbol{\beta}}} = u_{-\boldsymbol{\beta}}$，只是将壳层指标作对偶翻转 $h \leftrightarrow 3-h$，算子集合与总体均值完全不变）：
-
-| 汉明距离 $h = d_H(\boldsymbol{\alpha},\boldsymbol{\beta})$ | 易学结构分类与代表重卦 | 壳层卦数 $N_h = 8\binom{3}{h}$ | 有符号重叠 $\langle u_{\boldsymbol{\alpha}}, u_{\boldsymbol{\beta}}\rangle = 1-\frac{h}{2}$ | 射影保真度 $\kappa = \left(1-\frac{h}{2}\right)^2$ | 壳层一阶总和 $N_h \cdot \kappa$ | 壳层二阶总和 $N_h \cdot \kappa^2$ |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **$h = 0$（零爻异）** | **八纯卦**（乾为天、坤为地、坎为水、离为火等，$\boldsymbol{\alpha}=\boldsymbol{\beta}$） | $8$ | $+1$（同相重合，$\theta=0^\circ$） | $1$ | $8 \times 1 = 8$ | $8 \times 1 = 8$ |
-| **$h = 1$（一爻异）** | **单爻变层**（如天风姤、天泽履、天火同人，上下卦差一爻） | $24$ | $+\frac{1}{2}$（六拍邻角，$\theta=60^\circ$） | $\frac{1}{4}$（阳鱼眼壳层） | $24 \times \frac{1}{4} = 6$ | $24 \times \frac{1}{16} = \frac{3}{2}$ |
-| **$h = 2$（二爻异）** | **双爻变正交层**（如天雷无妄、天水讼、天山遁，上下卦差两爻） | $24$ | $0$（四维严格正交，$\theta=90^\circ$） | $0$（赤道零核层） | $24 \times 0 = 0$ | $24 \times 0 = 0$ |
-| **$h = 3$（三爻全异）** | **八错卦/阴阳对峙层**（天地否、地天泰、水火既济、火水未济等，$\boldsymbol{\beta}=-\boldsymbol{\alpha}$） | $8$ | $-\frac{1}{2}$（钝角对峙，$\theta=120^\circ$） | $\frac{1}{4}$（阴鱼眼壳层） | $8 \times \frac{1}{4} = 2$ | $8 \times \frac{1}{16} = \frac{1}{2}$ |
-| **全系综总计** | **周易六十四卦完备双侧旋量系综** | **$64$** | **均值 $\langle\text{overlap}\rangle = \frac{1}{4}$** | **一阶矩 $\langle\kappa\rangle_{64} = \frac{16}{64} = \frac{1}{4}$** | **总和 $= 16$** | **总和 $= 10$（$\langle\kappa^2\rangle_{64}=\frac{5}{32}$）** |
-
-由表可见：一阶矩 $\langle\kappa\rangle_{64} = 16/64 = 1/4$ 与连续球面哈尔均值 $H(\kappa) = 1/4$ 完全相等；而在二阶矩（$r=2$，对应四次偶特征多项式 $\mathrm{evenCharPoly}_2(\kappa) = 16\kappa^2 - 12\kappa + 1$）处，有限系综给出 $\langle\kappa^2\rangle_{64} = 10/64 = 5/32$，高于连续哈尔二阶矩 $H(\kappa^2) = 1/8 = 4/32$（恰好多出 $\Delta\langle\kappa^2\rangle = 1/32$，即 $\langle 16\kappa^2 - 12\kappa + 1\rangle_{64} = 1/2 \neq 0$）。这精确量化了八个立方体对角顶点在二阶各向异性上的离散晶体特征。
-:::
-
----
-
-## 3.4 伏羲先天八卦方位、二进制序与赫维茨体对角旋量对照总表
-
-为方便读者与后续章节检索，我们将伏羲八卦的三爻符号（初爻 $\sigma_1$、二爻 $\sigma_2$、三爻 $\sigma_3$）、倍化赫维茨整四元数坐标 $\widetilde{u}_{\boldsymbol{\sigma}} = 2u_{\boldsymbol{\sigma}}$、太极克利福德读数及反演错卦配对完整列表如下：
-
-| 卦序 | 卦名与自然象 | 三爻极性 $(\sigma_1, \sigma_2, \sigma_3)$ | 倍化赫维茨坐标 $\widetilde{u}_{\boldsymbol{\sigma}} = (1, \sigma_1, \sigma_2, \sigma_3)$ | 单位体对角旋量 $u_{\boldsymbol{\sigma}}$ | 克利福德读数 $(\kappa_+, \kappa_-)$ | 基准保真度 $\kappa(\mathbf{1}, u_{\boldsymbol{\sigma}})$ | 三爻全反错卦（$h=3$ 对偶） |
-| :---: | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| **1** | **乾（天）** | $(+1, +1, +1)$ | $(1, +1, +1, +1)$ | $\frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 坤 $(1,-1,-1,-1)$（共轭 $\overline{u_{\text{乾}}}$） |
-| **2** | **兑（泽）** | $(+1, +1, -1)$ | $(1, +1, +1, -1)$ | $\frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 艮 $(1,-1,-1,+1)$（共轭 $\overline{u_{\text{兑}}}$） |
-| **3** | **离（火）** | $(+1, -1, +1)$ | $(1, +1, -1, +1)$ | $\frac{1+\mathbf{i}-\mathbf{j}+\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 坎 $(1,-1,+1,-1)$（共轭 $\overline{u_{\text{离}}}$） |
-| **4** | **震（雷）** | $(+1, -1, -1)$ | $(1, +1, -1, -1)$ | $\frac{1+\mathbf{i}-\mathbf{j}-\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 巽 $(1,-1,+1,+1)$（共轭 $\overline{u_{\text{震}}}$） |
-| **5** | **巽（风）** | $(-1, +1, +1)$ | $(1, -1, +1, +1)$ | $\frac{1-\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 震 $(1,+1,-1,-1)$（共轭 $\overline{u_{\text{巽}}}$） |
-| **6** | **坎（水）** | $(-1, +1, -1)$ | $(1, -1, +1, -1)$ | $\frac{1-\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 离 $(1,+1,-1,+1)$（共轭 $\overline{u_{\text{坎}}}$） |
-| **7** | **艮（山）** | $(-1, -1, +1)$ | $(1, -1, -1, +1)$ | $\frac{1-\mathbf{i}-\mathbf{j}+\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 兑 $(1,+1,+1,-1)$（共轭 $\overline{u_{\text{艮}}}$） |
-| **8** | **坤（地）** | $(-1, -1, -1)$ | $(1, -1, -1, -1)$ | $\frac{1-\mathbf{i}-\mathbf{j}-\mathbf{k}}{2}$ | $(1/2,\, 1/2)$ | $1/4$ | 乾 $(1,+1,+1,+1)$（共轭 $\overline{u_{\text{坤}}}$） |
-
-注意表中最后一列揭示的一个极其优美的代数对称性：**对任意一卦 $u_{\boldsymbol{\sigma}}$，将其三爻阴阳全部反转所得的“错卦” $u_{-\boldsymbol{\sigma}}$，恰好等于该卦旋量自身的四元数共轭（即逆旋量）：**
-
-$$
-u_{-\boldsymbol{\sigma}} = \frac{1 - \sigma_1\mathbf{i} - \sigma_2\mathbf{j} - \sigma_3\mathbf{k}}{2} = \overline{u_{\boldsymbol{\sigma}}} = u_{\boldsymbol{\sigma}}^{-1}.
-$$
-
-因此，乾与坤、坎与离、震与巽、艮与兑这四对“天地定位、山泽通气、雷风相薄、水火不相射”的先天错卦，在 `Hurwitz.Core` 中正是**四对互逆的 $120^\circ$ 体对角单位旋量 $(u_{\boldsymbol{\sigma}}, u_{\boldsymbol{\sigma}}^{-1})$**！
-
-::: {.remark #rem-xuan-ch03-shao-yong-leibniz-hurwitz-literature title="文献考据：邵雍先天六十四卦图、莱布尼茨二进制与赫维茨四元数核心群"}
-1701 年，传教士白晋（J. Bouvet）将北宋邵雍《皇极经世》中的《伏羲六十四卦方位图》寄给戈特弗里德·莱布尼茨（G. W. Leibniz），促成了莱布尼茨于 1703 年发表著名的《论只使用符号 0 和 1 的二进制算术，兼论其用途及它赋予中国古代伏羲图的意义》。然而，莱布尼茨的 $\{0,1\}^6$ 二进制编码只是集合论层面的位串标号，未能赋予六十四卦任何空间旋转作用或球面测度结构。直到 1898 年赫维茨（A. Hurwitz）建立四元数整数算术、发现 24 元二元四面体单位群 $\mathcal{Q}_{24}$ 与 12 元射影核心群 $\mathcal{Q}_{24}/\{\pm 1\}$ 后，三爻体对角旋量的几何本质才具备了现代代数语言。本章在第四层认识论诚实契约下，首次将邵雍—莱布尼茨二进制卦序嵌入 `OmegaMath` 零公理赫维茨核心定理（`hurwitz_core_unit`、`g120_spin_six_beat_orbit`、`haar_evenChar_expectation`）与 `QuaternionModelAutomorphism` 双侧自同构刚性定理（`mul_mul_eq_mul_mul_iff`）：它不仅严格解释了为何八卦与错卦恰好互为四元数共轭逆元 $u_{-\boldsymbol{\sigma}} = \overline{u_{\boldsymbol{\sigma}}}$，更证明了 $8+24+24+8=64$ 的变爻壳层无需微积分即可精确还原三维球面 $S^3$ 的哈尔第一矩 $1/4$。在下一章中，我们将进一步看到，这套离散的八卦与六十四卦有理旋子如何在六素数阶乘太极历 $M_6 = 30{,}030$ 与四门手征 Ω-FRACTRAN 机器中被编译为完全可执行的整数分数动力学。
+1. 若取 $n = 2$（两仪）或 $n = 3$（三才）：完全图 $K_2$ 只有 $1$ 条边，$K_3$ 只有 $\binom{3}{2} = 3$ 条边（仅够组成一个单向三元相生圈，没有任何剩余边来承载独立的“相克”圈！）。
+2. 若取合数 $n = 4$（四象）：虽然 $K_4$ 有 $6$ 条边，但步长 $+2 \pmod 4$ 因为 $\gcd(2, 4) = 2 \neq 1$，无法遍历全部四个状态，而是断裂为两条孤立的二元对角线 $\{0,2\}$ 与 $\{1,3\}$，不构成连通的全局循环！同理，对 $n = 6$，步长 $+2$ 与 $+3$ 均因 $\gcd(d, 6) > 1$ 而碎裂为不连通子群陪集。
+3. 要使步长 $+1$（相生）与步长 $+2$（相克）**同时构成遍历全部状态的连通哈密顿单圈**，且两条圈的无向边集互不重叠（$\pm 1 \not\equiv \pm 2 \pmod n$），状态数 $n$ 必须满足 $\gcd(1, n) = \gcd(2, n) = 1$ 且拥有至少两个不同的非零无向弦长类 $\lfloor (n-1)/2 \rfloor \ge 2$。满足这一条件的**最小正整数与最小奇素数恰好是 $p = 5$**（此时 $(p-1)/2 = 2$，给出仅有的两个无向步长类 $\pm 1$ 与 $\pm 2$，不留任何冗余第三圈）！因此，$p = 5$ 是宇宙中能够支持“一圈顺生、一圈隔克、两圈恰好铺满全部两两关系”的唯一最小素数基数。在下一章中，我们将把五行的五阶循环 $\mathbb{Z}_5$（及其倍化十天干 $\mathbb{Z}_{10}$）与十二地支 $\mathbb{Z}_{12}$ 耦合，进入六十甲子历法与余数编码的代数世界。
 :::

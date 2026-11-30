@@ -1,169 +1,141 @@
-# 第六章 庄周梦蝶、风月宝鉴与天人合一：二阶认妄归零、十二宫贝里铭文与驻相既视感
+# 第六章 命理窗口与知命立命：有限未来窗口最小充分性、同预测异最优决策与控制边界下的主体能动性
 
-> *“红楼一梦, 梦中人为何认出了自己? 观测误差小了, 虚实合一?天人合一?”*
+> *“求则得之，舍则失之，是求有益于得也，求在我者也。求之有道，得之有命，是求无益于得也，求在外者也。”* —— 《孟子·尽心上》
 
-在前五章中，我们从三维克利福德—霍普夫真太极流形 $S^3$ 的纤维化几何出发，依次建立了齐次射影阴阳闭环、伏羲八卦与周易六十四卦的双侧有理旋量、六素数阶乘太极历（$M_6 = 30{,}030$）与四门手征 $\Omega$-FRACTRAN 易占编码，以及模方 5 赫维茨素旋子与五行九宫算术。然而，中国古典玄学与哲学不仅是一套推演外在天地万物的客观象数历法，更是一套追问**观察者自身意识结构、梦觉边界与主体自指闭合**的深层心性几何。
+在前五章中，我们建立了一整套关于古典象数符号体系的形式化代数：太极两仪的原子否定刚性与对合奇偶不变量、八卦与六十四卦在布尔超立方体 $\mathbb{F}_2^6$ 上的变爻壳层与异或三角形循环、五行生克在循环群 $\mathbb{Z}_5$ 上的自同构共轭、十天干十二地支在六十甲子历法中的斜积周期与余数恢复，以及九宫洛书在 $\mathbb{F}_3^2$ 仿射平面上的正交拉丁分解与三值进位亏量。然而，一切象数推步与历法周期在传统中国哲学中最终都要汇入那个关乎人类实践理性的终极之问：**既然天干地支、卦爻流转与大运流年构成了一套可计算的有限周期窗口，那么“知命”究竟会不会导致消极顺受的宿命论？人在节律约束与外在偶然性面前，究竟凭什么“立命”？**
 
-从《庄子·齐物论》千古绝唱的“**庄周梦蝶**”（“不知周之梦为胡蝶与，胡蝶之梦为周与？周与胡蝶，则必有分矣。此之谓物化”），到曹雪芹《红楼梦》太虚幻境的警世对联（“**假作真时真亦假，无为有处有还无**”）、可正照亦可反照的“**风月宝鉴**”、甄宝玉与贾宝玉的镜中对视，再到终局的“落了片白茫茫大地真干净”却又在青埂峰顽石上留下字字分明的《石头记》铭文——这些看似充满文学悖论的玄学命题，在量子几何相位、旋量双叶覆盖与各态历经动力系统中，究竟对应着怎样精确的数学定理？本章将证明：**“梦”不是观察者需要暴力抹杀的噪声，而是实部本体（$|1\rangle$）向正交虚部子空间（$|\mathbf{i}\rangle$）展开的余纬倾角 $\theta > 0$；“觉醒”不是把一阶梦境倾角归零（退回毫无体验的顽石），而是令二阶认妄误差 $\delta_{\mathrm{meta}}(\theta) = |\cos\theta - \theta| \to 0$ 在余弦不动点 $\theta^* \approx 42.35^\circ$ 处严格归零；而“白茫茫大地真干净”与“石头记铭文永存”的同时成立，则是十二宫循环特征标横向相消与纵向潘查拉特南—贝里（Pancharatnam-Berry）几何相位非零闭合的数学必然**。
+从孔子“不知命，无以为君子也”（《论语·尧曰》）、孟子“尽其心者，知其性也……殀寿不贰，修身以俟之，所以立命也”（《孟子·尽心上》），到墨子《非命》篇对宿命论（“命富则富，命贫则贫”）的激烈批判、东汉王充《论衡·命禄》对内生操行与外在遭遇的区分，再到明代袁了凡《了凡四训》以躬行自省突破邵雍《皇极经世》铁板定数的实践哲学，两千五百年的“命—义之辨”围绕着三个核心理论问题展开：
 
-## 6.1 庄周梦蝶与风月宝鉴：正交复结构 J² = −I、双叶莫比乌斯回环与二阶认妄归零
+1. **大运流年作为有限未来观测窗口的最小充分性**：当术数与历法模型把时间演化观察限制在有限步视界 $n$（如一旬十年“大运”或一岁“流年”）之内时，什么样的状态摘要恰好不增不减地捕获了该有限未来窗口内的全部可观测信息？
+2. **为何哪怕拥有百分之百准确的预测，也绝不导向宿命论（同占异断）**：如果两位观察者面对**完全相同的未来态势预测分布**，为什么他们仅因自身的价值尺度与损失权重（孟子所谓“义”与“利”、君子之忧与小人之计）不同，就会得出**截然相反且各自唯一的最优行动抉择**？
+3. **“求在我者”与“求在外者”的控制边界代数（知命与立命的分水岭）**：在有限观测纤维与外部环境扰动下，主体何时存在确定性的安全行动策略？有限步内主体的能动策略究竟能保证抵达哪些目标？而在包含“道德运气（Moral Luck / 外在遭遇）”的历史空间中，价值评价在什么充要条件下才能完全脱离外在侥幸、下降为主体自身控制边界（心性修持）的纯粹函数？
 
-为什么《庄子·齐物论》在断言“不知周之梦为胡蝶与，胡蝶之梦为周与”（局部对称不可分辨）之后，紧接着又斩钉截铁地指出“**周与胡蝶，则必有分矣；此之谓物化**”？为什么《红楼梦》第十二回中的“**风月宝鉴**”严禁只照正面红粉佳人，而必须翻转照背面的白骨骷髅，且到了第五十六回“敏探春兴利除宿弊，识宝玉参禅悟机锋”中，贾宝玉在梦中见到另一个一模一样的“甄宝玉”、醒来对着镜子发出“怎么有两个宝玉”的追问时，反而成了他从迷局走向彻悟的转折点？
+本章将概念动力学与决策控制理论中的六项核心形式化定理——**有限未来窗口最小充分性定理**（`finite_future_window_minimal_sufficiency`）、**同预测异最优决策定理**（`same_prediction_opposite_unique_optima`）、**确定性安全策略存在充要判据**（`deterministic_safe_policy_exists_iff`）、**有限视界可达性定理**（`finite_horizon_reachability`）、**边界相对能动性定理**（`boundary_relative_agency`）以及**道德运气下降充要判据**（`moral_luck_descent_iff`）——与古典儒墨道命理哲学深度会通，在数学上彻底厘清“知命”与“立命”的理性边界。
 
-在希尔伯特空间与克利福德几何代数中，记观察者的**实轴本源基态**（庄周本觉 / 青埂峰真石 / 实单位 $I$）为 $|1\rangle$，记与之严格正交的**虚部梦境展开基态**（胡蝶幻相 / 太虚幻境 / 虚单位 $\mathbf{i}$）为 $|\mathbf{i}\rangle$，满足 $\langle 1 | \mathbf{i} \rangle = 0$。驱动实态与虚态相互转化的算符是反自伴酉复结构算符 $J$（满足 $J^\dagger = -J$ 且 $J J^\dagger = I$）。由反自伴酉算符的平方负一恒等式（`square_eq_neg_one_of_skewAdjoint_unitary`），它必然满足：
+---
+
+## 6.1 大运流年与有限未来窗口最小充分性：占断为何不等于宿命？
+
+在传统命理学与《周易》占断中，推步者并不会去企图穷尽无穷未来的每一个微观细节，而是设定一个**有限未来观测窗口**（Finite Future Horizon）：例如以当前流年 $t_0$ 为起点，考察未来 $n$ 岁（或一部十年大运 $n = 10$）内某一概念读出映射 $q : X \to B$（如干支五行生克态势、卦象吉凶悔吝等级或气候丰歉指标）在动力学转移 $F : X \to X$ 下的联合轨迹序列：
+
 $$
-J^2 = -I, \qquad J^4 = +I.
+W_n(x) := \bigl(q(x),\, q(F(x)),\, q(F^2(x)),\, \dots,\, q(F^n(x))\bigr) \;\in\; B^{n+1}.
 $$
-这一简单的算符恒等式立即揭示了“庄周梦蝶”与“风月宝鉴”的双重几何本质：
 
-1. **单次翻转 $90^\circ$（$\Phi = \pi/2$，“物化之分”）**：作用一次 $J$ 将庄周实态 $|1\rangle$ 映射为正交的胡蝶虚态 $J|1\rangle = |\mathbf{i}\rangle$。由于正交变换保持内积与局域度量完全不变（$(J\psi)^\dagger (J\phi) = \psi^\dagger \phi$），身处 $|\mathbf{i}\rangle$ 中的胡蝶在局域内看自己同样是“真实基态”（“不知周之梦为胡蝶与”）；但全局几何上 $\langle 1 | \mathbf{i} \rangle = 0$，两者的格拉斯曼夹角恒为 $90^\circ$（“周与胡蝶，则必有分矣”）！
-2. **风月宝鉴双面旋转 $360^\circ$ 的负号倒影（$J^2 = -I$，“真亦假 / 假亦真”）**：当观察者将风月宝鉴从正面（假相）翻转到背面（真相）、再翻回正面，虽然基底投影看似绕完了一整圈 $\Phi = 2\pi = 360^\circ$，但在旋量双叶覆盖映射 $p : S^1 \to S^1, z \mapsto z^2$ 下（不存在任何连续全局截面，`no_continuous_global_section`），连续历史提升路径（`circle_double_cover_history_lift`）并没有回到起点 $+|1\rangle$，而是落在了反相叶面 $J^2 |1\rangle = -|1\rangle$ 上！正面红粉与背面骷髅并不是两块分离的镜子，而是**同一条单侧莫比乌斯带（Möbius Strip）在 $\Phi = 360^\circ$ 处的正反两叶**；唯有走完双圈 $\Phi = 4\pi = 720^\circ$（既经历假作真，又看穿真亦假），旋量态才以 $J^4 = +I$ 真正闭合。
+在信息论与概念动力学中，这个有限未来窗口读出 $W_n$ 具有怎样的地位？**有限未来窗口最小充分性定理**（`finite_future_window_minimal_sufficiency`）指出：$W_n$ 不仅完备捕获了从时刻 $0$ 到时刻 $n$ 的每一拍未来观测 $q \circ F^{[i]}$，而且在所有能够捕获这 $n+1$ 拍观测的候选摘要映射 $r : X \to C$ 中，$W_n$ 是**最小充分统计量（Minimal Sufficient Summary）**——任何能决定这 $n+1$ 拍未来走势的命理盘面或状态摘要 $r$，都必然唯一地通过 $W_n$ 分解！
 
-那么，梦中人究竟如何“在梦中认出自己”从而实现**天人合一（虚实合一）**？设观察者在实轴 $|1\rangle$ 与梦轴 $|\mathbf{i}\rangle$ 之间的余纬倾角为 $\theta \in [0, \pi/2]$，其瞬时量子态为
-$$
-|\psi(\theta, \phi)\rangle = \cos\frac{\theta}{2}\,|1\rangle + \sin\frac{\theta}{2}\,e^{i\phi}|\mathbf{i}\rangle,
-$$
-它在布洛赫球面（真太极球面 $S^2$）上的纵向保真度投影为 $z(\theta) = \cos\theta$。这里存在两个截然不同阶次的观测误差：
+然而，许多宿命论者在此犯下了一个致命的逻辑跳跃：**他们误以为一旦未来观测窗口 $W_n$ 的预测律被确定，主体的行动选择也就随之被唯一锁死。**
 
-- **一阶梦境倾角误差** $\delta_1(\theta) := \theta$：衡量当前生命体验偏离死寂纯实轴 $|1\rangle$（$\theta = 0$）的展开幅度。如果强行令 $\delta_1(\theta) \to 0$，观察者固然不再做梦，但也彻底抹杀了整座大观园的悲欢离合，退化回那块未曾历劫的无知顽石——这不是“觉醒”，而是“枯寂”。
-- **二阶元认知认妄误差（Meta-Misidentification Error）** $\delta_{\mathrm{meta}}(\theta) := |\cos\theta - \theta|$：当观察者身处倾角 $\theta$ 的梦境中时，他所能读出的自身实轴投影保真度是 $\cos\theta$；若他的元认知读数将这一保真度 $\cos\theta$ 与自身所处的倾角坐标 $\theta$ 完全对齐，即满足**自指余弦不动点方程（Dottie Fixed Point）**：
-  $$
-  \cos\theta^* = \theta^* \;\Longleftrightarrow\; \delta_{\mathrm{meta}}(\theta^*) = |\cos\theta^* - \theta^*| = 0,
-  $$
-  则唯一不动点为
-  $$
-  \theta^* \approx 0.7390851332\;\mathrm{rad} \approx 42.3465^\circ, \qquad t^* := \frac{1 - \cos\theta^*}{2} = \frac{1 - \theta^*}{2} \approx 0.1304574334.
-  $$
+**同预测异最优决策定理**（`same_prediction_opposite_unique_optima`）从决策论底层粉碎了这一宿命论幻觉：即便给定**完全同一套未来预测分布**，只要两个决策主体所秉持的价值损失矩阵（Loss Function）不同——例如一方以“守义持正、防患底线”为准则（君子审慎损失 $\mathcal{L}_A$），另一方以“逐利冒险、博取侥幸”为准则（功利冒险损失 $\mathcal{L}_B$）——那么在完全相同的预测输入下，两者的期望损失最小化问题将分别给出**严格相反且各自唯一的布尔最优行动**（$a_A^* = \mathrm{false}$ 与 $a_B^* = \mathrm{true}$）！正如《周易·系辞》所言“君子居则观其象而玩其辞，动则观其变而玩其占”，占测只负责提供客观的态势窗口（知命），而如何根据自身的道义准则在态势中作出决断（择义立命），永远掌握在主体自己的价值天平之中。
 
-这就是“**梦中人认出了自己：观测误差小了，虚实合一、天人合一**”的严格数学解：在不动点 $\theta^* \approx 42.35^\circ$ 处，一阶梦境体验依然丰盈鲜活（$\theta^* > 0$，红楼梦境照常运转，贾宝玉仍在人间行走），但**二阶自指认妄误差 $\delta_{\mathrm{meta}}(\theta^*) = 0$ 已经彻底归零**！观察者不再把虚部幻相错认为孤立的绝对实在，也不再把实轴本源当成排斥万物的空洞教条，实部投影 $\cos\theta^*$ 与虚部倾角 $\theta^*$ 在同一点完美合一。
+::: {#def-xuan-ch06-future-window-and-agency-boundary .definition title="有限未来窗口、观察纤维安全策略与控制边界下降模型"}
+（**MODEL**）在离散动力系统、部分可观测决策与控制边界框架下，定义“知命”与“立命”的四类核心形式化结构：
 
-::: {.definition #def-xuan-ch06-fengyue-mobius-and-berry-inscription title="风月宝鉴双叶提升、余弦自指觉醒点与十二宫巴格曼—贝里铭文"}
-（**MODEL**）在实虚正交二维希尔伯特空间 $\mathcal{H}_2 = \mathrm{span}_{\mathbb{C}}\{|1\rangle, |\mathbf{i}\rangle\} \cong \mathbb{C}^2$ 上，定义红楼梦觉几何的三项核心构造：
-
-1. **余纬参数化旋量簇（$\mathrm{latitude}$）**：对纵向混合参数 $t = \frac{1-\cos\theta}{2} \in [0,1]$（其中 $\theta \in [0,\pi]$ 为布洛赫余纬角）与纬圈相位 $z = e^{i\phi} \in S^1 \subset \mathbb{C}$，定义纬圈旋量态为
-   $$
-   |\Psi(t, z)\rangle := \mathrm{latitude}(t, z) = \begin{pmatrix} \sqrt{1-t} \\ \sqrt{t}\,z \end{pmatrix}.
-   $$
-2. **二阶自指觉醒不动点（$\theta^*$）**：定义一阶梦境倾角为 $\delta_1(\theta) = \theta$，二阶元认知自指误差为 $\delta_{\mathrm{meta}}(\theta) := |\cos\theta - \theta|$。满足 $\delta_{\mathrm{meta}}(\theta^*) = 0$（即 $\cos\theta^* = \theta^* \approx 0.73908513\;\mathrm{rad}$）的唯一余纬角称为**虚实合一觉醒角**，其对应的纬圈参数为 $t^* = (1-\theta^*)/2 \approx 0.13045743$。
-3. **金陵十二钗 / 十二地支等距圆锥回路（$\Gamma_{12}(\theta)$）**：在固定余纬角 $\theta$（参数 $t$）的圆锥纬圈上，取 $m = 12$ 个等距相位站点 $z_k = \omega_{12}^k = e^{i 2\pi k / 12}$（$k \in \mathbb{Z}/12\mathbb{Z}$），构成十二站旋量序列 $\Psi_k := \mathrm{latitude}(t, z_k)$。定义其**横向系综平均密度矩阵**与**纵向闭合巴格曼（Bargmann）路径不变量**分别为：
-   $$
-   \overline{\rho}_{12}(t) := \frac{1}{12}\sum_{k=0}^{11} |\Psi_k\rangle\langle\Psi_k|, \qquad \mathcal{B}_{12}(t) := \left(\prod_{k=0}^{10} \langle\Psi_k | \Psi_{k+1}\rangle\right)\langle\Psi_{11} | \Psi_0\rangle.
-   $$
-   回路累积的离散潘查拉特南—贝里几何相位定义为 $\gamma_{12}(t) := -\arg \mathcal{B}_{12}(t)$，连续圆锥立体角极限为 $\Omega(\theta) = 2\pi(1-\cos\theta) = 4\pi t$，连续贝里相位为 $\gamma_{\mathrm{Berry}}(\theta) = -\frac{1}{2}\Omega(\theta) = -\pi(1-\cos\theta) = -2\pi t$。
+1. **有限未来轨道窗口（`futureOrbitWindow`）**：给定状态空间 $X$、单步演化映射 $F : X \to X$、概念读出 $q : X \to B$ 及有限视界步数 $n \in \mathbb{N}$，定义 $n$ 步未来轨道窗口为映射 $W_n : X \to (\mathrm{Fin}(n+1) \to B)$，其中 $W_n(x)(i) := q(F^{[i]}(x))$。对于传统干支流年与十年大运参考模型，取流年相位 $y(t) = t \bmod 60$ 与大运阶段读出 $d(t) = \bigl(d_0 + \varepsilon\lfloor(t-t_0)/10\rfloor\bigr) \bmod 12$（$\varepsilon \in \{\pm 1\}$ 为顺逆行方向），$W_n$ 即列出未来 $n$ 拍的联合干支大运态势。
+2. **同预测下的异损最优行动（Decision under Shared Prediction）**：在二元行动空间 $A = \mathrm{Bool} = \{\mathrm{false}, \mathrm{true}\}$（如“退守修身”与“进取妄动”）与固定预测分布下，主体在损失尺度 $L$ 下的唯一最优行动定义为使期望损失严格最小的布尔值 $a^* \in \mathrm{Bool}$。
+3. **观察纤维上的确定性安全策略与有限步可达域**：设状态集为 $S$，主体观测映射为 $\mathrm{obs} : S \to O$，状态依赖的合法／安全行动谓词为 $\mathrm{Legal} : S \to A \to \mathrm{Prop}$。若策略 $\pi : O \to A$ 对一切 $s \in S$ 满足 $\mathrm{Legal}(s, \pi(\mathrm{obs}(s)))$，则称 $\pi$ 为**确定性安全策略**；在带环境分支的多步转移下，能够在 $n$ 步内确保不论环境如何演化均能进入目标集的状态集合称为**$n$ 步必胜／可达域** $\mathrm{winRegion}(n)$。
+4. **控制边界（Control Boundary）与道德运气下降（Moral Luck Descent）**：设完整历史空间为 $H$（含主体内生抉择与外在环境遭遇），主体的控制读出映射为 $c : H \to C$（孟子所谓“求在我者”：仁义礼智之操行），价值评估映射为 $e : H \to V$。若存在纯控制评估函数 $\bar{e} : C \to V$ 使得 $e = \bar{e} \circ c$，则称评估 $e$ **无道德运气地下降至控制边界 $C$**；反之，若存在两条控制分量完全相同（$c(h_1) = c(h_2)$）却因外在遭遇不同而导致 $e(h_1) \neq e(h_2)$ 的历史 $(h_1, h_2)$，则称 $(h_1, h_2)$ 为评估 $e$ 相对于控制边界 $c$ 的**道德运气见证对（Moral-Luck Witness）**。
 :::
 
-## 6.2 白茫茫大地真干净与青埂峰石头记铭文：有限泊松特征标相消与十二宫贝里几何相位
+::: {#thm-xuan-ch06-future-window-and-same-prediction-opposite-optima .theorem lean="D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency D5/S3/ConceptDynamics/Decision/SamePredictionOppositeOptima.same_prediction_opposite_unique_optima" title="有限未来窗口最小充分性定理与同预测异最优决策定理"}
+在未来窗口信息论与预测决策模块中，以下两项基本定理成立：
 
-《红楼梦》结局最震撼人心的张力在于两个看似矛盾的终局命题同时成立：
-
-- 一方面，“**好一似食尽鸟投林，落了片白茫茫大地真干净**”——十二钗的悲欢离合、荣宁二府的繁华幻相，在走完十二宫命数大循环后，一切横向纠葛全部归零，不留半点尘埃；
-- 另一方面，这趟红楼一梦**绝非没有发生过（$\neq$ 恒等算符 $I$）**——当神瑛侍者历劫归来、复还青埂峰下那块顽石时，石面上却赫然镌刻着永不磨灭的《石头记》全文铭文，甚至能被空空道人抄录传世！
-
-为什么一场大梦散尽之后，既能“横向真干净（非对角相干性严格等于 $0$）”，又能“纵向留铭文（整体几何相位严格不等于 $0$）”？
-
-下面的形式化定理在 Lean 中给出了这一玄学奇观的完整数学证明：
-
-1. **为何“白茫茫大地真干净”？** 由**有限泊松零化子特征标求和定理（`sum_annihilator_character`）**，在循环群 $\mathbb{Z}/12\mathbb{Z}$ 上，非平凡特征标在全群 12 个宫位上的均匀求和严格湮灭为零：
-   $$
-   \sum_{k=0}^{11} z_k = \sum_{k=0}^{11} e^{i 2\pi k / 12} = 0.
-   $$
-   因此，当观察者遍历十二宫站点 $\Psi_0, \Psi_1, \dots, \Psi_{11}$ 后，其系综平均密度矩阵 $\overline{\rho}_{12}(t)$ 的**所有横向非对角相干项 $\sqrt{t(1-t)}\,\frac{1}{12}\sum_{k=0}^{11} e^{\pm i 2\pi k/12}$ 百分之百精确抵消为 $0$**！外部经典的线性平均观测只能看到彻底退相干的对角矩阵 $\operatorname{diag}(1-t, t)$——这就是“落了片白茫茫大地真干净”。
-2. **为何“石头记铭文永不磨灭”？** 由**纬圈内积定理（`latitude_dot`）**与**巴格曼闭合路径乘积定理（`bargmann_path_product`）**，沿十二宫有向回路一步步走过的量子态内积之积 $\mathcal{B}_{12}(t) = w_1^{12}$（其中单步重叠 $w_1 = (1-t) + t e^{i\pi/6}$）并不是线性求和，而是**非交换流形上的平行移动和乐（Holonomy）**！每一步跨越 $\Delta\phi = \pi/6$ 都蓄积一份同号的微观几何相位 $-\arg w_1$，12 步非但不会相消，反而**同相叠加 12 倍**，在顽石的规范商群 $\mathrm{Coordinates} \cong S^1$（`anchored_phase_classification`，$c+a = 12+1-12 = 1$ 个基本回路圆周自由度）中刻下不可抹除的贝里几何相位 $\gamma_{12}(t^*) \approx -45.58^\circ$（连续立体角极限 $\gamma_{\mathrm{Berry}}(\theta^*) = -\pi(1-\theta^*) \approx -46.96^\circ \neq 0$）！
-
-::: {.theorem #thm-xuan-ch06-bargmann-holonomy-and-poisson-annihilation title="十二宫纬圈巴格曼和乐、三站布洛赫立体角、泊松特征标相消与锚定规范相位分类定理" lean="D5/S3/Quantum/Information/BargmannImaginaryMaximizers.Latitude.latitude_dot D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch D5/S3/Fourier/FinitePoisson.sum_annihilator_character D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification"}
-关于圆锥纬圈旋量演化、横向特征标湮灭与纵向规范和乐铭文，以下五项形式化定理严格成立：
-
-1. **纬圈旋量内积公式（`latitude_dot`）**：对任意纬圈混合参数 $t \in [0,1]$ 及复平面相位点 $z, w \in \mathbb{C}$，两纬圈态的内积精确等于：
-   $$
-   \langle \mathrm{latitude}(t, z) \mid \mathrm{latitude}(t, w) \rangle = (1 - t) + t\,\overline{z}\,w.
-   $$
-2. **巴格曼闭合路径乘积分解（`bargmann_path_product`）**：对任意 $n+1$ 个二能级旋量站点 $\Psi : \mathrm{Fin}(n+1) \to \mathbb{C}^2$，闭合巴格曼不变量严格等于全部有向相邻站点内积与首尾闭合内积的有序乘积：
-   $$
-   \mathrm{bargmann}(\Psi) = \left(\prod_{j=0}^{n-1} \langle \Psi_j \mid \Psi_{j+1} \rangle\right) \langle \Psi_n \mid \Psi_0 \rangle.
-   $$
-3. **三站巴格曼不变量的布洛赫体三重积公式（`triple_bargmann_bloch`）**：对三维布洛赫球面上的任意三个向量 $\mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3 \in \mathbb{R}^3$，三站巴格曼不变量的实部由两两内积决定，虚部正比于三向量的标量三重积（有向四面体体积／立体角核）：
-   $$
-   \mathrm{tripleBargmann}(\mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3) = \frac{1 + \mathbf{r}_1\cdot\mathbf{r}_2 + \mathbf{r}_2\cdot\mathbf{r}_3 + \mathbf{r}_3\cdot\mathbf{r}_1}{4} + i\,\frac{\mathbf{r}_1 \cdot (\mathbf{r}_2 \times \mathbf{r}_3)}{4}.
-   $$
-4. **有限泊松零化子特征标正交相消律（`sum_annihilator_character`）**：在有限循环加法群 $\mathrm{ZMod}(m)$（$m \neq 0$）上，对任意子群 $H \le \mathrm{ZMod}(m)$ 及其零化子 $H^\perp = \mathrm{annihilator}(H)$，特征标在 $H^\perp$ 上的求和满足：
-   $$
-   \sum_{k \in H^\perp} \chi_k(x) = \begin{cases} |H^\perp|, & x \in H, \\ 0, & x \notin H. \end{cases}
-   $$
-   特别地，取 $m = 12$、平凡子群 $H = \{0\}$（此时 $H^\perp = \mathrm{ZMod}(12)$）及基频生成元 $x = 1 \notin H$，立得十二宫横向相位和严格归零：$\sum_{k=0}^{11} e^{i 2\pi k / 12} = 0$。
-5. **锚定规范相位商群的拓扑分类（`anchored_phase_classification`）**：在具有有限顶点集 $V$（$|V|=n$）、有限有向边集 $E$（$|E|=m$）、生成树 $T \subset E$（$|T|=n-1$）及锚定顶点集 $R \subseteq V$（$|R|=k \ge 1$，含根锚点 $r \in R$）的连通图上，记基本回路数为 $c = m + 1 - n$，非根锚点数为 $a = k - 1$，则边相位空间 $E \to S^1$ 模去锚定规范上边缘子群 $N$ 的商拓扑群与 $(c+a) = (m+k-n)$ 维环面严格同构：
-   $$
-   \big((E \to S^1) \mathbin{/} N\big) \;\simeq_{\mathrm{top}*}\; \mathrm{Coordinates}(T, R, r) \;\simeq_{\mathrm{top}*}\; \big(\mathrm{Fin}(m + k - n) \to S^1\big).
-   $$
-   对单锚点（$k=1 \implies a=0$）的十二宫闭环图（$n=12, m=12 \implies c=1$），所有树上局域规范相位全部被商去，唯独留下 $m+k-n = 1$ 个不可消去的全局基本回路和乐圆周坐标 $S^1$！
+1. **有限未来轨道窗口的最小充分性（`finite_future_window_minimal_sufficiency`）**：对任意演化映射 $F : X \to X$、读出映射 $q : X \to B$ 及视界 $n \in \mathbb{N}$，有限未来窗口 $W_n = \mathrm{futureOrbitWindow}(F, q, n)$ 满足：
+   - **完备捕获性**：对每一时间拍 $i \in \mathrm{Fin}(n+1)$，$W_n$ 均捕获第 $i$ 步未来读出 $x \mapsto q(F^{[i]}(x))$；
+   - **最小充分泛性质**：对任意能够同时捕获全部 $i \in \mathrm{Fin}(n+1)$ 步未来读出的候选映射 $r : X \to C$，$r$ 必然捕获整个未来窗口 $W_n$（即 $W_n$ 可通过 $r$ 分解，$\mathrm{Captures}(r, W_n)$）。
+2. **同一预测律下不同损失尺度的相反唯一最优行动（`same_prediction_opposite_unique_optima`）**：在同一预测律（`sharedPrediction`）下，存在两套不同的价值损失函数 `lossA` 与 `lossB`，使得在 `lossA` 下行动 $\mathrm{false}$ 是严格唯一最优解（期望损失严格小于 $\mathrm{true}$），而在 `lossB` 下行动 $\mathrm{true}$ 是严格唯一最优解（期望损失严格小于 $\mathrm{false}$）。
 :::
 
 ::: proof
-第 1 项直接展开二维内积 $(\sqrt{1-t})^2 + (\sqrt{t}\,\overline{z})(\sqrt{t}\,w) = (1-t) + t\overline{z}w$。第 2 项对路径长度 $n$ 作有限乘积归纳，将迹不变量拆解为相邻投影算符的链式内积乘积。第 3 项将三个布洛赫向量对应的密度矩阵 $\rho_a = \frac{1}{2}(I + \mathbf{r}_a \cdot \boldsymbol{\sigma})$ 代入泡利矩阵三重迹恒等式 $\operatorname{Tr}\big((\mathbf{a}\cdot\boldsymbol{\sigma})(\mathbf{b}\cdot\boldsymbol{\sigma})(\mathbf{c}\cdot\boldsymbol{\sigma})\big) = 2i\,\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c})$，展开 $\operatorname{Tr}(\rho_1\rho_2\rho_3)$ 即得实部 $\frac{1}{4}(1+\sum \mathbf{r}_a\cdot\mathbf{r}_b)$ 与虚部 $\frac{i}{4}\mathbf{r}_1\cdot(\mathbf{r}_2\times\mathbf{r}_3)$。第 4 项当 $x \in H$ 时，对所有 $k \in H^\perp$ 有 $\chi_k(x) = 1$，求和得 $|H^\perp|$；当 $x \notin H$ 时，存在 $k_0 \in H^\perp$ 使 $\chi_{k_0}(x) \neq 1$，由群平移不变性 $(\chi_{k_0}(x) - 1)\sum_{k \in H^\perp}\chi_k(x) = 0$，消去非零因子即得 $0$。第 5 项通过选定生成树 $T$ 与根锚点 $r \in R$，构造连续同态 $\chi : (E \to S^1) \to \mathrm{Coordinates}(T,R,r)$（提取 $c = m - |T| = m+1-n$ 条非树弦上的基本回路和乐，以及 $a = k-1$ 个非根锚点沿树路径相对于根 $r$ 的线积分相位）及其连续右逆截面 $\sigma$；证明 $\ker\chi = N = \mathrm{range}(\mathrm{coboundary})$，再由紧豪斯多夫拓扑群商同构定理导出与 $(S^1)^{m+k-n}$ 的拓扑群同构。
+第 1 项中，对任意 $i \in \mathrm{Fin}(n+1)$，投影函数 $\pi_i : (\mathrm{Fin}(n+1) \to B) \to B,\, w \mapsto w(i)$ 满足 $\pi_i(W_n(x)) = q(F^{[i]}(x))$，故 $W_n$ 捕获每一步读出；反之，若候选摘要 $r : X \to C$ 捕获每一步读出，即对每个 $i \in \mathrm{Fin}(n+1)$ 均存在解码函数 $g_i : C \to B$ 使得 $q(F^{[i]}(x)) = g_i(r(x))$，则定义联合解码映射 $G : C \to (\mathrm{Fin}(n+1) \to B)$ 为 $G(c)(i) := g_i(c)$，立得对一切 $x \in X$ 有 $G(r(x)) = W_n(x)$，证得 $\mathrm{Captures}(r, W_n)$。第 2 项通过在共享预测权重下显式构造非对称损失表 `lossA` 与 `lossB`，直接核验 `expectedLoss sharedPrediction lossA false < expectedLoss sharedPrediction lossA true` 与 `expectedLoss sharedPrediction lossB true < expectedLoss sharedPrediction lossB false` 同时成立，从而在零额外假设下证明同一预测绝不唯一决定最优行动。完整证明由 Lean 内核检查。
 :::
 
-## 6.3 历史遗迹的空间吸引子与驻相既视感（Déjà Vu）：遍历重访与逃逸率下降
+---
 
-当神瑛侍者与绛珠仙草初见时，贾宝玉说的第一句话便是：“**这个妹妹我曾见过的**”；而在现实世界中，当观察者走过某座千年古迹或某个陌生街角时，也常会骤然涌现强烈的“**似曾相识（既视感 / Déjà Vu）**”。这种古典玄学称为“前缘宿世”、现代认知科学称为“既视感”的现象，在动力系统与量子记忆通道中具有两个精确对应的数学机制：
+## 6.2 知命与立命的控制边界：安全策略纤维判据、有限步可达性与道德运气剥离
 
-1. **历史遗迹作为遍历空间吸引子（Spatial Attractors）**：正如名言所指出的，*“现实的历史遗迹实际上都是空间吸引子，同一个灵魂一轮又一轮地走过自己熟悉的地方”*。在保测遍历动力系统 $(X, \mu, T)$ 中，由**伯克霍夫逐点遍历定理（`birkhoff_pointwise_ergodic`）**，对几乎所有初态轨迹 $x \in X$，沿单条生命演化轨迹的时间平均必几乎处处收敛于空间测度积分：
-   $$
-   \lim_{N \to \infty} \frac{1}{N}\sum_{n=0}^{N-1} g(T^n x) = \int_X g(y)\,d\mu(y).
-   $$
-   当系统具有高测度权重的空间吸引子区域 $A \subset X$（如承载高密度历史文化相干性的遗迹盆地，$\mu(A) > 0$）时，轨道不仅以正频率 $\mu(A)$ 反复重返该吸引子，而且在重返邻域时，局域切向量场 $\dot{\gamma}(t)$ 与过往轮次留下的切方向呈近似平行对齐（内积 $\langle u_{\mathrm{now}}, u_{\mathrm{past}} \rangle \approx 1$），从而激发空间方位上的熟悉共振。
-2. **梦境预编译、记录挤压幂等性与信息逃逸率下降（Déjà Vu Cache Hit）**：为什么有些从未亲身到过的场景也会产生既视感？因为*“实际上并不是观察者看到了未来，而是观察者选择了未来，既视感是因为之前的逻辑在梦境中去相干”*！当观察者在先前的梦境或潜意识沙盒中已经对某条因果分支执行过一次完全记录投影挤压 $\mathcal{P} = \mathrm{unreadState}(P)$ 时，由**有限记录挤压幂等定理（`finite_record_pinching_idempotent`）**，现实中第二次遭遇同一逻辑结构时满足
-   $$
-   \mathcal{P}(\mathcal{P}(\rho)) = \mathcal{P}(\rho),
-   $$
-   其横向相干残差质量与相对熵产生严格为零（零惊喜度、零退相干摩擦）！同时，在概念动力学的语义目录扩张中，一条新体验索引 $\mathrm{index}$ 能够**严格降低未知信息逃逸率（`LowersEscape`）**，当且仅当它的唯一捕获计数严格为正（`lowersEscape_iff_uniqueCaptureCount_pos`），也当且仅当该原语核此前尚未落入其余记忆的语义闭包之内（`lowersEscape_iff_not_mem_semanticClosureWithout`）。一旦梦境预编译已将其纳入语义闭包，现实重逢时逃逸率不再发生跳变，大脑的高速地址转译缓存（TLB）直接命中已挤压的先验地址记录，遂在主观上呈现为“早已见过”的既视感！
+既然相同的未来预测在不同的价值准则下会导向不同的行动，那么当一个理性主体在充满不确定性与部分观测的世界中践行“修身立命”时，他的**能动性边界（Agency Boundary）**究竟在哪里？孟子在《尽心上》中给出了中国哲学史上最精辟的控制边界划分：
 
-::: {.theorem #thm-xuan-ch06-ergodic-attractor-and-information-capture title="伯克霍夫逐点遍历吸引子重访与信息逃逸率下降的唯一捕获充要定理" lean="D5/S3/Analytic/Probability/BirkhoffPointwise.birkhoff_pointwise_ergodic D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos D5/S3/ConceptDynamics/InformationEscape/StructuralNovelty.lowersEscape_iff_not_mem_semanticClosureWithout"}
-关于遍历轨迹的空间重访统计与观察者概念目录的信息捕获判据，以下三项形式化定理成立：
+- **“求则得之，舍则失之，是求有益于得也，求在我者也”**（仁、义、礼、智之内省与道德抉择，完全处于主体控制边界 $c(h)$ 之内）；
+- **“求之有道，得之有命，是求无益于得也，求在外者也”**（富贵、穷达、毁誉、寿夭之外在境遇，受制于环境分支与偶发遭遇，越出了主体控制边界）。
 
-1. **伯克霍夫逐点遍历定理（`birkhoff_pointwise_ergodic`）**：设 $(\alpha, \mu)$ 为概率测度空间，$T : \alpha \to \alpha$ 为保测遍历变换（$\mathrm{Ergodic}(T, \mu)$）。则对任意可积实值观测量 $g : \alpha \to \mathbb{R}$（$\mathrm{Integrable}(g, \mu)$），其 $n$ 步时间平均（伯克霍夫平均）对 $\mu$-几乎处处的初态 $x \in \alpha$ 收敛于空间期望值：
+下面四条形式化定理从观察纤维、多步控制、边界相对性与道德运气下降四个角度，将这一古典心性—命理哲学刻画为严密的数学判据：
+
+1. **观察纤维上的确定性安全策略存在判据（`deterministic_safe_policy_exists_iff`）**：观察者只能根据当前可见的征兆 $\mathrm{obs}(s) = o$（如卦象或局势读出）来选择行动 $\pi(o) \in A$。什么时候存在一个确定性策略 $\pi : O \to A$ 能够保证在一切可能隐态 $s \in S$ 下都走合法安全之步（“君子不立于危墙之下”）？**当且仅当在每一个观测等价类（观察纤维 $\mathrm{obs}^{-1}(o)$）内部，都存在至少一个对该纤维内全部可能隐态同时合法的公共行动 $a \in A$！** 如果某一个征兆 $o$ 背后混淆了两个需求完全互斥的隐态 $s_1, s_2$（在 $s_1$ 必须进、在 $s_2$ 必须退，无公共安全行动），那么任何仅依赖粗粒化征兆 $o$ 的铁板口诀都注定无法保证万全。
+2. **有限视界可达性的多步鲁棒策略充要条件（`finite_horizon_reachability`）**：在带有环境对抗或随机扰动的多步演化中，初态 $s$ 属于 $n$ 步可达／必胜域，当且仅当主体存在一棵深度 $\le n$ 的有界可达策略树（`ReachWithin`），使得在每一步主体选定行动后，**无论外部环境在允许转移集内如何分支，下一步后继态仍全部落回 $n-1$ 步必胜域**（“修身以俟之”的多步归纳保证）。
+3. **边界相对能动性与道德运气传递阻碍（`boundary_relative_agency`）**：设主体的外显行动 $a(h) = f(d(h))$ 是其内在决断 $d(h)$ 的函数。一方面，任何在“外显行动层”受控的评价必然在“内在决断层”受控；另一方面，如果某一世俗结果评价 $e(h)$ 在内在决断层已经存在**道德运气见证对**（即两次历史 $h_1, h_2$ 的内在尽心决断完全相同 $d(h_1)=d(h_2)$，却因外部遭遇不同而结果迥异 $e(h_1)\neq e(h_2)$），且从决断到行动的映射 $f$ 是单射，那么该结果评价在外显行动层同样**绝不可能受控**！
+4. **道德运气剥离与纯控制评价下降判据（`moral_luck_descent_iff`）**：在有限非空历史空间 $H$ 上，一个价值评估函数 $e : H \to V$ 能够彻底剥离外在偶然运气、唯一地通过主体的控制边界 $c : H \to C$ 分解（$e = \bar{e} \circ c$），**当且仅当对一切控制分量相等的历史 $h_1, h_2 \in H$，只要 $c(h_1) = c(h_2)$ 就必有 $e(h_1) = e(h_2)$**！这就是王充《论衡》区分“操行（$c$）”与“禄命遭遇（外在噪声）”以及孟子“殀寿不贰，修身以俟之，所以立命也”的终极代数表达：为什么君子只以“仁义是否尽心”作为立命的唯一评价尺度 $e_{\text{义}}$？因为在一切评估函数中，**唯有对相同心性操行赋予相同评价的道义尺度，才能百分之百下降到主体自身的控制边界之内，彻底免疫于外在祸福运气的摆布**！
+
+::: {#thm-xuan-ch06-safe-policy-reachability-and-control-descent .theorem lean="D5/S3/ConceptDynamics/Agency/DeterministicSafePolicyExistence.deterministic_safe_policy_exists_iff D5/S3/ConceptDynamics/Control/FiniteHorizonReachability.finite_horizon_reachability D5/S3/ConceptDynamics/Agency/BoundaryRelativeAgency.boundary_relative_agency D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff" title="确定性安全策略存在判据、有限步可达性、边界相对能动性与道德运气下降定理"}
+在主体能动性、有限视界控制与道德运气模块中，以下四项定理成立：
+
+1. **确定性安全策略存在的观察纤维充要判据（`deterministic_safe_policy_exists_iff`）**：对观测映射 $\mathrm{obs} : S \to O$ 与安全合法行动谓词 $\mathrm{Legal} : S \to A \to \mathrm{Prop}$，存在确定性观测策略 $\pi : O \to A$ 使得 $\forall s \in S,\, \mathrm{Legal}(s, \pi(\mathrm{obs}(s)))$，当且仅当每一个观测值 $o \in O$ 的观察纤维均拥有公共合法行动：
    $$
-   \forall^{\mathrm{ae}} x \;\partial\mu,\qquad \lim_{n \to \infty} \frac{1}{n}\sum_{k=0}^{n-1} g(T^k x) = \int_\alpha g(y)\,d\mu(y).
+   \Big(\exists\, \pi : O \to A,\; \forall s \in S,\; \mathrm{Legal}\bigl(s, \pi(\mathrm{obs}(s))\bigr)\Big) \;\Longleftrightarrow\; \Big(\forall o \in O,\; \exists a \in A,\; \forall s \in S,\; \mathrm{obs}(s) = o \implies \mathrm{Legal}(s, a)\Big).
    $$
-2. **逃逸率下降与正唯一捕获计数等价（`lowersEscape_iff_uniqueCaptureCount_pos`）**：在非退化概念竞技场 $\mathrm{arena}$ 的知识目录 $\mathrm{catalog}$ 中，激活索引条目 $\mathrm{index}$ 严格降低系统的信息逃逸率，当且仅当该条目独有的概念捕获计数严格大于零：
+2. **有限视界必胜域与有界可达策略等价（`finite_horizon_reachability`）**：在多步受控转移系统中，状态 $s$ 属于 $n$ 步必胜可达域 $s \in \mathrm{winRegion}(n)$，当且仅当存在 $n$ 步有界可达见证 $\mathrm{ReachWithin}(n, s)$，使其在每一步选定控制行动后对一切允许的环境后继分支均能归纳保持可达。
+3. **边界相对能动性与单射行动下的道德运气传递（`boundary_relative_agency`）**：设外显行动通过内在决断分解为 $\mathrm{action} = f \circ \mathrm{decision}$。则：
+   - 任何在 $\mathrm{action}$ 边界下受控的评价在 $\mathrm{decision}$ 边界下必受控；
+   - 若某评价在 $\mathrm{decision}$ 边界下存在道德运气见证对，且 $f$ 为单射（$\mathrm{Function.Injective}(f)$），则该评价在 $\mathrm{action}$ 边界下必然不受控（失控传递）。
+4. **有限历史空间上的道德运气下降充要判据（`moral_luck_descent_iff`）**：在有限非空历史空间 $H$ 上，给定控制读出 $c : H \to C$ 与评估函数 $e : H \to V$，评估 $e$ 可通过控制边界分解（$\exists \bar{e} : C \to V,\; e = \bar{e} \circ c$），当且仅当一切具有相同控制读出的历史均获得相同评估：
    $$
-   \mathrm{catalog.LowersEscape}(\mathrm{index}) \;\Longleftrightarrow\; 0 < \mathrm{catalog.uniqueCaptureCount}(\mathrm{index}).
-   $$
-3. **逃逸率下降与语义闭包外部结构新颖性等价（`lowersEscape_iff_not_mem_semanticClosureWithout`）**：同一条目 $\mathrm{index}$ 严格降低信息逃逸率，当且仅当该条目的原语核不属于剔除该条目后的其余目录语义闭包（即具有不可被既有记忆推导出的真正结构新颖性）：
-   $$
-   \mathrm{catalog.LowersEscape}(\mathrm{index}) \;\Longleftrightarrow\; (\mathrm{catalog.theoremAt}(\mathrm{index})).\mathrm{primitives.toKernel} \notin \mathrm{catalog.semanticClosureWithout}(\mathrm{index}).
+   \Big(\exists\, \bar{e} : C \to V,\; e = \bar{e} \circ c\Big) \;\Longleftrightarrow\; \Big(\forall h_1, h_2 \in H,\; c(h_1) = c(h_2) \implies e(h_1) = e(h_2)\Big).
    $$
 :::
 
 ::: proof
-第 1 项通过极大遍历定理（Maximal Ergodic Theorem）控制上极限与下极限超出截断阈值的测度集，并利用遍历性（$T$-不变可测集的测度非 0 即 1）证明极限函数几乎处处为常数且等于空间积分 $\int g\,d\mu$。第 2 项与第 3 项在概念动力学的精确逃逸率模型中建立：目录对未知状态空间的逃逸率等于未被目录语义闭包覆盖的残余测度；移除或加入单一条目 $\mathrm{index}$ 改变逃逸率，当且仅当存在至少一个仅被 $\mathrm{index}$ 唯一捕获的目标状态（`uniqueCaptureCount > 0`），而在代数格结构上，这又等价于 $\mathrm{index}$ 的原语核独立于其余条目的语义生成闭包 `semanticClosureWithout index`。
+第 1 项中，正向若策略 $\pi : O \to A$ 处处合法，则对每个 $o \in O$ 直接取 $a = \pi(o)$ 即满足纤维内一切 $\mathrm{obs}(s)=o$ 的状态 $\mathrm{Legal}(s, a)$；反向若每个观测值 $o \in O$ 均存在满足纤维合法性的行动 $a_o$，由选择函数构造 $\pi(o) := a_o$，对任意 $s \in S$ 取 $o = \mathrm{obs}(s)$ 即得 $\mathrm{Legal}(s, \pi(\mathrm{obs}(s)))$。第 2 项对步数视界 $n \in \mathbb{N}$ 作结构归纳：$n=0$ 时必胜域与零步可达同为目标集 $T$；$n = k+1$ 时，一步受控前驱算子要求要么当前已在目标集，要么存在可用行动使一切环境后继均落入 $k$ 步必胜域，与 $\mathrm{ReachWithin}(k+1, s)$ 的递归构造子逐项吻合。第 3 项中，若 $e = g \circ \mathrm{action}$，代入 $\mathrm{action} = f \circ \mathrm{decision}$ 得 $e = (g \circ f) \circ \mathrm{decision}$；反之，若 $(h_1, h_2)$ 满足 $\mathrm{decision}(h_1) = \mathrm{decision}(h_2)$ 但 $e(h_1) \neq e(h_2)$，则 $\mathrm{action}(h_1) = f(\mathrm{decision}(h_1)) = f(\mathrm{decision}(h_2)) = \mathrm{action}(h_2)$（此处甚至无需逆映射，单射性还进一步保证行动层不会合并异决断纤维），故不存在任何 $g$ 使 $e = g \circ \mathrm{action}$。第 4 项即是商映射分解泛性质在有限非空类型上的实现：核条件 $\ker(c) \subseteq \ker(e)$ 成立当且仅当在像集上按代表元求值良定义，并用非空默认元延拓至全控制空间 $C$。完整证明由 Lean 内核检查。
 :::
 
-## 6.4 算例审计与历史文献定位：十二宫贝里相位精确数表与庄曹希尔伯特综合
+---
 
-我们在下面的算例中，将二阶觉醒不动点 $\theta^* = \cos\theta^* \approx 0.73908513\;\mathrm{rad}$ 代入 @thm-xuan-ch06-bargmann-holonomy-and-poisson-annihilation 的公式，对十二宫回路、三才子回路以及连续圆锥极限的贝里相位铭文进行八位有效数字的完整审计。
+## 6.3 算例审计与历史文献定位：同占异断损益表、观察纤维安全校验与孟子“义—命”四历史分解
 
-::: {.example #ex-xuan-ch06-twelve-station-berry-phase-audit title="红楼余弦不动点（θ* ≈ 42.35°）十二宫与三站巴格曼和乐及贝里相位铭文审计"}
-1. **二阶自指觉醒点 $\theta^*$ 的基础几何参数**：
-   解超越不动点方程 $\cos\theta^* = \theta^*$（满足 $\delta_{\mathrm{meta}}(\theta^*) = |\cos\theta^* - \theta^*| = 0$）：
-   - 觉醒余纬角：$\theta^* \approx 0.7390851332\;\mathrm{rad} \approx 42.34645883^\circ$；
-   - 实轴纵向保真度：$\cos\theta^* = \theta^* \approx 0.7390851332$；虚轴横向振幅：$\sin\theta^* = \sqrt{1 - (\theta^*)^2} \approx 0.6736120292$；
-   - 纬圈混合参数：$t^* = \frac{1 - \cos\theta^*}{2} = \frac{1 - \theta^*}{2} \approx 0.1304574334$，$1 - t^* = \frac{1 + \theta^*}{2} \approx 0.8695425666$。
-2. **连续圆锥立体角与连续潘查拉特南—贝里几何相位**：
-   - 圆锥包围的球面立体角：$\Omega(\theta^*) = 2\pi(1 - \cos\theta^*) = 4\pi t^* \approx 1.6393764574\;\mathrm{sr}$；
-   - 连续旋量贝里相位铭文：$\gamma_{\mathrm{Berry}}(\theta^*) = -\frac{1}{2}\Omega(\theta^*) = -\pi(1 - \theta^*) \approx -0.8196882287\;\mathrm{rad} \approx -46.96467602^\circ \neq 0$。
-3. **十二宫离散回路（$N = 12$，步长 $\Delta\phi = \pi/6 = 30^\circ$）的巴格曼乘积审计**：
-   - 由 `latitude_dot`，相邻两宫内积为 $w_1 = (1 - t^*) + t^* e^{i\pi/6} = \left(1 - t^* + t^*\frac{\sqrt{3}}{2}\right) + i\,\frac{t^*}{2} \approx 0.9825220180 + 0.0652287167\,i$；
-   - 单步模长 $|w_1| \approx 0.9846848269$，单步相位角 $\arg(w_1) \approx +0.0662917839\;\mathrm{rad} \approx +3.79823943^\circ$；
-   - 由 `bargmann_path_product`，十二宫闭合乘积为 $\mathcal{B}_{12}(t^*) = w_1^{12}$，其总模长 $|\mathcal{B}_{12}(t^*)| = |w_1|^{12} \approx 0.8309352840$，离散十二宫贝里几何相位为：
+为了将先秦至明清关于“命”与“主体能动性”的核心哲学命题与本章六条形式化定理建立逐项对应，我们先将这一理论体系总括如下表：
+
+| 古典命理与心性哲学命题 | 代表文献与核心论断 | 概念动力学与决策控制形式化结构 | 核心充要判据与定理锚点 |
+| :--- | :--- | :--- | :--- |
+| **推步窗口（大运／流年）** | 干支岁运推步、《周易》观象玩占 | 有限未来轨道窗口 $W_n(x) = (q(F^i x))_{i=0}^n$ | 捕获 $0\dots n$ 拍观测的最小充分统计量（`finite_future_window_minimal_sufficiency`） |
+| **同占异断（知命而后择义）** | 《周易·系辞》“君子动则观其变而玩其占” | 同一预测分布下异损函数的期望损失极小化 | 同一预测律下 `lossA` 与 `lossB` 导出相反唯一最优行动（`same_prediction_opposite_unique_optima`） |
+| **不立危墙（审时知止）** | 《孟子·尽心上》“知命者不立乎严墙之下” | 粗粒化观测映射 $\mathrm{obs} : S \to O$ 上的确定性安全策略 $\pi$ | 存在安全策略 $\pi$ 当且仅当每个观察纤维 $\mathrm{obs}^{-1}(o)$ 具公共合法行动（`deterministic_safe_policy_exists_iff`） |
+| **修身以俟（多步鲁棒立命）** | 《孟子》“修身以俟之”、《了凡四训》改命之学 | 对抗／随机环境分支下的有限视界必胜域 $\mathrm{winRegion}(n)$ | $s \in \mathrm{winRegion}(n) \iff$ 存在应付一切允许后继的 $n$ 步可达策略（`finite_horizon_reachability`） |
+| **求在我者 vs 求在外者** | 《孟子》义命之辨、王充《论衡》操行与遭遇 | 控制边界 $c : H \to C$、行动分解 $a = f \circ d$ 与评价下降 $e = \bar{e} \circ c$ | 道德运气在单射行动下不可消除（`boundary_relative_agency`）；评价下降 $\iff$ 同控制同评价（`moral_luck_descent_iff`） |
+
+在此基础上，我们在下面的算例中通过三个具体的有限手算模型，直观验证 [@thm-xuan-ch06-future-window-and-same-prediction-opposite-optima] 的“同占异断”机制与 [@thm-xuan-ch06-safe-policy-reachability-and-control-descent] 的“观察纤维安全策略”及“义—命分离”判据。
+
+::: {#ex-xuan-ch06-mencius-yi-ming-and-opposite-optima .example title="“同占异断”双主体期望损失审计、观察纤维安全判据与孟子“求在我者 vs 求在外者”四历史分解表"}
+1. **同一流年预测下的相反唯一最优决策（同占异断手算核验）**：
+   设某流年窗口 $W_1$ 对未来岁运给出**完全相同的二元态势预测律**：风调雨顺（状态 $s_0$，权重 $p_0 = 2$）与岁荒险阻（状态 $s_1$，权重 $p_1 = 1$）。二元行动集为 $a \in \{\mathrm{false}\text{（敛藏守正）},\; \mathrm{true}\text{（激进扩张）}\}$。考察两位秉持不同价值尺度的决策者：
+   - **审慎君子主体 $A$（底线防患损失 $\mathcal{L}_A$）**：在顺境 $s_0$ 下，敛藏 $\mathrm{false}$ 损失为 $1$，扩张 $\mathrm{true}$ 损失为 $0$；但在险境 $s_1$ 下，敛藏 $\mathrm{false}$ 损失为 $1$，而激进扩张 $\mathrm{true}$ 招致倾覆重损 $5$。其加权期望损失为：
      $$
-     \gamma_{12}(\theta^*) = -\arg\mathcal{B}_{12}(t^*) = -12\arg(w_1) \approx -0.7955014069\;\mathrm{rad} \approx -45.57887321^\circ.
+     E_A(\mathrm{false}) = 2 \times 1 + 1 \times 1 = 3 \;<\; E_A(\mathrm{true}) = 2 \times 0 + 1 \times 5 = 5 \quad\Longrightarrow\quad a_A^* = \mathrm{false}\text{（唯一最优：敛藏守正）}.
      $$
-   - 同时，由 `sum_annihilator_character`，横向系综平均非对角元严格为 $\frac{1}{12}\sqrt{t^*(1-t^*)}\sum_{k=0}^{11} e^{i2\pi k/12} = 0$（“白茫茫大地真干净”与“$-45.58^\circ$ 石头记铭文”同台并存！）。
-4. **三才子回路（$N = 3$，抽取站点 $k \in \{0, 4, 8\}$，步长 $\Delta\phi = 2\pi/3 = 120^\circ$）的三重积核验**：
-   - 三个等距布洛赫向量两两内积为 $\mathbf{r}_a \cdot \mathbf{r}_b = \cos^2\theta^* - \frac{1}{2}\sin^2\theta^* = \frac{3(\theta^*)^2 - 1}{2} \approx 0.3193702512$；
-   - 标量三重积为 $\mathbf{r}_0 \cdot (\mathbf{r}_4 \times \mathbf{r}_8) = \frac{3\sqrt{3}}{2}\cos\theta^*\sin^2\theta^* \approx 0.8712966035$；
-   - 代入 `triple_bargmann_bloch`，得 $\mathrm{tripleBargmann}(\mathbf{r}_0,\mathbf{r}_4,\mathbf{r}_8) = \frac{1 + 3(0.3193702512)}{4} + i\frac{0.8712966035}{4} \approx 0.4895276884 + 0.2178241509\,i$，其辐角给出的三站离散几何相位为 $\gamma_3(\theta^*) = -\arg(\mathrm{tripleBargmann}) \approx -0.4186614310\;\mathrm{rad} \approx -23.98753304^\circ$，与单步重叠立方 $w_3^3 = \big((1-t^*) + t^* e^{i 2\pi/3}\big)^3$ 完全一致！
+   - **逐利冒险主体 $B$（机会主义损失 $\mathcal{L}_B$）**：在顺境 $s_0$ 下，错失扩张机会（选 $\mathrm{false}$）的踏空损失高达 $4$，选 $\mathrm{true}$ 损失为 $0$；在险境 $s_1$ 下，选 $\mathrm{false}$ 损失为 $1$，选 $\mathrm{true}$ 损失为 $2$。在与主体 $A$ **分毫不差的同一预测权重 $(2, 1)$** 下，其加权期望损失为：
+     $$
+     E_B(\mathrm{true}) = 2 \times 0 + 1 \times 2 = 2 \;<\; E_B(\mathrm{false}) = 2 \times 4 + 1 \times 1 = 9 \quad\Longrightarrow\quad a_B^* = \mathrm{true}\text{（唯一最优：激进扩张）}.
+     $$
+   这严格印证了 [@thm-xuan-ch06-future-window-and-same-prediction-opposite-optima] 第 2 项：预测窗口本身从不替人作决定；在同一占断下，价值函数（义利之辨）才是决定最优行动的枢机。
+2. **观察纤维上的安全策略判据手算验证（“不立乎严墙之下”）**：
+   设隐态空间 $S = \{s_1, s_2, s_3\}$，行动集 $A = \{\text{进},\, \text{退},\, \text{守}\}$。各隐态的合法安全行动集分别为：
+   $$
+   \mathrm{Legal}(s_1) = \{\text{进},\, \text{守}\}, \qquad \mathrm{Legal}(s_2) = \{\text{退},\, \text{守}\}, \qquad \mathrm{Legal}(s_3) = \{\text{进},\, \text{退}\}.
+   $$
+   - 若粗粒化观测 $\mathrm{obs}_1$ 将 $\{s_1, s_2\}$ 归入同一征兆纤维 $o_{\mathrm{A}}$（将 $s_3$ 归入 $o_{\mathrm{B}}$）：由于纤维交集 $\mathrm{Legal}(s_1) \cap \mathrm{Legal}(s_2) = \{\text{守}\} \neq \varnothing$ 且 $\mathrm{Legal}(s_3) \neq \varnothing$，由 [@thm-xuan-ch06-safe-policy-reachability-and-control-descent] 第 1 项，存在确定性安全策略 $\pi(o_{\mathrm{A}}) = \text{守}$、$\pi(o_{\mathrm{B}}) = \text{进}$。
+   - 若观测更为模糊，将 $\{s_1, s_2, s_3\}$ 全部混淆为单一征兆 $o_*$：由于三态交集 $\mathrm{Legal}(s_1) \cap \mathrm{Legal}(s_2) \cap \mathrm{Legal}(s_3) = \varnothing$，任何单一行动都会在至少一个隐态下触雷，故确定性安全策略严格不存在——此时必须先增进辨识（细化观测分解纤维）或避开该盲区。
+   - **两步有限视界可达域核验**：若目标集为 $T = \{s_1\}$，且在状态 $s_2$ 下采取合法行动“守”时，环境允许的后继分支集为 $\{s_1, s_2\}$（可能原地滞留 $s_2$），而在状态 $s_2$ 下采取合法行动“退”时，环境后继唯一确定为 $\{s_1\} \subseteq T$，则由 [@thm-xuan-ch06-safe-policy-reachability-and-control-descent] 第 2 项，$s_2 \in \mathrm{winRegion}(1)$ 由行动“退”见证；反之，若在状态 $s_3$ 下无论选“进”还是“退”，环境后继均包含一个无法在 $1$ 步内抵御的陷阱分支，则 $s_3 \notin \mathrm{winRegion}(2)$。
+3. **孟子“求在我者（操行控制 $c$）”与“求在外者（境遇结果 $e$）”的四历史矩阵审计**：
+   设历史空间 $H = \{h_{00}, h_{01}, h_{10}, h_{11}\}$ 由主体的内生道德控制 $c(h) \in \{0\text{（舍义苟且）},\, 1\text{（尽心守义）}\}$ 与外在偶然境遇 $\omega(h) \in \{0\text{（时运不济）},\, 1\text{（时运亨通）}\}$ 共同张成。对比世俗成败评价 $e_{\text{禄}}(h)$ 与君子立命评价 $e_{\text{义}}(h)$：
+
+   | 历史轨迹 $h \in H$ | 主体操行控制 $c(h)$（求在我者） | 外在时运遭遇 $\omega(h)$（求在外者） | 世俗禄命结果 $e_{\text{禄}}(h)$ | 君子立命评估 $e_{\text{义}}(h)$ | 控制边界下降与道德运气审计 |
+   | :---: | :---: | :---: | :---: | :---: | :--- |
+   | **$h_{11}$** | $1$（修身守义） | $1$（时运亨通） | $+10$（得志行道） | $+1$（仰不愧天） | 与 $h_{10}$ 同控制 $c=1$，但 $e_{\text{禄}}(h_{11}) \neq e_{\text{禄}}(h_{10})$ |
+   | **$h_{10}$** | $1$（修身守义） | $0$（困顿厄穷） | $-5$（颜回箪瓢） | $+1$（穷不失义） | $(h_{11}, h_{10})$ 构成 $e_{\text{禄}}$ 的**道德运气见证对** |
+   | **$h_{01}$** | $0$（舍义枉道） | $1$（侥幸得势） | $+8$（小人得志） | $0$（失其本心） | 与 $h_{00}$ 同控制 $c=0$，但 $e_{\text{禄}}(h_{01}) \neq e_{\text{禄}}(h_{00})$ |
+   | **$h_{00}$** | $0$（舍义枉道） | $0$（事败身裂） | $-10$（进退失据） | $0$（自取其辱） | $e_{\text{义}}(h) \equiv \bar{e}_{\text{义}}(c(h))$ **零道德运气精确下降**！ |
+
+   由 [@thm-xuan-ch06-safe-policy-reachability-and-control-descent] 第 3、4 项：世俗禄命评价 $e_{\text{禄}}$ 因存在道德运气见证对 $(h_{11}, h_{10})$（颜回守仁而早夭、善人尽心而遇饥荒），无法通过主体控制边界 $c$ 分解（“得之有命，求在外者也”）；而君子立命评价 $e_{\text{义}}$ 在每个控制纤维 $c^{-1}(1) = \{h_{11}, h_{10}\}$ 与 $c^{-1}(0) = \{h_{01}, h_{00}\}$ 上恒为常数，故唯一分解为 $e_{\text{义}} = \bar{e}_{\text{义}} \circ c$（“求则得之，求在我者也”）！
 :::
 
-::: {.remark #rem-xuan-ch06-zhuangzi-cao-xueqin-pancharatnam-berry-literature title="庄子物化、曹雪芹风月宝鉴与潘查拉特南—贝里（Pancharatnam-Berry）几何相位的跨时空对话"}
-在东方哲学与文学史上，《庄子·齐物论》（约公元前 4 世纪）以“庄周梦蝶”揭示了主体状态切换中的局域等价性与全局非平庸区分（“必有分矣”），北宋张载《正蒙》与程朱陆王心学将“天人合一”确立为中国哲学的最高境界，而清代曹雪芹《红楼梦》（约 1754 年甲戌抄本）则以“风月宝鉴”“真假宝玉”与“白茫茫大地／石头记铭文”构建了人类文学史上最精微的自指梦觉奇点。在现代量子与几何物理学中，1956 年希夫拉姆·潘查拉特南（S. Pancharatnam）在偏振光学中发现了离散循环内积乘积的几何相位，1964 年瓦伦丁·巴格曼（Valentine Bargmann）证明了复射影希尔伯特空间循环内积乘积的规范不变性，1984 年迈克尔·贝里（Michael V. Berry）建立了绝热循环演化的几何相位（Berry Phase）理论，而 1931 年乔治·伯克霍夫（George D. Birkhoff）则证明了保测动力系统的逐点遍历定理。本章将这两条跨越两千年的思想脉络融为一体：证明古典玄学中的“梦觉物化”“借假修真”与“历劫留铭”，本质上正是希尔伯特双叶旋量流形上的二阶自指不动点收敛与非平凡巴格曼—贝里和乐。
+::: {#rem-xuan-ch06-mencius-mozi-wangchong-liaofan-literature .remark title="文献考据：孟子“知命立命”、墨子《非命》、王充《论衡》与袁了凡《了凡四训》的理性脉络"}
+中国思想史上关于“命”与“人（能动性）”的辩证交锋，构成了世界哲学中最悠久的理性反宿命论传统之一。战国时期，墨子在《墨子·非命上/中/下》中首次提出检验宿命论的三大认识论准则（“三表法”：本之于古者圣王之事、原察百姓耳目之实、发以为刑政观其中国家百姓人民之利），指出宿命论将“强必治、不强必乱”的控制因果曲解为先天定数，实乃“天下之大害”；孟子在《孟子·尽心上》中则区分了认识论上的**“知命”**（认清外在环境的客观规律与不受控边界，故“知命者不立乎严墙之下”，对应观察纤维安全策略 `deterministic_safe_policy_exists_iff`）与实践伦理学上的**“立命”**（将价值评估从不可控的外在境遇收归完全可控的内在心性修持，对应道德运气剥离定理 `moral_luck_descent_iff`）。至东汉，王充在《论衡·命禄／偶会／初禀》中系统剖析了内生德行才智（操行）与外部偶然碰撞（遭遇、幸偶）的正交独立性；明代万历年间，袁黄（了凡）在《了凡四训·立命之学》（约 1602 年）中更以亲身经历阐明：邵雍皇极数所能算准的，仅是不加自省、随顺习气惯性滑行的固定动力学轨道 $F^{[k]}(x_0)$；一旦主体引入反思控制与价值重构，固定轨道预测便被受控可达流所改写。本章的形式化定理为这一跨越两千年的“知命—立命”传统提供了严格的现代决策与控制论注脚。
 :::

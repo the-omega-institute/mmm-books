@@ -16,16 +16,16 @@ date = "2026-12-01"
 doi = ""
 
 [book.title]
-zh = "真太极、六十四卦旋子与天人合一"
-en = "True Taiji, Sixty-Four Hexagram Rotors, and Heaven-Human Unity"
+zh = "阴阳对合、周易超立方、干支余数与知命立命"
+en = "Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency"
 
 [book.subtitle]
-zh = "从克利福德—霍普夫太极流形、三元生万象到 Ω-FRACTRAN 易占门编码的形式化玄学专著"
-en = "A Formalized Monograph on Classical Metaphysics from the Clifford-Hopf Taiji Manifold to Ω-FRACTRAN Hexagram Gates"
+zh = "传统玄学与术数代数的 Lean 4 形式化专著"
+en = "A Lean 4 Formalized Monograph on Classical Chinese Metaphysics and Symbolic Algebra"
 
 [book.description]
-zh = "本书从克利福德—霍普夫几何下的真太极出发，经齐次射影阴阳闭环和三元数真球，追踪八卦如何对应体对角旋量、六十四卦如何对应双侧有理旋转。继而以六素数阶乘寄存器、Ω-FRACTRAN 门、五行旋子与九宫算术讨论象数编码，再借庄周梦蝶和《红楼梦》的风月宝鉴探问模型如何处理观察与自我校正。书末附声明及其公理依赖索引和易学术语对照词典。全书区分古典诠释、可执行构造与不同证据状态的结论。"
-en = "This monograph begins with a Clifford–Hopf model of Taiji and moves through projective yin–yang closure and the ternion three-sphere to the trigrams’ octant spinors and the sixty-four hexagrams’ bilateral rational rotations. A six-prime primorial register, Ω-FRACTRAN gates, Five Phases rotors, and Luoshu arithmetic provide different ways to encode images and numbers. Zhuangzi’s butterfly dream and the Fengyue Mirror from Dream of the Red Chamber bring the inquiry back to observation and self-correction. Appendices index declarations and their axiom dependencies and map Yijing terminology to geometric algebra. The book distinguishes classical interpretation, executable constructions, and the evidence for mathematical claims."
+zh = "本书以离散代数、组合数学、初等数论与决策控制论对传统易学与术数体系进行去神秘化的形式化重构：从原子否定刚性与布尔对合轨道横截刻画太极两仪，以六维布尔超立方、汉明壳层与异或三角形三周期可逆映射刻画四象八卦与六十四卦，以五阶循环群及其自同构共轭刻画五行生克，以斜积最小周期、中国剩余双射与余数抹除恢复刻画天干地支六十甲子，以三阶仿射平面、二面体群与矩形环面最大公约数下降刻画九宫洛书，并借有限未来窗口最小充分性、同预测异最优决策与控制原则厘清孟子“知命立命”的理性行动边界。"
+en = "This monograph provides a demystified discrete-algebraic, combinatorial, number-theoretic, and decision-theoretic reconstruction of classical Chinese metaphysics and Yijing symbolic systems: modeling Taiji and Yin-Yang via atomic negation rigidity and orbit transversals; the trigrams and sixty-four hexagrams via the six-dimensional Boolean hypercube, Hamming shells, and period-three XOR triangle maps; Five Phases generation and overcoming via the cyclic group of order five and its automorphism conjugacy; the sexagenary calendar via skew-product periods, Chinese Remainder bijections, and residue erasure recovery; the Lo Shu magic square via the order-three affine plane and rectangular torus GCD descent; and the classical debate on fate versus agency via finite future windows, opposite optimal actions under identical predictions, and control boundaries."
 
 [outputs]
 html = true
