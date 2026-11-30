@@ -1,0 +1,53 @@
+# 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
+[book]
+version = "0.1.0"
+authors = ["Auric"]
+license = "CC-BY-4.0"
+editions = ["zh", "en"]
+# 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
+max_page_lines = 1000
+max_chapters = 6
+max_chapter_depth = 2
+# 封面与站点卡片上的赛博朋克代号，形如 CODE//NAME。
+code = "OMEGA//XUAN"
+# 出版日期（YYYY-MM-DD），进入 PDF/EPUB 元数据；留空则用构建当天（产物不能跨日复现）。
+date = "2026-12-01"
+# Stable publication DOI (usually the Zenodo concept DOI); omit until one is assigned.
+doi = ""
+
+[book.title]
+zh = "真太极、六十四卦旋子与天人合一"
+en = "True Taiji, Sixty-Four Hexagram Rotors, and Heaven-Human Unity"
+
+[book.subtitle]
+zh = "从克利福德—霍普夫太极流形、三元生万象到 Ω-FRACTRAN 易占门编码的形式化玄学专著"
+en = "A Formalized Monograph on Classical Metaphysics from the Clifford-Hopf Taiji Manifold to Ω-FRACTRAN Hexagram Gates"
+
+[book.description]
+zh = "本书从克利福德—霍普夫几何下的真太极出发，经齐次射影阴阳闭环和三元数真球，追踪八卦如何对应体对角旋量、六十四卦如何对应双侧有理旋转。继而以六素数阶乘寄存器、Ω-FRACTRAN 门、五行旋子与九宫算术讨论象数编码，再借庄周梦蝶和《红楼梦》的风月宝鉴探问模型如何处理观察与自我校正。书末附声明及其公理依赖索引和易学术语对照词典。全书区分古典诠释、可执行构造与不同证据状态的结论。"
+en = "This monograph begins with a Clifford–Hopf model of Taiji and moves through projective yin–yang closure and the ternion three-sphere to the trigrams’ octant spinors and the sixty-four hexagrams’ bilateral rational rotations. A six-prime primorial register, Ω-FRACTRAN gates, Five Phases rotors, and Luoshu arithmetic provide different ways to encode images and numbers. Zhuangzi’s butterfly dream and the Fengyue Mirror from Dream of the Red Chamber bring the inquiry back to observation and self-correction. Appendices index declarations and their axiom dependencies and map Yijing terminology to geometric algebra. The book distinguishes classical interpretation, executable constructions, and the evidence for mathematical claims."
+
+[outputs]
+html = true
+# PDF 版本：screen = 深色霓虹屏幕版；print = 白底印刷版；academic = A4 单栏学术预印本（可选）。
+pdf = ["screen", "print", "academic"]
+# EPUB 3（Apple Books 兼容，MathML 数学）。
+epub = true
+
+[html.fold]
+enable = true
+level = 0
+
+[pdf]
+# Typst 纸张名：a4、a5、us-letter、iso-b5 …
+paper = "a4"
+academic_paper = "a4"
+
+[epub]
+# 是否把 Chakra Petch / JetBrains Mono 嵌入 EPUB（中文正文始终使用阅读器自带字体）。
+embed_fonts = false
+
+[numbering.unnumbered]
+"coda.md" = "Coda"
+"appendix-a.md" = "A"
+"appendix-b.md" = "B"

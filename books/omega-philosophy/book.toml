@@ -1,0 +1,53 @@
+# 书的元数据。语言版本目录与 editions 一一对应（第一个为权威版本，其余逐条对齐）。
+[book]
+version = "0.1.0"
+authors = ["Auric"]
+license = "CC-BY-4.0"
+editions = ["zh", "en"]
+# 每个语言版本内的 Markdown 单页最多行数；含空行、注释和代码行。
+max_page_lines = 1000
+max_chapters = 6
+max_chapter_depth = 2
+# 封面与站点卡片上的赛博朋克代号，形如 CODE//NAME。
+code = "OMEGA//PHIL"
+# 出版日期（YYYY-MM-DD），进入 PDF/EPUB 元数据；留空则用构建当天（产物不能跨日复现）。
+date = "2026-12-01"
+# Stable publication DOI (usually the Zenodo concept DOI); omit until one is assigned.
+doi = ""
+
+[book.title]
+zh = "自指、关系与观察者宇宙"
+en = "Self-Reference, Relational Ontology, and the Observer Universe"
+
+[book.subtitle]
+zh = "从两子丈量、无源母公理到 ψ = ψ(ψ) 的形式化哲学专著"
+en = "A Formalized Philosophical Monograph from Pairwise Measurement and AXIOM-Ω to ψ = ψ(ψ)"
+
+[book.description]
+zh = "从不预设第三参照点的两子丈量出发，本书考察 AXIOM-Ω 如何提出一种无源的比较框架，并沿关系实体、概念读出与无底物自指，追问观察者如何在所描述的结构中获得位置。后半部以旋量双覆叠、零外部端口五元组和因果射流矩阵组织对时空、固有时与复杂性边界的讨论。书末附核心声明与公理边界索引，以及传统哲学与零背景几何哲学的双语词典。全书区分 Lean 内核验证、书面证明与开放问题。"
+en = "Beginning with pairwise measurement without a third reference point, this monograph examines how AXIOM-Ω frames origin-free comparison. It follows relations as entities, concept readouts, and substrate-free self-reference to ask how an observer fits within the structure it describes. The second half uses spinor double covers, port-free pentads, and a causal jet matrix to explore spacetime, proper time, and the horizon of complexity. Appendices provide an index of declarations and their axiom boundaries and a bilingual glossary. The book distinguishes Lean kernel verification, written proofs, and open questions."
+
+[outputs]
+html = true
+# PDF 版本：screen = 深色霓虹屏幕版；print = 白底印刷版；academic = A4 单栏学术预印本（可选）。
+pdf = ["screen", "print", "academic"]
+# EPUB 3（Apple Books 兼容，MathML 数学）。
+epub = true
+
+[html.fold]
+enable = true
+level = 0
+
+[pdf]
+# Typst 纸张名：a4、a5、us-letter、iso-b5 …
+paper = "a4"
+academic_paper = "a4"
+
+[epub]
+# 是否把 Chakra Petch / JetBrains Mono 嵌入 EPUB（中文正文始终使用阅读器自带字体）。
+embed_fonts = false
+
+[numbering.unnumbered]
+"coda.md" = "Coda"
+"appendix-a.md" = "A"
+"appendix-b.md" = "B"
