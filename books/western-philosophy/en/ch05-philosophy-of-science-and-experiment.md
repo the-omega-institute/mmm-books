@@ -7,7 +7,10 @@ In [Chapter 4](ch04-metaphysics-identity-and-causation.md), we established conce
 - Third, how do David Blackwell's comparison of experiments, sequential adaptive stopping, and R. A. Fisher and Jerzy Neyman's sufficient statistics govern experimental design and lossless data reduction?
 - Fourth, under what conditions can a causal conclusion established inside an experimental study be transported to an external target population (Nancy Cartwright's problem of external validity)?
 
-This chapter resolves these four questions through two machine-checked theorem packages and an explicit hand calculation of a three-model crucial experimental suite with sequential early stopping.
+This chapter resolves these four questions through two machine-checked theorem packages and an explicit hand calculation of a three-model crucial experimental suite with sequential early stopping. Following this chapter-level overview, two specialized subchapters develop the full formal theory:
+
+- In [5.1 Duhem-Quine Underdetermination, Observational Equivalence Kernels, and Crucial Test Criteria](ch05-s01-duhem-quine-underdetermination-and-crucial-tests.md), we establish empirical quotient descent across observational equivalence classes (Theorem [@thm-wp-ch05-s01-empirical-quotient-descent-and-identifiability]), the evidence-relative crucial cover criterion and logarithmic output capacity bounds for finite experimental families (Theorem [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity]), and the structural underdetermination of complete Boolean counterfactual tables across all single-world interventions (Theorem [@thm-wp-ch05-s01-causal-ladder-underdetermination-and-counterfactual-nonidentifiability]);
+- In [5.2 Fisher Sufficient Statistics, Lossless Compression, and Cross-Population Transportability](ch05-s02-fisher-sufficiency-and-causal-transportability.md), we prove universal sufficiency factorization, the target-relativity triad, and minimal prediction belief quotients (Theorem [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient]), characterize cross-population transportability, off-policy residual emptiness, and macro-intervention carry defects (Theorem [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability]), and derive measurement order independence under mutual non-disturbance (Theorem [@thm-wp-ch05-s02-measurement-nondisturbance-and-order-independence]).
 
 ## 5.1 Bacon's Crossroads, Duhem–Quine Underdetermination, and the Finite-Sample Inductive Gap
 
@@ -127,6 +130,7 @@ We trace by hand the three-model class $\mathrm{Fin}\,3 = \{0, 1, 2\}$ (isomorph
    | Model $m = 2$ ($Y$-pathway active) | $\mathrm{false}$ | $\mathrm{true}$ | $(\mathrm{false}, \mathrm{true})$ |
 
    Computing each test's separated pairs gives:
+
    - $\mathcal{S}_{\mathrm{changeX}} = \{\{0, 1\}, \{1, 2\}\}$ (since $e_1(0) = e_1(2) = \mathrm{false}$, leaving $\{0,2\}$ underdetermined);
    - $\mathcal{S}_{\mathrm{changeY}} = \{\{0, 2\}, \{1, 2\}\}$ (since $e_2(0) = e_2(1) = \mathrm{false}$, leaving $\{0,1\}$ underdetermined).
 
@@ -139,6 +143,7 @@ We trace by hand the three-model class $\mathrm{Fin}\,3 = \{0, 1, 2\}$ (isomorph
    and dropping either test leaves $\{0,2\}$ or $\{0,1\}$ uncovered.
 2. **Expected-Cost Savings under Sequential Early Stopping**:
    Under the prior $\pi(\mathrm{none}) = 1 - 2\varepsilon$ and $\pi(\mathrm{some}\,\mathrm{false}) = \pi(\mathrm{some}\,\mathrm{true}) = \varepsilon$, running the first readout $r_1 = \mathrm{isNone}$ produces two branches:
+
    - When $r_1 = \mathrm{true}$ (probability $1 - 2\varepsilon$), the state is uniquely identified as $\mathrm{none}$ in $1$ test and the protocol stops immediately;
    - Only on the complementary event $r_1 = \mathrm{false}$ (total probability $2\varepsilon$) does the protocol run the second test $r_2$, producing `[false, false]` or `[false, true]` in $2$ tests.
 

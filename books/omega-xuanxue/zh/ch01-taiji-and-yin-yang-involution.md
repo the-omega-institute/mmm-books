@@ -154,3 +154,12 @@ $$
 ::: {#rem-xuan-ch01-xici-wangbi-and-leibniz-binary .remark title="思想史评注：王弼“崇本息末”、邵雍“一分为二”与现代布尔对合代数"}
 在魏晋玄学中，王弼强调“夫众不能治众，治众者，至寡者也”（《周易略例·明彖》），指出纷繁的卦爻辞必须收摄于简明的阴阳对待律。到了北宋，邵雍在《皇极经世·观物外篇》中提出“太极既分，两仪立矣……一分为二，二分为四，四分为八”，并在 1701 年通过白晋寄给莱布尼茨的《伏羲六十四卦方位图》，启发了莱布尼茨于 1703 年将阴爻与阳爻解释为二进制数字 $0$ 与 $1$。本章的形式化工作表明，比二进制记数法更底层的是**对合逻辑（Involution Logic）**：原子否定定理解释了为什么“唯一对立”在逻辑上必然产生二元布尔域 $\mathrm{Bool}$，而轨道横截与异或不变定理则揭示了二元对合如何在高维复合状态空间中诱导出奇偶分明的翻转扇区与守恒扇区。在下一章中，我们将沿着这一布尔对合阶梯正式进入三画八卦 $\mathbb{F}_2^3$ 与六画六十四卦超立方体 $\mathbb{F}_2^6$ 的组合动力学。
 :::
+
+---
+
+## 1.5 本章分节深化导览
+
+在本章总论的基础上，以下两个专节对“太极生两仪”的二元基数锁定机制与“一阴一阳之谓道”的轨道横截分次代数展开完整的形式化推演与手算核验：
+
+- **[1.1 太极生两仪：原子否定刚性、无不动点布尔对合与极性唯一性](ch01-s01-atomic-negation-rigidity-and-boolean-involutions.md)**：结合王弼《周易略例》与周敦颐《太极图说》，证明单元素补集恒等式、有限非空空间的二元基数锁定定理 $\mathrm{Fintype.card}\;X = 2$ 以及单元素相对补集充要判据（定理 `[@thm-xuan-ch01-s01-atomic-negation-cardinality-and-singleton-complement]`），并建立三互异点对单点补集否定的代数阻塞、布尔极性翻转无不动点律与相对否定论域扩张方程（定理 `[@thm-xuan-ch01-s01-three-point-obstruction-and-boolean-flip]`）。
+- **[1.2 一阴一阳之谓道：对合轨道分解、商横截选代表与互补可观测量](ch01-s02-yin-yang-orbit-transversals-and-complementary-observables.md)**：在一般对合状态空间上证明轨道横截的全空间无交并分解 $X = S \sqcup \mathrm{imageSet}(N, S)$、布尔翻转读数与真值支撑集横截的双向等价及单轨道二分排中律（定理 `[@thm-xuan-ch01-s02-orbit-transversal-partition-and-readout-orientation]`），进而给出极性翻转与不变可观测量的 $\mathbb{Z}_2$-奇偶乘法表以及满射概念读数上的对合下沉判据（定理 `[@thm-xuan-ch01-s02-complementary-observable-algebra-and-descent]`），并在三画八卦 $\mathbb{F}_2^3$ 上验证《说卦传》乾坤父母与三男三女分类恰为唯一的坐标全对称典范轨道横截。

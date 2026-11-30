@@ -143,4 +143,13 @@ $$
 3. **形式化定理与模型分界**：在 Lean 4 内核中，`blind_kernel_obstruction`、`complete_catalog_diagonal_blindResidual_nonempty`、`preimage_relativeComplement`、`structured_negation_escape_chain`、`budget_envelope_infimum_and_limit` 与 `compact_residual_finite_completion` 是关于概念读出映射、等价核交集、对合变换与紧致拓扑子覆盖的纯数学定理。将 $\Gamma$ 阐释为肯定神学词库、将盲残差阐释为不可言说性边界、将预算包络与紧致完备化对照于“无穷渐近”与“有限破执”，属于显式界定的比较神学形式化模型（**MODEL**）。
 :::
 
+---
+
+## 4.5 本章分节深化导览：伪狄奥尼修斯剥离滤链与中观四句四重二谛
+
+本章随后的两个专题分节分别沿着西方基督教否定神学与东方佛教中观学派两条经典脉络，将定义逃逸、盲残差与结构化否定理论推向纵深：
+
+- **[4.1 伪狄奥尼修斯否定神学、埃克哈特剥离滤链与神圣盲核](ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.md)**：聚焦尼萨的格里高利《摩西生平》、伪狄奥尼修斯《神秘神学》与埃克哈特大师的“超然剥离（*Abgeschiedenheit*）”，证明肯定词库扩张下的目标缺陷反单调收缩律、全语言扩展缺陷与盲残差的恒等式，以及目标跳出语义闭包 $\operatorname{SemanticClosure}(\Gamma)$ 的共同核见证充要判据（[@thm-rel-ch04-s01-escape-antitone-and-galois-blind-residual]）；同时建立读出纤维上的知识内部算子与可能闭包算子对偶律、满射目录语义对角不可充分性，以及与粗糙常值静默读出的严格对比（[@thm-rel-ch04-s01-epistemic-fiber-modality-and-diagonal-inadequacy]）；
+- **[4.2 佛教四句离相、超绝谓词逃逸与不可坍缩否定链](ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.md)**：聚焦龙树《中论》的四句（*catuṣkoṭi*）与吉藏《大乘玄论》的四重二谛，证明有限证据纤维上的经典四相唯一划分律（`stableTrue`、`stableFalse`、`undecided`、`impossible`）、留有余数的可容许表达必为视界真子集、以及满射读出下直接像保补的纤维饱和充要定理（[@thm-rel-ch04-s02-four-phase-law-and-proper-part-boundary]），并进一步证明论域扩张下的相对否定不相交分解律、截面补集提升成为总空间对合的左逆充要判据及档案语境扩展下的补集荷差定理（[@thm-rel-ch04-s02-relative-complement-expansion-and-section-lift]）。
+
 既然任何静态名言词库面对终极范畴都存在定义逃逸与盲核边界，宗教共同体与修行传统如何在历史时间中维系跨世代的实践承诺、戒律誓愿与经典传承？当外在礼仪或文字界面无法穷尽未来的具体伦理情境时，信仰与见证信任又是如何复合传递的？这正是下一章“盟约、誓愿与见证信靠”所要展开的核心主题。

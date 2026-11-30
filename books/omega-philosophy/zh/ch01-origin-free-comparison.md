@@ -30,7 +30,7 @@
 
 1. **传递对称作用与不变读出**：称群作用是**预传递的**（`MulAction.IsPretransitive G A`），若对任意 $a, b \in A$ 均存在 $g \in G$ 使得 $g \cdot a = b$。称读出映射 $\operatorname{readout} : A \to Y$ 是**作用不变的**，若对一切 $g \in G$ 与 $a \in A$ 均有 $\operatorname{readout}(g \cdot a) = \operatorname{readout}(a)$。
 2. **可判定核与典范商切分（`DecidableKernel` & `quotientCut`）**：$X$ 上的一个**可判定核** $K : \operatorname{DecidableKernel} X$ 由二元关系 $K.\operatorname{relation} : X \to X \to \mathrm{Prop}$、其等价关系证明 $K.\operatorname{equivalence}$ 以及成对判定过程 $K.\operatorname{decidableRelation}$ 组成。记 $K.\operatorname{toSetoid}$ 为其诱导的等价类结构（`Setoid X`），定义其**典范商切分**为商投射映射
-   $$K.\operatorname{quotientCut} : X \to \operatorname{Quotient}(K.\operatorname{toSetoid}), \qquad x \longmapsto \llbracket x \rrbracket_K.$$
+   $$K.\operatorname{quotientCut} : X \to \operatorname{Quotient}(K.\operatorname{toSetoid}), \qquad x \longmapsto [x]_K.$$
 3. **概念读出、依值概念纤维与概念精化（`Concept`, `ConceptFiber`, `Refines`, `conceptJoin`）**：
    - 一个**概念**（`Concept X B`）是读出函数 $q_C : X \to B$；其在坐标 $b \in B$ 处的**依值概念纤维**定义为依值对类型 $\operatorname{ConceptFiber}(q_C, b) := \sum_{x : X} (q_C(x) = b)$。
    - 称概念 $q_D : \operatorname{Concept} X D$ **精化**（或粗化自）$q_C : \operatorname{Concept} X C$，记作 $\operatorname{Refines} q_C q_D$，若存在分解因子 $\operatorname{factor} : D \to C$ 使得 $q_C = \operatorname{factor} \circ q_D$（即 $q_C$ 经由更精细的 $q_D$ 分解）。
@@ -152,5 +152,10 @@
 2. **《墨经》的“同异之辨”“比”与“法”**：在《墨子·经上》与《经说上》中，墨家提出了中国哲学史上最精密的比较与分类理论。《经上》云：“同：重、体、合、类”，“异：二、不体、不合、不类”；《经上》第 70 条定义标准（“法”）曰：“法，所若而然也”，《经说上》释曰：“意、规、员（圆），三也俱，可以为法”。在墨家看来，单独谈论两个对象“同”或“异”是没有意义的，必须指明它们是相对于哪一项“法”（即哪一个分类读出 $q_C : X \to B$ 或锚点 `ANCHOR`）而同或异——“俱处于室，合同也”（相对于所在房间这一粗切分 $q_{\mathrm{room}}$ 属于同一纤维），“不外于兼，体同也”，“有以同，类同也”（相对于类特征切分 $q_{\mathrm{class}}$ 满足 `cutKernel_relation_iff`）。
 3. **概念精化对偶律对“同异交得”的刻画**：《墨子·经上》第 88 条提出“同异交得，放有无”，《经说上》以一人同时具有不同属性维度为例，指出同一对对象在一种分类标准下为“同”，在另一种分类标准下则为“异”。定理 `concept_kernel_order_duality` 给出了“同异交得”的完整格论刻画：概念越精细（$\operatorname{Refines} C D$，即引入更多维度的“法”如 $\operatorname{conceptJoin}(q_1, q_2)$），其所分辨的坐标像集越大，而其不可分辨的“类同”商核 $\operatorname{Setoid.ker}$ 则反向收缩（$\operatorname{Setoid.ker}(D) \le \operatorname{Setoid.ker}(C)$）。
 
-至此，我们确立了观察者通过概念切分（`CUT`）建立相对参照与同异边界的基础语法。但紧接着一个更深层的问题便浮出水面：**当观察者在某个视域 $H$ 内部运用概念进行命名与否定（“是”与“非”、“有”与“无”）时，任何一次命名是否都必然在视域内部留下不可命名的余量？当观察者的视域 $H$ 发生扩张，或者当细粒度的正反概念通过粗粒度的语言投射出去时，“否定”本身会发生怎样的变形？** 这正是第二章即将探讨的《老子》道名边界与《庄子·齐物论》视角逻辑。
+至此，我们确立了观察者通过概念切分（`CUT`）建立相对参照与同异边界的基础语法。在本章随后的两个深化分节中，我们将沿两条互补轴线展开完整推演：
+
+- 在 [1.1 无原点相对参照系、观察者读出商与视角等价核](ch01-s01-relational-reference-frames-and-observer-cuts.md)中，我们将证明局部参照系粘合为全局参照系的上边缘充要判据与树状参照图上的根坐标平凡化定理（[@thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization]）、一般多通道观察者向单读出概念商核的典范约化与商切分往返重构幂等律（[@thm-oph-ch01-s01-observer-readout-and-cut-reconstruction]），以及概念精化的划分拓扑开集包含刻画与有界计算预算下的单向资源非对称性（[@thm-oph-ch01-s01-partition-topology-and-resource-asymmetry]）。
+- 在 [1.2 四角色认知核分解、可见域—盲区正交与边界稳定性](ch01-s02-four-role-epistemic-nuclei-and-horizon-boundaries.md)中，我们将进一步证明 C-IRPT 四个基础语义角色（`CUT`、`FLOW`、`ADMIT`、`ANCHOR`）的正交独立性、统一缺陷余量的四并集分解与十六格角色签名直方图守恒定律（[@thm-oph-ch01-s02-four-role-independence-and-residual-union]），给出目标概念可恢复性的划分拓扑连续性准则、固定世界下的认知分歧三分法与非空证据纤维对虚妄全知的排除（[@thm-oph-ch01-s02-visible-blind-orthogonality-and-epistemic-trichotomy]），并确立相容精化塔中的边界分离持久性与稳定观察线索的逆极限定律（[@thm-oph-ch01-s02-boundary-separation-persistence-and-inverse-limit]）。
+
+紧接着，一个更深层的问题便浮出水面：**当观察者在某个视域 $H$ 内部运用概念进行命名与否定（“是”与“非”、“有”与“无”）时，任何一次命名是否都必然在视域内部留下不可命名的余量？当观察者的视域 $H$ 发生扩张，或者当细粒度的正反概念通过粗粒度的语言投射出去时，“否定”本身会发生怎样的变形？** 这正是[第二章](ch02-relations-as-entities.md)即将探讨的《老子》道名边界与《庄子·齐物论》视角逻辑。
 :::

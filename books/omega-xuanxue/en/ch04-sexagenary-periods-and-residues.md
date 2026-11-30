@@ -8,6 +8,8 @@ From the stem-branch day counts inscribed on Shang dynasty oracle bones and the 
 
 This chapter grounds the stem-branch calendar in skew-product dynamical systems over finite cyclic groups and number-theoretic residue coding. First, the **skew-product minimal period theorem** (`skew_minimalPeriod_zmod`) proves that synchronous stepping with base period $p = 10$ and fiber modulus $q = 12$ yields a minimal period of $10 \cdot \frac{12}{\gcd(12, 10)} = 60$. Second, the **Chinese Remainder Theorem bijection** (`chinese_remainder_bijective`) decomposes the sexagenary ring $\mathbb{Z}_{60}$ into the coprime direct product $\mathbb{Z}_5 \times \mathbb{Z}_{12} \cong \mathbb{Z}_4 \times \mathbb{Z}_3 \times \mathbb{Z}_5$, furnishing an explicit closed-form inversion formula from any compatible stem-branch pair $(a, b)$ to its unique sexagenary index $t \in \{0, \dots, 59\}$. Third, the **retained residue recovery criterion** (`retained_residue_recovery_iff_product_capacity`) and the **arbitrary coordinate erasure criterion** (`arbitrary_coordinate_erasure_criterion`) establish exact necessary and sufficient product-capacity bounds for unique state recovery under partial coordinate erasure.
 
+The chapter is further developed across two specialized subchapters: in [4.1 Ten Stems and Twelve Branches: Parity-Coupled Orbits, Skew-Product Minimal Period Sixty, and Xunkong Voids](ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.md), we combine the exact cyclic step order and torsion-free homomorphism rigidity theorem ([@thm-xuan-ch04-s01-cyclic-step-orders-and-torsion-rigidity]) with the periodic return and companion-matrix order equivalence theorem ([@thm-xuan-ch04-s01-periodic-return-and-companion-order]) to analyze the $60 + 60$ parity coset partition of all $120$ stem-branch pairs and the modular geometry of the two decade-void (*xúnkōng*) branches; in [4.2 Sunzi's Remainder Theorem, Coprime Chinese Remainder Bijections, and Single-Channel Residue Erasure Recovery](ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.md), we prove the Chinese Remainder bijection and finite coprime window surjectivity theorem ([@thm-xuan-ch04-s02-crt-bijection-and-window-surjectivity]), the exact blind-coordinate minimum-distance formula and joint error-erasure unique decoding theorem ([@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding]), and the full-capacity distance-one collapse and pairwise-coprimality necessity theorem ([@thm-xuan-ch04-s02-full-crt-distance-one-and-coprime-necessity]), linking the *Sunzi Suanjing* and Qin Jiushao's *Dayan Qiuyishu* directly to modern fault-tolerant Redundant Residue Number Systems.
+
 ---
 
 ## 4.1 Ten Heavenly Stems, Twelve Earthly Branches, and the Skew-Product Period Law: Why $10 \times 12$ Halves to Sixty *Jiazi*
@@ -112,6 +114,7 @@ Building on this structure, the worked example below carries out an explicit han
 ::: {#ex-xuan-ch04-sexagenary-inversion-and-pillar-erasure .example title="Hand Audit of Sexagenary Stem-Branch Inversion, Parity Forbiddenness of Jiachou, and Multi-Modulus Erasure Recovery"}
 1. **Explicit Inversion of Stem-Branch Pairs $(a, b)$ and Decade-Head Verification**:
    For any parity-compatible pair $(a, b) \in \{0, \dots, 9\} \times \{0, \dots, 11\}$ with $a \equiv b \pmod 2$, write $t = a + 10 u$ where $u \in \{0, \dots, 5\}$ indexes the decade (*xún*). Substituting $t \equiv b \pmod{12}$ yields $10 u \equiv b - a \pmod{12}$; dividing by $\gcd(10, 12) = 2$ gives $5 u \equiv \frac{b - a}{2} \pmod 6$. Since $5^2 = 25 \equiv 1 \pmod 6$ (so $5$ is its own multiplicative inverse modulo $6$), we obtain $u = \left(5 \cdot \frac{b - a}{2}\right) \bmod 6$:
+
    - ***Jiǎzǐ* ($a = 0$ *Jiǎ*, $b = 0$ *Zǐ*)**:
      $$
      \frac{b - a}{2} = \frac{0 - 0}{2} = 0 \;\Longrightarrow\; u = (5 \times 0) \bmod 6 = 0 \;\Longrightarrow\; t = 0 + 10 \times 0 = 0,
@@ -131,7 +134,9 @@ Building on this structure, the worked example below carries out an explicit han
      giving index $59$ (the $60$-th and final state of the cycle, advancing at the next step $+1$ back to *Jiǎzǐ* $(0, 0)$).
    - **Parity Exclusion of *Jiǎchǒu* ($a = 0$ *Jiǎ*, $b = 1$ *Chǒu*)**:
      Because $b - a = 1 - 0 = 1 \not\equiv 0 \pmod 2$, the Yin-Yang parity invariant is violated; reducing the simultaneous congruences $t \equiv 0 \pmod{10}$ and $t \equiv 1 \pmod{12}$ modulo $\gcd(10, 12) = 2$ yields the contradiction $0 \equiv 1 \pmod 2$, proving that *Jiǎchǒu* and all opposite-parity pairs are unreachable in the sexagenary orbit.
+
 2. **Erasure-Recovery Audit on $(3, 4, 5)$ versus $(3, 4, 5, 7)$ for $K = 60$**:
+
    - **Irredundant Three-Channel System $\mathbf{m} = (3, 4, 5)$ ($r = 3$)**:
      With zero erasures ($s = 0$), the product capacity is $3 \times 4 \times 5 = 60 \ge K = 60$. By [@thm-xuan-ch04-residue-capacity-and-erasure-recovery] part 1, the complete residue triple $(r_3, r_4, r_5) = (t \bmod 3, t \bmod 4, t \bmod 5)$ uniquely recovers $t \in \mathrm{Fin}\,60$ via the explicit Chinese Remainder reconstruction formula:
      $$

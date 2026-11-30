@@ -162,3 +162,10 @@ $$
 - 第二，父序结构求值定理中的拓扑序证书 `TopologicalOrder` 是显式数学前提，它印证了康德“因果秩序赋予客观状态唯一确定性”的内部结构机制，但并不声称从纯经验归纳中自动导出先验范畴；
 - 第三，珀尔三层阶梯分离定理针对显式构造的有限确定性布尔结构因果模型族，其存在性反例足以在逻辑上证伪“观察决定干预”与“干预边缘决定个体反事实”的普适还原论，并为[第五章](ch05-philosophy-of-science-and-experiment.md)探讨科学实验的可识别性与统计充分性奠定了基础。
 :::
+
+## 4.4 本章分节深化导览：从联合忠实性与层论粘合到外科干预与过度决定归因
+
+在本章确立的形而上学同一性与三层因果阶梯框架之上，以下两节将分别对**个体化、操作本体论与部分论层粘合**以及**伍德沃德操纵主义干预、反事实对立与过度决定因果归因**展开全面深化：
+
+- 在 **[4.1 莱布尼茨不可分辨者同一、部分论粘合与局部—整体阻断](ch04-s01-leibniz-indiscernibility-and-mereological-gluing.md)** 中，我们首先证明莱布尼茨不可分辨者同一原理（PII）与属性读出族的联合单射性及对角线联合核之间的三等价判据（定理 [@thm-wp-ch04-s01-leibniz-joint-faithfulness-tfae]），以此解析布莱克对称双球宇宙；随后在操作本体论中建立真实验动作扩张收缩不可分辨核与重复动作标签保持有效商空间及对数容量 $\log_2 |X/{\sim}|$ 不变的对比定理（定理 [@thm-wp-ch04-s01-operational-ontology-expansion-and-redundancy-invariance]）；最后证明范畴层论中全局截面与成对重叠等化子的典范等价定理，并与三变量局部定律奇环阻挫形成精确对照（定理 [@thm-wp-ch04-s01-sheaf-equalizer-and-mereological-gluing-obstruction]）。
+- 在 **[4.2 伍德沃德操纵主义干预、反事实不变性与过度决定分离](ch04-s02-woodward-interventions-and-counterfactual-invariance.md)** 中，我们证明珀尔—伍德沃德硬外科干预的有效性、软干预的模块化局部机制替换公式、冗余干预递归复合不变性，以及微观更新能否无进位下降为宏观概念干预的充要判据（定理 [@thm-wp-ch04-s02-surgical-effectiveness-modularity-and-composition]）；进而通过稳态与翻转布尔模型证明两个系统可以在一切单世界完美干预下具有相同内生联合律、却在跨处方潜在结果上呈现概率为 $1$ 的反事实对立（定理 [@thm-wp-ch04-s02-counterfactual-opposition-under-interventional-equivalence]）；最后针对因果先占（preemption）与对称过度决定（symmetric overdetermination），证明布尔终态无法恢复先占生效原因，且任何对称不变的过度决定事件均不存在满足置换等变性的单一罪魁祸首归因规则（定理 [@thm-wp-ch04-s02-preemption-and-symmetric-overdetermination]）。

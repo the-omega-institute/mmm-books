@@ -176,4 +176,11 @@ $$
    唐代法藏大师在《华严一乘教义分齐章》（通称《华严五教章》，《大正新修大藏经》第 45 册 No. 1866，第 503 页上栏至第 507 页）卷四“十玄缘起无碍法门”中，将“因陀罗网境界门”列为阐明法界相入相即的核心玄门；并在《华严经金师子章》（《大正藏》第 45 册 No. 1881，第 669 页下栏 06–12 行）第七“因陀罗网境界门”中写道：“谓帝网天珠，一一珠中，现一切珠影；所现珠影中，复现一切珠影，重重无尽。由天珠明彻，互相现影，喻金师子，一一毛头，现一切师子；一切毛头所现师子，复现一切师子，重重无尽。”法藏在此强调的“金体同一，故诸毛头能互相涉入”，恰恰对应于本章[定理 1.2](#thm-relig-ch01-dependent-fiber-and-gluing-obstruction) 所揭示的数学事实：各颗宝珠之所以能无矛盾地重重互映，前提是它们皆为同一全局基底（“同一金体” $X$）下的依值纤维读出（`whole_dependent_fiber_form`），从而天然免疫了无基底局部约束环的粘合阻断（`compatible_local_laws_can_lack_global_state`）。
 :::
 
+## 1.5 本章分节深化路线图
+
+围绕本章确立的缘起拓扑与因陀罗网架构，随后的两个专题分节将从序理论、超图极小割集、范畴层论等化子与流交树解码四个方向展开系统深化：
+
+- **[1.1 十二因缘依赖偏序、亚历山德罗夫下集拓扑与最小截断支集](ch01-s01-pratityasamutpada-dependency-posets-and-minimal-cutsets.md)**：结合马胜比丘《缘起法颂》与《相应部·迦旃延氏经》，证明严格无环条件边诱导的可达性偏序三定律及拓扑特化与逆向因缘下集闭包的精确对偶（[@thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization]），建立单调果法谓词下全局包含极小支集与局部单点剥离极小支集的充要等价及规范命中割集对偶（[@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality]），并以显式可数证明核反例证明若不将候选条件源限制在有限分类域内，单一果法可拥有无穷多组包含极小认证支集（[@thm-rel-ch01-s01-infinite-minimal-certified-supports-refutation]）。
+- **[1.2 华严因陀罗网重重无尽、相即相入自同态与局部粘合阻断](ch01-s02-huayan-indra-net-and-sheaf-gluing-obstructions.md)**：结合法藏《华严五教章》“六相圆融”与《妄尽还源观》“海印三昧”，证明类型值层（Sheaf of Types）的全局截面与两两拉回等化子截面双射等价、且满足流交性质（Running Intersection）的有限视域树具有无损还原所有局部行的显式解码器（[@thm-rel-ch01-s02-sheaf-pairwise-equalizer-and-tree-decode]）；进而证明在长度 $n \ge 4$ 的无弦诱导环、基数 $|C| \ge 3$ 的非共形团（[@thm-rel-ch01-s02-induced-cycle-and-nonconformal-clique-obstruction]）以及违背流交性质的三节点路径树（[@thm-rel-ch01-s02-running-intersection-necessity-refutation]）上，即便两两交叠投影完全一致，全局粘合依然会遭遇严格阻断。
+
 既然法界万物皆依条件支集而缘起、且每一个局部视角都通过概念读出映射 $q : X \to B$ 将底层状态归入特定的依值纤维，那么一个更尖锐的认识论与本体论问题便随之浮现：**在同一条粗粒度读出纤维内部被归为“同一名称”的诸多状态，是否真的具有内禀不变的自性同一？当世俗语言与感官读出把原本不同的实在混淆为同一假名时，我们如何通过扩展审察动作与双层读出精化来分辨世俗谛与胜义谛？** 这正是下一章——**[第二章：中观二谛与依待施设](ch02-self-observation-error-and-maya.md)**——的核心主题。

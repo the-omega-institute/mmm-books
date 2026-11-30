@@ -131,3 +131,10 @@
 2. **克利福德与科尼—费尔德曼的证据主义（Evidentialism）**：克利福德（W. K. Clifford, 1877）主张“在证据不足时相信任何事情在任何时候都是错误的”，科尼与费尔德曼（Conee & Feldman, 1985）主张认知态度（相信、拒斥或悬置判断）应当严格契合证据。定理 `finite_classical_four_phase_law` 为这一规范要求提供了定性分类基石：在有限容许纤维上，每一命题唯一地处于**不可能相**、**稳定真相**（支持相信）、**稳定假相**（支持拒斥）或**未决混合相**（要求悬置判断或寻求提炼证据）。
 3. **摩尔句（Moore Sentences）与动态公共宣告的边界**：在 `true_public_announcement_is_common_knowledge` 中，被宣告的 `predicate : State → Prop` 是关于客观世界状态的**描述性（外延固定）谓词**，宣告后必然成为共同知识。然而在普拉萨的完整 PAL 文献中，若宣告的是包含认知算子的摩尔句“$p$ 为真，但你还不知道 $p$”（$p \land \neg K_b p$），该句在宣告前为真，但恰恰因为它的公开宣告消除了所有 $\neg p$ 世界、使听者知道了 $p$，该摩尔句本身在宣告后的更新模型中反而变为**假**！区分**状态描述性谓词的宣告稳定性**与**高阶认知公式的自挫性（self-defeating announcement）**，是连接本章定理与动态认知逻辑文献的关键桥梁。
 :::
+
+## 六、 本章分节深化路线图
+
+围绕模态内省边界与动态信念修正两条主线，本章在以下两个专题分节中展开系统深化与具体算例验算：
+
+1. **[2.1 克里普克认知框架、正内省公理与高阶无知边界](ch02-s01-kripke-frames-and-kk-failure.md)**：系统剖析克里普克关系框架、麦金西—塔斯基拓扑内部语义与反怀疑论局部闭合定律。定理 [@thm-wp-ch02-s01-topological-s4-and-sierpinski-ignorance] 证明了一般拓扑知识算子 $K_{\mathcal{T}} = \mathrm{interior}$ 的四条 S4 基本定律（含正内省幂等律 $K_{\mathcal{T}}(K_{\mathcal{T}}(P)) = K_{\mathcal{T}}(P)$）、划分拓扑内部与读出纤维知识的逐点等价性，以及 Sierpiński 拓扑空间上负内省的失效与二阶无知集 $\mathrm{Ign}^2_K(P)$ 的非空见证（并与非传递误差阈值框架下 $K P \to K K P$ 的失效作精确对比）；定理 [@thm-wp-ch02-s01-vacuous-omniscience-factivity-and-fiber-closure] 则证明了空证据纤维上的空洞全知退化、稳健知识（`robustKnowledge`）的锚点真理性，以及局部证据纤维蕴涵（`fiberImplication`）在不具备全局逻辑蕴涵时依然保持稳健知识闭合的反怀疑论定理。
+2. **[2.2 AGM 信念收缩、有界证据核与动态公共宣告](ch02-s02-agm-belief-contraction-and-dynamic-updates.md)**：深入刻画 AGM 信念变化、贝尔纳普—邓恩双边四值证据核以及群体讨论的盲区上界。定理 [@thm-wp-ch02-s02-trichotomy-commutation-and-pullback] 证明了客观世界不变时认知结论变化的归因三分律（容许域、证据读出或推理映射必有一变）、纯描述性条件更新的顺序交换律以及确定性状态演化与未来证据逆像拉回的恒等式 $f(A \cap f^{-1}(E_{\mathrm{fut}})) = f(A) \cap E_{\mathrm{fut}}$；定理 [@thm-wp-ch02-s02-conflicting-evidence-and-nonexplosion] 证明了双边四值证据格 $\mathrm{Bool} \times \mathrm{Bool}$ 中反面证据驱动纯正支持向过决定冲突态 $\mathrm{bothSupported} = (\mathrm{true}, \mathrm{true})$ 的单调跃迁以及双边正支持蕴涵的非爆炸性（$\varphi, \neg\varphi \not\models_+ \psi$）；定理 [@thm-wp-ch02-s02-announcement-reachability-and-blind-spot] 则证明了原状态载体上的公共宣告共同知识可达性，以及纯粹基于既有联合证据读出的有界讨论永远无法消除群体联合盲区的不可能性定理。

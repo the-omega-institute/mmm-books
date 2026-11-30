@@ -7,7 +7,10 @@
 - 第三，布莱克威尔（David Blackwell）实验比较、序贯自适应设计与费希尔—奈曼（Fisher–Neyman）充分统计量在何时是无损的？
 - 第四，实验室内部获得的因果结论凭什么迁移（transport）到外部目标总体（南希·卡特赖特 Nancy Cartwright 的外部效度难题）？
 
-本章用两组形式化定理体系严格回答上述四个问题，并通过三模型关键实验套件与自适应早停代价的显式手算，展示实验设计如何以成对分离覆盖克服单一测试的局部盲区。
+本章用两组形式化定理体系严格回答上述四个问题，并通过三模型关键实验套件与自适应早停代价的显式手算，展示实验设计如何以成对分离覆盖克服单一测试的局部盲区。在本章总览之后，两个专题分节将进一步展开深度形式化推演：
+
+- 在[5.1 迪昂—蒯因非充分决定论、观察等价核与关键实验判据](ch05-s01-duhem-quine-underdetermination-and-crucial-tests.md)中，我们将“核心假说 + 辅助假说”捆绑空间上的观察等价核下降（定理 [@thm-wp-ch05-s01-empirical-quotient-descent-and-identifiability]）、证据相对关键实验覆盖与有限协议对数输出容量下界（定理 [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity]），以及因果阶梯上单世界干预对完整布尔反事实表的结构性非充分决定性（定理 [@thm-wp-ch05-s01-causal-ladder-underdetermination-and-counterfactual-nonidentifiability]）整合为统一的判别体系；
+- 在[5.2 费希尔充分统计量、信息无损压缩与跨总体外部效度迁移](ch05-s02-fisher-sufficiency-and-causal-transportability.md)中，我们证明普适充分性因子分解、目标相对性三联证与最小预测信念商（定理 [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient]），建立跨总体模型类可迁移性、脱策（off-policy）残差核与宏观干预进位缺陷的充要判据（定理 [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability]），并给出多仪器测量相互非扰动与顺序无关性的代数刻画（定理 [@thm-wp-ch05-s02-measurement-nondisturbance-and-order-independence]）。
 
 ## 5.1 培根指路碑、迪昂—蒯因非充分决定论与休谟—波普尔有限样本鸿沟
 
@@ -127,6 +130,7 @@ $$
    | 模型 $m = 2$（仅 $Y$ 路径激活） | $\mathrm{false}$ | $\mathrm{true}$ | $(\mathrm{false}, \mathrm{true})$ |
 
    计算每个实验的分离对集合 $\mathcal{S}_e$：
+
    - $\mathcal{S}_{\mathrm{changeX}} = \{\{0, 1\}, \{1, 2\}\}$（因为 $e_1(0) = e_1(2) = \mathrm{false}$，无法区分 $\{0,2\}$）；
    - $\mathcal{S}_{\mathrm{changeY}} = \{\{0, 2\}, \{1, 2\}\}$（因为 $e_2(0) = e_2(1) = \mathrm{false}$，无法区分 $\{0,1\}$）。
 
@@ -139,6 +143,7 @@ $$
    恰好 $100\%$ 覆盖全部三对分歧，且去掉任何一项都会漏掉 $\{0,2\}$ 或 $\{0,1\}$。
 2. **自适应早停如何削减期望实验次数？**
    若我们将上述三态重编码为 $\mathrm{none}$（先验概率 $1-2\varepsilon$）、$\mathrm{some}\,\mathrm{false}$（先验 $\varepsilon$）与 $\mathrm{some}\,\mathrm{true}$（先验 $\varepsilon$），并先做第一项测试 $r_1 = \mathrm{isNone}$：
+
    - 当观测到 $r_1 = \mathrm{true}$（发生概率为 $1-2\varepsilon$）时，状态已被唯一锁定为 $\mathrm{none}$，实验立即停止（仅耗费 $1$ 次测试）；
    - 仅当观测到 $r_1 = \mathrm{false}$（发生总概率为 $2\varepsilon$）时，才追加第二项测试 $r_2$ 以区分 $\mathrm{some}\,\mathrm{false}$ 与 $\mathrm{some}\,\mathrm{true}$（耗费 $2$ 次测试）。
 
