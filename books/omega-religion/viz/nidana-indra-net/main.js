@@ -220,10 +220,10 @@
     }
     for (let i = 0; i < N; i++) {
       const cur = i === x, up = inUp(i), down = inDown(i);
-      drawNode(ctx, G, i, cur ? { fill: P.amber, stroke: P.amber, glow: P.amber, numColor: P.stage, numbers: true, label: words, labelColor: P.amber, bold: true }
-        : up ? { fill: TRV.alpha(P.cyan, 0.22), stroke: P.cyan, width: 1.8, numColor: P.ink, numbers: true, label: words, labelColor: P.ink }
-          : down ? { fill: TRV.alpha(P.magenta, 0.22), stroke: P.magenta, width: 1.8, numColor: P.ink, numbers: true, label: words, labelColor: P.ink }
-            : { numbers: true, label: words });
+      drawNode(ctx, G, i, cur ? { fill: P.amber, stroke: P.amber, glow: P.amber, numColor: P.stage, numbers: words, label: words, labelColor: P.amber, bold: true }
+        : up ? { fill: TRV.alpha(P.cyan, 0.22), stroke: P.cyan, width: 1.8, numColor: P.ink, numbers: words, label: words, labelColor: P.ink }
+          : down ? { fill: TRV.alpha(P.magenta, 0.22), stroke: P.magenta, width: 1.8, numColor: P.ink, numbers: words, label: words, labelColor: P.ink }
+            : { numbers: words, label: words });
     }
     return G;
   }
@@ -242,16 +242,16 @@
     for (let i = 0; i < N; i++) {
       if (SRC.includes(i)) {
         const removed = !!(R & srcBit(i)), tint = i === 7 ? P.cyan : i === BY ? P.violet : P.ink;
-        drawNode(ctx, G, i, removed ? { stroke: P.amber, width: 2.2, numColor: P.amber, numbers: true, label: words, labelColor: P.dim }
-          : { fill: TRV.alpha(tint, 0.16), stroke: tint, width: 1.8, numColor: P.ink, numbers: true, label: words, labelColor: P.ink });
+        drawNode(ctx, G, i, removed ? { stroke: P.amber, width: 2.2, numColor: P.amber, numbers: words, label: words, labelColor: P.dim }
+          : { fill: TRV.alpha(tint, 0.16), stroke: tint, width: 1.8, numColor: P.ink, numbers: words, label: words, labelColor: P.ink });
         if (removed) {   // a cross through the removed condition
           const p = G.pos[i], q = G.r * 0.95;
           ctx.strokeStyle = P.amber; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p.x - q, p.y - q); ctx.lineTo(p.x + q, p.y + q); ctx.moveTo(p.x + q, p.y - q); ctx.lineTo(p.x - q, p.y + q); ctx.stroke();
         }
       } else if (i === RESULT) {
-        drawNode(ctx, G, i, arises ? { fill: TRV.alpha(P.cyan, 0.35), stroke: P.cyan, width: 2.4, glow: P.cyan, numColor: P.ink, numbers: true, label: words, labelColor: P.cyan, bold: true }
-          : { stroke: P.magenta, width: 2.2, dash: [3, 3], numColor: P.magenta, numbers: true, label: words, labelColor: P.magenta, bold: true });
-      } else drawNode(ctx, G, i, { stroke: P.faint, numColor: P.faint, numbers: true, label: words, labelColor: P.faint });
+        drawNode(ctx, G, i, arises ? { fill: TRV.alpha(P.cyan, 0.35), stroke: P.cyan, width: 2.4, glow: P.cyan, numColor: P.ink, numbers: words, label: words, labelColor: P.cyan, bold: true }
+          : { stroke: P.magenta, width: 2.2, dash: [3, 3], numColor: P.magenta, numbers: words, label: words, labelColor: P.magenta, bold: true });
+      } else drawNode(ctx, G, i, { stroke: P.faint, numColor: P.faint, numbers: words, label: words, labelColor: P.faint });
     }
     return G;
   }
@@ -320,7 +320,8 @@
     G.pearls.forEach((p, i) => {
       ctx.beginPath(); ctx.arc(p.x, p.y, G.pr, 0, kit.TAU); ctx.fillStyle = P.stage; ctx.fill();
       ctx.fillStyle = TRV.alpha(P.amber, 0.12); ctx.fill(); ctx.shadowColor = P.amber; ctx.shadowBlur = 8; ctx.strokeStyle = P.amber; ctx.lineWidth = 2; ctx.stroke(); ctx.shadowBlur = 0;
-      text(ctx, String(valOf(n, g, i)), p.x, p.y + 0.5, P.ink, { size: words ? 14 : 11, weight: 700, align: 'center' });
+      if (words) text(ctx, String(valOf(n, g, i)), p.x, p.y + 0.5, P.ink, { size: 14, weight: 700, align: 'center' });
+      else { ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, kit.TAU); ctx.fillStyle = valOf(n, g, i) ? P.ink : P.dim; ctx.fill(); }
       if (words) text(ctx, Mo.pearls[i], p.x + p.lx * (G.pr + 13), p.y + p.ly * (G.pr + 11), P.dim, { size: 11.5, align: 'center' });
     });
     // every assignment at once: the height of a cell is the number of jewels it satisfies; a full cell is a global state
@@ -332,7 +333,7 @@
       ctx.fillStyle = s === E ? P.cyan : TRV.alpha(P.dim, 0.75); ctx.fillRect(x, top + ch - h, w, h);
       if (k === g) { ctx.strokeStyle = P.amber; ctx.lineWidth = 2; ctx.strokeRect(x - 1.5, top - 1.5, w + 3, ch + 3); }
     }
-    if (words) text(ctx, L(`全部 ${Mo.size} 个赋值 · 满格才是全局态 · 全局态 ${Mo.globals.length} 个`, `all ${Mo.size} assignments · only a full cell is a global state · global states: ${Mo.globals.length}`),
+    if (words) text(ctx, L(`${Mo.size} 个赋值 · 全局态 ${Mo.globals.length} 个`, `${Mo.size} assignments · global states: ${Mo.globals.length}`),
       bx.x + bx.w / 2, top + ch + 11, P.dim, { size: 10.5, align: 'center', face: 'body' });
     return G;
   }

@@ -132,6 +132,18 @@ Checking the arithmetic in the table confirms all three theorem blocks:
 3. **Strict topological expansion and separation persistence (`coordinate_inadequate_iff_strict_join_refinement` and `precision_separation_persists`)**: Because $q_{\mathrm{tar}}$ varies on the $q_0$-fiber $F_0$, $\neg\,\operatorname{Refines}\;q_{\mathrm{tar}}\;q_0$ holds, and adjoining $q_{\mathrm{tar}}$ strictly expands the partition topology from $2^2 = 4$ open sets to $2^3 = 8$ open sets at $q_1$; adjoining $q_{\mathrm{flow}}$ expands it again to $2^4 = 16$ open sets at $q_2$, while every pair separated at level $k^*$ remains permanently separated at all $m \ge k^*$.
 :::
 
+The figure below draws, cell by cell, the signatures of the $12$ ordered pairs of the table under the current kernel $q_0$.
+
+::: {.viz src="observer-cuts" preset="roles" height="500"}
+Four-role signatures. On the left the four states stand in a row, and the boxed groups are the fibers $\{s_0, s_1, s_2\}$ and $\{s_3\}$ of $q_0$. In the matrix on the right an ordered pair inside one fiber is drawn as four small squares (`CUT` top left, `FLOW` top right, `ADMIT` bottom left, `ANCHOR` bottom right), and a square lights up when that role separates the pair; a pair across fibers has signature $0000$ and shows only the level at which it was first cut. The amber frame marks $(s_1, s_2)$, whose signature is $1010$. The line under the title gives the total $12 = 4 \times 3$.
+:::
+
+Two more levels up the tower, and no pair that has been separated is ever joined again:
+
+::: {.viz src="observer-cuts" preset="tower" height="500"}
+The three-level tower $q_0 \preceq q_1 \preceq q_2$. The nested boxes on the left are the fibers of each level, the brightest being the current readout; the magenta knife cuts $s_1 \mid s_2$ (joining $q_{\mathrm{tar}}$) and then $s_0 \mid s_1$ (joining $q_{\mathrm{flow}}$). Fibers go from $2$ to $3$ to $4$ and open sets from $4$ to $8$ to $16$; each separated cell of the matrix shows the level $k^*$ where it was first cut, and that never changes.
+:::
+
 ---
 
 ## 1.2.6 Comparative Philosophical Remark: The Mohist "Three Standards" (*San Biao*), Epistemic Diagnostics, and Horizon Stability

@@ -118,6 +118,7 @@
     o = o || {};
     ctx.font = `${o.weight ? o.weight + ' ' : ''}${o.size || 11}px ${face(o.face)}`; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
     ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    if (o.within) { const w = ctx.measureText(str).width, a = o.align || 'left', lo = o.within[0] + (a === 'center' ? w / 2 : a === 'right' ? w : 0), hi = o.within[1] - (a === 'center' ? w / 2 : a === 'left' ? w : 0); x = clamp(x, lo, Math.max(lo, hi)); }
     if (o.halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = P.stage; ctx.strokeText(str, x, y); }
     ctx.fillStyle = color; ctx.fillText(str, x, y); ctx.globalAlpha = 1;
   }
@@ -219,7 +220,7 @@
     if (words) {     // the reading of each fiber, under its box
       const G = e > 0.5 ? B : A, items = G.boxes.map((b) => ({ x: (Math.min(...b.members.map((i) => pos[i])) + Math.max(...b.members.map((i) => pos[i]))) / 2, s: sp.label(b.members, e > 0.5) }));
       const lv = levels(ctx, items, labSize);
-      items.forEach((it, q) => text(ctx, it.s, it.x, y + labSize * 0.75 + lv[q] * (labSize + 3), P.dim, { align: 'center', size: labSize }));
+      items.forEach((it, q) => text(ctx, it.s, it.x, y + labSize * 0.75 + lv[q] * (labSize + 3), P.dim, { align: 'center', size: labSize, within: [bx.x, bx.x + bx.w] }));
       y += labH;
     }
     if (sp.cand && words) {
@@ -269,13 +270,13 @@
     const D = foA(0), max = Math.max(D.miss.length, 1e-9), k = stepOf(t, max), e = TRV.smooth(fracOf(t, max)), A = foA(k).cur, I = foImages(A);
     const labW = words ? clamp(bx.w * 0.17, 46, 86) : 0, x0 = bx.x + labW, w = bx.w - labW;
     const G = rowGeom([0, 1, 2].map(fiberOf), 5, x0, w, { extra: 1, gap: 0.75 }), cell = G.cell, r = clamp(cell * 0.25, 8, 26), nameSize = clamp(cell * 0.16, 10, 15), ls = clamp(cell * 0.13, 10.5, 13);
-    const boxH = 2 * r + (words ? nameSize + 14 : 10), phaseH = words ? 2 * ls + 10 : 0, labH = words ? ls + 10 : 6, rowH = words ? clamp((bx.h - boxH - phaseH - labH) / 3, 15, 30) : 0;
+    const boxH = 2 * r + (words ? nameSize + 14 : 10), phaseH = words ? 2 * ls + 10 : 0, labH = words ? ls + 10 : 6, rowH = words ? clamp((bx.h - boxH - phaseH - labH) / 3.4, 15, 42) : 0;
     const total = phaseH + boxH + labH + 2 * rowH + 6, top = bx.y + Math.max(0, (bx.h - total) / 2) + phaseH, ty = top + r + 5;
     const centre = (b) => (b.l + b.r) / 2, next = k < D.miss.length ? D.miss[k] : null;
     geo.tokens = range(5).map((i) => ({ i, x: G.pos[i], y: ty, r }));
     if (words) {
       const items = G.boxes.map((b, q) => { const ph = phaseOf(q, A)[0]; return { x: centre(b), s: L(...PHASE_NAME[ph]), ph }; }), lv = levels(ctx, items, ls);
-      items.forEach((it, q) => text(ctx, it.s, it.x, top - ls * 0.8 - lv[q] * (ls + 3), PHASE_COL[it.ph](), { align: 'center', size: ls, weight: 600 }));
+      items.forEach((it, q) => text(ctx, it.s, it.x, top - ls * 0.8 - lv[q] * (ls + 3), PHASE_COL[it.ph](), { align: 'center', size: ls, weight: 600, within: [bx.x, bx.x + bx.w] }));
     }
     G.boxes.forEach((b, q) => box(ctx, b.l, b.r, top, boxH, { empty: b.empty, stroke: TRV.alpha(PHASE_COL[phaseOf(q, A)[0]](), 0.75) }));
     if (words) text(ctx, '∅', centre(G.boxes[3]), ty, P.violet, { align: 'center', size: clamp(r, 13, 20) });
@@ -285,20 +286,20 @@
       if (words) text(ctx, FO.names[i], G.pos[i], ty + r + 6 + nameSize / 2, P.ink, { align: 'center', size: nameSize });
     }
     let y = top + boxH + 4;
-    if (words) G.boxes.forEach((b, q) => text(ctx, q === 3 ? 'b₄ ∉ f(X)' : FO.labels[q], centre(b), y + ls * 0.7, q === 3 ? P.faint : P.dim, { align: 'center', size: ls }));
+    if (words) G.boxes.forEach((b, q) => text(ctx, q === 3 ? 'b₄ ∉ f(X)' : FO.labels[q], centre(b), y + ls * 0.7, q === 3 ? P.faint : P.dim, { align: 'center', size: ls, within: [bx.x, bx.x + bx.w] }));
     y += labH;
     if (!words) return;
     [['f(Aᶜ)', I.imgC], ['(f(A))ᶜ', I.cImg]].forEach(([lab, set], q) => {
       const yy = y + q * rowH + rowH / 2;
       text(ctx, lab, x0 - 8, yy, P.ink, { align: 'right', size: ls });
-      ctx.strokeStyle = TRV.alpha(P.lineHot, 0.6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(G.boxes[2].r, yy); ctx.stroke();
+      ctx.strokeStyle = TRV.alpha(P.lineHot, 0.6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(G.boxes[2].r - 4, yy); ctx.stroke();
       FO.image.forEach((b) => {
         const x = centre(G.boxes[b]), on = set.includes(b), differs = I.imgC.includes(b) !== I.cImg.includes(b), s = Math.min(rowH * 0.6, 18);
         ctx.fillStyle = on ? (differs ? P.magenta : P.ink) : P.stage; ctx.strokeStyle = differs ? P.magenta : TRV.alpha(P.ink, 0.7); ctx.lineWidth = 1.4;
         ctx.fillRect(x - s / 2, yy - s / 2, s, s); ctx.strokeRect(x - s / 2 + 0.5, yy - s / 2 + 0.5, s - 1, s - 1);
       });
     });
-    text(ctx, I.equal ? '=' : '≠', G.boxes[3].l + 6, y + rowH, I.equal ? P.ink : P.magenta, { size: clamp(rowH * 0.8, 15, 22), weight: 600 });
+    text(ctx, I.equal ? '=' : '≠', G.boxes[2].r + cell * 0.36, y + rowH, I.equal ? P.ink : P.magenta, { align: 'center', size: clamp(rowH * 0.7, 15, 24), weight: 600 });
   }
   /** Join `parts` greedily into lines no wider than maxW. */
   function wrap(ctx, parts, maxW, size, f) {
@@ -315,7 +316,7 @@
       ...wrap(ctx, [`relNeg(U${sub}, P₀) = ${n(C.neg)} `, `= ${n(C.old)} ∪ ${n(C.fresh)}`], bx.w, size).map((s) => [s, P.ink, 'data']),
       ...wrap(ctx, L(`第${'一二三四'[k - 1]}重 · |俗谛 ${prev}，|真谛 U${sub} \\ ${prev} = ${n(C.fresh)}`, `Level ${k} · |conventional ${prev}, |ultimate U${sub} \\ ${prev} = ${n(C.fresh)}`).split('|'), bx.w, size, 'body').map((s) => [s, P.amber, 'body'])
     ];
-    const padStep = 6, padOut = 10 + frames * padStep, rowH = words ? size + 8 : 0, total = 2 * (r + padOut) + (words ? nameSize : 0) + lines.length * rowH + (words ? 30 : 0);
+    const padStep = 6, padOut = 10 + frames * padStep, rowH = words ? size + 8 : 0, total = 2 * (r + padOut) + (words ? size + 4 : 0) + lines.length * rowH + (words ? 30 : 0);
     const top = bx.y + Math.max(0, (bx.h - total) / 2) + padOut, ty = top + r;
     geo.tokens = range(5).map((i) => ({ i, x: G.pos[i], y: ty, r }));
     for (let j = frames; j >= 1; j--) {      // nested universes U₁ ⊂ … ⊂ U₄ (U_j holds the first j + 1 states)
@@ -330,7 +331,7 @@
       if (words) text(ctx, CH.names[i], G.pos[i], ty + r + 6 + nameSize / 2, inU ? P.ink : P.faint, { align: 'center', size: nameSize, halo: true });
     }
     if (!words) return;
-    let y = ty + r + padOut + nameSize / 2 + 2;
+    let y = ty + r + padOut + 4 + size;
     lines.forEach(([s, col, f], q) => text(ctx, s, bx.x + bx.w / 2, y + q * rowH, col, { align: 'center', size, face: f }));
     y += lines.length * rowH + 6;
     // the ladder of new regions, one per level, pairwise disjoint
@@ -403,9 +404,9 @@
       const y = rows.length - 1 - q;
       g.text(-0.15, y + 0.5, row.s, row.used ? P.ink : P.faint, { align: 'right', size: 10.5 });
       row.v.forEach((v, i) => {
-        const one = v === 1, col = row.target ? P.cyan : P.ink;
-        g.rect(i + 0.08, y + 0.1, i + 0.92, y + 0.9, one ? col : P.lineHot, { alpha: row.used ? (one ? 0.32 : 0.12) : 0.05 });
-        g.text(i + 0.5, y + 0.5, String(v), row.used ? (one && row.target ? P.cyan : P.ink) : P.faint, { align: 'center', size: 11 });
+        const one = row.target && v === 1;
+        g.rect(i + 0.08, y + 0.1, i + 0.92, y + 0.9, one ? P.cyan : P.lineHot, { alpha: row.used ? (one ? 0.32 : 0.14) : 0.05 });
+        g.text(i + 0.5, y + 0.5, String(v), row.used ? (one ? P.cyan : P.ink) : P.faint, { align: 'center', size: 11 });
       });
     });
     $('pBTitle').textContent = title; $('pBMeta').textContent = '';
@@ -460,7 +461,7 @@
       hud = `f(Aᶜ) = ${n(I.imgC)} ${I.equal ? '=' : '≠'} ${n(I.cImg)} = (f(A))ᶜ · ` + (I.sat ? L('A 饱和', 'A saturated') : L('A 未饱和', 'A unsaturated'));
       note = I.sat ? L('A 是整根纤维的并：在像上取补与先取补再取像结果相同。', 'A is a union of whole fibers: taking the complement on the image gives the same as imaging the complement.')
         : L('A 只取了某根纤维的一部分：那根纤维落在“未决”，它的标签同时在 f(Aᶜ) 与 f(A) 里，取补与取像不再可交换。', 'A takes only part of a fiber: that fiber is undecided, its label lies in f(Aᶜ) and in f(A) at once, and complement and image no longer commute.');
-      pm = [L('相位', 'PHASES'), ph.map((p) => L(...PHASE_NAME[p[0]])).join(' · ')]; ps = [L('饱和', 'SATURATED'), I.sat ? '✓' : '✗'];
+      pm = [L('未决纤维', 'UNDECIDED'), String(ph.filter((p) => p[0] === 'undecided').length)]; ps = [L('饱和', 'SATURATED'), I.sat ? '✓' : '✗'];
       $('roFoPhases').textContent = ph.map((p) => L(...PHASE_NAME[p[0]])).join(' · ');
       $('roFoPhasesSub').innerHTML = ` <span class="nummark">${ph.every((p) => p.length === 1) ? L('每根恰一相 ✓', 'exactly one each ✓') : '✗'}</span>`;
       $('roFoImage').innerHTML = `${n(I.imgC)} ${I.equal ? '=' : '≠'} ${n(I.cImg)}`;
@@ -573,6 +574,7 @@
   /* ---------- probe for the browser suite, cover, start ---------- */
   window.AB_DEBUG = {
     get state() { return { scene: S.scene, t: clock.t, max: clock.max, playing: clock.playing, preset: cards.current, step: step(), cand: S.cand, modal: S.modal, P: [...S.P].sort(), A: [...S.A].sort() }; },
+    names: { twist: TW.names, peel: PE.names, four: FO.names, chain: CH.names, labels: FO.labels },
     twist: () => ({ defects: range(6).map((k) => twDefect(k).map(String)), blind: twBlind().map(String), hidden: twHidden(), targetNegating: twTargetNeg(), cand: Object.fromEntries(Object.keys(TW.cand).map((c) => [c, twCand(c)])) }),
     peel: () => ({ defects: range(4).map((k) => peDefect(k).map(String)), blind: peBlind().map(String), modal: range(4).map((k) => peModal(k)) }),
     four: () => { const D = foA(0); return { miss: D.miss, steps: range(D.miss.length + 1).map((k) => { const A = foA(k).cur; return { A: [...A].sort(), phases: range(4).map((b) => phaseOf(b, A)), ...foImages(A) }; }) }; },

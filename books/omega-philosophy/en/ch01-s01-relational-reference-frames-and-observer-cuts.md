@@ -129,6 +129,18 @@ On $X = \{0, 1, 2, 3\}$, compare four readouts: parity $q_{\mathrm{par}}(x) = x 
 The table illustrates both insights of Theorem [@thm-oph-ch01-s01-partition-topology-and-resource-asymmetry]: first, the partition topology of $q_{\mathrm{join}}$ (16 open sets) simultaneously contains the 4 open sets of $q_{\mathrm{par}}$ ($\emptyset, \{0,2\}, \{1,3\}, X$) and the 4 open sets of $q_{\mathrm{half}}$ ($\emptyset, \{0,1\}, \{2,3\}, X$), confirming `refines_iff_partition_open_inclusion` and `least_common_readout_refinement`; second, although $\pi$ and $\operatorname{id}_X$ induce the exact same singleton quotient kernel (and are losslessly equivalent without resource bounds), at budget $B = 1$ encoding $\operatorname{id}_X$ into $\pi$ succeeds within budget (cost $1 \le 1$) whereas decoding $\pi$ back to $\operatorname{id}_X$ exceeds the budget (cost $3 > 1$), witnessing `ordinary_equivalence_does_not_imply_resource_equivalence`.
 :::
 
+The two figures below draw the two cases of the first part as a value carried round the loop.
+
+::: {.viz src="observer-cuts" preset="coherent" height="500"}
+The coherent network of three stations. The three discs are the $\mathbb{Z}/4\mathbb{Z}$ dials of the stations, the cyan needles show $u = (0, 1, 3)$ integrated along the spanning tree $1 \to 2 \to 3$, and the edges carry the transitions $T(i, j)$. The small amber dial leaves station 1 carrying $0$, adds $T$ along an edge and subtracts it against an edge, and goes once round $1 \to 2 \to 3 \to 1$: $0 \to 1 \to 3 \to 3 - 3 = 0$. It returns to its starting value, so a global frame exists.
+:::
+
+Change the direct edge to $T(1, 3) = \bar{0}$ and the same walk no longer returns to its starting value:
+
+::: {.viz src="observer-cuts" preset="frustrated" height="500"}
+The frustrated network. The edge with $T(1, 3) = 0$ is drawn in magenta, and at station 3 the cyan needle (the value $3$ along the tree path) and the magenta needle (the value $0$ of the direct comparison) disagree. The amber dial comes back to station 1 with $1 + 2 - 0 = 3 \neq 0 \pmod 4$; the page tests all $64$ candidates $u$, and none satisfies all three edges.
+:::
+
 ---
 
 ## 1.1.6 Comparative Philosophical Remark: Leibniz's Order of Coexistence and the Computational Friction of Perspective Translation

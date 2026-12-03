@@ -6,7 +6,7 @@
      ch02 §2.3  hexagrams as F2^6, Hamming shells from Qian (1, 6, 15, 20, 15, 6, 1);
      ch03 §3.4  Z5 with 0 Wood … 4 Water, g(x) = x + 1, k(x) = x + 2, A(x) = 2x, A⁻¹(x) = 3x;
      ch04 §4.1  stems Z10 and branches Z12 stepped together, period 10 · 12 / gcd(12, 10) = 60, CRT Z60 ≅ Z5 × Z12;
-     ch05 §5.4  Luo Shu 4 9 2 / 3 5 7 / 8 1 6, L − 1 = 3A + B, broken diagonals 24, 6, 18, 12;
+     ch05 §5.4  Lo Shu 4 9 2 / 3 5 7 / 8 1 6, L − 1 = 3A + B, broken diagonals 24, 6, 18, 12;
      ch06 §6.3  one forecast (weights 2, 1), a cautious and a bold loss, expected losses 3 < 5 and 2 < 9.
    LEAN ✓ goes only to the theorems listed in film.json "lean" (leanChip refuses anything else); the arithmetic on
    screen carries the COMPUTED badge, and every symbol-to-structure match is tagged MODEL (an interpretation). */
@@ -44,7 +44,7 @@ const XU = (() => {
   { let a = 0, b = 0; do { a = (a + 1) % 10; b = (b + 1) % 12; period++; } while (a || b); }
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 
-  /* ch05: Luo Shu, rows top to bottom */
+  /* ch05: Lo Shu, rows top to bottom */
   const LS = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
   const LINES = [
     [[0, 0], [0, 1], [0, 2]], [[1, 0], [1, 1], [1, 2]], [[2, 0], [2, 1], [2, 2]],
@@ -119,8 +119,8 @@ FILM.init.push(() => {
   if (seen.has(0 * 12 + 1)) E.push('Jia-Chou occurs');
   if (59 % 10 !== 9 || 59 % 12 !== 11 || 59 % 5 !== 4) E.push('day 59 is not Gui-Hai (4, 11)');
   /* ch05 */
-  if (X.LINES.some(l => X.sumOf(X.LS, l) !== 15)) E.push('a Luo Shu line does not sum to 15');
-  if (X.LINES.some(l => X.sumOf(X.HI, l) !== 3 || X.sumOf(X.LO, l) !== 3)) E.push('a Luo Shu digit line does not sum to 3');
+  if (X.LINES.some(l => X.sumOf(X.LS, l) !== 15)) E.push('a Lo Shu line does not sum to 15');
+  if (X.LINES.some(l => X.sumOf(X.HI, l) !== 3 || X.sumOf(X.LO, l) !== 3)) E.push('a Lo Shu digit line does not sum to 3');
   const broken = X.BROKEN.map(l => X.sumOf(X.LS, l)).join(',');
   if (broken !== '24,6,18,12') E.push(`broken diagonals ${broken}`);
   if (X.BROKEN.some(l => ![0, 6].includes(X.sumOf(X.HI, l)) && ![0, 6].includes(X.sumOf(X.LO, l)))) E.push('a broken diagonal without a digit sum of 0 or 6');
@@ -219,7 +219,7 @@ function icon(i, cx, cy, a) {
   } else if (i === 3) { /* the stem-branch grid: only same-parity cells are ever visited */
     const s = 9;
     for (let r = 0; r < 10; r++) for (let c = 0; c < 12; c++) fillBox(cx - 54 + c * s, cy - 45 + r * s, s - 1.5, s - 1.5, (r - c) % 2 ? C.dim : C.cyan, a * ((r - c) % 2 ? 0.18 : 0.75));
-  } else if (i === 4) { /* the Luo Shu */
+  } else if (i === 4) { /* the Lo Shu */
     for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
       box(cx - 51 + c * 34, cy - 51 + r * 34, 34, 34, C.cyan, a * 0.5, 1);
       txt(String(XU.LS[r][c]), cx - 34 + c * 34, cy - 26 + r * 34, { size: 20, fam: F.mono, w: 700, align: 'center', c: XU.LS[r][c] === 5 ? C.now : C.white, a });
@@ -382,7 +382,7 @@ SCENES.cube = S => {
   /* labels of the focus corner */
   if (f1 > 0) {
     const p = cubePos(focus), nm = HEX_NAME[focus], right = XU.where[focus][0] === 6;
-    const lw = tw(`${nm[0]} ${nm[1]}`, 22, F.zh, 700) + 16, lx = right ? p[0] - 24 - lw : p[0] + 8;
+    const lw = tw(`${nm[0]} ${nm[1]}`, 22, F.zh, 700) + 16, lx = right ? p[0] - 8 - lw : p[0] + 8;
     fillBox(lx, p[1] - 40, lw, 34, C.bg, 0.8 * f1 * out);
     txt(`${nm[0]} ${nm[1]}`, p[0] + (XU.where[focus][0] === 6 ? -16 : 16), p[1] - 14, { size: 22, fam: F.zh, w: 700, align: XU.where[focus][0] === 6 ? 'right' : 'left', c: C.now, a: f1 * out });
   }
@@ -408,7 +408,7 @@ SCENES.cube = S => {
 };
 
 /* ---------- WUXING: Z5, generation and overcoming, A(x) = 2x ---------- */
-const WX = { cx: 500, cy: 512, R: 226 };
+const WX = { cx: 520, cy: 536, R: 205 };
 const wxAng = z => -Math.PI / 2 + z * TAU / 5;
 const wxPos = (ang, r = WX.R) => [WX.cx + r * Math.cos(ang), WX.cy + r * Math.sin(ang)];
 SCENES.wuxing = S => {
@@ -421,9 +421,11 @@ SCENES.wuxing = S => {
   const morphOn = u >= phraseAt(S, 1, 'Relabel by doubling');
   /* fixed phase labels */
   for (let z = 0; z < 5; z++) {
-    const [x, y] = wxPos(wxAng(z), WX.R + 70);
-    txt(XU.PHASE[z][0], x, y + 4, { size: 40, fam: F.zh, w: 900, align: 'center', c: C.white, a: na });
-    txt(`${z} · ${XU.PHASE[z][1]}`, x, y + 32, { size: 16, fam: F.mono, w: 700, align: 'center', c: C.dim, a: na });
+    const [x, y] = wxPos(wxAng(z)), cs = Math.cos(wxAng(z));
+    const al = cs > 0.3 ? 'left' : cs < -0.3 ? 'right' : 'center', lx = x + (al === 'left' ? 40 : al === 'right' ? -40 : 0);
+    const ly = al === 'center' ? y - 70 : y + 4;
+    txt(XU.PHASE[z][0], lx, ly, { size: 40, fam: F.zh, w: 900, align: al, c: C.white, a: na });
+    txt(`${z} · ${XU.PHASE[z][1]}`, lx, ly + 28, { size: 16, fam: F.mono, w: 700, align: al, c: C.dim, a: na });
   }
   /* overcoming: the pentagram x → x + 2 (magenta) */
   for (let z = 0; z < 5; z++) {
@@ -443,31 +445,31 @@ SCENES.wuxing = S => {
   for (let y = 0; y < 5; y++) {
     const p = tok(y);
     disc(p[0], p[1], 24, m > 0 ? C.now : C.cyan, na, 'rgba(4,10,24,0.9)', 2.5);
-    txt(String(m > 0.5 ? XU.A(y) : y), p[0], p[1] + 9, { size: 26, fam: F.orb, w: 900, align: 'center', c: m > 0 ? C.now : C.white, a: na });
+    txt(String(m > 0.5 ? XU.A(y) : y), p[0], p[1] + 9, { size: 26, fam: F.math, w: 700, align: 'center', c: m > 0 ? C.now : C.white, a: na });
   }
   /* right panel: K5 split, the conjugation table, the fixed point */
   const px = 1010, ra = at(S, 0, 0.6, 0.6) * out;
   panel(px, 228, 780, 590, ra, C.cyan, 'A(x) = 2x · A ∘ g ∘ A⁻¹ = k');
   txt('g(x) = x + 1', px + 30, 290, { size: 26, fam: F.math, w: 700, c: C.cyan, a: qg });
-  txt('k(x) = x + 2', px + 260, 290, { size: 26, fam: F.math, w: 700, c: C.mag, a: qk });
-  txt('K₅: 10 pairs = 5 + 5', px + 500, 290, { size: 22, fam: F.math, w: 700, c: C.white, a: qk * Q(S, 0, 'overcoming adds two', 0.6, 0.8) });
+  txt('k(x) = x + 2', px + 250, 290, { size: 26, fam: F.math, w: 700, c: C.mag, a: qk });
+  txt('K₅: 10 pairs = 5 + 5', px + 480, 290, { size: 20, fam: F.math, w: 700, c: C.white, a: qk * Q(S, 0, 'overcoming adds two', 0.6, 0.8) });
   const ta = at(S, 1, 0.6, 0.3) * out;
-  const tc = [px + 50, px + 170, px + 330, px + 500, px + 680];
+  const tc = [px + 50, px + 170, px + 330, px + 490, px + 640];
   ['x', 'A⁻¹x = 3x', '+ 1', 'A(·) = 2·', 'k(x)'].forEach((h, i) => txt(h, tc[i], 350, { size: 20, fam: F.math, w: 700, align: 'center', c: C.dim, a: ta }));
-  line(px + 20, 366, px + 760, 366, C.dim, ta * 0.6, 1);
+  line(px + 20, 366, px + 740, 366, C.dim, ta * 0.6, 1);
   const L1 = lineAt(S, 1);
   for (let x = 0; x < 5; x++) {
     const y = 408 + x * 50, rx = ta * clamp((u - L1.s - 0.5 - 0.45 * x) / 0.4);
     const v1 = XU.Ai(x), v2 = XU.g(v1), v3 = XU.A(v2);
     [[x, C.white], [v1, C.white], [v2, C.white], [v3, C.now], [XU.k(x), C.mag]].forEach(([v, c], i) =>
       txt(`${v} ${XU.PHASE[v][0]}`, tc[i], y, { size: 24, fam: F.zh, w: 700, align: 'center', c, a: rx }));
-    txt('✓', px + 748, y, { size: 22, fam: F.math, w: 700, align: 'right', c: C.cyan, a: rx });
+    txt('✓', px + 720, y, { size: 22, fam: F.math, w: 700, align: 'right', c: C.cyan, a: rx });
   }
   /* A fixes only 0 */
   const fa = Q(S, 2, 'fixes only zero', 0.6) * out;
   txt('A:', px + 30, 680, { size: 24, fam: F.math, w: 700, c: C.white, a: fa });
-  [0, 1, 2, 3, 4].forEach((x, i) => txt(`${x}↦${XU.A(x)}`, px + 90 + i * 96, 680, { size: 24, fam: F.math, w: 700, c: x === 0 ? C.now : C.white, a: fa }));
-  txt('only 0 is fixed', px + 590, 680, { size: 20, fam: F.mono, w: 700, c: C.now, a: fa });
+  [0, 1, 2, 3, 4].forEach((x, i) => txt(`${x}↦${XU.A(x)}`, px + 90 + i * 92, 680, { size: 24, fam: F.math, w: 700, c: x === 0 ? C.now : C.white, a: fa }));
+  txt('only 0 is fixed', px + 550, 680, { size: 20, fam: F.mono, w: 700, c: C.now, a: fa });
   leanChip(px + 30, 742, LEAN.aut, Q(S, 2, 'Lean proves why', 0.6, 0.2) * out, { size: 22, maxW: 720 });
 };
 
@@ -477,10 +479,10 @@ SCENES.ganzhi = S => {
   const u = S.u, out = clamp((S.d - u) / 0.5), L0 = lineAt(S, 0);
   badgeQ(S, [[0, null, 'computed'], [1, null, 'lean'], [1, 'only sixty', 'computed'], [2, 'also checked in Lean', 'lean']]);
   modelTag('天干地支 ↔ ℤ₁₀ × ℤ₁₂ · step (a, b) ↦ (a + 1, b + 1)', 140, 196, at(S, 0, 0.6, 0.6) * out);
-  const ga = clamp(u / 0.6) * out, { x0, y0, s } = GZ;
+  const ga = clamp(u / 0.6) * out, { x0, y0, s } = GZ, jc0 = Q(S, 1, 'only sixty', 0.6);
   /* headers */
-  XU.BRANCH.forEach((b, c) => txt(b[0], x0 + c * s + s / 2, y0 - 12, { size: 22, fam: F.zh, w: 700, align: 'center', c: C.white, a: ga * Q(S, 0, 'twelve branches', 0.5) }));
-  XU.STEM.forEach((st, r) => txt(st[0], x0 - 14, y0 + r * s + s / 2 + 8, { size: 22, fam: F.zh, w: 700, align: 'right', c: C.white, a: ga * Q(S, 0, 'ten stems', 0.5) }));
+  XU.BRANCH.forEach((b, c) => txt(b[0], x0 + c * s + s / 2, y0 - 12, { size: 22, fam: F.zh, w: 700, align: 'center', c: c === 1 && jc0 > 0 ? C.mag : C.white, a: ga * Q(S, 0, 'twelve branches', 0.5) }));
+  XU.STEM.forEach((st, r) => txt(st[0], x0 - 14, y0 + r * s + s / 2 + 8, { size: 22, fam: F.zh, w: 700, align: 'right', c: r === 0 && jc0 > 0 ? C.mag : C.white, a: ga * Q(S, 0, 'ten stems', 0.5) }));
   /* the walk: day t lights (t mod 10, t mod 12) */
   const w0 = phraseAt(S, 0, 'one place a day'), w1 = phraseAt(S, 1, 'sixty days');
   const tf = 60 * clamp((u - w0) / Math.max(1, w1 - w0));
@@ -503,8 +505,7 @@ SCENES.ganzhi = S => {
   if (jc > 0) {
     const x = x0 + 1 * s + s / 2, y = y0 + s / 2;
     cross(x, y, 13, C.mag, jc, 3.5);
-    line(x + 14, y - 14, x + 70, y - 58, C.mag, jc * 0.8, 1.5);
-    txt('甲丑 Jiǎ-Chǒu (0, 1) · never', x + 74, y - 62, { size: 20, fam: F.zh, w: 700, c: C.mag, a: jc });
+    txt('甲丑 Jiǎ-Chǒu (0, 1) · never occurs', x0 + 2 * s, y0 - 46, { size: 20, fam: F.zh, w: 700, c: C.mag, a: jc });
   }
   /* readout under the grid */
   const ro = clamp((u - w0) / 0.4) * out;
@@ -525,7 +526,7 @@ SCENES.ganzhi = S => {
   panel(px, 534, 890, 284, ca, C.cyan, 'CHINESE REMAINDER · 中国剩余');
   txt('ℤ/60 → ℤ/5 × ℤ/12 is a bijection · gcd(5, 12) = 1', px + 30, 600, { size: 26, fam: F.math, w: 700, c: C.white, a: ca });
   txt('癸亥 Guǐ-Hài: t = 59 ↦ (59 mod 5, 59 mod 12) = (4, 11)', px + 30, 652, { size: 24, fam: F.zh, w: 700, c: C.now, a: Q(S, 2, 'residue pairs', 0.6) * out });
-  txt('stem 9 = (4 mod 5, odd) · branch 11 · each day one pair, each pair one day', px + 30, 688, { size: 17, fam: F.mono, c: C.dim, a: Q(S, 2, 'residue pairs', 0.6, 0.5) * out });
+  txt('stem 9 ≡ 4 (mod 5) and ≡ 11 (mod 2) · one day ↔ one residue pair', px + 30, 688, { size: 17, fam: F.mono, c: C.dim, a: Q(S, 2, 'residue pairs', 0.6, 0.5) * out });
   leanChip(px + 30, 750, LEAN.crt, Q(S, 2, 'also checked in Lean', 0.6) * out, { size: 22, maxW: 820 });
 };
 
@@ -552,7 +553,7 @@ function miniGrid(M, x, y, cs, a, o = {}) {
 SCENES.luoshu = S => {
   const u = S.u, out = clamp((S.d - u) / 0.5);
   badgeQ(S, [[0, null, 'computed']]);
-  modelTag('洛书九宫 ↔ a 3 × 3 array of 1 … 9', 140, 196, at(S, 0, 0.6, 0.6) * out);
+  modelTag('洛书九宫 Lo Shu ↔ a 3 × 3 array of 1 … 9', 140, 196, at(S, 0, 0.6, 0.6) * out);
   const ga = clamp(u / 0.6) * out, { x0, y0, s } = LSG;
   /* the eight lines, one after another, during line 0 */
   const l0 = phraseAt(S, 0, 'all eight lines'), step = 0.42;
@@ -603,7 +604,7 @@ SCENES.luoshu = S => {
   const ba = at(S, 2, 0.5) * out;
   if (ba > 0) {
     const b0 = phraseAt(S, 2, 'wrap-around diagonals'), bi = Math.min(3, Math.max(0, Math.floor((u - b0) / 0.8)));
-    const bl = XU.BROKEN[bi], aMag = ba * (1 - Q(S, 2, 'Only eight fillings', 0.6) * 0.7);
+    const bl = XU.BROKEN[bi], aMag = ba * (1 - Q(S, 3, 'Only eight fillings', 0.6) * 0.7);
     bl.forEach(([r, c]) => { const x = x0 + c * s, y = y0 + r * s; box(x + 10, y + 10, s - 20, s - 20, C.mag, aMag, 3); });
     const vals = bl.map(([r, c]) => XU.LS[r][c]), sum = vals.reduce((p, q) => p + q, 0);
     const hs = bl.map(([r, c]) => XU.HI[r][c]), ls = bl.map(([r, c]) => XU.LO[r][c]);
@@ -611,8 +612,8 @@ SCENES.luoshu = S => {
     txt(`wrap-around: ${vals.join(' + ')} = ${sum} ≠ 15`, px + 50, 590, { size: 28, fam: F.math, w: 700, c: C.mag, a: ba });
     txt(`A: ${hs.join(' + ')} = ${hS}     B: ${ls.join(' + ')} = ${lS}`, px + 50, 632, { size: 24, fam: F.math, w: 700, c: C.white, a: ba * Q(S, 2, 'six or zero', 0.5) });
     /* the eight magic fillings: this square turned and flipped */
-    const ea = Q(S, 2, 'Only eight fillings', 0.6) * out;
-    XU.SQUARES.forEach((M, i) => miniGrid(M, px + 40 + i * 113, 676, 28, ea * clamp((u - phraseAt(S, 2, 'Only eight fillings') - 0.15 * i) / 0.4), { c: C.white }));
+    const ea = Q(S, 3, 'Only eight fillings', 0.6) * out;
+    XU.SQUARES.forEach((M, i) => miniGrid(M, px + 40 + i * 113, 676, 28, ea * clamp((u - phraseAt(S, 3, 'Only eight fillings') - 0.15 * i) / 0.4), { c: C.white }));
     txt('8 of 9! = 362 880 fillings are magic · all checked here', px + 40, 806, { size: 17, fam: F.mono, c: C.dim, a: ea });
   }
 };
@@ -641,7 +642,7 @@ function lossPanel(x, y, w, title, L, a, qa, qe, best) {
 }
 SCENES.ming = S => {
   const u = S.u, out = clamp((S.d - u) / 0.5);
-  badgeQ(S, [[0, null, 'computed'], [2, 'Lean proves', 'lean'], [2, 'As a model of Mencius', 'argued']]);
+  badgeQ(S, [[0, null, 'computed'], [2, 'Lean proves', 'lean'], [3, 'As a model of Mencius', 'argued']]);
   const fa = clamp(u / 0.6) * out;
   /* the forecast */
   panel(140, 228, 470, 330, fa, C.cyan, 'ONE FORECAST · 同一预测');
@@ -658,13 +659,14 @@ SCENES.ming = S => {
   arrow(612, 330, 656, 330, C.cyan, fl, 2.5);
   lossPanel(660, 228, 545, 'CAUTIOUS LOSS · 谨慎', XU.LOSS.cautious, fl, qc, qc2, 'hold');
   lossPanel(1245, 228, 545, 'BOLD LOSS · 进取', XU.LOSS.bold, fl, qb, qb2, 'expand');
-  arrow(1207, 330, 1241, 330, C.cyan, fl, 2.5);
   /* Lean: one prediction, opposite unique optima */
   const la = Q(S, 2, 'Lean proves', 0.6) * out;
   txt('∃ one prediction, two losses: optimal actions {false} and {true}', 660, 712, { size: 24, fam: F.math, w: 700, c: C.white, a: la });
   leanChip(660, 762, LEAN.fate, Q(S, 2, 'opposite unique optima', 0.6) * out, { size: 22, maxW: 1100 });
-  modelTag('孟子 Mencius: 知命 · 立命 — the choice stays with the agent', 140, 620, Q(S, 2, 'As a model of Mencius', 0.6) * out, { size: 18 });
-  txt('a reading, not a theorem', 140, 660, { size: 16, fam: F.mono, c: C.argued, a: Q(S, 2, 'As a model of Mencius', 0.6, 0.4) * out });
+  const ma = Q(S, 3, 'As a model of Mencius', 0.6) * out;
+  modelTag('孟子 Mencius · 知命 立命', 140, 616, ma, { size: 20 });
+  txt('knowing fate, the choice stays with the agent', 140, 658, { size: 20, fam: F.zh, c: C.white, a: ma * 0.9 });
+  txt('a reading, not a theorem', 140, 692, { size: 16, fam: F.mono, c: C.argued, a: Q(S, 3, 'As a model of Mencius', 0.6, 0.4) * out });
 };
 
 /* ---------- CLOSE ---------- */

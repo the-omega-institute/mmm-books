@@ -129,6 +129,18 @@
 表中清晰展示了定理 [@thm-oph-ch01-s01-partition-topology-and-resource-asymmetry] 的两重洞见：首先，$q_{\mathrm{join}}$ 的划分拓扑（16 个开集）同时包含 $q_{\mathrm{par}}$ 的 4 个开集（$\emptyset, \{0,2\}, \{1,3\}, X$）与 $q_{\mathrm{half}}$ 的 4 个开集（$\emptyset, \{0,1\}, \{2,3\}, X$），直观印证了 `refines_iff_partition_open_inclusion` 与 `least_common_readout_refinement`；其次，尽管 $\pi$ 与 $\operatorname{id}_X$ 切出完全相同的单点商核（在纯信息论上无损等价），但在资源预算 $B = 1$ 下，从 $\operatorname{id}_X$ 编码到 $\pi$ 易如反掌（代价 $1 \le 1$），从 $\pi$ 逆向解码回 $\operatorname{id}_X$ 却跨越了资源边界（代价 $3 > 1$），严格复现了 `ordinary_equivalence_does_not_imply_resource_equivalence`。
 :::
 
+下面两幅图把第一部分的两种情形画成绕闭路携带一个值。
+
+::: {.viz src="observer-cuts" preset="coherent" height="500"}
+相容的三站网络。三个圆盘是三个观察站的 $\mathbb{Z}/4\mathbb{Z}$ 刻度盘，青色指针是沿生成树 $1 \to 2 \to 3$ 积分得到的 $u = (0, 1, 3)$，边上标着转移 $T(i, j)$。琥珀色的小盘从站 1 带着 $0$ 出发，沿边正向加 $T$、逆向减 $T$，绕 $1 \to 2 \to 3 \to 1$ 一圈：$0 \to 1 \to 3 \to 3 - 3 = 0$，回到原值，所以存在全局标架。
+:::
+
+把直接比对的边改成 $T(1, 3) = \bar{0}$，同一趟绕行就回不到原值：
+
+::: {.viz src="observer-cuts" preset="frustrated" height="500"}
+受挫的三站网络。$T(1, 3) = 0$ 的边标成品红；站 3 上的青色指针（沿树路径得到的 $3$）与品红指针（直接比对得到的 $0$）不重合。琥珀色小盘绕一圈回到站 1 时是 $1 + 2 - 0 = 3 \neq 0 \pmod 4$；页面逐个检验 $64$ 个候选 $u$，没有一个同时满足三条边。
+:::
+
 ---
 
 ## 1.1.6 比较哲学评注：莱布尼茨的“共存秩序”与视角翻译的计算摩擦力

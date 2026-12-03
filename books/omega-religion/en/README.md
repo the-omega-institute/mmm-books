@@ -96,3 +96,7 @@ The monograph is organized into three volumes of two chapters each, moving from 
   - **[Appendix B: Bilingual Glossary of Comparative Religious, Buddhist, and Theological Formal Structures](appendix-b.md)** provides a comprehensive cross-tradition reference dictionary.
 
 Following this roadmap, readers may either proceed sequentially from dependency topology to eschatological identity restoration or enter through any particular religious or theological tradition, testing classical doctrinal insights against formal models and machine-checked proofs.
+
+::: {.film src="from-cutset-to-restoration"}
+Film *From Cutset to Restoration*: one core result from each of the six chapters, each worked on a small finite example you can check by hand; the theorems are checked by Lean, the examples are computed on screen, and the religious readings are models, not verdicts on any doctrine.
+:::

@@ -1,3 +1,8 @@
-/* GANZHI//RESIDUE: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
-   visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+/* GANZHI//RESIDUE: the shared lab layout (../assets/theme.css) plus the channel chips. Colours come from the tokens. */
+#cv { cursor: pointer; }
+/* The board with its labels needs room even in a short full lab; a cited figure fits its frame. */
+.lab .center > #stage { min-height: 420px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+#chanChips { margin-top: 8px; }
+#chanChips .chip[aria-pressed="false"] { text-decoration: line-through; opacity: 0.72; }
+.sheet .evh { margin: 16px 0 6px; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }

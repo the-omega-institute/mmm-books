@@ -6,6 +6,12 @@ In modern scholarship, however, this tradition has often been trapped between tw
 
 This monograph, *Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency: A Lean 4 Formalized Monograph on Classical Chinese Metaphysics and Symbolic Algebra*, pursues a rigorous third path: **mathematical demystification and discrete algebraic reconstruction**. Stripping away both supernatural fortune-telling claims and speculative physics analogies, we reconstruct the core operational rules of classical *Xuanxue* and *Yijing* image-number systems as concrete discrete structures---involutions, Boolean hypercubes, cyclic groups, Chinese Remainder rings, affine grid symmetries, and finite-horizon decision models---every mathematical theorem of which is mechanically verified in the Lean 4 theorem prover.
 
+The film follows the six chapters in order. Each chapter gets one central result and a small example you can check by hand: two poles and the four images, the line-change shells of the hexagrams, the doubling conjugacy of the Five Phases, the sexagenary cycle and the Chinese Remainder Theorem, the Lo Shu in base three, and opposite optimal actions under one forecast.
+
+::: {.film src="from-taiji-to-agency"}
+Animation: six chapters, six checks. Seven Lean theorems and six hand-checkable examples; every match between a traditional symbol and a structure is a model interpretation, never a forecast.
+:::
+
 ---
 
 ## 0.1 From Image-Number Schemas to Discrete Algebra and Rational Agency: Six Formal Reconstructions
