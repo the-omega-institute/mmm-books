@@ -102,6 +102,10 @@ $$
 - 根据第 (3) 款，一旦状态空间从二元论域 $\Omega_{\mathrm{old}} = \{0, 1\}$ 扩张为包含新状态的 $\Omega_{\mathrm{new}}$（即 $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}} \neq \varnothing$），任何单点 $P = \{t\}$ 的相对否定都会额外吸纳新增区域 $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}}$，从而不再是单点集；
 - 根据第 (1) 款，任何包含 $3$ 个或更多状态的单一扁平集合都无法维持全局单点补集否定。因此，为了在多态系统中继续保持二元阴阳极性的完备对待，系统**不能**靠在同一个一维集合中简单堆砌第 $3, 4, \dots$ 个扁平状态，而**必须**采用笛卡尔乘积（张量积）$\mathrm{Bool} \times \mathrm{Bool} \times \cdots \times \mathrm{Bool} = \mathbb{F}_2^n$——让每一个独立的坐标轴（每一爻）各自维持严格的二元原子否定！这正是“太极生两仪，两仪生四象，四象生八卦”在代数上必须走 $2^1 \to 2^2 \to 2^3$ 乘积幂次阶梯的根本原因。
 
+::: {.viz src="taiji-transversal" preset="three" height="500"}
+第三个点 $2$ 加入论域。从基点 $0$ 出发，异于 $0$ 的点有 $1$ 与 $2$ 两个，两支箭头都变成红色：$\mathrm{neg}(0)$ 不能同时等于 $1$ 和 $2$，这就是第 (1) 款的阻塞。青色带是旧论域 $\Omega_{\mathrm{old}} = \{0, 1\}$，品红点是新加入的 $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}} = \{2\}$；按第 (3) 款，$\{0\}$ 的相对补集从 $\{1\}$ 扩成 $\{1\} \cup \{2\} = \{1, 2\}$。
+:::
+
 ---
 
 ## 1.1.4 二元两仪与三元集合上的单点补集对比手工算例

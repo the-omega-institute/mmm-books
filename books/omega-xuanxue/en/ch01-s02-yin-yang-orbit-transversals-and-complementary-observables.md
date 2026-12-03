@@ -70,6 +70,10 @@ Theorem `[@thm-xuan-ch01-s02-orbit-transversal-partition-and-readout-orientation
 - Clauses (2) and (3) establish a bijection between quotient section selectors on $X / \{x \sim N.\mathrm{neg}(x)\}$ and polarity-flipping Boolean readouts;
 - Clause (4) proves that even an arbitrary Boolean observable $r$, when restricted to a single two-element orbit $\{x, N.\mathrm{neg}(x)\}$, must either remain constant across that orbit or flip across that orbit, with no indeterminate middle behavior.
 
+::: {.viz src="taiji-transversal" preset="cube" height="500"}
+The involution $x \mapsto x \oplus 111$ on the eight trigrams. The four dashed diagonals are the four orbits Kūn–Qián, Zhèn–Xùn, Kǎn–Lí and Gèn–Duì. The truth set of the verdict "the bottom line is yang", namely Zhèn, Duì, Lí and Qián, is ringed in cyan and the other four trigrams in magenta. After $J$ every token sits under a ring of the opposite colour: the cyan half and the magenta half are disjoint and together make up all eight trigrams, and the readout flips on every orbit.
+:::
+
 ---
 
 ## 1.2.3 The $\mathbb{Z}_2$-Parity Multiplication Table of Observables and Coarse-Grained Involution Descent
@@ -111,6 +115,10 @@ Combining Theorem `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]`, claus
 - Under exclusive-or $\oplus$ and biconditional $\leftrightarrow$, degrees add modulo $2$: $\text{odd}(1) \oplus \text{odd}(1) = \text{even}(0)$ (`xor_invariant_of_flips`, `iff_invariant_of_flips`) and $\text{odd}(1) \oplus \text{even}(0) = \text{odd}(1)$ (`xor_flip_of_flip_invariant`);
 - Clauses (4) and (5) show that a coarse-grained observation $c : X \to Y$ preserves fixed-point-free Yin-Yang dynamics if and only if $c$ never collapses a pair of opposite states $\{x, T(x)\}$ into the same macroscopic reading.
 
+::: {.viz src="taiji-transversal" preset="blur" height="500"}
+The parity-difference readout $c_2(x) = (x_1 \oplus x_2,\, x_2 \oplus x_3)$. On the left the eight trigrams stand in four columns, one orbit each, with a trigram above its opposite; on the right are the four images $\mathbb{F}_2^2$. Each trigram is joined to its reading: both ends of every orbit go to the same point, so the readout cannot tell opposites apart, the descended map $\bar{T}$ is the identity, and all four points on the right are fixed (dashed rings). Switching the readout to $c_1(x) = (x_1, x_2)$ in the full lab sends the two ends of every orbit to different points, and $\bar{T}$ has no fixed point.
+:::
+
 ---
 
 ## 1.2.4 Worked Example: Four Trigram Orbits, the $2^4 = 16$ Transversals, Parity Multiplication, and Quotient Descent on $\mathbb{F}_2^3$
@@ -145,6 +153,10 @@ Let $X = \mathbb{F}_2^3 = \{x_1 x_2 x_3 \mid x_i \in \{0,1\}\}$ be the state spa
    Compare two surjective projections from $X = \mathbb{F}_2^3$ onto the Four-Image coordinate space $Y = \mathbb{F}_2^2$:
    - **Polarity-Separating Projection** $c_1(x_1, x_2, x_3) := (x_1, x_2)$: since $c_1(x \oplus 111) = (x_1\oplus 1, x_2\oplus 1) \neq c_1(x)$ for every $x$, the descended involution $\bar{T}_1(y_1, y_2) = (y_1\oplus 1, y_2\oplus 1)$ is **fixed-point-free** on $\mathbb{F}_2^2$;
    - **Parity-Difference Projection** $c_2(x_1, x_2, x_3) := (x_1\oplus x_2,\, x_2\oplus x_3)$: since $c_2(x \oplus 111) = c_2(x)$ collapses every orbit pair to a single reading, the descended map is the identity $\bar{T}_2(y) = y$, for which every coordinate is a fixed point, confirming Theorem `[@thm-xuan-ch01-s02-complementary-observable-algebra-and-descent]`, clauses (4) and (5).
+:::
+
+::: {.viz src="taiji-transversal" preset="sons" height="500"}
+The verdict $x_1 \oplus x_2 \oplus x_3 = 1$, an odd number of yang lines. The cyan rings are Qián with Zhèn, Kǎn and Gèn, the magenta rings Kūn with Xùn, Lí and Duì; every orbit carries exactly one cyan ring, so the truth set is an orbit transversal, and after $J$ every token sits under a ring of the opposite colour. Permuting the three line positions leaves this split unchanged.
 :::
 
 ::: {#rem-xuan-ch01-s02-yiyin-yiyang-and-z2-graded-observables .remark title="Philosophical Note: The Shuogua Father-Mother-Sons-Daughters Partition as the Canonical Symmetric Orbit Transversal"}

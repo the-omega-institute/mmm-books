@@ -111,16 +111,109 @@
       "code": "TAIJI//TRANSVERSAL",
       "title": "太极横截 · 两仪对合、轨道横截与异或守恒",
       "title_en": "Taiji transversal · the two modes, orbit transversals and the conserved XOR",
-      "summary": "",
-      "summary_en": "",
+      "summary": "两点全集里“取补”恰好把每个单点送到另一个单点，第三个点一出现，同一个补集就裂成两点：页面一边加点一边数补集的大小。到了四象与八卦，对合 J 把 n 爻全部翻转，2ⁿ 个顶点配成 2ⁿ⁻¹ 条轨道；判词 P 在 J 下翻转当且仅当它的真值集在每条轨道里恰取一端，页面逐条轨道核对，再暴力枚举全部 2^(2ⁿ⁻¹) 个横截（已由 Lean 内核验证并冻结）。两条翻转判词的异或在 J 下不变，翻转与不变的异或仍然翻转；把八卦读成两爻时，J 下沉为两爻上的对合，读法区分对立面时无不动点，模糊对立面时出现四个不动点。八张实验卡都可以在正文中单独引用。",
+      "summary_en": "In a two-point universe the complement sends each singleton to the other singleton; once a third point appears the same complement splits into two points, and the page counts the complement as points are added. For the four images and the eight trigrams the involution J flips all n lines, pairing the 2ⁿ vertices into 2ⁿ⁻¹ orbits; a verdict P flips under J exactly when its truth set takes one end of every orbit, which the page checks orbit by orbit and then by enumerating all 2^(2ⁿ⁻¹) transversals (kernel-verified in Lean and frozen). The XOR of two flipping verdicts is invariant under J, and the XOR of a flipping and an invariant verdict still flips; reading the trigrams through two lines, J descends to an involution on the bigrams, fixed-point free when the reading tells opposites apart and with four fixed points when it blurs them. Each of the eight experiment cards can be cited from the text on its own.",
       "path": "taiji-transversal/",
       "thumbnail": "taiji-transversal/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "太极",
+        "两仪",
+        "对合",
+        "轨道横截",
+        "异或",
+        "八卦",
+        "第一章"
+      ],
+      "tags_en": [
+        "Taiji",
+        "two modes",
+        "involution",
+        "orbit transversal",
+        "XOR",
+        "trigrams",
+        "chapter 1"
+      ],
+      "theory": [
+        {
+          "label": "本书第一章 · 太极与两仪：原子否定刚性、布尔对合可观测量与阴阳轨道横截",
+          "label_en": "Chapter 1 of this book · Taiji and the two modes: atomic negation rigidity, Boolean involution observables and yin-yang orbit transversals",
+          "href": "../zh/ch01-taiji-and-yin-yang-involution.html",
+          "href_en": "../en/ch01-taiji-and-yin-yang-involution.html"
+        },
+        {
+          "label": "1.1 太极生两仪：原子否定刚性、无不动点布尔对合与极性唯一性",
+          "label_en": "1.1 Taiji generates two modes: atomic negation rigidity, fixed-point-free Boolean involutions and polarity uniqueness",
+          "href": "../zh/ch01-s01-atomic-negation-rigidity-and-boolean-involutions.html",
+          "href_en": "../en/ch01-s01-atomic-negation-rigidity-and-boolean-involutions.html"
+        },
+        {
+          "label": "1.2 一阴一阳之谓道：对合轨道分解、商横截选代表与互补可观测量",
+          "label_en": "1.2 One yin and one yang called Dao: involution orbit decomposition, quotient transversals and complementary observables",
+          "href": "../zh/ch01-s02-yin-yang-orbit-transversals-and-complementary-observables.html",
+          "href_en": "../en/ch01-s02-yin-yang-orbit-transversals-and-complementary-observables.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.neg_ne"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.involutive"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.compl_singleton_eq_singleton"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.card_eq_two"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/SingletonRelativeComplementCriterion.singleton_relative_complement_iff_two_point_universe"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/InvolutiveNegation.no_singletonComplementing_of_three_distinct"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.iff_invariant_of_flips"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_flip_of_flip_invariant"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.not_flip_and_invariant"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/OrbitOrientation.orbitTransversal_iff_disjoint_union"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/InvolutiveNegation.imageSet_involutive"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/OrbitOrientation.boolean_orbit_exactly_one"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent.involutive_descends"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent.descended_fixedPointFree_iff"
+        }
+      ]
     }
   ]
 }

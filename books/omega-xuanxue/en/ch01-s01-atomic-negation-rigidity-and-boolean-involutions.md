@@ -102,6 +102,10 @@ Clauses (1) and (3) of Theorem `[@thm-xuan-ch01-s01-three-point-obstruction-and-
 - By clause (3), enlarging a two-element universe $\Omega_{\mathrm{old}} = \{0, 1\}$ by any non-empty exterior $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}}$ immediately adjoins that exterior to the relative complement of $\{0\}$, destroying singleton complementation;
 - By clause (1), no flat set of three or more elements can support a global singleton-complementing negation. Consequently, to build larger state spaces while preserving exact binary opposition on every degree of freedom, the system must take **Cartesian products of binary factors** $\mathrm{Bool}^n \cong \mathbb{F}_2^n$, where each line coordinate independently carries its own two-mode atomic negation. This is the algebraic necessity behind the progression $2^1 \to 2^2 \to 2^3 \to 2^6$ from the Two Modes to the Four Images, Eight Trigrams, and Sixty-Four Hexagrams.
 
+::: {.viz src="taiji-transversal" preset="three" height="500"}
+A third point $2$ joins the universe. From the base point $0$ there are now two points different from $0$, namely $1$ and $2$, and both arrows turn red: $\mathrm{neg}(0)$ cannot equal $1$ and $2$ at once, which is the obstruction of clause (1). The cyan band is the old universe $\Omega_{\mathrm{old}} = \{0, 1\}$ and the magenta point is the new part $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}} = \{2\}$; by clause (3) the relative complement of $\{0\}$ grows from $\{1\}$ to $\{1\} \cup \{2\} = \{1, 2\}$.
+:::
+
 ---
 
 ## 1.1.4 Worked Example: Two-Point versus Three-Point Complements and Polarity Uniqueness

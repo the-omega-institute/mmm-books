@@ -66,6 +66,10 @@ For item 1 (`AtomicNegation.neg_ne`), instantiating the axiom `other_iff` at $y 
 
 Theorem `[@thm-xuan-ch01-atomic-negation-rigidity-two-modes]` supplies the formal foundation for "Taiji generates the Two Modes": as soon as an ontology demands that every state have a single determinate opposite exhausting its complement, the state space is forced to carry a fixed-point-free involution and to be isomorphic to the binary Boolean domain $\mathrm{Bool} \cong \mathbb{F}_2 = \{0, 1\}$.
 
+::: {.viz src="taiji-transversal" preset="two" height="500"}
+The two-point universe $\Omega = \{0, 1\}$. From the amber base point $0$ the only point different from $0$ is $1$, and the cyan arrow points to it: $\mathrm{neg}(0) = 1$. The dashed arrow goes once more and returns to $0$, so $\mathrm{neg}(\mathrm{neg}(0)) = 0$. The cyan band marks the universe made of these two points.
+:::
+
 ---
 
 ## 1.2 Boolean Involution Observables, Yin-Yang Orbit Transversals, and XOR Parity Invariance
@@ -99,6 +103,10 @@ Theorem `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]` clarifies two fo
 
 - **Dividing Yin and Yang as Choosing an Orbit Transversal**: On a finite state space of size $2m$ acted on by a fixed-point-free involution $J$, the space partitions into $m$ disjoint two-element Yin-Yang orbits $\{x, J(x)\}$. Items 1 and 2 show that any valid binary polarity predicate $P$ must satisfy $J^{-1}(S) = S^c$, picking **exactly one representative from each two-element orbit** as Yang ($x \in S$) and leaving its partner as Yin ($J(x) \notin S$). Consequently, a system with $m$ Yin-Yang orbits admits exactly $2^m$ distinct polarity-flipping observables.
 - **Relative Parity Conservation ("Like Qi Seek Each Other, Unlike Qi Respond")**: Item 3 shows that while individual polarity observables $P$ and $Q$ belong to the odd parity sector (reversing truth value under $J$), their **relative agreement or opposition**---measured by the exclusive-or $P(x) \oplus Q(x)$---belongs to the even parity sector and remains strictly invariant under $J$ because double negation cancels across XOR ($(\neg P) \oplus (\neg Q) \equiv P \oplus Q$).
+
+::: {.viz src="taiji-transversal" preset="square" height="500"}
+The involution $J(x) = x \oplus 11$ on the four images. The two dashed lines are the orbits $\{00, 11\}$ and $\{01, 10\}$; the truth set $S_1 = \{10, 11\}$ of the verdict $P_1(x) = (x_1 = 1)$ is ringed in cyan and takes exactly one end of each orbit. The picture shows the moment after $J$: every small token has carried the colour of its starting vertex to the other end of its orbit and now sits under a ring of the opposite colour, which is $J^{-1}(S_1) = S_1^c$.
+:::
 
 ---
 
@@ -138,6 +146,10 @@ $$
 While $P_1$ and $P_2$ each flip on every state, their exclusive-or $Q_{\oplus} = P_1 \oplus P_2$ takes the constant value $0$ across orbit $\mathcal{O}_1 = \{00, 11\}$ and the constant value $1$ across orbit $\mathcal{O}_2 = \{01, 10\}$, confirming Item 3 of Theorem `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]`.
 :::
 
+::: {.viz src="taiji-transversal" preset="xor" height="500"}
+The same four images with the verdict $Q_{\oplus}(x) = (x_1 \oplus x_2 = 1)$. Its truth set $\{01, 10\}$ is one whole orbit and the other orbit $\{00, 11\}$ lies entirely outside, so after $J$ every token still sits under a ring of its own colour: the XOR of two flipping verdicts is invariant under $J$, row by row as in the table above.
+:::
+
 ---
 
 ## 1.4 Structural Correspondence Table: Classical Taiji-Liangyi Categories and Formal Involution Logic
@@ -150,6 +162,12 @@ We summarize the structural mapping established in this chapter together with it
 | **2** | **Mutual Reversal Without Self-Sameness** | Fixed-point freeness and involutivity of atomic and subset negation | $\neg x \neq x$, $\neg(\neg x) = x$, $\mathrm{imageSet}^2(S) = S$ | `AtomicNegationRigidity.neg_ne`, `involutive`, `imageSet_involutive` | `LEAN ✓` + `MODEL` |
 | **3** | **Dividing Yin and Yang (Polarity Orientation)** | Polarity-flipping observable `PropFlip` and orbit transversal `OrbitTransversal` | $P(J(x)) \leftrightarrow \neg P(x) \Longleftrightarrow J^{-1}(S_P) = S_P^c$ | `propFlip_iff_orbitTransversal`, `orbitTransversal_iff_preimage_eq_compl` | `LEAN ✓` + `MODEL` |
 | **4** | **Like Qi Seek Each Other, Unlike Qi Respond** | Pointwise exclusive-or `xorObservable` of two polarity-flipping observables | $\mathrm{PropFlip}\,J\,P \wedge \mathrm{PropFlip}\,J\,Q \Longrightarrow \mathrm{PropInvariant}\,J\,(P\oplus Q)$ | `BooleanInvolutionObservables.xor_invariant_of_flips` | `LEAN ✓` + `NUM` + `MODEL` |
+
+Each row of the table can be worked through in the full lab below: the two-modes scene adds points to the universe one at a time and shows the unique opposite disappearing when the third point arrives; the orbits scene switches between the two modes, the four images and the trigrams and changes the verdict, checking orbit by orbit whether its truth set is a transversal; the descent scene reads the trigrams through two lines and shows whether the involution survives on the readout.
+
+::: {.viz src="taiji-transversal" height="500"}
+The full Taiji transversal lab. The three scenes share one timeline, and the experiment cards on the left are the pictures cited in this chapter and in Sections 1.1 and 1.2; every number on the page comes from enumerating finite sets and is only a numerical demonstration, while the theorems rest on the frozen declarations listed on the right.
+:::
 
 ::: {#rem-xuan-ch01-xici-wangbi-and-leibniz-binary .remark title="Historical Note: Wang Bi's Ontology of Polarity, Shao Yong's Binary Splitting, and Modern Involution Algebra"}
 In his *Zhouyi Lueli* (*General Principles of the Zhouyi*), Wang Bi argued that the multiplicity of hexagram lines is governed by a minimal principle of polar opposition ("that which governs the many is the supremely few"). Eight centuries later, the Song philosopher Shao Yong formulated the recursive "one divides into two" (*yi fen wei er*) scheme in the *Huangji Jingshi*, whose diagram was sent by Joachim Bouvet to Gottfried Wilhelm Leibniz in 1701 and inspired Leibniz's 1703 paper on binary arithmetic (*Explication de l'Arithmetique Binaire*). Formal involution logic reveals the algebraic layer underneath binary numerals: `AtomicNegationRigidity` explains why a universe closed under unique point-complementation is necessarily isomorphic to $\mathrm{Bool}$, while `BooleanInvolutionObservables` explains how a global Yin-Yang involution splits observables on higher-dimensional product spaces into odd (flipping) and even (XOR-invariant) parity sectors. In Chapter 2, we ascend this binary tower to the three-line trigrams $\mathbb{F}_2^3$ and the six-line hexagram hypercube $\mathbb{F}_2^6$.
