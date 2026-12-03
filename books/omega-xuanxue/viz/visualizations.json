@@ -139,16 +139,71 @@
       "code": "FATE//WINDOW",
       "title": "命理窗口 · 同一份预测，两种最优行动",
       "title_en": "Fate window · one prediction, two optimal actions",
-      "summary": "",
-      "summary_en": "",
+      "summary": "知命的三个问题放在同一页上。四象按老阴 → 少阳 → 老阳 → 少阴循环，读出只分吉与平：只看当下，老阴与少阴分不开，下一拍却不同；两拍窗口给四态四个词，第三拍由 1 − 第一拍读出（有限未来窗口最小充分性与等价核逆序已由 Lean 内核验证并冻结）。同一份预测下，审慎者与冒险者的两张损失表在 1/5 < p < 4/5 时给出相反的唯一最优，Lean 定理里与结果无关的两个损失则对任何预测都相反（已冻结）。最后是孟子的四段历史：世俗禄命评价有道德运气见证，不能只按操行给出；君子立命评价没有见证，恰好下降到操行（道德运气下降判据已冻结）。七张实验卡都可以在正文中单独引用。",
+      "summary_en": "Three questions of knowing one's lot on one page. The four symbols cycle old yin → young yang → old yang → young yin, and the readout only says fortunate or plain: from the present alone old yin and young yin cannot be told apart, yet their next beats differ; a two-beat window gives the four states four words, and the third beat is read off as 1 − the first (minimal sufficiency of a finite future window and the reverse kernel order are kernel-verified in Lean and frozen). Under one prediction the loss tables of a cautious and a venturing decider give opposite unique optima for 1/5 < p < 4/5, while the two outcome-independent losses of the Lean theorem are opposite under any prediction (frozen). Last, Mencius' four histories: the worldly evaluation has moral-luck witnesses and cannot be given by conduct alone; the evaluation by righteousness has none and descends exactly to conduct (the moral-luck descent criterion is frozen). Each of the seven experiment cards can be cited from the text on its own.",
       "path": "fate-window/",
       "thumbnail": "fate-window/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "知命立命",
+        "四象",
+        "未来窗口",
+        "等价核",
+        "决策论",
+        "期望损失",
+        "道德运气",
+        "控制原则",
+        "第六章"
+      ],
+      "tags_en": [
+        "knowing and establishing fate",
+        "four symbols",
+        "future windows",
+        "equivalence kernel",
+        "decision theory",
+        "expected loss",
+        "moral luck",
+        "Control Principle",
+        "chapter 6"
+      ],
+      "theory": [
+        {
+          "label": "本书第六章 · 命理窗口与知命立命",
+          "label_en": "Chapter 6 of this book · Destiny windows and knowing versus establishing fate",
+          "href": "../zh/ch06-zhuangzi-red-chamber-and-unity.html",
+          "href_en": "../en/ch06-zhuangzi-red-chamber-and-unity.html"
+        },
+        {
+          "label": "6.1 占卜窗口与信息边界：有限未来预测窗口最小充分性与征兆观察等价核",
+          "label_en": "6.1 Divinatory windows and information bounds: finite future horizon minimal sufficiency and omen equivalence kernels",
+          "href": "../zh/ch06-s01-finite-horizon-sufficiency-and-omen-equivalence.html",
+          "href_en": "../en/ch06-s01-finite-horizon-sufficiency-and-omen-equivalence.html"
+        },
+        {
+          "label": "6.2 孟子知命立命：同预测异最优决策与控制边界下的理性作为",
+          "label_en": "6.2 Mencius on fate and agency: opposite optimal decisions under identical predictions and control bounds",
+          "href": "../zh/ch06-s02-mencius-zhengming-control-principle-and-action-divergence.html",
+          "href_en": "../en/ch06-s02-mencius-zhengming-control-principle-and-action-divergence.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality.effective_refines_iff_reverse_kernel"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Decision/SamePredictionOppositeOptima.same_prediction_opposite_unique_optima"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Decision/ArbitraryPredictionOppositeOptima.arbitrary_prediction_opposite_unique_optima"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff"
+        }
+      ]
     },
     {
       "id": "taiji-transversal",

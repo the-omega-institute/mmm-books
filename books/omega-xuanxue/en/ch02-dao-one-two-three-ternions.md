@@ -58,6 +58,10 @@ Theorem `[@thm-xuan-ch02-orbit-involution-and-xor-triangle-period]` highlights a
 - **Mask Translations, *Cuogua*, and *Zonggua* Have Period 2**: Every fixed-mask line change $T_m(x) = x \oplus m$, the complement $C$, and the reversal $Z$ satisfy $t^2 = 1$. By `orbit_relation_determines_iff`, these involutions are precisely the transformations whose undirected pairing partitions lose zero dynamical information.
 - **XOR-Triangle Boundary Readouts Have Period 3**: When we instead take iterated adjacent differences $b_j \oplus b_{j+1}$ across the lines of a trigram or hexagram and read off the right edge $R(w)$, the map $R$ acts as a $120^\circ$ clockwise rotation of the discrete XOR triangle and satisfies $R^3 = \mathrm{id}$. Furthermore, Item 3 singles out Shao Yong's doubling powers $n = 2^k \in \{1, 2, 4, 8, 16, 32, 64\}$ as the exact positive integers whose unpadded XOR-triangle right edge decodes to the unit value $a(2^k) = 1$.
 
+::: {.viz src="hexagram-cube" preset="power" height="500"}
+The binary reading $a(n)$. The rail runs $n$ from $1$ to $64$; the picture shows the XOR triangle of $n = 16 = 10000_2$. Its left edge is all $1$s and every other cell is $0$, so the right edge, read from the top-right corner to the apex, is $00001$ and reads back as $a(16) = 1$. In the strip of $64$ cells below, the cyan ones are the $n$ with $a(n) = 1$, exactly $1, 2, 4, 8, 16, 32, 64$. This is only an enumeration of $n \le 64$; the general case is item 3 of the theorem.
+:::
+
 ---
 
 ## 2.2 Minimum Spanning Cardinality of Binary Roles and Two-Color Partition Positivity
@@ -84,6 +88,10 @@ For item 1 (`binary_role_minimum_cardinality`), `exists_linearIndependent (ZMod 
 :::
 
 Applied to the hexagram space $V = \mathbb{F}_2^6$ of dimension $6$, Item 1 of Theorem `[@thm-xuan-ch02-two-color-partition-and-binary-rank]` confirms that any family of line-change masks capable of generating all $2^6 = 64$ hexagrams from a reference hexagram must contain at least $\mathrm{rank}_{\mathbb{F}_2}(\mathbb{F}_2^6) = 6$ linearly independent masks. By contrast, the nuclear operator $H(x_1,\dots,x_6) = (x_2,x_3,x_4,x_3,x_4,x_5)$ is an $\mathbb{F}_2$-linear projection whose image depends only on the four inner bits $(x_2,x_3,x_4,x_5)$ and therefore has rank $4$ ($2^4 = 16$ nuclear hexagrams), while its square $H^2(x) = (x_3,x_4,x_3,x_4,x_3,x_4)$ has rank $2$, collapsing all sixty-four hexagrams onto just $2^2 = 4$ attractors (*Qian* $111111$, *Kun* $000000$, *Jiji* $101010$, and *Weiji* $010101$).
+
+::: {.viz src="hexagram-cube" preset="nuclear" height="500"}
+Iterating the nuclear map $H$. Sixty-four tokens start on their hexagrams; one application gathers them on the $16$ nuclear hexagrams, $4$ on each, and a second on Qián, Kūn, Jì Jì and Wèi Jì, $16$ on each. The picture is after the third application: Qián and Kūn stay, while the tokens of Jì Jì and Wèi Jì have changed places, so $H^3 \neq H^2$ but $H^4 = H^2$; on these four hexagrams $H$ has two fixed points and one $2$-cycle. The nuclear map has no Lean theorem here, and these counts are only the finite enumeration of the page.
+:::
 
 ---
 
@@ -138,6 +146,10 @@ We now perform an explicit hand audit of the two Hamming distance distributions 
 Likewise, for Shao Yong's powers of two $n = 2^k \in \{1, 2, 4, 8, 16, 32, 64\}$, the unpadded MSB binary word $10\cdots 0_2$ has right edge $0\cdots 01_2$ and decoded value $a(2^k) = 1$, whereas $n = 3 = 11_2$ has right edge $10_2$ and decoded value $a(3) = 2 \neq 1$, confirming Item 3 of Theorem `[@thm-xuan-ch02-orbit-involution-and-xor-triangle-period]`.
 :::
 
+::: {.viz src="hexagram-cube" preset="trigrams" height="500"}
+The three-line case of the table. The picture shows the triangle of Gèn $001$, whose right edge reads $111$, Qián; each step of the rail turns the triangle by $120^\circ$ so that the right edge becomes the new top row: Gèn $\to$ Qián $\to$ Zhèn $\to$ Gèn, back after three turns. On the right are all the orbits of $R$ on the eight trigrams: Kūn $000$ and Kǎn $010$ are fixed, while Gèn, Qián, Zhèn and Xùn, Lí, Duì form two three-cycles. $R^2$ has the same orbits as $R$ yet is a different map: this is the case of item 1 of the theorem in which the orbits cannot determine a permutation that is not an involution.
+:::
+
 ---
 
 ## 2.4 Structural Correspondence Table: Classical Yijing Categories and Boolean Combinatorics
@@ -149,6 +161,12 @@ Likewise, for Shao Yong's powers of two $n = 2^k \in \{1, 2, 4, 8, 16, 32, 64\}$
 | **3** | **Complement (*Cuogua*) and Reversal (*Zonggua*) Pairings** | Order-two involutions $C^2 = Z^2 = \mathrm{id}$ on $\mathbb{F}_2^6$ | Same-cycle relation uniquely determines $t \Longleftrightarrow t^2 = 1$ | `orbit_relation_determines_iff` | `LEAN ✓` + `MODEL` |
 | **4** | **Period-Three Reversibility of Difference Triangles** | Boolean XOR-triangle right-edge map $R = \mathrm{rightEdge}$ | $\forall w \in \mathrm{List}\;\mathrm{Bool},\; R(R(R(w))) = w$ | `ReversibleSideMap.rightEdge_cube` | `LEAN ✓` + `NUM` |
 | **5** | **Line-Change Hamming Shells and Two-Color Partitions** | Pascal shells $\binom{6}{k}$ and two-color partition coefficients $D'(2,2,n)$ | $\sum_{k=0}^6 \binom{6}{k} = 64$, $\forall n,\, \mathrm{dCoeff}\;2\;2\;n \ge 0$ | `AndrewsElBachraouiThree.result` + Binomial expansion | `LEAN ✓` + `NUM` |
+
+The line-change shells, the complement and reversal pairings and the difference triangles of the table can all be worked through in the full lab below: the cube scene shows the shells and the Qián palace of Jīng Fáng, the square scene the pairings and the nuclear map, and the triangle scene the three turns of the right edge and $a(n)$.
+
+::: {.viz src="hexagram-cube" height="500"}
+The full hexagram cube lab. The three scenes share one timeline, and the experiment cards on the left are the pictures cited in this chapter and in Sections 2.1 and 2.2; every number on the page comes from enumerating finite sets and is only a numerical demonstration, while the theorems rest on the frozen declarations listed on the right.
+:::
 
 ::: {#rem-xuan-ch02-shaoyong-jingfang-and-boolean-cube .remark title="Historical Note: Jing Fang's Eight Palaces as Gray-Code Cosets and Shao Yong's Square Diagram on the Boolean Cube"}
 Two of the most influential hexagram classification systems in Chinese history correspond directly to canonical structures on the six-dimensional Boolean hypercube $\mathbb{F}_2^6$:

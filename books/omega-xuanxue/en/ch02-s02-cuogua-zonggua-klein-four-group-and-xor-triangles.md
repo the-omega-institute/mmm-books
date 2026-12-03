@@ -65,6 +65,10 @@ For clause (1) (`flip_flip`), function extensionality at coordinate $k \in \math
 
 By clauses (1)--(3) of Theorem `[@thm-xuan-ch02-s02-coordinate-flip-commutation-and-xor-translation-involution]`, the $n$ elementary line-flip operators commute pairwise and have order $2$, generating the elementary abelian translation group $(\mathbb{F}_2^n, \oplus)$. On $\mathbb{F}_2^6$, because the all-ones complement $C = \mathrm{translate}(\mathbf{1})$ is constant across all coordinates, it commutes with coordinate reversal $Z$ ($CZ = ZC$), establishing the Klein four-group action $V_4 = \{\mathrm{id}, C, Z, CZ\} \cong \mathbb{Z}_2 \times \mathbb{Z}_2$.
 
+::: {.viz src="hexagram-cube" preset="pairs" height="500"}
+"Reverse, else complement" on the square. Rows are lower trigrams and columns upper trigrams; magenta rings mark the $8$ palindromes ($Z(x) = x$) and orange rings the $8$ antipalindromes ($Z(x) = C(x)$). The $56$ hexagrams that change when reversed pair by reversal into $28$ pairs (cyan lines), and the palindromes pair by complement into $4$ pairs (magenta lines), $32$ in all. The picture is after one application: every token sits at the other end of its pair, and a second application brings it back, so $K^2 = \mathrm{id}$, with no fixed point.
+:::
+
 ---
 
 ## 2.2.3 Period-Three Reversibility of XOR Triangles and the Power-of-Two Apex Criterion
@@ -134,6 +138,10 @@ On the sixty-four-hexagram hypercube $\mathbb{F}_2^6$, we verify the $V_4$ orbit
 | **Turn 2 $R^2(w)$** | $[0, 1, 1, 0, 0, 1]$ | **Gu** (No. 18) | $0$ | $[0, 1, 1, 0, 0, 0]$ | $[1, 1, 1, 0, 0, 0]$ (*Tai* ✓) |
 
 The closed cycle *Tai* ($[1,1,1,0,0,0]$) $\to$ *Cui* ($[0,0,0,1,1,0]$) $\to$ *Gu* ($[0,1,1,0,0,1]$) $\to$ *Tai* ($[1,1,1,0,0,0]$) confirms Theorem `[@thm-xuan-ch02-s02-xor-triangle-period-three-and-power-of-two-apex]`, clause (1) on $\mathbb{F}_2^6$.
+:::
+
+::: {.viz src="hexagram-cube" preset="tai" height="500"}
+The three turns of Tài in the example. In the six-row XOR triangle of Tài $111000$ the right edge (magenta rings) reads $000110$ from top to bottom, Cuì; the rail turns the triangle by $120^\circ$ so that the right edge becomes the new top row, and the turned triangle is exactly the triangle of Cuì. Two more turns pass through Gǔ $011001$ and return to Tài: $R^3(w) = w$. The picture shows the state after all three turns, with $w, R(w), R^2(w), R^3(w)$ recorded in the column on the right.
 :::
 
 ::: {#rem-xuan-ch02-s02-xugua-zagua-and-reversible-cellular-automata .remark title="Philosophical and Dynamical Note: Lai Zhide's Cuo-Zong-Hu Synthesis, the Four Attractor Hexagrams, and Reversible Cellular Automata"}

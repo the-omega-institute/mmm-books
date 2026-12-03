@@ -59,6 +59,10 @@ In the formal modules `Hypercube`, `BalancedCriticalSpectrum`, and `BinaryCubeKe
 For clause (1) (`flip_adj`), the set of coordinates where $x$ and $\mathrm{flip}(x, i)$ differ is the singleton $\{i\}$, which has cardinality $1$. For clause (2) (`hypercube_regular`), the map $i \mapsto \mathrm{flip}(v, i)$ establishes an explicit bijection between $\mathrm{Fin}\;n$ and $\mathrm{neighborFinset}(v)$, proving $\deg(v) = |\mathrm{Fin}\;n| = n$. For clause (3) (`hypercube_edge_count`), the handshaking identity $\sum_{v \in Q_n} \deg(v) = 2 \cdot \#E(Q_n)$ combined with $|Q_n| = 2^n$ and constant degree $n$ yields $\#E(Q_n) = n \cdot 2^{n-1}$. For clause (4) (`cubeFinsetEquiv_flip`), extensionality on $j \in \mathrm{Fin}\;n$ checks that when $j \neq i$ membership is unchanged on both sides, while when $j = i$ both $\mathrm{flip}(x, i)(i) = !x(i)$ and symmetric difference with $\{i\}$ toggle membership of $i$. The full proof is checked by the Lean kernel.
 :::
 
+::: {.viz src="hexagram-cube" preset="shells" height="500"}
+The hexagram cube centred on Kūn. Row $k$ holds the hexagrams that differ from Kūn in $k$ lines, cyan for the even shells and magenta for the odd ones, with $1, 6, 15, 20, 15, 6, 1$ hexagrams in turn. Amber marks the $6$ edges of Tài: Tài lies in shell $3$, with $3$ edges to shell $2$ and $3$ to shell $4$, each flipping exactly one line. All $192$ edges join neighbouring shells, and none stays within a shell.
+:::
+
 ---
 
 ## 2.1.3 Component Boundary Directions, Partial-Shell $\mathbb{F}_2$-Propagation, and Direction-Prescribed Bipartite Matchings
@@ -91,6 +95,10 @@ For clause (1) (`directions_card`), $i \mapsto \mathrm{flip}(x, i)$ restricts to
 :::
 
 Clauses (2) and (3) of Theorem `[@thm-xuan-ch02-s01-boundary-directions-and-partial-shell-adjacency]` reveal a striking $\mathbb{F}_2$ parity-interference phenomenon on $Q_6$: when $|S| = s$ active lines are perturbed and propagated by one adjacency step, all $\binom{s}{2}$ two-line changes lying purely inside the active set $S$ cancel out by two-path symmetry ($(i,j)$ vs. $(j,i)$), leaving only the $s(6-s)$ mixed active-passive two-line changes plus the center parity $(s \bmod 2)$.
+
+::: {.viz src="hexagram-cube" preset="cancel" height="500"}
+The partial shell around Qián with the three lower lines moving. The first step flips one moving line from Qián and reaches the second row; the second flips any line, and arrivals are counted mod $2$. The $3 \times 3 = 9$ hexagrams with one moving and one resting line are reached once and stay (cyan); the $3$ that change two lower lines are reached twice and cancel (magenta crosses); $3$ paths return to Qián, an odd number, so Qián stays as well: $9 + 1 = 10$ in all. In the full lab, clicking a hexagram of the second row changes the set of moving lines, and the bars below give the total for $s = 0, \dots, 6$.
+:::
 
 ---
 
@@ -136,6 +144,10 @@ Observe the exact structural pattern: across Generations 1--3, flipping the lowe
 | **Total Non-Zero Support Size** | **$0$** | **$6$** | **$8$** | **$10$** | **$8$** | **$6$** | **$0$** |
 
 The partial-shell $\mathbb{F}_2$-adjacency image attains its unique maximum support size of $10$ hexagrams precisely at the half-dimension split $s = 3$ corresponding to a three-line trigram.
+:::
+
+::: {.viz src="hexagram-cube" preset="palace" height="500"}
+The Qián palace of the table as a path on the cube. Qián, Gòu, Dùn, Pǐ, Guān and Bō flip lines $1$ to $5$ in turn, each step following an edge to the next shell; the wandering soul Jìn flips line $4$ back, one shell closer; the returning soul Dà Yǒu flips the three lower lines at once (dashed magenta), jumping from shell $4$ back to shell $1$, and that step is not an edge of the cube. The line below plots the distances from Qián in the table, $0, 1, 2, 3, 4, 5, 4, 1$.
 :::
 
 ::: {#rem-xuan-ch02-s01-shaoyong-bouvet-leibniz-and-jingfang .remark title="Historical Note: Shao Yong's Lexicographic Order, the 1701 Bouvet-Leibniz Exchange, and Hypercube Coding Geometry"}

@@ -35,7 +35,7 @@ const { check } = T;
 await stageFirstChecks(T, BOOK, ID);
 
 const page = await T.goto(BOOK, ID, '?lang=zh');
-await settle(page, 300);
+await page.evaluate(() => document.fonts && document.fonts.ready); await settle(page);
 const st = async () => { await settle(page); return page.evaluate(() => window.GZ_DEBUG.state); };
 const pick = async (id) => { await page.click(`[data-preset="${id}"]`); await settle(page); };
 
@@ -126,7 +126,7 @@ check('Space plays the days in the residue scene', await playsAfter(page, () => 
 await page.keyboard.press('Space').catch(() => {});
 
 /* ---------- English ---------- */
-const en = await T.open(BOOK, ID, '?lang=en&preset=seven'); await settle(en, 300);
+const en = await T.open(BOOK, ID, '?lang=en&preset=seven'); await en.evaluate(() => document.fonts && document.fonts.ready); await settle(en);
 const hudEn = await en.textContent('#hudBig');
 check('English HUD of SEVEN-SAVES: the word with the erased channel and one candidate', /\(0, 3, \?, 2\)/.test(hudEn) && /1 candidate/.test(hudEn), hudEn);
 await en.context().close();

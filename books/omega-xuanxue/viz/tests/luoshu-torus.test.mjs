@@ -75,7 +75,7 @@ const { check } = T;
 await stageFirstChecks(T, BOOK, ID);
 
 const page = await T.goto(BOOK, ID, '?lang=zh');
-await settle(page, 300);
+await page.evaluate(() => document.fonts && document.fonts.ready); await settle(page);
 const st = async () => { await settle(page); return page.evaluate(() => window.LS_DEBUG.state); };
 const pick = async (id) => { await page.click(`[data-preset="${id}"]`); await settle(page); };
 const seek = async (t) => { await page.evaluate((v) => window.LS_DEBUG.seek(v), t); return st(); };
@@ -211,7 +211,7 @@ await page.keyboard.press('1'); s = await st();
 check('key 1 goes back to the scene of the lines', s.scene === 'nine' && s.k === 12);
 
 /* ---------- English ---------- */
-const en = await T.open(BOOK, ID, '?lang=en&preset=shift'); await settle(en, 300);
+const en = await T.open(BOOK, ID, '?lang=en&preset=shift'); await en.evaluate(() => document.fonts && document.fonts.ready); await settle(en);
 const roEn = await en.textContent('#ro');
 check('English readouts of SHIFTED: diagonals 24 and 18', /diagonals 24, 18/.test(roEn) && /6 \/ 8/.test(roEn), roEn.slice(0, 160));
 await en.context().close();

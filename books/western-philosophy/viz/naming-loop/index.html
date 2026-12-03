@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NAMING//LOOP 名字沿路走 · 每一段都说得通，绕一圈回来却对不上</title>
-<meta name="description" content="名字沿路走 · 每一段都说得通，绕一圈回来却对不上 · Names along a path · every step makes sense, yet the loop does not close">
+<meta name="description" content="名字靠走过的路锁定。页面在三个场景里逐步算出同一件事：每一步都说得通，绕一圈回来却对不上。圆周双覆叠 z ↦ z² 上，外貌快照绕一圈回到原处，沿历史追踪的个体却换了边，只看快照的命名规则必有跳变；S₃ 重排三词句，两次各自零误差的对换合起来改变了意义；三章两两重叠的叙事，转换绕环乘积为 −1 时找不到全局一致的读法。定理均已由 Lean 内核验证并在 trureturing 中冻结。A name is fixed by the path it travelled. In three scenes the page computes, step by step, one pattern: every step makes sense, yet the loop does not close. On the double cover z ↦ z² of the circle the snapshot returns after one loop while the individuals followed through their history have swapped sides, and any naming rule that looks only at the snapshot must jump; in S₃ two swaps of a three-word sentence, each with zero change of meaning, compose into a change of meaning; for three chapters overlapping in pairs, a product of transitions equal to −1 around the loop leaves no globally consistent reading. The theorems are kernel-verified in Lean and frozen in trureturing.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,20 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="naming-loop">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="NAMING//LOOP">NAMING<b>//</b>LOOP</h1>
       <div class="tagline">
-        <span class="zh">名字沿路走 · 每一段都说得通，绕一圈回来却对不上 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Names along a path · every step makes sense, yet the loop does not close · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">名字沿路走 · <em>名字靠走过的路锁定：绕一圈回到同一快照，名字会换边；两步各自无害的改写合起来会改义；三章两两相容也可能拼不成一部书</em></span>
+        <span class="en">Names along a path · <em>a name is fixed by the path it travelled: one loop back to the same snapshot swaps the names, two harmless rewrites can compose into a change of meaning, and three pairwise-consistent chapters can fail to make one book</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill" id="pillA"><span id="pillAk">w</span> <strong>—</strong></span>
+      <span class="pill" id="pillB"><span id="pillBk">z</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillV"><span class="zh">结论</span><span class="en">VERDICT</span> <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +36,114 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="monodromy" aria-pressed="false"><span class="code">MONODROMY</span><span class="cn zh">外貌绕一圈回到原处，沿历史追踪的甲从 +1 走到了 −1</span><span class="cn en">The snapshot returns after one loop; Alpha, followed through its history, has moved from +1 to −1</span></button>
+        <button class="preset" data-preset="snapshot" aria-pressed="false"><span class="code">SNAPSHOT</span><span class="cn zh">只看快照的规则在 t = 1 把乙认成甲</span><span class="cn en">A rule that looks only at the snapshot takes Beta for Alpha at t = 1</span></button>
+        <button class="preset" data-preset="namecut" aria-pressed="false"><span class="code">NAME-CUT</span><span class="cn zh">给圆周上的点起两个名字，名字必在某处跳变</span><span class="cn en">Give the points of the circle two names, and the name must jump somewhere</span></button>
+        <button class="preset" data-preset="tolerance" aria-pressed="false"><span class="code">S3-TOLERANCE</span><span class="cn zh">(1 2) 与 (0 1) 在 abc 处都零误差，合起来得到 cab</span><span class="cn en">(1 2) and (0 1) each have zero error at abc, yet together they reach cab</span></button>
+        <button class="preset" data-preset="coboundary" aria-pressed="false"><span class="code">COBOUNDARY</span><span class="cn zh">翻、翻、同：绕环乘积 +1，读法 (+1, −1, +1) 拼得起来</span><span class="cn en">Flip, flip, same: the loop product is +1 and the reading (+1, −1, +1) glues</span></button>
+        <button class="preset" data-preset="frustrated" aria-pressed="false"><span class="code">FRUSTRATED</span><span class="cn zh">三处都是反讽翻转：乘积 −1，八种读法无一相容</span><span class="cn en">An ironic flip on all three overlaps: product −1, none of the eight readings fits</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+
+    <section class="panel sec" data-scenes="lift">
+      <h2><span class="zh">外貌走的路</span><span class="en">The path of the snapshot</span><span class="aside">p(z) = z²</span></h2>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">路径 w(t)</span><span class="en">Path w(t)</span></span>
+        <span class="chips" id="windChips" role="group" aria-label="路径" data-aria-en="Path">
+          <button class="chip" data-wind="1" aria-pressed="true"><span class="zh">绕一圈</span><span class="en">one loop</span></button>
+          <button class="chip" data-wind="2" aria-pressed="false"><span class="zh">绕两圈</span><span class="en">two loops</span></button>
+          <button class="chip" data-wind="-1" aria-pressed="false"><span class="zh">反向一圈</span><span class="en">one loop backwards</span></button>
+          <button class="chip" data-wind="back" aria-pressed="false"><span class="zh">走 3/4 圈再退回</span><span class="en">3/4 out and back</span></button>
+        </span>
       </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">怎样认名</span><span class="en">How names are given</span></span>
+        <span class="chips" id="modeChips" role="group" aria-label="怎样认名" data-aria-en="How names are given">
+          <button class="chip" data-mode="history" aria-pressed="true"><span class="zh">沿历史追踪</span><span class="en">follow the history</span></button>
+          <button class="chip" data-mode="snapshot" aria-pressed="false"><span class="zh">只看快照</span><span class="en">snapshot only</span></button>
+          <button class="chip" data-mode="constant" aria-pressed="false"><span class="zh">一律叫甲</span><span class="en">call everything Alpha</span></button>
+        </span>
+      </div>
+      <div class="ctl" data-modes="snapshot">
+        <span class="lbl"><span class="zh">快照规则的切口</span><span class="en">Cut of the snapshot rule</span></span>
+        <span class="chips" id="cutChips" role="group" aria-label="切口" data-aria-en="Cut">
+          <button class="chip" data-cut="90" aria-pressed="false">90°</button><button class="chip" data-cut="180" aria-pressed="true">180°</button><button class="chip" data-cut="270" aria-pressed="false">270°</button><button class="chip" data-cut="360" aria-pressed="false">360°</button>
+        </span>
+      </div>
+      <p class="note"><span class="zh">快照规则 s 只看外貌 w：在 w 的两个平方根里挑辐角落在切口前半圈的那个，叫它甲。</span><span class="en">The snapshot rule s looks only at the appearance w: of the two square roots of w it takes the one whose angle lies in the half turn before the cut, and calls it Alpha.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="tolerance">
+      <h2><span class="zh">重排三个词</span><span class="en">Reordering three words</span><span class="aside">act(p, s) = s ∘ p⁻¹</span></h2>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">基句 s₀</span><span class="en">Base sentence s₀</span></span>
+        <span class="chips" id="baseChips" role="group" aria-label="基句" data-aria-en="Base sentence">
+          <button class="chip" data-base="0" aria-pressed="true">abc</button><button class="chip" data-base="1" aria-pressed="false">acb</button><button class="chip" data-base="2" aria-pressed="false">cab</button><button class="chip" data-base="3" aria-pressed="false">cba</button><button class="chip" data-base="4" aria-pressed="false">bca</button><button class="chip" data-base="5" aria-pressed="false">bac</button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">先做 p₁</span><span class="en">First p₁</span></span>
+        <span class="chips" id="p1Chips" role="group" aria-label="第一步" data-aria-en="First step">
+          <button class="chip" data-p1="id" aria-pressed="false">1</button><button class="chip" data-p1="F" aria-pressed="false">(0 1)</button><button class="chip" data-p1="L" aria-pressed="true">(1 2)</button><button class="chip" data-p1="O" aria-pressed="false">(0 2)</button><button class="chip" data-p1="C" aria-pressed="false">(0 1 2)</button><button class="chip" data-p1="D" aria-pressed="false">(0 2 1)</button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">再做 p₂</span><span class="en">Then p₂</span></span>
+        <span class="chips" id="p2Chips" role="group" aria-label="第二步" data-aria-en="Second step">
+          <button class="chip" data-p2="id" aria-pressed="false">1</button><button class="chip" data-p2="F" aria-pressed="true">(0 1)</button><button class="chip" data-p2="L" aria-pressed="false">(1 2)</button><button class="chip" data-p2="O" aria-pressed="false">(0 2)</button><button class="chip" data-p2="C" aria-pressed="false">(0 1 2)</button><button class="chip" data-p2="D" aria-pressed="false">(0 2 1)</button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">容差 ε</span><span class="en">Tolerance ε</span></span>
+        <span class="chips" id="epsChips" role="group" aria-label="容差" data-aria-en="Tolerance">
+          <button class="chip" data-eps="0" aria-pressed="true">0</button><button class="chip" data-eps="0.5" aria-pressed="false">0.5</button><button class="chip" data-eps="1" aria-pressed="false">1</button>
+        </span>
+      </div>
+      <p class="note"><span class="zh">点舞台上的句子，让它的意义在 0、0.5、1 之间轮换。(i j) 交换第 i 与第 j 个位置上的词。</span><span class="en">Click a sentence on the stage to cycle its meaning through 0, 0.5 and 1. (i j) swaps the words in positions i and j.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="narrative">
+      <h2><span class="zh">三章的重叠处</span><span class="en">Where the chapters overlap</span><span class="aside">g_i = t_ij · g_j</span></h2>
+      <div class="ctl">
+        <span class="lbl">t₁₂</span>
+        <span class="chips" id="t12Chips" role="group" aria-label="第 1、2 章之间的转换" data-aria-en="Transition between chapters 1 and 2">
+          <button class="chip" data-t12="1" aria-pressed="false"><span class="zh">+1 同</span><span class="en">+1 same</span></button><button class="chip" data-t12="-1" aria-pressed="true"><span class="zh">−1 翻</span><span class="en">−1 flip</span></button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl">t₂₃</span>
+        <span class="chips" id="t23Chips" role="group" aria-label="第 2、3 章之间的转换" data-aria-en="Transition between chapters 2 and 3">
+          <button class="chip" data-t23="1" aria-pressed="false"><span class="zh">+1 同</span><span class="en">+1 same</span></button><button class="chip" data-t23="-1" aria-pressed="true"><span class="zh">−1 翻</span><span class="en">−1 flip</span></button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl">t₁₃</span>
+        <span class="chips" id="t13Chips" role="group" aria-label="第 1、3 章之间的转换" data-aria-en="Transition between chapters 1 and 3">
+          <button class="chip" data-t13="1" aria-pressed="true"><span class="zh">+1 同</span><span class="en">+1 same</span></button><button class="chip" data-t13="-1" aria-pressed="false"><span class="zh">−1 翻</span><span class="en">−1 flip</span></button>
+        </span>
+      </div>
+      <p class="note"><span class="zh">+1 表示两章的读法相同，−1 表示一章是另一章的反讽。也可以直接点舞台上的转换。</span><span class="en">+1 means the two chapters are read the same way, −1 that one reads the other ironically. You can also click a transition on the stage.</span></p>
+    </section>
+
+    <section class="panel sec">
+      <div class="chips"><button class="chip" id="random"><span class="zh">随机改一改</span><span class="en">Randomize</span></button></div>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：圆周双覆叠上沿历史追踪的个体与只看快照的命名；三词句的重排与意义；或三章重叠处的转换与全局读法" data-aria-en="Stage: individuals followed through their history on the double cover of the circle and a naming by snapshot; reorderings of a three-word sentence and their meaning; or the transitions where three chapters overlap and a global reading">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="lift" aria-pressed="true"><span class="zh">提升</span><span class="en">Lifting</span></button>
+        <button class="chip" data-scene="tolerance" aria-pressed="false"><span class="zh">容差</span><span class="en">Tolerance</span></button>
+        <button class="chip" data-scene="narrative" aria-pressed="false"><span class="zh">拼合</span><span class="en">Gluing</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +152,33 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图" data-aria-en="Small plot of the scene"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside">p(z) = z²</span></h2>
       <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
+        <div class="key"><dt id="kT"></dt><dd><b id="kV">—</b><span id="kS"></span></dd></div>
+        <div id="r1"><dt id="r1T"></dt><dd id="r1V">—</dd></div>
+        <div id="r2"><dt id="r2T"></dt><dd id="r2V">—</dd></div>
+        <div class="wide" id="r3"><dt id="r3T"></dt><dd id="r3V">—</dd></div>
+        <div class="wide" id="r4"><dt id="r4T"></dt><dd id="r4V">—</dd></div>
       </dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-views="history snapshot constant"><span class="ok">LEAN ✓</span><span><span class="zh">对平方映射 p(z) = z²：任意连续基路径 γ 与满足 p(z₀) = γ(0) 的起点 z₀，有唯一的连续提升 γ̃，p ∘ γ̃ = γ 且 γ̃(0) = z₀；不存在连续的 s 使对一切 w 都有 p(s(w)) = w；基路径 t ↦ e^{2πit} 自 1 出发的提升满足 γ̃(1) = −1。已冻结：</span><span class="en">For the squaring map p(z) = z²: every continuous base path γ and every start z₀ with p(z₀) = γ(0) have a unique continuous lift γ̃ with p ∘ γ̃ = γ and γ̃(0) = z₀; there is no continuous s with p(s(w)) = w for every w; and the lift of the base path t ↦ e^{2πit} from 1 has γ̃(1) = −1. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift" href="#" target="_blank" rel="noopener"><code>circle_double_cover_history_lift</code></a></span></div>
+      <div class="lean" data-views="snapshot constant" hidden><span class="ok">LEAN ✓</span><span><span class="zh">X 连通、N 离散时，连续的 name : X → N 对一切 x、y 都有 name x = name y；若有 x、y 使 name x ≠ name y，则 name 不连续。已冻结：</span><span class="en">For a connected X and a discrete N, a continuous name : X → N has name x = name y for all x and y; if name x ≠ name y for some x and y, then name is not continuous. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Topology/ConnectedDiscreteNamingDiscontinuity.connected_discrete_naming_discontinuity" href="#" target="_blank" rel="noopener"><code>connected_discrete_naming_discontinuity</code></a></span></div>
+      <div class="lean" data-views="tolerance" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对任意偏作用与 ε ≥ 0，单位元在容差集 {p | d(m(p s), m(s)) ≤ ε} 中；在 S₃ 以 s ∘ p⁻¹ 作用于句子、意义仅在 cab 处为 1 时，(1 2) 与 (0 1) 都在 abc 的零容差集里，而 (0 1)·(1 2) 不在；一般地，若 p₁、p₂ 都在 s 的 ε 容差集里且 p₁ s = s₁、p₂ s₁ = s₂，则 (p₂ p₁) s = s₂，且 d(m s₂, m s) ≤ d(m s₂, m s₁) + ε。已冻结：</span><span class="en">For every partial action and ε ≥ 0, the identity lies in the tolerance set {p | d(m(p s), m(s)) ≤ ε}; with S₃ acting on sentences by s ∘ p⁻¹ and meaning 1 only at cab, (1 2) and (0 1) both lie in the zero-tolerance set of abc while (0 1)·(1 2) does not; in general, if p₁ and p₂ lie in the ε-tolerance set of s, p₁ s = s₁ and p₂ s₁ = s₂, then (p₂ p₁) s = s₂ and d(m s₂, m s) ≤ d(m s₂, m s₁) + ε. Frozen: </span><a class="leanref" data-lean-gid="D5/S0/Naming/ToleranceNonGroup.tolerance_non_group" href="#" target="_blank" rel="noopener"><code>tolerance_non_group</code></a></span></div>
+      <div class="lean" data-views="narrative" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对取值于群的转换 t_ij(x)：存在 g 使在每个声明的重叠上 g_i(x) = t_ij(x) · g_j(x)，当且仅当存在 u 使在每个声明的重叠上 t_ij(x) = u_i(x)⁻¹ · u_j(x)。已冻结：</span><span class="en">For group-valued transitions t_ij(x): there is a g with g_i(x) = t_ij(x) · g_j(x) on every declared overlap if and only if there is a u with t_ij(x) = u_i(x)⁻¹ · u_j(x) on every declared overlap. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary" href="#" target="_blank" rel="noopener"><code>global_frame_iff_transition_coboundary</code></a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：把覆叠圆周上的两点读成外貌相同的两个个体、把句子的重排读成翻译微调、把 ±1 读成字面与反讽，是哲学读法；定理本身只谈覆叠映射、群作用与群值方程。</span><span class="en">Model interpretation: reading the two points of the covering circle as two individuals with one appearance, reorderings of a sentence as small adjustments of a translation, and ±1 as literal and ironic, is a philosophical reading; the theorems speak only of a covering map, a group action and group-valued equations.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：提升在 720 个时刻上逐步延续，命名在圆周的 720 个采样点上检查，六个置换与八种读法逐一枚举。采样只能看到有限多点；连续性与唯一性的一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: the lifts are continued step by step over 720 times, the naming is checked at 720 sample points of the circle, and the six permutations and the eight readings are enumerated one by one. Sampling sees only finitely many points; the general statements on continuity and uniqueness come from the Lean theorems.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +193,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：外貌走到的时刻、重排做到第几步，或沿环传到第几章" data-aria-en="Rail: the time reached by the snapshot, the step of the reordering, or how far the reading has been passed round the loop">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>R</kbd> <span class="zh">随机</span><span class="en">random</span>
     </div>
   </footer>
 </div>
@@ -127,20 +205,22 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">三个场景都是同一个形状：每一步局部都说得通，绕一圈回来却对不上。本页是数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>提升。</b>右边（窄屏时在下面）是外貌快照 w，左边是带名字的个体 z，二者由 w = z² 相连：每个外貌底下有两个个体 ±z。t = 0 时把 +1 叫作甲、−1 叫作乙。页面不套公式，而是一步一步延续：每走一小步，就在新外貌的两个平方根里取离上一点近的那个。外貌绕一圈回到 1，甲却到了 −1。“只看快照”给每个外貌固定挑一个平方根，这条规则必在切口处跳变，于是在 t = 1 把乙认成甲；把它看作覆叠圆周上的命名，它取两个值，在 720 个采样点之间恰有两处跳变。</li>
+        <li><b>容差。</b>六个句子是 abc 的六种词序，六边形的边是相邻位置的对换。p 作用于句子 s 得 s ∘ p⁻¹。容差集是让意义变化不超过 ε 的置换。p₂ 的“通行证”是在 s₀ 处签的（虚线），真正用它却是在 p₁ 挪动后的 s₁ 处；页面枚举容差集里所有的对，数出复合出界的有几对。</li>
+        <li><b>拼合。</b>三章两两重叠，重叠处的转换 t_ij 取 +1（读法相同）或 −1（反讽翻转）。从第 1 章读作 +1 出发，沿 1 → 2 → 3 → 1 用 g_i = t_ij · g_j 传下去；回到第 1 章时要求的读法与出发时相同，当且仅当绕环乘积为 +1。页面同时枚举八种读法 g 与八组单位 u，两边的个数总相同。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch03-language-reference-and-interpretation.html#thm-wphil-ch03-naming-translation-and-hermeneutic-fixed-points" target="_top">第三章 · 命名、翻译与诠释不动点</a> · <a href="../../zh/ch03-language-reference-and-interpretation.html#ex-wphil-ch03-quine-tolerance-and-grice-four-profiles" target="_top">S₃ 容差算例</a> · <a href="../../zh/ch03-s01-frege-sense-reference-and-rigid-designators.html#thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity" target="_top">3.1 · 离散命名突变与双覆叠历史提升</a> · <a href="../../zh/ch03-s01-frege-sense-reference-and-rigid-designators.html#ex-wp-ch03-s01-atlas-threads-and-double-cover-lift" target="_top">双覆叠算例</a> · <a href="../../zh/ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.html#thm-wp-ch03-s02-narrative-coherence-coboundary-and-joint-communication" target="_top">3.2 · 叙事标架与上边缘</a> · <a href="../../zh/ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.html#ex-wp-ch03-s02-horizon-mutual-recognition-and-coboundary-table" target="_top">Z₂ 叙事算例</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">All three scenes have one shape: every local step makes sense, yet the loop does not close. The page is a numerical illustration, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Lifting.</b> On the right (below, on a narrow screen) is the snapshot w of appearances, on the left the named individuals z, joined by w = z²: under each appearance lie two individuals ±z. At t = 0 the point +1 is named Alpha and −1 Beta. The page uses no formula for the lift; it continues step by step: at each small step it takes, of the two square roots of the new appearance, the one nearer the last point. The appearance goes once round back to 1, yet Alpha ends at −1. "Snapshot only" fixes one square root for each appearance; that rule must jump at its cut, and so at t = 1 it takes Beta for Alpha. Read as a naming of the covering circle, it takes two values and jumps exactly twice between the 720 sample points.</li>
+        <li><b>Tolerance.</b> The six sentences are the six orders of abc, and the edges of the hexagon are swaps of neighbouring positions. A permutation p acts on a sentence s by s ∘ p⁻¹. The tolerance set holds the permutations that change the meaning by at most ε. The ticket of p₂ was issued at s₀ (dashed), but p₂ is used at s₁, where p₁ has moved the sentence; the page enumerates every pair in the tolerance set and counts the pairs whose composite escapes.</li>
+        <li><b>Gluing.</b> Three chapters overlap in pairs, and the transition t_ij on an overlap is +1 (read the same way) or −1 (an ironic flip). Starting from chapter 1 read as +1, the reading is passed along 1 → 2 → 3 → 1 by g_i = t_ij · g_j; back at chapter 1 the required reading equals the starting one exactly when the product round the loop is +1. The page also enumerates the eight readings g and the eight families of units u, and the two counts always agree.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch03-language-reference-and-interpretation.html#thm-wphil-ch03-naming-translation-and-hermeneutic-fixed-points" target="_top">Chapter 3 · naming, translation and interpretive fixed points</a> · <a href="../../en/ch03-language-reference-and-interpretation.html#ex-wphil-ch03-quine-tolerance-and-grice-four-profiles" target="_top">the S₃ tolerance example</a> · <a href="../../en/ch03-s01-frege-sense-reference-and-rigid-designators.html#thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity" target="_top">3.1 · discrete naming and the double-cover lift</a> · <a href="../../en/ch03-s01-frege-sense-reference-and-rigid-designators.html#ex-wp-ch03-s01-atlas-threads-and-double-cover-lift" target="_top">the double-cover example</a> · <a href="../../en/ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.html#thm-wp-ch03-s02-narrative-coherence-coboundary-and-joint-communication" target="_top">3.2 · narrative frames and coboundaries</a> · <a href="../../en/ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.html#ex-wp-ch03-s02-horizon-mutual-recognition-and-coboundary-table" target="_top">the Z₂ narrative example</a></p>
     </div>
   </div>
 </div>

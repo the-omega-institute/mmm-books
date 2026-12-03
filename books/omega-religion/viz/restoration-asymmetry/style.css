@@ -1,3 +1,5 @@
-/* RESTORATION//ASYMMETRY: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
-   visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+/* RESTORATION//ASYMMETRY: the shared lab layout (../assets/theme.css); the stage is two lanes, a grid, bars or a graph. */
+#cv { cursor: default; }
+/* The lanes, the record boxes and the subset graph need room even in a short full lab. Cited figures fit their frame. */
+.lab .center > #stage { min-height: 390px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }

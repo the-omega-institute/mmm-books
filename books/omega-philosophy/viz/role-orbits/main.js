@@ -4,7 +4,7 @@
    six steps the walk is back at the identity. The 3 × 3 grid holds a rule V(i, j) on (actor, recipient); a cell
    breaks at a step when V(σ·x) ≠ V(x). The shares scene holds two allocations of responsibility for an event in
    which the three roles take part alike, and the cooperative split of 6.1.4. The votes scene holds all 16 rules
-   Bool × Bool → Bool and removes the ones that fail "swap the two votes" (τ) or "negate both votes" (ν).
+   Bool × Bool → Bool and removes the ones that fail "swap the two votes" (τ) or "negate both votes" (¬).
    Helpers: TRV (theme/viz/shell.js) and TRV.kit (theme/viz/kit.js). Method: skills/book-viz/SKILL.md. */
 (() => {
   'use strict';
@@ -121,7 +121,7 @@
     const r = step(), V = RULES[S.rule].V, s = WALK[r], broken = breaksAt(S.rule, r);
     const lab = words ? 26 : 4, head = words ? 40 : 4;
     const cs = Math.min((b.w - lab - 8) / N, (b.h - head - 6) / N), gx = b.x + lab + Math.max(0, (b.w - lab - N * cs) / 2), gy = b.y + head + Math.max(0, (b.h - head - N * cs) / 2);
-    const cxy = ([i, j]) => [gx + (j + 0.5) * cs, gy + (i + 0.5) * cs], dot = ([i, j]) => [gx + (j + 0.5) * cs, gy + (i + 0.5) * cs + cs * 0.27];
+    const cxy = ([i, j]) => [gx + (j + 0.5) * cs, gy + (i + 0.5) * cs], dot = ([i, j]) => [gx + (j + 0.5) * cs + cs * 0.27, gy + (i + 0.5) * cs + cs * 0.27];
     geo.cells = CELLS.map(([i, j]) => ({ i, j, x0: gx + j * cs, y0: gy + i * cs, x1: gx + (j + 1) * cs, y1: gy + (i + 1) * cs }));
     if (words) {
       for (let j = 0; j < N; j++) text(ctx, NAMES[j], gx + (j + 0.5) * cs, gy - 10, P.dim, { align: 'center', size: 11.5 });
@@ -199,7 +199,7 @@
   const fracText = (v) => { for (let d = 1; d <= 12; d++) { const k = Math.round(v * d); if (Math.abs(v * d - k) < 1e-9) return d === 1 ? String(k) : `${k}/${d}`; } return v.toFixed(2); };
 
   /* ---------- votes ---------- */
-  // the selected rule on the four profiles: τ asks f(TF) = f(FT); ν asks f(FF) ≠ f(TT) and f(FT) ≠ f(TF)
+  // the selected rule on the four profiles: τ asks f(TF) = f(FT); ¬ asks f(FF) ≠ f(TT) and f(FT) ≠ f(TF)
   function drawProfiles(ctx, b) {
     const r = step(), v = S.vsel, sz = Math.min(12, b.w / 26);
     text(ctx, L(`选中的规则：${rname(v)}`, `Selected rule: ${rname(v)}`), b.x, b.y + 8, P.ink, { size: sz + 1.5, weight: 600, face: 'body' });
@@ -215,9 +215,9 @@
       const ly = (y1 + 2 * my + y2) / 4 + (bow > 0 ? 13 : -13);
       text(ctx, `${sym}${on && !ok ? ' ✕' : ''}`, mx, ly, c, { align: 'center', size: sz + 1, weight: 600, halo: true, face: 'body', max: x2 - x1 - 2 * nr });
     };
-    edge(0, 3, 0, P.magenta, nuOn, nuTop, L('ν：要求不同', 'ν: must differ'));
+    edge(0, 3, 0, P.magenta, nuOn, nuTop, L('¬：要求不同', '¬: must differ'));
     edge(1, 2, -hgt * 0.16, P.cyan, tauOn, tauOK, L('τ：要求相同', 'τ: must agree'));
-    edge(1, 2, hgt * 0.16, P.magenta, nuOn, nuMid, L('ν：要求不同', 'ν: must differ'));
+    edge(1, 2, hgt * 0.16, P.magenta, nuOn, nuMid, L('¬：要求不同', '¬: must differ'));
     for (let k = 0; k < 4; k++) {
       const [x, y] = at[k], val = out(v, k);
       ctx.beginPath(); ctx.arc(x, y, nr, 0, Math.PI * 2); ctx.fillStyle = P.stage; ctx.fill(); ctx.fillStyle = val ? TRV.alpha(P.cyan, 0.4) : TRV.alpha(P.ink, 0.06); ctx.fill();
@@ -238,7 +238,7 @@
       const x = b.x + (t - 1) * ow, done = t <= r, killed = KILL.filter((k) => k === t).length, col = vop(t) === 'swap' ? P.cyan : P.magenta;
       if (t === r) { rrect(ctx, x, oy - 11, ow - 6, 22, 6); ctx.strokeStyle = P.amber; ctx.lineWidth = 2; ctx.stroke(); }
       ctx.beginPath(); ctx.arc(x + 10, oy, 4.5, 0, Math.PI * 2); ctx.fillStyle = done ? col : TRV.alpha(P.ink, 0.2); ctx.fill();
-      if (words) text(ctx, `${t} ${vop(t) === 'swap' ? 'τ' : 'ν'}${done && killed ? ` −${killed}` : ''}`, x + 19, oy, done ? P.ink : P.dim, { size: Math.min(11.5, ow / 6) });
+      if (words) text(ctx, `${t} ${vop(t) === 'swap' ? 'τ' : '¬'}${done && killed ? ` −${killed}` : ''}`, x + 19, oy, done ? P.ink : P.dim, { size: Math.min(11.5, ow / 6) });
     }
     // the sixteen rules
     geo.rules = [];
@@ -249,7 +249,7 @@
       const alpha = isLive ? (dying ? 1 - 0.7 * ease(clamp(f, 0, 1)) : 1) : 0.3;
       rrect(ctx, x0 + pad, y0 + pad, w, w, 6); ctx.fillStyle = TRV.alpha(P.ink, 0.035); ctx.fill(); ctx.strokeStyle = TRV.alpha(P.ink, 0.28 * alpha + 0.05); ctx.lineWidth = 1.2; ctx.stroke();
       const head = words ? clamp(w * 0.22, 12, 18) : 0, q = Math.min((w - 8) / 2, (w - head - 8) / 2), qx = x0 + pad + (w - 2 * q) / 2, qy = y0 + pad + head + 4;
-      if (words) text(ctx, rname(rr), x0 + pad + 6, y0 + pad + head / 2 + 2, isLive ? P.ink : P.dim, { size: Math.min(11, head * 0.68), alpha: Math.max(alpha, 0.55) });
+      if (words) text(ctx, rname(rr), x0 + pad + 6, y0 + pad + head / 2 + 2, isLive ? P.ink : P.dim, { size: Math.min(11, head * 0.68), alpha: Math.max(alpha, 0.55), max: w - 12 - (KILL[rr] != null && KILL[rr] <= r ? Math.min(11, head * 0.7) * 2.6 : 0) });
       for (let k = 0; k < 4; k++) {
         const cx = qx + (k === 1 || k === 3 ? q : 0), cy = qy + (k >= 2 ? q : 0), v = out(rr, k);
         ctx.globalAlpha = alpha; rrect(ctx, cx + 1.5, cy + 1.5, q - 3, q - 3, 3); ctx.fillStyle = v ? TRV.alpha(P.cyan, 0.5) : TRV.alpha(P.ink, 0.07); ctx.fill();
@@ -258,7 +258,7 @@
         if (words && q > 15) text(ctx, v ? 'T' : 'F', cx + q / 2, cy + q / 2 + 0.5, v ? P.ink : P.dim, { align: 'center', size: Math.min(11, q * 0.45), alpha });
       }
       if (KILL[rr] != null && KILL[rr] <= r && words) {
-        const tag = `✕ ${vop(KILL[rr]) === 'swap' ? 'τ' : 'ν'}`;
+        const tag = `✕ ${vop(KILL[rr]) === 'swap' ? 'τ' : '¬'}`;
         text(ctx, tag, x0 + pad + w - 5, y0 + pad + head / 2 + 2, P.warn, { align: 'right', size: Math.min(11, head * 0.7), weight: 600 });
       }
       if (words && rr === S.vsel) { rrect(ctx, x0 + pad - 3, y0 + pad - 3, w + 6, w + 6, 8); ctx.strokeStyle = P.amber; ctx.lineWidth = 2.4; ctx.stroke(); }
@@ -388,9 +388,9 @@
       $('pillMain').querySelector('strong').textContent = `${reached(r)}/6`; $('pillBreak').querySelector('strong').textContent = String(mb.length);
       $('roSigmaLabel').textContent = L('当前置换 σₜ', 'Current permutation σₜ'); $('roSigma').textContent = cyc;
     } else {
-      const live = alive(r), killedNow = KILL.filter((k) => k === r).length, op = r ? (vop(r) === 'swap' ? L('τ：交换两张选票', 'τ: swap the two votes') : L('ν：两张选票同时取反', 'ν: negate both votes')) : L('尚未施加', 'none yet');
-      hud = [`第 ${r} 步 ${r ? (vop(r) === 'swap' ? 'τ 交换' : 'ν 取反') : ''}：存活 ${live.length}/16 条规则${live.length ? '' : '；冲突在分裂票 (T, F)：交换与取反都把它送到 (F, T)'}`,
-        `step ${r}${r ? (vop(r) === 'swap' ? ' τ swap' : ' ν negate') : ''}: ${live.length}/16 rules alive${live.length ? '' : '; the conflict is the split vote (T, F): swapping and negating both send it to (F, T)'}`];
+      const live = alive(r), killedNow = KILL.filter((k) => k === r).length, op = r ? (vop(r) === 'swap' ? L('τ：交换两张选票', 'τ: swap the two votes') : L('¬：两张选票同时取反', '¬: negate both votes')) : L('尚未施加', 'none yet');
+      hud = [`第 ${r} 步 ${r ? (vop(r) === 'swap' ? 'τ 交换' : '¬ 取反') : ''}：存活 ${live.length}/16 条规则${live.length ? '' : '；冲突在分裂票 (T, F)：交换与取反都把它送到 (F, T)'}`,
+        `step ${r}${r ? (vop(r) === 'swap' ? ' τ swap' : ' ¬ negate') : ''}: ${live.length}/16 rules alive${live.length ? '' : '; the conflict is the split vote (T, F): swapping and negating both send it to (F, T)'}`];
       $('roKeyLabel').innerHTML = L('<span>存活的规则</span>', '<span>Rules alive</span>');
       $('roKey').textContent = `${live.length} / 16`;
       $('roKeySub').textContent = live.length && live.length < 16 ? ` · ${live.map(rname).join(' ')}` : '';
@@ -402,7 +402,7 @@
         `anonymous only: ${an}; neutral only: ${ne.length} (${ne.map(rname).join(', ')}); both: ${[...Array(16).keys()].filter((x) => anonymous(x) && neutral(x)).length}`);
       const v = S.vsel, k = KILL[v];
       $('roBLabel').textContent = L('选中的规则', 'The selected rule');
-      $('roB').textContent = `${rname(v)} · ${PROF.map((p, i) => `${p}→${out(v, i) ? 'T' : 'F'}`).join(' ')} · ${k ? L(`第 ${k} 步被 ${vop(k) === 'swap' ? 'τ' : 'ν'} 淘汰`, `removed by ${vop(k) === 'swap' ? 'τ' : 'ν'} at step ${k}`) : L('存活', 'alive')}`;
+      $('roB').textContent = `${rname(v)} · ${PROF.map((p, i) => `${p}→${out(v, i) ? 'T' : 'F'}`).join(' ')} · ${k ? L(`第 ${k} 步被 ${vop(k) === 'swap' ? 'τ' : '¬'} 淘汰`, `removed by ${vop(k) === 'swap' ? 'τ' : '¬'} at step ${k}`) : L('存活', 'alive')}`;
       $('roNote').textContent = L('匿名：f(b₂, b₁) = f(b₁, b₂)；中性：f(¬b₁, ¬b₂) = ¬f(b₁, b₂)。', 'Anonymity: f(b₂, b₁) = f(b₁, b₂); neutrality: f(¬b₁, ¬b₂) = ¬f(b₁, b₂).');
       $('pillMain').querySelector('strong').textContent = `${live.length}/16`; $('pillBreak').querySelector('strong').textContent = String(killedNow);
     }

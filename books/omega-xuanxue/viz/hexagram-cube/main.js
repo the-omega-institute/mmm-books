@@ -118,7 +118,9 @@
   let geo = {};
 
   /* ---------- drawing helpers ---------- */
-  const face = (f) => (f === 'body' ? TRV.fonts.body : f === 'display' ? TRV.fonts.display : TRV.fonts.data);
+  // the body face of the page (the theme switches it to a Latin stack on English pages, where pinyin needs its tone marks)
+  const bodyFace = () => getComputedStyle(document.documentElement).getPropertyValue('--font-body').trim() || TRV.fonts.body;
+  const face = (f) => (f === 'body' ? bodyFace() : f === 'display' ? TRV.fonts.display : TRV.fonts.data);
   function text(ctx, str, x, y, color, o) {
     o = o || {};
     ctx.font = `${o.weight ? o.weight + ' ' : ''}${o.size || 11}px ${face(o.face)}`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = o.base || 'middle';

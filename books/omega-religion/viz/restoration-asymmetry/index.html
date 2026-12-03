@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-title-en="RESTORATION//ASYMMETRY · Restoration asymmetry · compensation, rollback and interpretive fixed points">
+<html lang="zh-CN" data-title-en="RESTORATION//ASYMMETRY · Restoration asymmetry · compensation, rollback, scale and fixed points">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RESTORATION//ASYMMETRY 复原的不对称 · 补偿、回滚与解释不动点</title>
-<meta name="description" content="复原的不对称 · 补偿、回滚与解释不动点 · Restoration asymmetry · compensation, rollback and interpretive fixed points">
+<title>RESTORATION//ASYMMETRY 复原的不对称 · 补偿、回滚、标度与不动点</title>
+<meta name="description" content="补回的是分数，不是那个人：功能值可以全数补回而身份已被调换，只有记住区分的记录才能把原来的状态找回；一个总评还要看选哪套标度，一个自洽的不动点也未必是实在。四个场景：Bool 上的补偿与复原、四态约伯账本的联合记录回滚、莱布尼茨双维标度的最优逆转、幂集算子的不动点与实在性鸿沟。What is paid back is a score, not the person: every value can be restored while the identity is swapped, and only a record that keeps the difference brings the original back; an aggregate verdict still depends on the chosen scale, and a stable fixed point need not be actual. Four scenes: compensation and restoration on Bool, rollback from a joint record on Job's four-state ledger, the reversed optimum of Leibniz's two-doctrine scale, and the fixed points and actuality gap of powerset maps.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="restoration-asymmetry">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="RESTORATION//ASYMMETRY">RESTORATION<b>//</b>ASYMMETRY</h1>
       <div class="tagline">
-        <span class="zh">复原的不对称 · 补偿、回滚与解释不动点 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Restoration asymmetry · compensation, rollback and interpretive fixed points · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">复原的不对称 · <em>补回的是分数，不是那个人：只有记住区分的记录才能把原来的状态找回</em></span>
+        <span class="en">Restoration asymmetry · <em>what is paid back is a score, not the person: only a record that keeps the difference brings the original back</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillMain">— <strong>—</strong></span>
+      <span class="pill" id="pillSub">— <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +35,62 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="compensate" aria-pressed="false"><span class="code">COMPENSATE</span><span class="cn zh">效用补回，身份翻转</span><span class="cn en">Value paid back, identity flipped</span></button>
+        <button class="preset" data-preset="restore" aria-pressed="false"><span class="code">RESTORE</span><span class="cn zh">复原身份，效用随之补回</span><span class="cn en">Identity restored, value follows</span></button>
+        <button class="preset" data-preset="job" aria-pressed="false"><span class="code">JOB-LEDGER</span><span class="cn zh">粗略账本：4 对碰撞，无法回滚</span><span class="cn en">The coarse ledger: 4 collisions, no rollback</span></button>
+        <button class="preset" data-preset="memorial" aria-pressed="false"><span class="code">MEMORIAL</span><span class="cn zh">纪念册：联合记录单射，精确回滚</span><span class="cn en">The book of remembrance: injective, exact rollback</span></button>
+        <button class="preset" data-preset="scale" aria-pressed="false"><span class="code">SCALE-FLIP</span><span class="cn zh">标度 (2, 1) → (1, 2)：最优行动翻转</span><span class="cn en">Scale (2, 1) → (1, 2): the optimum flips</span></button>
+        <button class="preset" data-preset="twofixed" aria-pressed="false"><span class="code">TWO-FIXED</span><span class="cn zh">S ∩ {false}：两个不动点</span><span class="cn en">S ∩ {false}: two fixed points</span></button>
+        <button class="preset" data-preset="gap" aria-pressed="false"><span class="code">ACTUALITY-GAP</span><span class="cn zh">唯一不动点不在实在集里</span><span class="cn en">The unique fixed point is not actual</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+    <section class="panel sec" data-scenes="harm">
+      <h2><span class="zh">修复方案</span><span class="en">Repair</span><span class="aside">repair ∘ harm</span></h2>
+      <div class="chips" id="repairChips" role="group" aria-label="修复方案" data-aria-en="Repair">
+        <button class="chip" data-repair="comp" aria-pressed="true"><span class="zh">补偿 repair = id</span><span class="en">compensate, repair = id</span></button>
+        <button class="chip" data-repair="rest" aria-pressed="false"><span class="zh">复原 repair = ¬</span><span class="en">restore, repair = ¬</span></button>
       </div>
+      <p class="note"><span class="zh">X = Bool 是两个不可互换的个体。identity = id，value 把两者都读成同一个效用 ()。创伤 harm = ¬ 把两者对调；时间轴依次走过 x、harm(x)、repair(harm(x))。</span><span class="en">X = Bool holds two individuals who cannot stand in for each other. identity = id, while value reads both as the same utility (). The harm ¬ swaps them; the rail walks through x, harm(x) and repair(harm(x)).</span></p>
+    </section>
+    <section class="panel sec" data-scenes="rollback" hidden>
+      <h2><span class="zh">记忆日志</span><span class="en">Memory log</span><span class="aside">(U, L) : X → Y × M</span></h2>
+      <div class="chips" id="logChips" role="group" aria-label="记忆日志" data-aria-en="Memory log">
+        <button class="chip" data-log="coarse" aria-pressed="true"><span class="zh">粗略账本 L = 0</span><span class="en">coarse ledger, L = 0</span></button>
+        <button class="chip" data-log="sacred" aria-pressed="false"><span class="zh">纪念册 L = c</span><span class="en">book of remembrance, L = c</span></button>
+      </div>
+      <p class="note"><span class="zh">状态 (w, c)：w 是财富是否达标，c 是哪一代儿女。U(w, c) = w 是创伤后看得见的部分。约伯的轨迹 (1, A) → (0, A) → (1, B) 画在左边。时间轴逐个把四个状态写成联合记录 (U, L)。</span><span class="en">A state (w, c): w says whether wealth is restored, c which generation of children. U(w, c) = w is what can be seen after the harm. Job's path (1, A) → (0, A) → (1, B) is drawn on the left. The rail writes the four states one by one as joint records (U, L).</span></p>
+    </section>
+    <section class="panel sec" data-scenes="scale" hidden>
+      <h2><span class="zh">两个教义维度</span><span class="en">Two doctrines</span><span class="aside">p = 1/2</span></h2>
+      <p class="note"><span class="zh">维度 d = true 只在行动 a = true 时给效用 α，d = false 只在 a = false 时给效用 β，两维各占 1/2。时间轴把标度从 (α, β) = (2, 1) 每步 0.1 移到 (1, 2)。</span><span class="en">The doctrine d = true gives utility α only to the action a = true, and d = false gives β only to a = false; each doctrine has weight 1/2. The rail moves the scale from (α, β) = (2, 1) to (1, 2) in steps of 0.1.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="fixed" hidden>
+      <h2><span class="zh">诠释算子</span><span class="en">Interpretation map</span><span class="aside">Φ : 𝒫(P) → 𝒫(P)</span></h2>
+      <div class="chips" id="opChips" role="group" aria-label="算子" data-aria-en="Map">
+        <button class="chip" data-op="compl" aria-pressed="false"><span class="zh">补 Sᶜ</span><span class="en">complement Sᶜ</span></button>
+        <button class="chip" data-op="empty" aria-pressed="false"><span class="zh">常值 ∅</span><span class="en">constant ∅</span></button>
+        <button class="chip" data-op="meet" aria-pressed="true"><span class="zh">S ∩ {false}</span><span class="en">S ∩ {false}</span></button>
+        <button class="chip" data-op="union" aria-pressed="false"><span class="zh">S ∪ ∅</span><span class="en">S ∪ ∅</span></button>
+      </div>
+      <p class="note"><span class="zh">四个算子取自定理的四种情形：补与常值 ∅ 与 S ∪ ∅ 作用在 𝒫(Unit) 上，S ∩ {false} 作用在 𝒫(Bool) 上。时间轴逐个检查子集 S 是否满足 Φ(S) = S。</span><span class="en">The four maps are the four cases of the theorem: the complement, the constant ∅ and S ∪ ∅ act on 𝒫(Unit), and S ∩ {false} acts on 𝒫(Bool). The rail checks the subsets S one by one for Φ(S) = S.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：两个个体的创伤与修复、四态账本的联合记录、两维标度下的期望效用、幂集算子的不动点" data-aria-en="Stage: harm and repair of two individuals, the joint records of the four-state ledger, expected utilities under two-doctrine scales, and the fixed points of powerset maps">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="harm" aria-pressed="true"><span class="zh">补偿</span><span class="en">Repair</span></button>
+        <button class="chip" data-scene="rollback" aria-pressed="false"><span class="zh">回滚</span><span class="en">Rollback</span></button>
+        <button class="chip" data-scene="scale" aria-pressed="false"><span class="zh">标度</span><span class="en">Scale</span></button>
+        <button class="chip" data-scene="fixed" aria-pressed="false"><span class="zh">不动点</span><span class="en">Fixed</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +99,49 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pATitle"></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="本场景的主要计数随时间轴的变化" data-aria-en="The main quantity of the scene along the rail"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2 id="pBTitle"></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="本场景的读数表" data-aria-en="The table of readings of the scene"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">Bool · X · d · 𝒫</span></h2>
       <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
+        <div class="key" data-scenes="harm"><dt><span class="zh">对每个 x：效用补回？身份复原？</span><span class="en">For every x: value paid back? identity restored?</span></dt><dd><b id="roHmAll">—</b><span id="roHmAllSub"></span></dd></div>
+        <div class="wide" data-scenes="harm"><dt><span class="zh">逐点：x → harm(x) → repair(harm(x))</span><span class="en">Pointwise: x → harm(x) → repair(harm(x))</span></dt><dd id="roHmPts">—</dd></div>
+        <div class="wide" data-scenes="harm"><dt><span class="zh">只读 value 能否恢复 identity：缺陷关系与恢复映射</span><span class="en">Can identity be recovered from value: defect relation and recovery maps</span></dt><dd id="roHmDefect">—</dd></div>
+        <div class="wide" data-scenes="harm"><dt><span class="zh">并入 identity 后：(value, identity) 的缺陷关系</span><span class="en">With identity joined in: the defect relation of (value, identity)</span></dt><dd id="roHmClosure">—</dd></div>
+        <div class="key" data-scenes="rollback" hidden><dt><span class="zh">联合记录 (U, L) 单射？</span><span class="en">Is the joint record (U, L) injective?</span></dt><dd><b id="roRbInj">—</b><span id="roRbInjSub"></span></dd></div>
+        <div class="wide" data-scenes="rollback" hidden><dt><span class="zh">已写入的记录</span><span class="en">Records written so far</span></dt><dd id="roRbRec">—</dd></div>
+        <div class="wide" data-scenes="rollback" hidden><dt><span class="zh">回滚映射 R : Y × M → X，逐个试遍</span><span class="en">Rollback maps R : Y × M → X, every one tried</span></dt><dd id="roRbR">—</dd></div>
+        <div class="wide" data-scenes="rollback" hidden><dt><span class="zh">约伯：(1, A) → (0, A) → (1, B)</span><span class="en">Job: (1, A) → (0, A) → (1, B)</span></dt><dd id="roRbJob">—</dd></div>
+        <div class="key" data-scenes="scale" hidden><dt><span class="zh">期望效用 E(true) · E(false)</span><span class="en">Expected utility E(true) · E(false)</span></dt><dd><b id="roScE">—</b><span id="roScESub"></span></dd></div>
+        <div class="wide" data-scenes="scale" hidden><dt><span class="zh">标度 (α, β)</span><span class="en">Scale (α, β)</span></dt><dd id="roScAB">—</dd></div>
+        <div class="wide" data-scenes="scale" hidden><dt><span class="zh">每个维度内部的严格偏好，与 (2, 1) 下相同？</span><span class="en">Strict preferences within each doctrine: the same as at (2, 1)?</span></dt><dd id="roScRank">—</dd></div>
+        <div class="wide" data-scenes="scale" hidden><dt><span class="zh">(2, 1) 与 (1, 2) 的总评</span><span class="en">The verdicts at (2, 1) and (1, 2)</span></dt><dd id="roScFlip">—</dd></div>
+        <div class="key" data-scenes="fixed" hidden><dt><span class="zh">不动点 Φ(S) = S（已检查的）</span><span class="en">Fixed points Φ(S) = S (of those checked)</span></dt><dd><b id="roFxList">—</b><span id="roFxListSub"></span></dd></div>
+        <div class="wide" data-scenes="fixed" hidden><dt><span class="zh">算子与载体</span><span class="en">Map and carrier</span></dt><dd id="roFxOp">—</dd></div>
+        <div class="wide" data-scenes="fixed" hidden><dt><span class="zh">四个算子的不动点个数</span><span class="en">Number of fixed points of the four maps</span></dt><dd id="roFxCount">—</dd></div>
+        <div class="wide" data-scenes="fixed" hidden><dt><span class="zh">实在集 actual：不动点落在其中吗？</span><span class="en">The actual set: does a fixed point lie in it?</span></dt><dd id="roFxActual">—</dd></div>
       </dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="harm rollback"><span class="ok">LEAN ✓</span><span><span class="zh">若 value 经 identity 分解，则对每个 x 复原 identity(repair(harm(x))) = identity(x) 蕴涵补偿 value(repair(harm(x))) = value(x)；而在 Bool 上取 identity = id、value 为到 Unit 的常值、harm = ¬、repair = id，补偿处处成立、复原不成立。已冻结：</span><span class="en">If value factors through identity, then restoring identity(repair(harm(x))) = identity(x) for every x implies compensation value(repair(harm(x))) = value(x); and on Bool, with identity = id, value constant into Unit, harm = ¬ and repair = id, compensation holds everywhere while restoration fails. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel" href="#" target="_blank" rel="noopener"><code>identity_restoration_implies_compensation_with_converse_countermodel</code></a></span></div>
+      <div class="lean" data-scenes="harm rollback"><span class="ok">LEAN ✓</span><span><span class="zh">在非空 X 上：target 可写成 recover ∘ process，当且仅当 target 在 process 的每根纤维上恒定，当且仅当缺陷关系 defectRelation(process, target) 为空；不可恢复当且仅当缺陷关系非空。已冻结：</span><span class="en">On a nonempty X: target can be written recover ∘ process exactly when target is constant on every fiber of process, exactly when the defect relation defectRelation(process, target) is empty; it cannot be recovered exactly when the defect relation is nonempty. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion" href="#" target="_blank" rel="noopener"><code>target_recovery_criterion</code></a></span></div>
+      <div class="lean" data-scenes="rollback" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在非空 X 上，对 U : X → Y 与 L : X → M：存在 R : Y × M → X 使每个 x 都有 R((U, L)(x)) = x，当且仅当联合记录 (U, L) 是单射。已冻结：</span><span class="en">On a nonempty X, for U : X → Y and L : X → M: there is R : Y × M → X with R((U, L)(x)) = x for every x exactly when the joint record (U, L) is injective. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective" href="#" target="_blank" rel="noopener"><code>exact_rollback_iff_joint_record_injective</code></a></span></div>
+      <div class="lean" data-scenes="scale" hidden><span class="ok">LEAN ✓</span><span><span class="zh">存在两组正标度 (α₁, β₁)、(α₂, β₂)（证明中取 (2, 1) 与 (1, 2)）：在等权的两个维度里，每个维度内部的严格偏好在两组标度下相同，而期望效用的最优行动相反。已冻结：</span><span class="en">There are two positive scale pairs (α₁, β₁) and (α₂, β₂) (the proof takes (2, 1) and (1, 2)) such that, with two equally weighted doctrines, every strict preference within a doctrine is the same under both, while the action with the larger expected utility is opposite. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DecisionValueScale/NormativeScaleChoiceNonuniqueness.normative_scale_choice_nonuniqueness" href="#" target="_blank" rel="noopener"><code>normative_scale_choice_nonuniqueness</code></a></span></div>
+      <div class="lean" data-scenes="fixed" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在 𝒫(Unit) 上补映射没有不动点、常值 ∅ 恰有一个、S ∪ ∅ 处处是不动点；在 𝒫(Bool) 上 S ∩ {false} 有两个不同的不动点，因而不唯一；并且存在非空的 actual ⊆ 𝒫(Unit)，使常值 ∅ 的每个不动点都不在 actual 中。已冻结：</span><span class="en">On 𝒫(Unit) the complement has no fixed point, the constant ∅ has exactly one, and S ∪ ∅ fixes every S; on 𝒫(Bool), S ∩ {false} has two distinct fixed points, so not a unique one; and there is a nonempty actual ⊆ 𝒫(Unit) containing no fixed point of the constant ∅. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap" href="#" target="_blank" rel="noopener"><code>fixed_point_multiplicity_and_actuality_gap</code></a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：逐点的补偿与复原、缺陷关系、恢复映射与回滚映射的个数、各标度下的期望效用、各算子的不动点，都在页面给出的有限模型上逐个枚举算出。一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: pointwise compensation and restoration, defect relations, the numbers of recovery and rollback maps, the expected utilities under each scale and the fixed points of each map are all enumerated on the finite models the page shows. The general statements come from the Lean theorems.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把两个布尔状态读成不可互换的个体、把 (w, c) 读成约伯的财富与儿女、把 L = c 读成《玛拉基书》的纪念册、把两个维度读成莱布尼茨神义论的两种善、把不动点读成教义诠释、把 𝒫(Bool) 上的 actual = {{false, true}} 读成末世实在，是本书的神义论模型，不是定理。</span><span class="en">Reading the two Boolean states as individuals who cannot stand in for each other, (w, c) as Job's wealth and children, L = c as the book of remembrance of Malachi, the two doctrines as the two goods of Leibniz's theodicy, fixed points as doctrinal interpretations, and actual = {{false, true}} on 𝒫(Bool) as eschatological actuality is this book's model of theodicy, not a theorem.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +156,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：创伤与修复的步骤、写入的记录、标度或检查过的子集" data-aria-en="Rail: the steps of harm and repair, the records written, the scale, or the subsets checked">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>4</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>R</kbd> <span class="zh">换方案</span><span class="en">next option</span>
     </div>
   </footer>
 </div>
@@ -127,20 +168,24 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">四个场景都问：一份账本或一个总评补回了什么，又漏掉了什么。本页是有限模型上的数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>补偿。</b>X = Bool，identity = id，value 是到 Unit 的常值，harm = ¬。repair = id 时两个点的效用都补回了，身份却对调；repair = ¬ 时身份复原，效用随之补回。只读 value 时缺陷关系是 {(false, true), (true, false)}，没有恢复映射；并入 identity 后缺陷关系为空。</li>
+        <li><b>回滚。</b>X = {0, 1} × {A, B}，U(w, c) = w。粗略账本 L = 0 让 (0, A) 与 (0, B)、(1, A) 与 (1, B) 的联合记录相同，共 4 个有序碰撞对，16 个候选回滚映射没有一个成立；纪念册 L = c 让联合记录单射，恰有一个回滚映射。约伯的轨迹 (1, A) → (0, A) → (1, B) 补回了财富 w = 1，却换了儿女 c。</li>
+        <li><b>标度。</b>两个等权维度，效用 α 只给 (true, true)，β 只给 (false, false)。只要 α、β 为正，各维内部的偏好就不变；期望效用 E(true) = α/2、E(false) = β/2，所以 (2, 1) 选 true、(1, 2) 选 false。</li>
+        <li><b>不动点。</b>在 𝒫(Unit) 上补映射没有不动点、常值 ∅ 恰有一个、S ∪ ∅ 两个子集全是不动点；在 𝒫(Bool) 上 S ∩ {false} 有 ∅ 与 {false} 两个。常值 ∅ 的唯一不动点不在 actual = {{()}} 里；S ∩ {false} 的两个不动点也都不是本书模型取的 {false, true}。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch06-psychology-of-god-and-catuskoti.html#ex-relig-ch06-job-restoration-and-doctrinal-fixed-points" target="_top">第六章 · 约伯复原与双不动点算例</a> · <a href="../../zh/ch06-psychology-of-god-and-catuskoti.html#thm-relig-ch06-hermeneutic-fixed-point-multiplicity" target="_top">第六章 · 不动点多重性与实在性鸿沟定理</a> · <a href="../../zh/ch06-s01-augustinian-irenaean-theodicy-and-compensation-limits.html#ex-rel-ch06-s01-job-ledger-rollback-and-scale-reversal" target="_top">6.1 约伯账本回滚与标度逆转算例</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">All four scenes ask what a ledger or an aggregate verdict pays back, and what it lets slip. The page is a numerical illustration on finite models, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Repair.</b> X = Bool, identity = id, value constant into Unit, harm = ¬. With repair = id the value of both points is paid back, but the identities are swapped; with repair = ¬ identity is restored and value follows. Read by value alone the defect relation is {(false, true), (true, false)} and there is no recovery map; with identity joined in, the defect relation is empty.</li>
+        <li><b>Rollback.</b> X = {0, 1} × {A, B} and U(w, c) = w. The coarse ledger L = 0 gives (0, A) and (0, B), and (1, A) and (1, B), the same joint record: 4 ordered colliding pairs, and none of the 16 candidate rollback maps works. The book of remembrance L = c makes the joint record injective, with exactly one rollback map. Job's path (1, A) → (0, A) → (1, B) pays back the wealth w = 1 but changes the children c.</li>
+        <li><b>Scale.</b> Two equally weighted doctrines, with utility α only at (true, true) and β only at (false, false). As long as α and β are positive, the preferences within each doctrine do not change; the expected utilities are E(true) = α/2 and E(false) = β/2, so (2, 1) picks true and (1, 2) picks false.</li>
+        <li><b>Fixed points.</b> On 𝒫(Unit) the complement has no fixed point, the constant ∅ exactly one, and S ∪ ∅ fixes both subsets; on 𝒫(Bool), S ∩ {false} has two, ∅ and {false}. The unique fixed point of the constant ∅ is not in actual = {{()}}; neither fixed point of S ∩ {false} is {false, true}, the set this book's model takes as actual.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch06-psychology-of-god-and-catuskoti.html#ex-relig-ch06-job-restoration-and-doctrinal-fixed-points" target="_top">Chapter 6 · Job's restoration and the two fixed points</a> · <a href="../../en/ch06-psychology-of-god-and-catuskoti.html#thm-relig-ch06-hermeneutic-fixed-point-multiplicity" target="_top">Chapter 6 · fixed-point multiplicity and the actuality gap</a> · <a href="../../en/ch06-s01-augustinian-irenaean-theodicy-and-compensation-limits.html#ex-rel-ch06-s01-job-ledger-rollback-and-scale-reversal" target="_top">6.1 Job's ledger rollback and the scale reversal</a></p>
     </div>
   </div>
 </div>

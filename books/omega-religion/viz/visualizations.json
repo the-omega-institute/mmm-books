@@ -197,16 +197,88 @@
       "code": "SEED//ITINERARY",
       "title": "种子行程 · 同一现行，不同未来",
       "title_en": "Seed itineraries · one appearance now, different futures",
-      "summary": "",
-      "summary_en": "",
+      "summary": "一个状态当下的读出只是它完整行程的第一项。双比特：熏习映射 F(s, e) = (s ⊕ e, s) 下，此刻同一表相的两个状态下一步就分开，ker q 与一次拉回之交已是 Id；四个状态都在环上，前驱链无穷；吸收映射 F̃(s, e) = (0, s) 下只有不动点有无穷前驱链。四相：ℝ⁴ 上 C x = x₁、T x = (x₂, x₃, x₂, −x₄)，视界加长时核的维数 3、2、1、1，在 m = 2 稳定，u 与 v 在 N = 2 分开，商掉 hidden = span{e₄} 得到唯一的 T̃。阿赖耶：六态系统的迭代像 6、5、4、3 收缩到周期核，同一端点 c₀ 的两段历史，64 个只读状态的读出都分不开，账本分得开。页面算出每个数，定理已由 Lean 内核验证并冻结；七张实验卡都可以在正文中单独引用。",
+      "summary_en": "The present readout of a state is only the first entry of its complete itinerary. Two bits: under the perfuming map F(s, e) = (s ⊕ e, s), two states with the same appearance now separate one step later, and ker q meets one pullback in Id; all four states lie on cycles and have infinite chains of predecessors, while under the absorbing map F̃(s, e) = (0, s) only the fixed point does. Four quarters: on ℝ⁴ with C x = x₁ and T x = (x₂, x₃, x₂, −x₄), the kernel dimension runs 3, 2, 1, 1 as the horizon grows and stabilizes at m = 2, u and v separate at N = 2, and quotienting by hidden = span{e₄} leaves a unique T̃. Storehouse: the iterated images of a six-state system shrink 6, 5, 4, 3 to the periodic core, and two histories ending at c₀ are told apart by none of the 64 state readouts but by their ledgers. The page computes every number; the theorems are kernel-verified in Lean and frozen, and each of the seven experiment cards can be cited from the text on its own.",
       "path": "seed-itineraries/",
       "thumbnail": "seed-itineraries/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "蛙氏奥义书",
+        "唯识",
+        "阿赖耶识",
+        "种子熏习",
+        "行程移位",
+        "周期核",
+        "第三章"
+      ],
+      "tags_en": [
+        "Mandukya Upanishad",
+        "Yogacara",
+        "storehouse consciousness",
+        "seed perfuming",
+        "itinerary shift",
+        "periodic core",
+        "chapter 3"
+      ],
+      "theory": [
+        {
+          "label": "本书第三章 · 醒梦四相与唯识种子熏习",
+          "label_en": "Chapter 3 of this book · the four quarters and Yogacara seed perfuming",
+          "href": "../zh/ch03-brahman-axis-and-orthogonal-dream.html",
+          "href_en": "../en/ch03-brahman-axis-and-orthogonal-dream.html"
+        },
+        {
+          "label": "3.1 蛙氏奥义书四相、时间投影与第四相不变量",
+          "label_en": "3.1 The Mandukya four quarters, time projections and the Turiyan invariant",
+          "href": "../zh/ch03-s01-mandukya-four-quarters-and-state-space-projections.html",
+          "href_en": "../en/ch03-s01-mandukya-four-quarters-and-state-space-projections.html"
+        },
+        {
+          "label": "3.2 阿赖耶识、种子熏习与前驱周期链",
+          "label_en": "3.2 Alaya-vijnana, seed perfuming and predecessor cycles",
+          "href": "../zh/ch03-s02-yogacara-alaya-vijnana-and-seed-perfuming-cycles.html",
+          "href_en": "../en/ch03-s02-yogacara-alaya-vijnana-and-seed-perfuming-cycles.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ObserverMemory/Trajectories/FutureItineraryShift.future_itinerary_shift"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Trajectories/CurrentReadoutRecovery.recover_current_readout"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/TimeProjection/FiniteTimeProjectionRestrictionLaws.finite_time_projection_expansion_and_restriction_laws"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/TimeProjection/FiniteTimeProjectionKernelAntitone.finite_time_projection_kernel_antitone"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Refinement/GradedPredictionShift.graded_prediction_shift"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/FutureReadoutQuotient.future_readout_quotient_is_coarsest_with_unique_dynamics"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/InverseLimits/StableImagePeriodicCore.iterate_range_card_antitone_and_stable"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/InverseLimits/FiniteBilateralTrajectory.finite_bilateral_trajectory"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Trajectories/StateRecordReadoutDistinguishability.state_record_readout_distinguishability"
+        }
+      ]
     },
     {
       "id": "apophatic-blind-kernel",
