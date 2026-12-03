@@ -56,7 +56,7 @@ check('opens on the card TABLE-2×2, finished: rows TF, TT and d = FF', st.prese
 check('page carries its id and the runtime language', (await D(() => document.body.dataset.vizId)) === ID && (await D(() => TRV.lang())) === 'zh');
 check('TABLE-2×2: d = (F, F) as computed here, it differs from row i at column i, and no row lists it',
   diag(['TF', 'TT'], neg) === 'FF' && st.d === 'FF' && st.differ.every(Boolean) && st.captured.length === 0 && listing(['TF', 'TT'], neg).length === 0);
-check('TABLE-2×2: the strip counts 1 cell between d and each row', JSON.stringify(st.hamming) === '[1,1]');
+check('TABLE-2×2: d differs from row a₀ in 1 cell and from row a₁ in 2', JSON.stringify(st.hamming) === '[1,2]');
 check('a card that plays runs its rail when clicked', await playsAfter(page, () => page.click('[data-preset="table2"]'), () => window.DE_DEBUG.state));
 st = await toEnd();
 check('the rail ends on the verdict, with the HUD naming d', /\(F, F\)/.test(st.hud[1]) && /没有/.test(st.hud[1]), st.hud[1]);

@@ -225,12 +225,12 @@
     TRV.hudFit();
     const top = Math.max(46, below($('hudBig').parentElement), below($('sceneChips'))) + 8, bottom = Math.max(16, $('legend').offsetHeight + 18);
     const bx = { x: 16, y: top, w: W - 32, h: Math.max(90, H - top - bottom) };
-    if (bx.w >= bx.h * 1.25) {
+    if (bx.w >= 560 && bx.w >= bx.h * 1.25) {   // side by side; on a narrow stage the ledger goes under the board
       const bw = Math.min(bx.w * 0.46, bx.h * 1.45);
       drawBoard(ctx, { x: bx.x, y: bx.y, w: bw, h: bx.h }, true);
       drawLedger(ctx, { x: bx.x + bw + 14, y: bx.y, w: bx.w - bw - 14, h: bx.h }, true);
     } else {
-      const bh = bx.h * 0.5;
+      const bh = bx.h * 0.46;
       drawBoard(ctx, { x: bx.x, y: bx.y, w: bx.w, h: bh }, true);
       drawLedger(ctx, { x: bx.x, y: bx.y + bh + 8, w: bx.w, h: bx.h - bh - 8 }, true);
     }

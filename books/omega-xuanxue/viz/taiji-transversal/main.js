@@ -221,15 +221,16 @@
     return [0, 0, 0];
   }
   const along = (v, w, s) => { const c = Math.cos(Math.PI * s), sn = Math.sin(Math.PI * s); return [c * v[0] + sn * w[0], c * v[1] + sn * w[1], c * v[2] + sn * w[2]]; };
-  const BADGE = [14, 14];
   function drawOrbit(bx, s) {
     const n = S.n, N = full(n), ctx = st.begin();
-    const rad = Math.sqrt(n), mx = TRV.thumbMode ? 20 : 66, my = TRV.thumbMode ? 20 : 40;
+    const rad = Math.sqrt(n), mx = TRV.thumbMode ? 20 : 70, my = TRV.thumbMode ? 20 : 42;
     st.cx = bx.x + bx.w / 2; st.cy = bx.y + bx.h / 2;
     st.unit = Math.max(20, Math.min((bx.w / 2 - mx) / rad, (bx.h / 2 - my) / rad)) * st.cam.zoom;
-    const lw = TRV.thumbMode ? 1.8 : 1, verts = [];
+    const lw = TRV.thumbMode ? 1.8 : 1, R = clamp(st.unit * (n === 3 ? 0.17 : 0.13), 13, 22) * (TRV.thumbMode ? 1.25 : 1), verts = [];
     for (let x = 0; x <= N; x++) { const v = vtx(x, n), q = st.p(v); verts.push({ x, v, q }); }
     geo.orbit = verts;
+    // where a token rests beside its vertex: on the side towards the centre of the figure
+    const rest = verts.map((p) => { let dx = st.cx - p.q[0], dy = st.cy - p.q[1]; const d = Math.hypot(dx, dy); if (d < 1) { dx = 1; dy = 1; } else { dx /= d; dy /= d; } return [dx * (R + 9), dy * (R + 9)]; });
     // cube edges, then the orbit diagonals
     for (let x = 0; x <= N; x++) for (let i = 0; i < n; i++) { const y = x ^ (1 << i); if (y > x) st.line(verts[x].v, verts[y].v, { color: P.lineHot, width: 1.2, alpha: 0.75 }); }
     for (const [a] of orbitsOf(n)) st.line(verts[a].v, verts[Jn(a, n)].v, { color: P.dim, width: 1, alpha: 0.6, dash: [4, 5] });
@@ -237,15 +238,19 @@
     const order = verts.slice().sort((a, b) => a.q[2] - b.q[2]);
     for (const p of order) {
       const back = p.q[2] < -0.05 && n === 3;
-      plate(ctx, p.q[0], p.q[1], p.x, n, has(S.mask, p.x) ? P.cyan : P.magenta, { r: 16 * (TRV.thumbMode ? 1.3 : 1), alpha: back ? 0.8 : 1, width: 2.4 * lw });
+      plate(ctx, p.q[0], p.q[1], p.x, n, has(S.mask, p.x) ? P.cyan : P.magenta, { r: R, alpha: back ? 0.8 : 1, width: 2.4 * lw });
     }
     // tokens: each carries the colour of the vertex it left
-    const toks = verts.map((p) => { const w = wOf(p.v, n), pos = along(p.v, w, s), q = st.p(pos); return { x: p.x, q }; }).sort((a, b) => a.q[2] - b.q[2]);
-    for (const tk of toks) token(ctx, tk.q[0] + BADGE[0] * lw, tk.q[1] + BADGE[1] * lw, has(S.mask, tk.x) ? P.cyan : P.magenta, 6.5 * lw);
+    const e = TRV.smooth ? TRV.smooth(s) : s;
+    const toks = verts.map((p) => {
+      const w = wOf(p.v, n), q = st.p(along(p.v, w, s)), a = rest[p.x], b = rest[Jn(p.x, n)];
+      return { x: p.x, q, ox: a[0] + (b[0] - a[0]) * e, oy: a[1] + (b[1] - a[1]) * e };
+    }).sort((a, b) => a.q[2] - b.q[2]);
+    for (const tk of toks) token(ctx, tk.q[0] + tk.ox, tk.q[1] + tk.oy, has(S.mask, tk.x) ? P.cyan : P.magenta, Math.max(6, R * 0.42) * lw);
     if (!TRV.thumbMode) for (const p of verts) {
       let dx = p.q[0] - st.cx, dy = p.q[1] - st.cy; const d = Math.hypot(dx, dy);
       if (d < 1) { dx = 0; dy = -1; } else { dx /= d; dy /= d; }
-      st.tag(`v${p.x}`, p.v, `${nameOf(p.x, n)} <small>${word(p.x, n)}</small>`, 'raw', { dx: dx * 40, dy: dy * 30, fade: n < 3 ? false : undefined });
+      st.tag(`v${p.x}`, p.v, `${nameOf(p.x, n)} <small>${word(p.x, n)}</small>`, 'raw', { dx: dx * (R + 30), dy: dy * (R + 14), fade: n < 3 ? false : undefined });
     }
     st.end();
   }
@@ -335,10 +340,10 @@
       const ob = OBS[S.obs];
       if (ob && ob.parts) for (const k of ob.parts) rows.push({ name: OBS[k].name, f: OBS[k].f });
       rows.push({ name: ob ? ob.name : 'S', f: (x) => has(S.mask, x), main: true });
-      const left = 92, right = 74, headH = 30, rh = Math.min(26, (H - headH - 6) / rows.length), colW = (W - left - right) / orbs.length;
+      const left = 92, right = 74, headH = 32, rh = Math.min(28, (H - headH - 6) / rows.length), colW = (W - left - right) / orbs.length, off = clamp(colW * 0.2, 13, 24);
       orbs.forEach(([a, b], i) => {
         const cx = left + colW * (i + 0.5);
-        glyph(ctx, cx - 13, headH / 2 + 2, bitsOf(a, n), 15, P.dim); glyph(ctx, cx + 13, headH / 2 + 2, bitsOf(b, n), 15, P.dim);
+        glyph(ctx, cx - off, headH / 2 + 2, bitsOf(a, n), 18, P.dim); glyph(ctx, cx + off, headH / 2 + 2, bitsOf(b, n), 18, P.dim);
         text(ctx, '↔', cx, headH / 2 + 2, P.faint, { size: 11 });
       });
       rows.forEach((row, r) => {
@@ -346,8 +351,8 @@
         text(ctx, row.name, left - 10, cy, row.main ? P.ink : P.dim, { align: 'right', size: 11.5 });
         let flips = 0, keeps = 0;
         orbs.forEach(([a, b], i) => {
-          const cx = left + colW * (i + 0.5), va = row.f(a) ? 1 : 0, vb = row.f(b) ? 1 : 0, sq = Math.min(15, rh - 6);
-          for (const [v, ox] of [[va, -13], [vb, 13]]) {
+          const cx = left + colW * (i + 0.5), va = row.f(a) ? 1 : 0, vb = row.f(b) ? 1 : 0, sq = Math.min(18, rh - 6);
+          for (const [v, ox] of [[va, -off], [vb, off]]) {
             ctx.fillStyle = TRV.alpha(v ? P.cyan : P.magenta, row.main ? 0.85 : 0.5); ctx.fillRect(cx + ox - sq / 2, cy - sq / 2, sq, sq);
             text(ctx, String(v), cx + ox, cy + 0.5, P.stage, { size: 10, weight: 600 });
           }

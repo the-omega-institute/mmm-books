@@ -127,7 +127,7 @@
     const labW = words ? Math.max(24, ...labs.row.map((s) => measure(ctx, s, 12))) + 12 : 4;
     const headH = words ? 22 : 4, footH = words ? 22 : 4, sideTag = words ? 50 : 8;
     const wUnits = n + ell * 0.6 + (side ? 0.8 + 0.42 * n : 0), hUnits = n + ell * 0.5 + 0.45 + 1;
-    const cs = Math.max(14, Math.min(words ? 64 : 92, (bx.w - labW - (side ? sideTag : 0)) / wUnits, (bx.h - headH - footH) / hUnits));
+    const cs = Math.max(14, Math.min(words ? 82 : 92, (bx.w - labW - (side ? sideTag : 0)) / wUnits, (bx.h - headH - footH) / hUnits));
     const gridW = (n + ell * 0.6) * cs, totalW = labW + gridW + (side ? (0.8 + 0.42 * n) * cs + sideTag : 0), totalH = headH + hUnits * cs + footH;
     const x0 = bx.x + Math.max(0, (bx.w - totalW) / 2) + labW, y0 = bx.y + Math.max(0, (bx.h - totalH) / 2) + headH;
     const X = (j) => x0 + j * cs, Y = (i) => y0 + i * cs, dy = y0 + (n + ell * 0.5 + 0.45) * cs;
@@ -142,9 +142,10 @@
     }
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cell(ctx, X(j), Y(i), cs, D.rows[i][j], {});
     if (ell) {   // the catalog goes on: more columns and more rows
-      for (let i = 0; i < n; i++) text(ctx, '…', X(n) + cs * 0.3, Y(i) + cs / 2, P.dim, { align: 'center', size: 14 });
-      for (let j = 0; j < n; j++) text(ctx, '⋮', X(j) + cs / 2, Y(n) + cs * 0.22, P.dim, { align: 'center', size: 13 });
-      text(ctx, '⋱', X(n) + cs * 0.3, Y(n) + cs * 0.22, P.dim, { align: 'center', size: 13 });
+      const es = clamp(cs * 0.34, 12, 26);
+      for (let i = 0; i < n; i++) text(ctx, '…', X(n) + cs * 0.3, Y(i) + cs / 2, P.dim, { align: 'center', size: es });
+      for (let j = 0; j < n; j++) text(ctx, '⋮', X(j) + cs / 2, Y(n) + cs * 0.22, P.dim, { align: 'center', size: es });
+      text(ctx, '⋱', X(n) + cs * 0.3, Y(n) + cs * 0.22, P.dim, { align: 'center', size: es });
     }
     for (let i = 0; i < n; i++) frame(ctx, X(i) + 1.5, Y(i) + 1.5, cs - 3, cs - 3, TRV.alpha(P.ink, 0.7), 1.4);   // the diagonal cells
     // the d row: written cell by cell as the rows are read
@@ -199,7 +200,7 @@
   function drawDecoders(ctx, bx, t, words, D) {
     const k = Math.min(4, Math.floor(t + 1e-9)), fr = k < 4 ? clamp(t - k, 0, 1) : 0, e = TRV.smooth(fr);
     const labW = words ? 30 : 4, headH = words ? 24 : 4, brW = words ? 96 : 30;
-    const cs = Math.max(16, Math.min(words ? 60 : 86, (bx.w - labW - brW) / 4.9, (bx.h - headH - 6) / 4.2));
+    const cs = Math.max(16, Math.min(words ? 76 : 86, (bx.w - labW - brW) / 4.9, (bx.h - headH - 6) / 4.2));
     const totalW = labW + 4.9 * cs + brW, x0 = bx.x + Math.max(0, (bx.w - totalW) / 2) + labW, y0 = bx.y + Math.max(0, (bx.h - headH - 4.2 * cs) / 2) + headH;
     const X = (j) => x0 + j * cs, Y = (i) => y0 + i * cs, xL = X(2) + 0.45 * cs, xD = xL + 1.45 * cs, xB = xD + cs + 14;
     geo.table = { x0, y0, cs, n: 4, nc: 2, xL };
