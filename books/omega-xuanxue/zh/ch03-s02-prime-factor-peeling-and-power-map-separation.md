@@ -89,7 +89,7 @@ $$
 
 定理 [@thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation] 揭示了两条至关重要的结构规律：
 
-- 由第 (1) 款（`stripTwos_correct`），任何具有奇数真周期的系统（如五行 $\mathbb{Z}/5\mathbb{Z}$，真周期为奇素数 $5$），即使被嵌入偶数倍的复合历法周期 $m = 2^k \cdot 5$（如十天干 $m=10=2^1\times 5$ 或六十甲子 $m=60=2^2\times 15$）中观察，经过 `stripTwos` 连续二进折半后，因子 $2^k$ 会被完全剥离，留下奇数输出 $M$，从而精确分离出“二进阴阳极性层”与“奇素数五行内核层”。
+- 由第 (1) 款（`stripTwos_correct`），任何具有奇数真周期的系统（如五行 $\mathbb{Z}/5\mathbb{Z}$，真周期为奇素数 $5$），即使被嵌入偶数倍的复合历法周期 $m = 2^k M_0$（$M_0$ 为奇数，如十天干 $m=10=2^1\times 5$ 或六十甲子 $m=60=2^2\times 15$）中观察，经过 `stripTwos` 连续二进折半后，因子 $2^k$ 会被完全剥离，留下奇数输出 $M$，从而精确分离出“二进阴阳极性层”与“奇素数五行内核层”。
 - 由第 (2) 款（`PowerMapSeparation.result`），在 $\mathbb{Z}/5\mathbb{Z}$ 中，自同构 $A_2(x) = 2x \pmod 5$ 之所以能同时与所有幂映射 $p \mapsto p^m$ 交换（因为阿贝尔群的自同构天然保持一切整数次幂：$A_2(p^m) = (A_2(p))^m$），完全依赖于群的交换律与循环结构；一旦进入非交换有限群，二阶幂（$+2$ 相克类比）与三阶幂（$+3$ 反克类比）的联合拓扑不变量便会发生刚性分离。
 
 ::: {.viz src="wuxing-cycle" preset="half" height="500"}
@@ -108,7 +108,7 @@ $$
 
 | 待测元素 $x \in \mathbb{Z}/60\mathbb{Z}$ | `stripTwos` 连续折半轨迹 | 折半后奇商指数 $M_2$ | 剥离 $p=3$ 后指数 $M_3$ | 剥离 $p=5$ 后精确阶 $M_5 = \operatorname{orderOf}(x)$ | 实际幂测试总次数 $C$（上界 $\le 8$） |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **$x = 12$（纯五行生成元）** | $60 \xrightarrow{30\cdot 12\equiv 0} 30 \xrightarrow{15\cdot 12\equiv 0} 15$（$15$ 为奇数停止） | $15$ | $15 \xrightarrow{5\cdot 12\equiv 0} 5 \xrightarrow{1\cdot 12\neq 0\text{ 停}} 5$ | $5 \xrightarrow{1\cdot 12\neq 0\text{ 停}} \mathbf{5}$ | $2 + 2 + 1 = \mathbf{5} \le 8$ ✓ |
+| **$x = 12$（纯五行生成元）** | $60 \xrightarrow{30\cdot 12\equiv 0} 30 \xrightarrow{15\cdot 12\equiv 0} 15$（$15$ 为奇数停止） | $15$ | $15 \xrightarrow{5\cdot 12\equiv 0} 5 \xrightarrow{\text{3不整除5}} 5$ | $5 \xrightarrow{1\cdot 12\neq 0\text{ 停}} \mathbf{5}$ | $2 + 1 + 1 = \mathbf{4} \le 8$ ✓ |
 | **$x = 6$（十天干生成元）** | $60 \xrightarrow{30\cdot 6\equiv 0} 30 \xrightarrow{15\cdot 6\equiv 30\neq 0\text{ 停}} 30$ | $30$（偶，半阶幂 $15\cdot 6\equiv 30$） | $30 \xrightarrow{10\cdot 6\equiv 0} 10 \xrightarrow{\text{3不整除10}} 10$ | $10 \xrightarrow{2\cdot 6\equiv 12\neq 0\text{ 停}} \mathbf{10}$ | $2 + 1 + 1 = \mathbf{4} \le 8$ ✓ |
 | **$x = 5$（十二地支生成元）** | $60 \xrightarrow{30\cdot 5\equiv 30\neq 0\text{ 停}} 60$ | $60$（偶，半阶幂 $30\cdot 5\equiv 30$） | $60 \xrightarrow{20\cdot 5\equiv 40\neq 0\text{ 停}} 60$ | $60 \xrightarrow{12\cdot 5\equiv 0} 12 \xrightarrow{\text{5不整除12}} \mathbf{12}$ | $1 + 1 + 1 = \mathbf{3} \le 8$ ✓ |
 | **$x = 1$（六十甲子生成元）** | $60 \xrightarrow{30\cdot 1\equiv 30\neq 0\text{ 停}} 60$ | $60$（偶，半阶幂 $30\cdot 1\equiv 30$） | $60 \xrightarrow{20\cdot 1\equiv 20\neq 0\text{ 停}} 60$ | $60 \xrightarrow{12\cdot 1\equiv 12\neq 0\text{ 停}} \mathbf{60}$ | $1 + 1 + 1 = \mathbf{3} \le 8$ ✓ |
@@ -119,7 +119,7 @@ $$
    在 $\mathbb{Z}/5\mathbb{Z}$ 上，虽然四个非零位移 $g_1(+1), g_2(+2), g_3(+3), g_4(+4)$ 作为抽象置换具有相同的群阶 $\operatorname{orderOf}(g_u) = 5$，但它们相对于基准相生生成元 $g_1$ 以及相对于固定原点 $0$ 的自同构稳定子具有完备的区分特征：
 
    - **离散对数（相对幂指数）分离**：由 [@thm-xuan-ch03-s01-cyclic-generator-order-and-card]（第 (1) 款），每个平移 $g_u$ 是基准相生算子 $g_1$ 的唯一幂次 $g_u = g_1^u$（$u \in \{1, 2, 3, 4\}$）。给定初态 $0$（木），一步观测 $g_u(0) = u \in \{1(\text{火}), 2(\text{土}), 3(\text{金}), 4(\text{水})\}$ 即以零歧义分离四个位移通道。
-   - **无向弦长（实谱特征值）与定向手性分离**：平方复合将四个位移分为两个共轭逆元对：相生对 $\{g_1, g_4 = g_1^{-1}\}$ 的对称化算子 $g_1 + g_1^{-1}$ 具有特征值 $2\cos(2\pi/5) = \frac{\sqrt{5}-1}{2} > 0$（正黄金共轭，对应外五边形短弦），而相克对 $\{g_2, g_3 = g_2^{-1}\}$ 的对称化算子 $g_2 + g_2^{-1}$ 具有特征值 $2\cos(4\pi/5) = -\frac{\sqrt{5}+1}{2} < 0$（负黄金比，对应内五角星长对角弦）；每一对内部则由反对称换向子或有向旋转手性 $\sin(2\pi u / 5)$ 的正负号严格分离。
+   - **无向弦长（实谱特征值）与定向手性分离**：平方复合将四个位移分为两个共轭逆元对：在 $g_1$ 的基准特征向量（特征值 $\omega = e^{2\pi i/5}$）上，相生对 $\{g_1, g_4 = g_1^{-1}\}$ 的对称化算子 $g_1 + g_1^{-1}$ 取值 $2\cos(2\pi/5) = \frac{\sqrt{5}-1}{2} > 0$（正黄金共轭，对应外五边形短弦），而相克对 $\{g_2, g_3 = g_2^{-1}\}$ 的对称化算子 $g_2 + g_2^{-1}$ 在同一向量上取值 $2\cos(4\pi/5) = -\frac{\sqrt{5}+1}{2} < 0$（负黄金比，对应内五角星长对角弦）；每一对内部则由反对称换向子或有向旋转手性 $\sin(2\pi u / 5)$ 的正负号严格分离。
 :::
 
 ::: {.viz src="wuxing-cycle" preset="peel" height="500"}

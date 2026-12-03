@@ -4,7 +4,7 @@ The received King Wen sequence of the sixty-four hexagrams---interpreted sequent
 
 Alongside complement and inversion, the *Xici Xia* remarks that "to bring together the qualities of things and discern right and wrong, nothing is complete without the middle lines," giving rise to the Han-dynasty theory of **nuclear hexagrams** (*hugua* or *jiaohugua*): discarding lines 1 and 6, one extracts lines 2--4 as a new lower trigram and lines 3--5 as a new upper trigram. Whereas *cuogua* and *zonggua* generate a group of isometric symmetries on the six-dimensional hypercube $Q_6 = \mathbb{F}_2^6$, nuclear extraction and iterated adjacent-XOR difference triangles represent two contrasting algebraic dynamics on $\mathbb{F}_2^6$: nuclear extraction is a rank-contracting linear projection ($64 \to 16 \to 4$), while the XOR-triangle right-edge map is a reversible linear bijection of exact period $3$ ($R^3 = \mathrm{id}$).
 
-In this section, combining the formal modules `BalancedCriticalSpectrum`, `BalancedCubeGirth`, `BinaryCubeSwapConjugation`, `EightCubeBits`, `ReversibleSideMap`, and `ValueOne`, we establish the Klein four-group $V_4 \cong \mathbb{Z}_2 \times \mathbb{Z}_2$ orbit classification ($56 + 8 = 64$), the four-attractor convergence of nuclear hexagrams, and the period-three reversible evolution of six-line XOR triangles.
+In this section, combining the formal modules `BalancedCriticalSpectrum`, `BalancedCubeGirth`, `BinaryCubeSwapConjugation`, `EightCubeBits`, `ReversibleSideMap`, and `ValueOne`, we establish the Klein four-group $V_4 \cong \mathbb{Z}_2 \times \mathbb{Z}_2$ orbit classification ($56 + 8 = 64$), the four-hexagram attracting set of nuclear hexagrams (by hand computation), and the period-three reversible evolution of six-line XOR triangles.
 
 ---
 
@@ -112,12 +112,12 @@ On the sixty-four-hexagram hypercube $\mathbb{F}_2^6$, we verify the $V_4$ orbit
 2. **Nuclear Projection $H$ and the Contraction Chain $64 \xrightarrow{H} 16 \xrightarrow{H} 4$**:
    For the $\mathbb{F}_2$-linear operator $H(x_1,x_2,x_3,x_4,x_5,x_6) = (x_2,x_3,x_4,x_3,x_4,x_5)$:
    - Its kernel is $\ker H = \{x \in \mathbb{F}_2^6 \mid x_2=x_3=x_4=x_5=0\} = \mathrm{span}_{\mathbb{F}_2}\{e_1, e_6\}$ of dimension $2$, so every nuclear image has $2^2 = 4$ preimages and $|\mathrm{Im}(H)| = 2^{6-2} = 16$ ("Sixteen Nuclear Hexagrams");
-   - Its square $H^2(x) = (x_3,x_4,x_3,x_4,x_3,x_4)$ depends only on the core bits $(x_3, x_4) \in \mathbb{F}_2^2$, so $|\mathrm{Im}(H^2)| = 2^2 = 4$ and $H^3 = H^2$. The four fixed attractors of $H^2$ (each absorbing $16$ hexagrams) are:
+   - Its square $H^2(x) = (x_3,x_4,x_3,x_4,x_3,x_4)$ depends only on the core bits $(x_3, x_4) \in \mathbb{F}_2^2$, so $|\mathrm{Im}(H^2)| = 2^2 = 4$. One more application gives $H^3(x) = (x_4,x_3,x_4,x_3,x_4,x_3)$: on these four hexagrams $H$ swaps the third and fourth lines, so $H^3 \neq H^2$ while $H^4 = H^2$. The four hexagrams form an attracting set (each absorbing $16$ hexagrams under $H^2$) in which *Qian* and *Kun* are fixed and *Jiji* and *Weiji* form a $2$-cycle:
      - $(x_3,x_4) = (1,1) \implies 111111$ (**Qian**);
      - $(x_3,x_4) = (0,0) \implies 000000$ (**Kun**);
      - $(x_3,x_4) = (1,0) \implies 101010$ (**Jiji**);
      - $(x_3,x_4) = (0,1) \implies 010101$ (**Weiji**).
-     Remarkably, the received *Zhouyi* opens with **Qian** and **Kun** (Hexagrams 1--2) and closes with **Jiji** and **Weiji** (Hexagrams 63--64)---the exact four algebraic attractors of $\mathrm{Im}(H^2)$!
+     Remarkably, the received *Zhouyi* opens with **Qian** and **Kun** (Hexagrams 1--2) and closes with **Jiji** and **Weiji** (Hexagrams 63--64)---exactly the four hexagrams of the attracting set $\mathrm{Im}(H^2)$!
 
 3. **Explicit Six-Layer XOR-Triangle Cycle $w \to R(w) \to R^2(w) \to R^3(w) = w$ for Hexagram *Tai* ($[1,1,1,0,0,0]$)**:
    Starting from Hexagram 11 **Tai** (*Qian* below, *Kun* above), $w = [1, 1, 1, 0, 0, 0]$, we compute all $6$ rows of its XOR triangle across three successive applications of $R = \mathrm{rightEdge}$:
@@ -148,6 +148,6 @@ The three turns of Tài in the example. In the six-row XOR triangle of Tài $111
 Comparing the Klein four-group $V_4$, the nuclear projection $H$, and the XOR-triangle rotation $R$ resolves three classic structural questions in *Yijing* studies:
 
 1. **Why the King Wen Sequence Has Exactly $28$ Inversion Pairs and $4$ Complement Pairs**: Because coordinate reversal $Z$ fixes the $2^3 = 8$ palindromic hexagrams while bitwise complementation $C$ is fixed-point-free and commutes with $Z$, $C$ restricts to a fixed-point-free involution on the fixed-point set of $Z$. Stitching $Z$ on the $56$ non-palindromes with $C$ on the $8$ palindromes yields a global fixed-point-free involution $K$ partitioning $\mathbb{F}_2^6$ into $28 + 4 = 32$ two-element orbits.
-2. **Why the *Zhouyi* Begins with *Qian*/*Kun* and Ends with *Jiji*/*Weiji***: Discarding the boundary lines $(x_1, x_6)$ via the nuclear operator $H$ creates a two-step contraction $\mathbb{F}_2^6 \xrightarrow{\text{rank } 4} \mathrm{Im}(H) \xrightarrow{\text{rank } 2} \mathrm{Im}(H^2)$ whose four-element idempotent attractor set $\mathrm{Im}(H^2) = \{111111, 000000, 101010, 010101\}$ consists precisely of *Qian*, *Kun*, *Jiji*, and *Weiji*.
+2. **Why the *Zhouyi* Begins with *Qian*/*Kun* and Ends with *Jiji*/*Weiji***: Discarding the boundary lines $(x_1, x_6)$ via the nuclear operator $H$ creates a two-step contraction $\mathbb{F}_2^6 \xrightarrow{\text{rank } 4} \mathrm{Im}(H) \xrightarrow{\text{rank } 2} \mathrm{Im}(H^2)$ ($H$ is not nilpotent: $H^4 = H^2 \neq 0$) whose four-element attracting set $\mathrm{Im}(H^2) = \{111111, 000000, 101010, 010101\}$ consists precisely of *Qian*, *Kun*, *Jiji*, and *Weiji*; $H$ fixes *Qian* and *Kun* and swaps *Jiji* and *Weiji*.
 3. **Irreversible Interior Projection versus Reversible Boundary Readout**: Whereas nuclear extraction loses boundary bits ($64 \to 16 \to 4$), the XOR difference triangle records the full six-step boundary trajectory of an adjacent-XOR linear cellular automaton along its right edge $R(w)$, preserving all $6$ bits of entropy and returning every hexagram to its initial state after three $120^\circ$ rotations ($R^3 = \mathrm{id}$). This completes Volume I's formal synthesis of Taiji involution logic and the *Yijing* Boolean hypercube.
 :::

@@ -136,7 +136,7 @@
    $$
    I_5 + P + P^2 + P^3 + P^4 = J_5, \qquad (P + P^4) + (P^2 + P^3) = J_5 - I_5 = A(K_5),
    $$
-   其中 $A_{\text{生}} = P + P^4$ 是无向相生五边形圈 $C_5^{(1)}$ 的邻接矩阵，$A_{\text{克}} = P^2 + P^3$ 是无向相克五角星圈 $C_5^{(2)}$ 的邻接矩阵。两者特征值在实二次域 $\mathbb{Q}(\sqrt{5})$ 上由黄金分割比 $\varphi = \frac{1+\sqrt{5}}{2}$ 给出（分别具有非平凡特征值 $2\cos\frac{2\pi}{5} = \varphi - 1$ 与 $2\cos\frac{4\pi}{5} = -\varphi$），并在伽罗瓦自同构 $\sqrt{5} \mapsto -\sqrt{5}$（即群自同构 $A_2 : P \mapsto P^2$）下精确互换！
+   其中 $A_{\text{生}} = P + P^4$ 是无向相生五边形圈 $C_5^{(1)}$ 的邻接矩阵，$A_{\text{克}} = P^2 + P^3$ 是无向相克五角星圈 $C_5^{(2)}$ 的邻接矩阵。两者是同构的五圈，谱相同：特征值 $2$ 一次，$2\cos\frac{2\pi}{5} = \varphi - 1$ 与 $2\cos\frac{4\pi}{5} = -\varphi$ 各两次（$\varphi = \frac{1+\sqrt{5}}{2}$）。区别在于同一傅里叶模上的取值：在 $P$ 的特征值为 $\omega = e^{2\pi i/5}$ 的特征向量上，$A_{\text{生}}$ 取 $\varphi - 1$，$A_{\text{克}}$ 取 $-\varphi$；这两个值在伽罗瓦自同构 $\sqrt{5} \mapsto -\sqrt{5}$（对应群自同构 $A_2 : P \mapsto P^2$）下互换。
 :::
 
 算例 [@ex-xuan-ch03-s01-wuxing-cayley-automorphism-audit] 清晰表明，传统术数的“五亲（十神）”范畴并非随意拼凑的民俗标签，而是五阶循环群环 $\mathbb{Z}[\mathbb{Z}/5\mathbb{Z}]$ 在五维置换表示下的五个标准基底幂 $\{I_5, P, P^2, P^3, P^4\}$。
