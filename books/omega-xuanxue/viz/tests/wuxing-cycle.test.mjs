@@ -162,9 +162,9 @@ await pick('drift'); await pause(); s = await state();
 check('DRIFT: x = (1, 1) has order 12 and 6 · x = (2, 0) ≠ ε', eq(s.cell, [1, 1]) && s.order === 12 && eq(s.half, [2, 0]) && s.cls === 'fail' && Z46.cells.find((c) => c[0] === 1 && c[1] === 1)[2] === 12);
 await page.click('#groupChips [data-group="6x10"]'); s = await state();
 check('the product chip Z₆ × Z₁₀ keeps the cell and attains the bound 30 · 2 = 60', s.group === '6x10' && eq(s.cell, [1, 1]) && s.B === 30 && s.size === 60 && eq(s.classes, brute['6x10'].cells));
-pt = await D(() => window.WUXING_DEBUG.point.cell(3, 5));
+pt = await D(() => window.WUXING_DEBUG.point.cell(5, 9));
 await page.mouse.click(pt.x, pt.y); await pause(); s = await state();
-check('clicking a cell chooses x = (3, 5)', eq(s.cell, [3, 5]) && s.order === brute['6x10'].cells.find((c) => c[0] === 3 && c[1] === 5)[2] && s.max === s.order);
+check('clicking a cell chooses x = (5, 9)', eq(s.cell, [5, 9]) && s.order === brute['6x10'].cells.find((c) => c[0] === 5 && c[1] === 9)[2] && s.max === s.order && s.preset === null);
 await page.click('#groupChips [data-group="4x12"]'); s = await state();
 check('switching to Z₄ × Z₁₂ moves a cell that does not fit to (1, 1)', s.group === '4x12' && eq(s.cell, [1, 1]) && s.B === brute['4x12'].B);
 
