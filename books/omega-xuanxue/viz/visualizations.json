@@ -409,16 +409,79 @@
       "code": "WUXING//CYCLE",
       "title": "五行循环 · 生克两圈、自同构共轭与素因子剥离",
       "title_en": "Five Phases cycle · generation and overcoming, conjugation by automorphisms, and prime-factor stripping",
-      "summary": "",
-      "summary_en": "",
+      "summary": "木火土金水编码为 Z₅ 的 0 至 4：相生 +1 沿外五边形、相克 +2 沿内五角星，两圈恰好分完 K₅ 的 10 条边，四个非零步长都走 5 步回到起点。倍乘 A_v(x) = v·x 把每一相移到 v·x，相生箭头随之落在步长 v 的圈上，A_v g₁ A_v⁻¹ = g_v，v ≠ 1 时只有木不动（循环群生成元与素数阶自同构无不动点已由 Lean 内核验证并冻结；逐相核对是页面枚举）。在 Z₆₀ 中沿 P = [2, 3, 5] 逐次做幂测试剥离周期 60：x = 12 测 4 次得阶 5，60 个元素都不超过 3 + 5 = 8 次；p = 2 一段即折半 stripTwos，x = 6 停在 30，半周期的幂保持为 30。直积 Z₄ × Z₆ 中半周期同时落到 ε 或阶为奇数的元素 6 个，6 · 2 ≤ 24；Z₆ × Z₁₀ 上界正好取到。七张实验卡都可以在正文中单独引用。",
+      "summary_en": "Wood, Fire, Earth, Metal and Water are 0 to 4 in Z₅: generation +1 runs round the outer pentagon and overcoming +2 round the inner star, the two together use up the 10 edges of K₅, and each of the four nonzero steps returns after 5 moves. Multiplying by v moves every phase to v·x and carries the generation arrows onto the cycle of step v, A_v g₁ A_v⁻¹ = g_v, and for v ≠ 1 only Wood stays (the generator theorems for cyclic groups and the absence of fixed points for automorphisms of prime order groups are kernel-verified in Lean and frozen; the phase-by-phase check is the page's enumeration). In Z₆₀ the period 60 is stripped by power tests along P = [2, 3, 5]: x = 12 takes 4 tests to reach its order 5, and no element needs more than 3 + 5 = 8; the part with p = 2 is halving, stripTwos, which stops at 30 for x = 6 and keeps its half-period power 30. In Z₄ × Z₆, 6 elements have odd order or reach ε at their half period, 6 · 2 ≤ 24, and Z₆ × Z₁₀ attains the bound. Each of the seven experiment cards can be cited from the text on its own.",
       "path": "wuxing-cycle/",
       "thumbnail": "wuxing-cycle/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "五行",
+        "相生相克",
+        "循环群",
+        "自同构",
+        "素因子剥离",
+        "半周期同步",
+        "第三章"
+      ],
+      "tags_en": [
+        "Five Phases",
+        "generation and overcoming",
+        "cyclic group",
+        "automorphism",
+        "prime-factor stripping",
+        "half-period synchronization",
+        "chapter 3"
+      ],
+      "theory": [
+        {
+          "label": "本书第三章 · 五行生克与循环群代数：五阶循环置换、群阶素因子剥离与幂映射分离",
+          "label_en": "Chapter 3 of this book · Five Phases generation-overcoming and cyclic group algebra: order-five cyclic permutations, prime-factor order verification and power-map separation",
+          "href": "../zh/ch03-eight-trigrams-and-sixty-four-hexagrams.html",
+          "href_en": "../en/ch03-eight-trigrams-and-sixty-four-hexagrams.html"
+        },
+        {
+          "label": "3.1 五行相生相克：五阶循环群、双生成元图与自同构共轭等价",
+          "label_en": "3.1 Five Phases generation and overcoming: the cyclic group of order five, bi-generator graphs and automorphism conjugacy",
+          "href": "../zh/ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.html",
+          "href_en": "../en/ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.html"
+        },
+        {
+          "label": "3.2 群阶素因子剥离、五重循环对称不可约性与幂映射分离定理",
+          "label_en": "3.2 Group-order prime factor peeling, fivefold cyclic irreducibility and power-map separation theorems",
+          "href": "../zh/ch03-s02-prime-factor-peeling-and-power-map-separation.html",
+          "href_en": "../en/ch03-s02-prime-factor-peeling-and-power-map-separation.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_generates"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_order"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/CyclicPrimePowerAction.cyclic_card"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/CyclicPrimePowerAction.prime_automorphism_fixedPointFree"
+        },
+        {
+          "gid": "D5/S3/Arith/PrimeFactorization.exists_prime_factorization"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStrippingCost.stripFactorsCost_spec"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/Cyclic/VerifiedMultipleHalving.stripTwos_correct"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.failure_count_le"
+        }
+      ]
     }
   ]
 }

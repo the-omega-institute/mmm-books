@@ -181,7 +181,7 @@ await seek(0); await page.locator('#stage').focus(); await page.keyboard.press('
 check('→ takes one move', s.t === 1);
 await page.click('#rew'); s = await state();
 check('⏮ returns to the start', s.t === 0 && !s.playing);
-await page.keyboard.press(' ');
+await page.locator('#stage').focus(); await page.keyboard.press(' ');
 check('Space plays the walk', await until(page, () => window.WUXING_DEBUG.state.t > 0));
 await pause();
 
