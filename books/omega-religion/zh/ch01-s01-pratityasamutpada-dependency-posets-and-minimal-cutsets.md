@@ -29,6 +29,10 @@ $$
 
 这一对偶关系赋予了四谛中“顺逆二观”极高的几何直观：顺观（*anuloma*）是沿极小开邻域 $\operatorname{upset}(x)$ 向下游张开的开集运算，而逆观溯源（*paṭiloma*）则是求取果法 $\{x\}$ 的拓扑闭包 $\overline{\{x\}} = \operatorname{downset}(x)$ 的闭集运算！
 
+::: {.viz src="nidana-indra-net" preset="cone" height="500"}
+十二因缘加嗔习旁路的依赖图。琥珀色是爱 $v_8$；青色的上集 $\{v_8, \dots, v_{12}\}$ 沿条件边一层层向下游张开，是含 $v_8$ 的最小开集；品红的下集 $\{v_1, \dots, v_8\}$ 向上游回溯，是 $\{v_8\}$ 的闭包。页面穷举 $2^{13}$ 个子集中的全部开集，核对这两件事。
+:::
+
 ## 1.1.2 包含极小支集、单点剥离极小性与无穷极小支集反例
 
 在逆观果法 $x$ 的上游条件闭包 $\operatorname{downset}(x)$ 时，修行与因果审计关心的核心问题是：**哪些条件子集构成了生起该果法且不含任何冗余成分的“极小缘起支集”？**
@@ -137,6 +141,12 @@ $$
    对 $S_1$ 施行 [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality]（第 (1) 款）的单点剥离检验：分别抹去 $v_6, v_7, v_8, v_9$ 中的任一元素，剩余三元集既不包含 $S_1$ 也不包含 $S_2$，故 $S_1$ 满足 $\operatorname{DeletionMinimalSupport}$，从而必为全局包含极小支集（同理 $S_2$ 亦然）。
    根据 [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality]（第 (2) 款），任何单元素集 $\{v_6\}$（守护根门/断触）、$\{v_7\}$（正念观受）或 $\{v_9\}$（断取）均落入交集 $S_1 \cap S_2 = \{v_6, v_7, v_9\}$，构成基数为 $1$ 的最小源割集（$\operatorname{proofResilience} = 1$）；而若仅断贪爱 $R = \{v_8\}$ 却不断嗔习 $v_{8'}$，则 $R \cap S_2 = \emptyset$，不能构成源割集。
 
+:::
+
+算例第 2 项中只断除爱 $v_8$ 的情形，可以在下面的检查器里直接看到。
+
+::: {.viz src="nidana-indra-net" preset="craving" height="500"}
+只断爱 $v_8$（琥珀色叉号）：青色通路 $S_1$ 断成虚线，紫色通路 $S_2$ 仍经嗔习 $v_{8'}$ 从触 $v_6$ 通到有 $v_{10}$，“有”仍然生起。$R = \{v_8\}$ 与 $S_2$ 不相交，没有命中每个极小支集，所以不是源割集。
 :::
 
 ::: {.remark #rem-rel-ch01-s01-assaji-kaccanagotta-sutta-philology title="文献考据：马胜比丘《缘起法颂》与《相应部·迦旃延氏经》的顺逆中道"}

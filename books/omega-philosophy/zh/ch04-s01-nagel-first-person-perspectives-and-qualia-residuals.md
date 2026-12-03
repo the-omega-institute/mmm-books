@@ -116,6 +116,12 @@
 
 :::
 
+在走出房间之前，玛丽对教材读出做多少步推演，都只是在 $q_{\mathrm{lang}}$ 的同一根纤维里打转。
+
+::: {.viz src="qualia-fibers" preset="room" height="500"}
+黑白玛丽的四个状态：左右两列是教材读出 $q_{\mathrm{lang}} = \mathtt{0}$ 与 $\mathtt{1}$，青色是无色觉 $\mathtt{A}$，品红是见红 $\mathtt{B}$。玛丽在房内推演六轮，每一步都是此前记录的函数，$w_0$ 与 $w_1$、$w_2$ 与 $w_3$ 的记录逐字相同：分离赤字仍是 4 个有序对，分区拓扑仍只有 $2^2 = 4$ 个开集。
+:::
+
 ---
 
 ## 4.1.4 黑白玛丽四状态模型的拓扑分离赤字与坐标联合手算审计
@@ -142,6 +148,12 @@
 
 并入 $q_{\mathrm{chrom}}$ 后，剩余分离赤字精确归零：$\operatorname{separationDeficit}(\operatorname{conceptJoin}(q_{\mathrm{lang}}, q_{\mathrm{chrom}}), q_{\mathrm{phen}}) = \varnothing$，分区拓扑从 $4$ 个开集严格精化为离散拓扑的 $2^4 = 16$ 个开集（`coordinate_inadequate_iff_strict_join_refinement`）。
 
+:::
+
+把第二阶段放回同一块棋盘，可以看到这一刀切在哪里。
+
+::: {.viz src="qualia-fibers" preset="outside" height="500"}
+第 1 轮玛丽走出房间，账本中紫色的一列记下色觉坐标 $q_{\mathrm{chrom}}$。它不经由 $q_{\mathrm{lang}}$ 分解，紫色虚线把两根纤维横向切开：四个旧赤字对全部被劈开，赤字归零，块数从 2 变成 4，开集从 4 个变成 $2^4 = 16$ 个。
 :::
 
 ---

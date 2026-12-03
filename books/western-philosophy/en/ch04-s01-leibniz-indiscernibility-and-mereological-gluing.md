@@ -56,6 +56,10 @@ $(1) \iff (2)$: By function extensionality (`funext`) on the dependent product $
 
 Theorem [@thm-wp-ch04-s01-leibniz-joint-faithfulness-tfae] clarifies the logical status of Leibniz's PII: whereas the *Indiscernibility of Identicals* ($\Delta_X \subseteq \mathrm{jointKernel}(q)$) holds unconditionally by substitution of equals, the *Identity of Indiscernibles* ($\mathrm{jointKernel}(q) \subseteq \Delta_X$) is the exact mathematical test of whether the chosen property repertoire $\{q_i\}_{i \in I}$ is **jointly faithful** on the domain $X$. In Max Black's two-sphere universe, the repertoire of pure qualitative predicates $I_{\mathrm{qual}}$ leaves $(a,b) \in \mathrm{jointKernel}(I_{\mathrm{qual}}) \setminus \Delta_X$; adjoining a symmetry-breaking relational or historical coordinate shrinks the joint kernel to $\Delta_X$.
 
+::: {.viz src="same-readings" preset="black" height="500"}
+**Only an anchor parts the two spheres.** Mass and shape read the same on the spheres a and b, which therefore share one magenta frame, and the cells $(a, b)$ and $(b, a)$ of the joint-kernel matrix on the right are magenta; once the position anchor is added the readings part, the magenta cells vanish, and only the cyan diagonal is left (Theorem [@thm-wp-ch04-s01-leibniz-joint-faithfulness-tfae]).
+:::
+
 ## 4.1.3 Operational Ontology: Action-Expansion Contraction versus Duplicate-Label Invariance
 
 When ontology is probed through active operations rather than static predicates, adding genuinely new experimental interventions contrasts sharply with adding synonymous action labels.
@@ -82,6 +86,10 @@ In Clause (1), universal quantification over $A_1$ restricts to $A_0 \subseteq A
 
 Theorem [@thm-wp-ch04-s01-operational-ontology-expansion-and-redundancy-invariance], clause (2) formalizes a quantitative version of Ockham's Razor: proliferating theoretical action labels $\tilde{a} \in A_{\mathrm{ext}}$ whose empirical continuation profiles merely duplicate existing operations $r(\tilde{a}) \in A$ adds zero bits ($\Delta \log_2 |X/{\sim}| = 0$) to the effective ontological state space.
 
+::: {.viz src="same-readings" preset="relabel" height="500"}
+**New names add no bit, a new action adds one.** The action $a_1$ first splits the four states into two magenta frames (1 bit); $a_1'$ and $a_1''$ are only new names for $a_1$, and adding them changes no frame; only the new action $a_2$, which reads the second bit, splits them into four cyan singletons, raising the capacity to 2 bits and shrinking the joint kernel to the diagonal (Theorem [@thm-wp-ch04-s01-operational-ontology-expansion-and-redundancy-invariance]).
+:::
+
 ## 4.1.4 Sheaf Pairwise Equalizer Gluing versus Mereological Local-Law Obstructions
 
 We now turn to the mereological question of part and whole: when do locally compatible descriptions glue into a unique global reality?
@@ -103,6 +111,10 @@ Juxtaposing the two clauses of Theorem [@thm-wp-ch04-s01-sheaf-equalizer-and-mer
 
 - When local descriptions specify **concrete local sections of a sheaf** agreeing on pairwise pullback overlaps (Clause (1)), the pairwise equalizer condition guarantees a unique, ambiguity-free global amalgamation;
 - When local descriptions specify only **underdetermined relational constraint sets** (Clause (2)), agreement of one-coordinate marginal projections cannot substitute for a compatible section family, and non-trivial cycle parity (holonomy) blocks every candidate global world state.
+
+::: {.viz src="same-readings" preset="sections" height="500"}
+**Compatible sections, exactly one whole.** The edges carry definite values, (T, F) on a–b, (F, T) on b–c and (T, T) on a–c, which agree pairwise at the three overlapping vertices. Of the 8 candidates on the right only the row (T, F, T) has three cyan ✓, and the triangle shows this glued global section (Theorem [@thm-wp-ch04-s01-sheaf-equalizer-and-mereological-gluing-obstruction], clause (1)). Replace the sections by the laws $a = b$, $b = c$, $a \neq c$ and the frustration of clause (2) appears: all 8 candidates fail.
+:::
 
 ## 4.1.5 Worked Examples: Black's Spheres, Action-Profile Quotients, and Sheaf Gluing
 

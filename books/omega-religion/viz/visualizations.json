@@ -6,16 +6,88 @@
       "code": "NIDANA//INDRA",
       "title": "缘起与帝网 · 上集、截断与粘合阻断",
       "title_en": "Dependent origination and Indra's net · cones, cuts and gluing obstructions",
-      "summary": "",
-      "summary_en": "",
+      "summary": "十二因缘加一条嗔习旁路构成 13 个节点的有向无环图。缘起锥：选一支，上集沿条件边向前张开，是含它的最小开集，下集是它的闭包；断除：五个条件组成 32 个断除集，“有”止息当且仅当断除集命中每个极小支集，最小截断的大小是 1；帝网：三珠环、四珠无弦环、三变量团与断流树的局部宝珠两两相容却没有全局态，流交树的证书解码为唯一的全局态。页面穷举检查每个数，定理已由 Lean 内核验证并冻结；八张实验卡都可以在正文中单独引用。",
+      "summary_en": "The twelve links plus a bypass of aversion form a directed acyclic graph of 13 nodes. Cones: pick a link, and its upset opens forward along the condition edges as the least open set containing it, while its downset is its closure. Cuts: five conditions give 32 removal sets, and becoming ceases exactly when the removal hits every minimal support; the least cut has size 1. The net: the jewels of a three-cycle, a chordless four-cycle, a three-variable clique and a tree without running intersection agree pairwise yet have no global state, while the certificate of a running-intersection tree decodes to its one global state. The page checks every number by enumeration; the theorems are kernel-verified in Lean and frozen, and each of the eight experiment cards can be cited from the text on its own.",
       "path": "nidana-indra-net/",
       "thumbnail": "nidana-indra-net/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "缘起",
+        "十二因缘",
+        "因陀罗网",
+        "依赖拓扑",
+        "源割集",
+        "粘合阻断",
+        "第一章"
+      ],
+      "tags_en": [
+        "dependent origination",
+        "twelve links",
+        "Indra's net",
+        "dependency topology",
+        "source cuts",
+        "gluing obstructions",
+        "chapter 1"
+      ],
+      "theory": [
+        {
+          "label": "本书第一章 · 缘起法界与华严因陀罗网",
+          "label_en": "Chapter 1 of this book · Dependent origination and Indra's net",
+          "href": "../zh/ch01-single-field-and-indra-net.html",
+          "href_en": "../en/ch01-single-field-and-indra-net.html"
+        },
+        {
+          "label": "1.1 十二因缘依赖偏序与最小截断支集",
+          "label_en": "1.1 Dependency posets of the twelve links and minimal cutsets",
+          "href": "../zh/ch01-s01-pratityasamutpada-dependency-posets-and-minimal-cutsets.html",
+          "href_en": "../en/ch01-s01-pratityasamutpada-dependency-posets-and-minimal-cutsets.html"
+        },
+        {
+          "label": "1.2 华严因陀罗网与局部粘合阻断",
+          "label_en": "1.2 Indra's net and local gluing obstructions",
+          "href": "../zh/ch01-s02-huayan-indra-net-and-sheaf-gluing-obstructions.html",
+          "href_en": "../en/ch01-s02-huayan-indra-net-and-sheaf-gluing-obstructions.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_isOpen"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_minimal_open"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.specializes_iff_reverse"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DependencyTopology/DependencyReachabilityOrder.reachable_partial_order"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Provenance/SourceCutsetInclusionMinimalHittingDuality.source_cutset_inclusion_minimal_hitting_duality"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DagCompletion/MinimalDependencySupport.inclusionMinimal_iff_deletionMinimal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/TwoRowCycleObstruction.two_row_cycle_obstruction"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/NonconformalCliqueObstruction.nonconformal_clique_obstruction"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/RunningIntersectionNecessity.edge_matching_without_ri_is_false"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/FiniteRunningIntersection.decode_spec"
+        }
+      ]
     },
     {
       "id": "two-truths-fibers",

@@ -125,6 +125,12 @@
 
 :::
 
+在濠梁双比特上，同源回声的极限可以逐轮看到。
+
+::: {.viz src="qualia-fibers" preset="echo" height="500"}
+双比特鱼：左右两列是静态位置 $q_1 = b_1$，青色是受惊（$b_2 = \mathtt{0}$），品红是从容（$b_2 = \mathtt{1}$）。每轮话语都只是 $b_1$ 与此前话语的函数，六轮之后 $(\mathtt{0},\mathtt{0})$ 与 $(\mathtt{0},\mathtt{1})$、$(\mathtt{1},\mathtt{0})$ 与 $(\mathtt{1},\mathtt{1})$ 的记录仍逐字相同：目标缺陷保持 4 个有序对。
+:::
+
 ---
 
 ## 4.2.4 濠梁双比特状态空间的同源回声与干预预算扩增手算审计
@@ -150,6 +156,12 @@
 
 在扩增预算 $K = \{q_1, q_2\}$ 下，实验行为商集 $\mathcal{Q}_{\mathrm{exp}}$ 的等价类全部收缩为单点集，目标缺陷从 $4$ 个有序对严格缩减为空集 $\operatorname{TargetDefect}(K, T) = \varnothing$，他心目标 $T(b_1, b_2) = b_2$ 经由实验行为商集获得唯一精确分解（`experimental_quotient_characterization`）。
 
+:::
+
+把阶段二的复制探针放回同一块棋盘，预算扩增的效果一目了然。
+
+::: {.viz src="qualia-fibers" preset="copy" height="500"}
+第 1 轮施加复制探针 $\iota_{\mathrm{copy}}(b_1, b_2) = (b_2, b_2)$，账本中紫色的一列记下 $q_2 = q_1 \circ \iota_{\mathrm{copy}} = b_2$。预算从 $\{q_1\}$ 扩到 $\{q_1, q_2\}$ 后，紫色虚线把两根纤维横向切开，四个状态各成一块，目标缺陷从 4 个有序对降为空集。
 :::
 
 ---

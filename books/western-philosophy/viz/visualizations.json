@@ -6,32 +6,156 @@
       "code": "DIAGONAL//ESCAPE",
       "title": "对角线逃逸 · 翻转目录的对角线，得到的那一行目录里没有",
       "title_en": "Diagonal escape · flip the diagonal of a catalog and get a row it does not list",
-      "summary": "",
-      "summary_en": "",
+      "summary": "一张以地址为行、以同一组地址为列的真值目录：逐行读出自己那一格，用无不动点的扭转（布尔否定）改写，拼成的扭转对角线 d 与第 i 行恰在第 i 格不同，所以目录里没有 d；换成有不动点的恒等扭转，列出 d 的那一行停在不动点上（均已由 Lean 内核验证并冻结）。三个场景：一张目录的逐行构造（含康托尔的三条历史、两个求值器与塔斯基式潜在坐标），全部小目录的普查，以及对合翻转下的轨道横截集与异或不变量；九张实验卡都可以在正文中单独引用。",
+      "summary_en": "A truth catalog whose rows and columns are indexed by the same addresses: read each row at its own cell, rewrite the value with a twist that has no fixed point (Boolean negation), and the twisted diagonal d differs from row i exactly at cell i, so the catalog does not list d; with the identity twist, which has fixed points, a row that lists d sits on a fixed point (all kernel-verified in Lean and frozen). Three scenes: one catalog built row by row (including Cantor's three histories, two evaluators and a Tarski-style latent coordinate), a census of every small catalog, and orbit transversals and the XOR invariant of an involutive flip; each of the nine experiment cards can be cited from the text on its own.",
       "path": "diagonal-escape/",
       "thumbnail": "diagonal-escape/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "对角线",
+        "劳维尔",
+        "康托尔",
+        "塔斯基",
+        "对合",
+        "第一章"
+      ],
+      "tags_en": [
+        "diagonal",
+        "Lawvere",
+        "Cantor",
+        "Tarski",
+        "involution",
+        "chapter 1"
+      ],
+      "theory": [
+        {
+          "label": "第一章 · 逻辑与基础：劳维尔对角线不动点定理",
+          "label_en": "Chapter 1 · Logic and foundations: Lawvere's diagonal theorem",
+          "href": "../zh/ch01-logic-and-foundations.html",
+          "href_en": "../en/ch01-logic-and-foundations.html"
+        },
+        {
+          "label": "1.1 布尔对合、德摩根对偶与三段论切分判据",
+          "label_en": "1.1 Boolean involution, De Morgan duality and syllogistic cuts",
+          "href": "../zh/ch01-s01-boolean-duality-and-syllogistic-cuts.html",
+          "href_en": "../en/ch01-s01-boolean-duality-and-syllogistic-cuts.html"
+        },
+        {
+          "label": "1.2 康托尔对角线、罗素悖论与拉维尔不动点逃逸",
+          "label_en": "1.2 Cantor diagonalization, Russell's paradox and Lawvere fixed-point escape",
+          "href": "../zh/ch01-s02-cantor-diagonal-and-lawvere-fixed-points.html",
+          "href_en": "../en/ch01-s02-cantor-diagonal-and-lawvere-fixed-points.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint"
+        },
+        {
+          "gid": "D5/S0/Computability/Diagonalization/BooleanStreamDiagonal.boolean_stream_diagonal_exceeds_every_history"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Representation/DiagonalEscapeNeedsTypeExtension.state_faithfulness_not_self_description_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/RelativeSemanticDiagonal.boolean_semantic_diagonal_not_answerable"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.image_eq_compl_of_orbitTransversal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips"
+        }
+      ]
     },
     {
       "id": "same-readings",
       "code": "SAME//READINGS",
       "title": "同样的读数 · 不可分辨、粘合阻挫与因果阶梯",
       "title_en": "Same readings · indiscernibility, gluing frustration and the causal ladder",
-      "summary": "",
-      "summary_en": "",
+      "summary": "读数全对得上，世界仍可能不同，或者根本不存在。三个场景各看一面：同一（读出族的联合核等于对角线，当且仅当它分得开任意两个状态；改名不增加比特，新动作才增加）、粘合（三条局部规律在每个顶点上的投影都相同，却没有一个全局状态；两两相容的局部截面恰好粘合出一个）、阶梯（两个布尔因果模型逐层比较：观察相同而干预分开，干预相同而个体反事实相反）。六张实验卡都可以在正文中单独引用。",
+      "summary_en": "Readings that all agree can still hide different worlds, or no world at all. Three scenes show one face each: identity (the joint kernel of a family of readouts is the diagonal exactly when the family tells every two states apart; new names add no bit, a new action does), gluing (three local laws with the same projections at every vertex admit no global state; pairwise compatible local sections glue to exactly one), and the ladder (two Boolean causal models compared rung by rung: equal to watch yet apart under intervention, equal under intervention yet with opposite individual counterfactuals). Each of the six experiment cards can be cited from the text on its own.",
       "path": "same-readings/",
       "thumbnail": "same-readings/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "不可分辨者同一",
+        "联合核",
+        "层粘合",
+        "奇环阻挫",
+        "因果阶梯",
+        "反事实",
+        "第四章"
+      ],
+      "tags_en": [
+        "identity of indiscernibles",
+        "joint kernel",
+        "sheaf gluing",
+        "frustration",
+        "causal ladder",
+        "counterfactuals",
+        "chapter 4"
+      ],
+      "theory": [
+        {
+          "label": "本书第四章 · 形而上学、同一性与因果",
+          "label_en": "Chapter 4 of this book · Metaphysics, identity and causation",
+          "href": "../zh/ch04-metaphysics-identity-and-causation.html",
+          "href_en": "../en/ch04-metaphysics-identity-and-causation.html"
+        },
+        {
+          "label": "4.1 莱布尼茨不可分辨者同一与部分论粘合",
+          "label_en": "4.1 Leibniz's identity of indiscernibles and mereological gluing",
+          "href": "../zh/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html",
+          "href_en": "../en/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html"
+        },
+        {
+          "label": "4.2 伍德沃德干预与反事实不变性",
+          "label_en": "4.2 Woodward's interventions and counterfactual invariance",
+          "href": "../zh/ch04-s02-woodward-interventions-and-counterfactual-invariance.html",
+          "href_en": "../en/ch04-s02-woodward-interventions-and-counterfactual-invariance.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Faithfulness/JointFaithfulnessLeibnizCriterion.joint_faithfulness_tfae"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/OperationalOntology/DuplicateActionLabelInvariance.duplicate_action_labels_preserve_effective_space"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/SheafPairwiseEqualizer.sheaf_sections_equiv_pairwise_equalizer"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_intervention_counterfactual_chain"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_kernel_strictness_witness"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Interventions/InterventionCounterfactualSeparation.intervention_strictly_weaker_than_counterfactual"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InterventionsExchange/StableFlipCounterfactualOpposition.stable_flip_intervention_equivalent_counterfactual_opposite"
+        }
+      ]
     }
   ]
 }

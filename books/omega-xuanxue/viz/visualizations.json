@@ -6,16 +6,73 @@
       "code": "GANZHI//RESIDUE",
       "title": "干支余数 · 六十甲子的轨道、筛子与抹除",
       "title_en": "Sexagenary residues · the orbit, the sieve and the erasures",
-      "summary": "",
-      "summary_en": "",
+      "summary": "十天干乘十二地支共 120 格，同步步进 (a, b) → (a + 1, b + 1) 从甲子出发只走同奇偶的 60 格，第 60 步才回到甲子：页面一步步迭代，再用斜积周期公式 10 · 12 / gcd(12, 10) 复核（已由 Lean 内核验证并冻结）。每旬空出两支，六旬恰把十二支各空一次。把日子写成 (t mod 3, t mod 4, t mod 5) 或再加 t mod 7 的余数码字，抹去通道后在 60 天里筛出候选：保留模数之积不小于 60 时唯一，否则候选相差保留积的倍数。六张实验卡都可以在正文中单独引用。",
+      "summary_en": "Ten stems by twelve branches make 120 cells; the joint step (a, b) → (a + 1, b + 1) from Jiǎ Zǐ visits only the 60 cells of equal parity and first returns at step 60: the page iterates step by step and checks the skew-product formula 10 · 12 / gcd(12, 10) (kernel-verified in Lean and frozen). Each decade leaves two branches void, and six decades void each branch once. Write the day as the residue word (t mod 3, t mod 4, t mod 5), or with t mod 7, erase channels and sieve the 60 days: the day is unique when the kept product is at least 60, and otherwise the candidates differ by multiples of it. Each of the six experiment cards can be cited from the text on its own.",
       "path": "ganzhi-residues/",
       "thumbnail": "ganzhi-residues/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "干支",
+        "六十甲子",
+        "斜积周期",
+        "旬空",
+        "中国剩余定理",
+        "余数码",
+        "第四章"
+      ],
+      "tags_en": [
+        "stems and branches",
+        "sexagenary cycle",
+        "skew-product period",
+        "void branches",
+        "Chinese remainder theorem",
+        "residue codes",
+        "chapter 4"
+      ],
+      "theory": [
+        {
+          "label": "本书第四章 · 天干地支与六十甲子历法",
+          "label_en": "Chapter 4 of this book · Stems, branches and the sexagenary calendar",
+          "href": "../zh/ch04-sexagenary-periods-and-residues.html",
+          "href_en": "../en/ch04-sexagenary-periods-and-residues.html"
+        },
+        {
+          "label": "4.1 十天干与十二地支：同奇偶轨道与旬空",
+          "label_en": "4.1 Ten stems and twelve branches: the parity orbit and the void branches",
+          "href": "../zh/ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.html",
+          "href_en": "../en/ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.html"
+        },
+        {
+          "label": "4.2 孙子算经、中国剩余双射与余数抹除恢复",
+          "label_en": "4.2 The Sunzi problem, the Chinese remainder bijection and erasure recovery",
+          "href": "../zh/ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.html",
+          "href_en": "../en/ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S1/Dynamics/PeriodicOrbits/SkewZModOrder.skew_minimalPeriod_zmod"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_order"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ResidueCoding/RetainedResidueRecoveryCriterion.retained_residue_recovery_iff_product_capacity"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ResidueCoding/ArbitraryCoordinateErasureCriterion.arbitrary_coordinate_erasure_criterion"
+        },
+        {
+          "gid": "D5/S3/Arith/Coding/ResidueCodeDynamicRange.agree_on_iff_prod_dvd"
+        },
+        {
+          "gid": "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective"
+        },
+        {
+          "gid": "D5/S3/Arith/Coding/ExactResidueCodeMinimumDistance.exact_residue_code_minimum_distance"
+        }
+      ]
     },
     {
       "id": "luoshu-torus",

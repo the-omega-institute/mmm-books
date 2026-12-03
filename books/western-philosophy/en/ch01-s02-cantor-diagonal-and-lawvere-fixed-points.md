@@ -55,6 +55,10 @@ Clause 1 applies `congrFun` to the functional equality $h : g(a_0) = (\lambda a.
 
 Theorem [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape], clauses (1)–(2), clarifies the exact structural contrast between Gödel's Diagonal Lemma and Tarski's Undefinability Theorem: when a syntactic or modal constructor $f$ permits fixed points, diagonalization operates positively via `diagonal_landing_fixed` to **construct a self-referential fixed point**; only when $f$ is fixed-point-free (like truth-value negation $\neg$) does landing become impossible, forcing the diagonal object out of the catalog (clause (3)).
 
+::: {.viz src="diagonal-escape" preset="landing" height="500"}
+**The landing happens at a fixed point.** With the identity twist $f = \mathrm{id}$ and the rows $(\mathrm{T}, \mathrm{F})$ and $(\mathrm{F}, \mathrm{F})$, the diagonal reads $(\mathrm{T}, \mathrm{F})$, which is row $a_0$; violet frames mark that row and $d$. Its diagonal cell $g(a_0, a_0) = \mathrm{T}$ is left unchanged by $f$, as clause (1) requires; with negation back in place, no cell can land this way.
+:::
+
 ## 3. Tarskian Semantic Undefinability and the Type Barrier to Reflexive Closure
 
 A recurring temptation in philosophy of language and philosophy of mind is to assume that if a representation system is **completely state-faithful** (its readout $q : X \to C$ is injective, losing zero information about the underlying states), then it can also internally represent and evaluate every function or semantic predicate over itself without ascending to a higher type. Our second theorem refutes this assumption by formalizing Tarskian relative semantic escape and the cardinality barrier to self-description closure.
@@ -81,6 +85,10 @@ For Clause 1, suppose toward a contradiction that some coordinate decoder $h : C
 :::
 
 Theorem [@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier], clauses (2)–(3), strips Tarski's Undefinability Theorem down to its irreducible combinatorial core: even on a two-point carrier $\mathrm{Bool} = \{\mathrm{F}, \mathrm{T}\}$ where the readout $\mathrm{id}_{\mathrm{Bool}}$ is $100\%$ state-faithful, the carrier size ($|\mathrm{Bool}| = 2$) is strictly smaller than the endomap space ($|\mathrm{Bool} \to \mathrm{Bool}| = 2^2 = 4$). Consequently, any map $L : (C \to \mathrm{Bool}) \to C$ that attempts to compress higher-order decoders into base-level coordinates $C$ suffers a fiber collision that the self-negating diagonal question $\neg \delta(L(\delta))$ exploits.
+
+::: {.viz src="diagonal-escape" preset="evaluator" height="500"}
+**Two evaluators cannot cover four endomaps.** The two rows are $E(\mathrm{F}) = \delta_1$ and $E(\mathrm{T}) = \delta_3$, and negating along the diagonal gives $d = (\mathrm{T}, \mathrm{F}) = \delta_2$. On the right are all four rows $\mathrm{Bool} \to \mathrm{Bool}$: the catalog lights up two of them, and $d$, in its magenta frame, is one of the other two (clause (3)).
+:::
 
 ## 4. Worked Example: The Four Boolean Endomaps and Tarskian Latent-Coordinate Escape
 
@@ -135,6 +143,16 @@ Inspect the fiber over latent coordinate $\mathrm{F}$, namely $L^{-1}(\mathrm{F}
 - Decoder $\delta_2$ has the exact same latent coordinate $L(\delta_2) = \mathrm{F}$, yet its semantic diagonal value is $\mathrm{boolSemDiag}(L)(\delta_2) = \mathrm{F}$!
 
 Because $\delta_0$ and $\delta_2$ share the latent coordinate $\mathrm{F}$ while disagreeing on $\mathrm{boolSemDiag}(L)$, no Boolean post-processing $k : \mathrm{Bool} \to \mathrm{Bool}$ can satisfy $\mathrm{boolSemDiag}(L) = k \circ L$. Its truth set $\{\delta_0\}$ therefore escapes the answerable question algebra $\mathcal{Q}_{\mathrm{Bool}}(L) = \{\emptyset, \{\delta_0, \delta_2\}, \{\delta_1, \delta_3\}, X\}$.
+:::
+
+::: {.viz src="diagonal-escape" preset="cantor3" height="500"}
+**The three histories of Calculation 2.** The amber cell reads down the diagonal, and each value, negated, is written into the magenta anti-stream $D$ at the bottom: the prefix $\mathrm{F}, \mathrm{T}, \mathrm{F}$ differs from history $h$ at step $h$ (magenta triangles). The ellipses show that the catalog goes on to the right and downward, and every step works the same way ([@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape], clause (3)).
+:::
+
+Calculation 3 moves the reading position from the diagonal cell to the latent coordinate $L(\delta) = \delta(\mathrm{T})$: each decoder is read not at its own cell but at the cell that $L$ assigns to it. The conclusion changes with it, from "the catalog misses a row" to "$L$ cannot answer a question".
+
+::: {.viz src="diagonal-escape" preset="tarski" height="500"}
+**A latent coordinate cannot answer the semantic diagonal.** The rows are $\delta_0, \dots, \delta_3$; the framed cell in each row is the one $L(\delta)$ points to, and its value, negated, is written into the magenta column $\neg \delta(L(\delta))$. The brackets on the right are the two fibers of $L$: the fiber $L = \mathrm{F}$, that is $\{\delta_0, \delta_2\}$, holds both $\mathrm{T}$ and $\mathrm{F}$ and its bracket turns magenta, so the question is not in $\mathcal{Q}_{\mathrm{Bool}}(L)$ ([@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier], clause (2)).
 :::
 
 ## 5. Historical and Philosophical Literature Coordinates

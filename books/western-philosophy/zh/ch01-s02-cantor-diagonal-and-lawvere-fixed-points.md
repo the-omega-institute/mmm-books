@@ -55,6 +55,10 @@
 
 定理 [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape]（第 (1)–(2) 款）揭示了哥德尔与塔斯基之间的精妙分野：在哥德尔不完全性定理的语义对应中，若某个模态或证明算子 $f$ 允许不动点，对角线构造（哥德尔对角线引理）恰恰通过 `diagonal_landing_fixed` **正面制造出一个自指不动点命题**；唯有当 $f$ 是严格无不动点的真值取反算子 $\neg$ 时，着陆才变得不可能，从而转化为塔斯基的不可定义性或康托尔的不可枚举性（第 (3) 款）。
 
+::: {.viz src="diagonal-escape" preset="landing" height="500"}
+**着陆发生在不动点上。** 扭转换成恒等 $f = \mathrm{id}$，目录两行为 $(\mathrm{T}, \mathrm{F})$ 与 $(\mathrm{F}, \mathrm{F})$：对角线读出 $(\mathrm{T}, \mathrm{F})$，正是第 $a_0$ 行，紫色框标出这一行与 $d$。这一行的对角格 $g(a_0, a_0) = \mathrm{T}$ 被 $f$ 保持不变，与第 (1) 款一致；换回否定，没有一格能这样着陆。
+:::
+
 ## 三、 塔斯基相对语义不可定义性与自描述闭包的类型壁垒
 
 在分析哲学与心智哲学中，人们常产生一种直觉误区：只要一个表征系统能够**无损且忠实地编码每一个底层状态**（即状态读出 $q : X \to C$ 是单射），该系统似乎就能在同一表征层级内部完备地描述自身之上的一切函数与语义评价。下面的第二组定理严格驳斥了这一混淆，给出了塔斯基式语义逃逸与类型扩展壁垒的精确判据。
@@ -81,6 +85,10 @@
 :::
 
 定理 [@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier]（第 (2)–(3) 款）把塔斯基不可定义性定理剥离到了最纯粹的组合骨骼：哪怕状态载体只有两个布尔值 $\mathrm{Bool} = \{\mathrm{F}, \mathrm{T}\}$、哪怕观察读出 $\mathrm{id}_{\mathrm{Bool}}$ 已经做到了百分之百无损的状态区分，状态空间 $X$ 的基数（$|X| = 2$）依然严格小于其自映射空间 $X \to X$ 的基数（$|X \to X| = 2^2 = 4$）。因此，任何企图在不抬升类型阶数的前提下、用底层坐标 $C$ 给所有高层语义解码器 $C \to \mathrm{Bool}$ 指派“内部代理坐标” $L(\delta) \in C$ 的尝试，都必然在自否定对角问题 $\neg \delta(L(\delta))$ 上崩塌。
+
+::: {.viz src="diagonal-escape" preset="evaluator" height="500"}
+**两个求值器盖不住四个自映射。** 目录的两行是 $E(\mathrm{F}) = \delta_1$ 与 $E(\mathrm{T}) = \delta_3$，沿对角线取反得到 $d = (\mathrm{T}, \mathrm{F}) = \delta_2$。右侧列出 $\mathrm{Bool} \to \mathrm{Bool}$ 的全部四种行，目录只点亮其中两种，品红框里的 $d$ 在没列出的两种之中（第 (3) 款）。
+:::
 
 ## 四、 具体算例：四元布尔自映射表与塔斯基潜在坐标逃逸验算
 
@@ -135,6 +143,16 @@
 - 对于 $\delta_2$，它同样具有潜在坐标 $L(\delta_2) = \mathrm{F}$，但语义对角线问题却给出 $\mathrm{boolSemDiag}(L)(\delta_2) = \mathrm{F}$！
 
 因为 $\delta_0$ 与 $\delta_2$ 拥有完全相同的潜在坐标读出 $L(\delta_0) = L(\delta_2) = \mathrm{F}$，却在 $\mathrm{boolSemDiag}(L)$ 上取相反的布尔真值（$\mathrm{T} \neq \mathrm{F}$），没有任何后处理函数 $k : \mathrm{Bool} \to \mathrm{Bool}$ 能满足 $\mathrm{boolSemDiag}(L) = k \circ L$。因此，真值集 $\{\delta_0\}$ 严格不属于可回答问题代数 $\mathcal{Q}_{\mathrm{Bool}}(L) = \{\emptyset, \{\delta_0, \delta_2\}, \{\delta_1, \delta_3\}, X\}$。
+:::
+
+::: {.viz src="diagonal-escape" preset="cantor3" height="500"}
+**算例二的三条历史。** 琥珀色的格沿对角线往下读，每读一格，取反后写进底部品红的反历史流 $D$：前缀 $\mathrm{F}, \mathrm{T}, \mathrm{F}$ 在第 $h$ 步与第 $h$ 条历史不同（品红三角）。省略号表示目录向右、向下都在延续，每一步都一样（[@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape] 第 (3) 款）。
+:::
+
+算例三把读出位置从对角格换成潜在坐标 $L(\delta) = \delta(\mathrm{T})$：每个解码器不再读自己那一格，而读 $L$ 指给它的那一格。结论也随之从“目录漏掉一行”变成“$L$ 回答不了一个问题”。
+
+::: {.viz src="diagonal-escape" preset="tarski" height="500"}
+**潜在坐标回答不了语义对角线。** 四行是 $\delta_0, \dots, \delta_3$，每行框出的格是 $L(\delta)$ 指向的那一格，读出值取反后写进品红的 $\neg \delta(L(\delta))$ 一列。右侧括号是 $L$ 的两条纤维：$L = \mathrm{F}$ 的纤维 $\{\delta_0, \delta_2\}$ 里既有 $\mathrm{T}$ 又有 $\mathrm{F}$，括号变成品红，所以这个问题不属于 $\mathcal{Q}_{\mathrm{Bool}}(L)$（[@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier] 第 (2) 款）。
 :::
 
 ## 五、 哲学史与逻辑文献坐标评注

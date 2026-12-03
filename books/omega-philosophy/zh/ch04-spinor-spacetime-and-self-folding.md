@@ -43,6 +43,12 @@ $$
 
 第一，**现象附随性与僵尸见证严格互斥**（[`supervenience_xor_zombie_witness`](lean:D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness)）：在任何固定读出模型中，要么现象读出完全由公共读出决定（附随性成立），要么至少存在一对公共读出相同而现象读出不同的僵尸见证，两者必居其一且绝不共存。
 
+§4.4 的濠梁四态把这样一对画了出来：$s_0$ 与 $s_1$ 落在同一根公共纤维里，内在读出却一苦一乐。
+
+::: {.viz src="qualia-fibers" preset="zombie" height="500"}
+濠梁四态的第 0 轮。左边每一列是一根公共纤维（静态公共读出 $(\mathtt{false}, \mathtt{false})$ 或 $(\mathtt{true}, \mathtt{true})$），青色是苦，品红是乐；同一列里一青一品红的两个状态由红色虚线相连，就是僵尸见证，盲区共有 4 个有序对。右边账本的第一列是每个状态的静态公共读出，它只分出 2 块。
+:::
+
 第二，**公共因果活跃性彻底排除动态等价**（[`public_causal_activity_excludes_dynamic_equivalence`](lean:D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence)）：这一定理击中了“副现象论”（Epiphenomenalism）与“哲学僵尸”在认识论上的阿喀琉斯之踵。如果一个哲学家既声称“我与我的哲学僵尸在一切过去、现在与未来的物理及语言行为上完全动态等价”，又声称“我之所以谈论意识、撰写关于感受质的论文，是因为我的内在感受质在因果上推动了我的报告”，这两项主张在逻辑上是直接矛盾的！只要内在现象差异在哪怕一个干预或时间步下具有公共因果活跃性，两个状态就不可能保持公共动态等价；反过来，若强行假定僵尸与有意识主体在一切动态演化下都保持公共不可分，那么所谓的“感受质”就必须被剥夺一切通往公共语言与行为的因果链条。
 
 第三，**真诚公共报告阻断隐秘颠倒光谱**（[`truthful_public_report_forces_phenomenal_agreement`](lean:D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement)）：洛克曾设想，甲看紫罗兰产生的内部颜色感受，或许与乙看万寿菊产生的内部感受相同，只是两人都学会了用同一个公共词“紫罗兰色”来称呼它。形式定理指出：一旦公共报告通道对内部现象结构是真诚且忠实的（不仅包含孤立词汇标签，而且忠实编码了现象之间的结构比较或可验证报告），那么公共报告的一致性必然迫使内在现象读出达成一致。
@@ -78,6 +84,12 @@ q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}} \implies \mathcal{K}(q_{\mathrm{
 $$
 
 每一次粗化都单调缩减可通达的知识空间，而被有限通道截断的读出永远只能承载有限维的知识容量！更进一步，当庄子与惠子（或任意有限个观察者）仅凭各自现有的粗化读出展开辩论时，定理 [`bounded_discussion_cannot_remove_joint_blind_spot`](lean:D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot) 给出了一个极为深刻的认识论定论：**只要两个状态 $(x, y)$ 落在所有参与者的初始共同盲区之内，那么无论他们进行多少轮有界的概念讨论与信息交换，这一共同盲区都原封不动地持续存在。** 单纯的言语往返只能求取既有读出的交集与公共不动点，唯有引入切入盲区纤维的新探针或新实践干预（正如庄子提醒惠子回到“请循其本”的濠梁共在境遇与交互观察），才能真正扩展知识空间。
+
+在濠梁四态上让庄子与惠子只凭公共读出交谈，就能逐轮看到这一结论。
+
+::: {.viz src="qualia-fibers" preset="talk" height="500"}
+庄子与惠子只看公共读出，轮流说话六轮。右边账本的每一行是一个状态的公共记录：每句话都只取决于此前的记录，所以 $s_0$ 与 $s_1$、$s_2$ 与 $s_3$ 的两行逐字相同（右侧红色括号）。六轮之后盲区仍是 4 个有序对，联合读出仍只分出 2 块。
+:::
 
 | 心灵与比较哲学议题 | 形式化模型中的对应结构 | 核心定理裁决 | 哲学意蕴 |
 | :--- | :--- | :--- | :--- |
@@ -134,6 +146,12 @@ $$
    - 根据[@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum]第 2 项，内在现象差异 $q_{\mathrm{phen}}(s_0) \ne q_{\mathrm{phen}}(s_1)$ 具备**公共因果活跃性**，瞬间打破了 $s_0$ 与 $s_1$ 的动态等价；而联合一步干预读出 $r(x) = (q_{\mathrm{pub}}^{(0)}(x), q_{\mathrm{pub}}^{(0)}(F_{\mathrm{probe}}(x)))$ 则构成现象忠实的真诚报告通道（第 3 项），将原本潜伏在静态盲区中的感受质差异转化为可公开核验的动态分岔。
 :::
 
+把情形乙的投饵探针放回同一块棋盘，就能看到一次干预如何清空盲区。
+
+::: {.viz src="qualia-fibers" preset="probe" height="500"}
+第 1 轮改为投饵：探针 $F_{\mathrm{probe}}$ 让苦态留在原处、乐态跃迁（$s_1 \mapsto s_3$，$s_2 \mapsto s_0$），账本中紫色的一列记下 $q_{\mathrm{pub}}^{(0)} \circ F_{\mathrm{probe}}$。并入这一读出后，紫色虚线把两根纤维横向切开，四个状态各成一块，盲区从 4 个有序对降到 0；此后五轮交谈也没有把它们并回去。
+:::
+
 ::: {#rem-phil-ch04-nagel-chalmers-and-zhuangzi-haoliang .remark title="思想史坐标与证据边界：内格尔、查尔默斯、维特根斯坦与庄子濠梁之辩"}
 本章的形式定理将当代分析心灵哲学与先秦道家名辩传统连接为一个有机的整体，同时也划定了严格的证据边界：
 
@@ -152,3 +170,9 @@ $$
 
 - 在[4.1 内格尔第一人称视角、现象附随性残差与物理主义还原鸿沟](ch04-s01-nagel-first-person-perspectives-and-qualia-residuals.md)中，我们对内格尔“蝙蝠之问”、杰克逊“黑白玛丽”知识论证与莱文“解释鸿沟”给出了去神秘化的拓扑刻画：定理[@thm-oph-ch04-s01-supervenience-residual-and-inverted-spectrum]确立了双公共坐标下的现象附随性残差律、真诚报告对颠倒光谱的前提证伪以及公共因果惰性下的现象分裂；定理[@thm-oph-ch04-s01-separation-deficit-join-and-postprocessing-obstruction]则证明了拓扑分离赤字联合消减律、候选坐标严格精化判据以及确定性语言后处理对缺失现象区分的保持定理，并与《墨经》“闻知、说知、亲知”的三分认识论相互印证。
 - 在[4.2 庄惠濠梁之辩、公共行为轨迹判据与他心可识别边界](ch04-s02-hao-river-debate-and-behavioral-other-minds.md)中，我们将《庄子·秋水》篇的濠梁之辩与维特根斯坦《哲学研究》的“外在标准”转化为实验商集与对话精化理论：定理[@thm-oph-ch04-s02-experimental-quotient-and-dynamic-separation]证明了有限干预实验行为商集的普适轨迹分解、他心目标可识别的充要判据以及静态公共相等下的动态干预分离；定理[@thm-oph-ch04-s02-budget-monotonicity-and-echo-limit]则确立了扩增观测预算对目标识别缺陷的单调缩减律、同源重复言辞回声的破盲极限以及主体间相互承认与共同在场世界见证的等价定理。
+
+三个四态模型可以放在同一块棋盘上对照：同一列是一根公共纤维，同一行是同一个内在读出。下面的实验台汇集本章的濠梁四态、4.1 的黑白玛丽与 4.2 的双比特鱼，可以切换场景、切换第 1 轮做什么，并逐轮拖动。
+
+::: {.viz src="qualia-fibers" height="620"}
+三个四态模型的实验台：左边是按公共读出分列、按内在读出分行的四个状态，右边是逐轮的公共记录。只靠交谈时，同一纤维的两行记录逐字相同，盲区保持 4 个有序对；第 1 轮并入不经由公共读出分解的新读出后，盲区归零，块数从 2 变成 4。
+:::

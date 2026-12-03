@@ -76,6 +76,10 @@
 第 (1) 款中，外生变量 $u \in \{\mathrm{false}, \mathrm{true}\}$ 服从均匀分布（各为 $\tfrac{1}{2}$），由于布尔取反 $u \mapsto \neg u$ 是保持均匀测度的双射，在 $x = \mathrm{true}$ 下 $M_{\mathrm{stable}}$（输出 $u$）与 $M_{\mathrm{flip}}$（输出 $\neg u$）生成的内生边缘分布均为 $(\tfrac{1}{2}, \tfrac{1}{2})$；但在同一个体 $u$ 上比较跨世界对 $(Y_{\mathrm{false}}(u), Y_{\mathrm{true}}(u))$ 时，$M_{\mathrm{stable}}$ 给出 $(u, u)$（100% 相等），$M_{\mathrm{flip}}$ 给出 $(u, \neg u)$（100% 相异）。第 (2) 款由函数经由投影映射分解的等价核包含充要条件及非空余域上的常值延拓给出。
 :::
 
+::: {.viz src="same-readings" preset="stableflip" height="500"}
+**干预分布全同，反事实相反。** 左表是稳态（无效应）模型 $Y = u$，右表是翻转模型；每一行是一个个体，两格是它在 $x = \mathrm{F}$、$x = \mathrm{T}$ 下的潜在结果。两种处方下两张表都是一个 T、一个 F，阶梯的 Obs 与 Int 两级都是青色的“=”；左表每一行两格相同，$P(Y_{\mathrm{F}} = Y_{\mathrm{T}}) = 1$，右表每一行都由紫色连线标出翻转，这一概率为 0，CF 一级是品红的“≠”（定理 [@thm-wp-ch04-s02-counterfactual-opposition-under-interventional-equivalence] 第 (1) 款）。
+:::
+
 ## 4.2.4 因果先占的终态盲区与对称过度决定的等变归因不可能性
 
 在法律归责、道德判断与历史解释中，我们不仅关心“如果改变某变量未来会怎样”（前瞻干预），更关心“在已经发生的这起具体事件中，究竟是谁导致了结果”（回溯实际因果归因 actual causation）。当多个充分原因同时在场时，以下两条定理揭示了纯终态归因与对称单一归因的根本不可能边界。

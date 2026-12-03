@@ -125,6 +125,12 @@ Clause (4) is proved in `MutualRecognitionIsJointRealizability.lean` by unfoldin
 
 :::
 
+On the two-bit Hao River model the limit of a common-source echo can be watched round by round.
+
+::: {.viz src="qualia-fibers" preset="echo" height="500"}
+The two-bit fish: the two columns are the static positions $q_1 = b_1$, cyan is startled ($b_2 = \mathtt{0}$) and magenta at ease ($b_2 = \mathtt{1}$). Each utterance is a function of $b_1$ and of the earlier utterances only, so after six rounds the records of $(\mathtt{0},\mathtt{0})$ and $(\mathtt{0},\mathtt{1})$, and of $(\mathtt{1},\mathtt{0})$ and $(\mathtt{1},\mathtt{1})$, still read alike symbol for symbol: the target defect keeps its 4 ordered pairs.
+:::
+
 ---
 
 ## 4.2.4 Worked Hand Audit of the Two-Bit Hao River Model: Echo Limits vs. Interactive Budget Expansion
@@ -150,6 +156,12 @@ Let the state space of the minnows in the Hao River be $X = \operatorname{Bool} 
 
 Under the expanded interactive budget $K = \{q_1, q_2\}$, every equivalence class of the experimental quotient $\mathcal{Q}_{\mathrm{exp}}$ shrinks to a singleton, the target defect collapses from $4$ ordered pairs to $\operatorname{TargetDefect}(K, T) = \varnothing$, and the target $T(b_1, b_2) = b_2$ factors uniquely through the experimental quotient (`experimental_quotient_characterization`).
 
+:::
+
+Putting the copy probe of stage two back on the same board makes the effect of the larger budget plain.
+
+::: {.viz src="qualia-fibers" preset="copy" height="500"}
+Round 1 applies the copy probe $\iota_{\mathrm{copy}}(b_1, b_2) = (b_2, b_2)$, and the violet column of the ledger records $q_2 = q_1 \circ \iota_{\mathrm{copy}} = b_2$. With the budget enlarged from $\{q_1\}$ to $\{q_1, q_2\}$, the violet dashed line cuts both fibers across, each of the four states becomes a block of its own and the target defect drops from 4 ordered pairs to the empty set.
 :::
 
 ---

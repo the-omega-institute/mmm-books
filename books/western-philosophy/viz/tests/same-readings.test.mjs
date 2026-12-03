@@ -169,7 +169,8 @@ check('pressing it again gives the flip model back', s.N.key === 'flip');
 // the rail, the keys, playback
 s = await pick('obsint');
 s = await seek(1); check('the rail at 1 has compared Obs only', s.t === 1 && s.scene === 'ladder');
-check('FRUSTRATED plays through the candidates', await playsAfter(page, () => page.click('[data-preset="frustrated"]'), () => { const d = window.SR_DEBUG.state; return d.scene === 'gluing' ? d : null; }));
+check('FRUSTRATED plays through the candidates', await playsAfter(page, () => page.click('[data-preset="frustrated"]'), () => window.SR_DEBUG.state));
+check('…in the gluing scene', (await state()).scene === 'gluing');
 await page.evaluate(() => window.SR_DEBUG.seek(3));
 await page.keyboard.press('ArrowRight'); s = await state(); check('→ checks one more candidate', s.t === 4 && s.checked === 4);
 await page.keyboard.press('1'); s = await state(); check('key 1 opens the identity scene', s.scene === 'identity');

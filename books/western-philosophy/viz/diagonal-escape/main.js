@@ -168,7 +168,7 @@
       const ya = Y(k) + cs / 2, yb = dy + cs / 2, y = ya + (yb - ya) * e, xm = X(k) + cs / 2;
       ctx.strokeStyle = TRV.alpha(P.amber, 0.55); ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(xm, ya + cs * 0.3); ctx.lineTo(xm, y); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = P.amber; ctx.shadowColor = P.amber; ctx.shadowBlur = 10; ctx.beginPath(); ctx.arc(xm, y, Math.max(3.5, cs * 0.09), 0, kit.TAU); ctx.fill(); ctx.shadowBlur = 0;
-      if (words) text(ctx, 'f', xm + cs * 0.18, (ya + yb) / 2, P.amber, { size: 13, weight: 600, halo: true });
+      if (words) text(ctx, 'f', xm + 7, dy - cs * 0.2, P.amber, { size: 13, weight: 600, halo: true });
     }
     // finished: the rows that list d
     if (k >= n) for (const i of D.captured) {
@@ -291,7 +291,7 @@
         const a = pos(lx, 2 * c), b = pos(lx, 2 * c + 1), xe = c ? a.x + cs + 6 : a.x - 6, mid = (a.y + cs / 2 + b.y + cs / 2) / 2, bend = c ? 12 : -12;
         ctx.strokeStyle = TRV.alpha(P.ink, 0.5); ctx.lineWidth = 1.2 * thick(); ctx.beginPath(); ctx.moveTo(xe, a.y + cs * 0.3); ctx.quadraticCurveTo(xe + bend, mid, xe, b.y + cs * 0.7); ctx.stroke();
         for (const [yy, dir] of [[a.y + cs * 0.3, -1], [b.y + cs * 0.7, 1]]) { ctx.beginPath(); ctx.moveTo(xe, yy); ctx.lineTo(xe + bend * 0.35 - 2, yy - dir * 6); ctx.moveTo(xe, yy); ctx.lineTo(xe + bend * 0.35 + 2, yy - dir * 6); ctx.stroke(); }
-        if (words) text(ctx, 'f', xe + bend * 1.05, mid, P.dim, { align: 'center', size: 11.5 });
+        if (words && cs >= 44) text(ctx, 'f', xe + bend * 1.05, mid, P.dim, { align: 'center', size: 11.5 });
       }
       // the frames of the four states stay; the values travel along f
       for (let x = 0; x < 4; x++) {
@@ -310,7 +310,8 @@
         const ok = ln.key === 'X' ? F.xorInvariant : ln.res.imageIsCompl, y = oy + 2.15 * cs + 10;
         const s = ln.key === 'X' ? (ok ? L('搬完不变 ✓', 'unchanged ✓') : L('搬完变了 ✗', 'changed ✗')) : (ok ? 'f(S) = Sᶜ ✓' : 'f(S) ≠ Sᶜ ✗');
         text(ctx, s, lx + laneTotal / 2, y, ok ? ln.col : P.warn, { align: 'center', size: 12, weight: 600 });
-        if (ln.key !== 'X') text(ctx, ln.res.transversal ? L('横截集：每条轨道取一个', 'transversal: one per orbit') : L('不是横截集', 'not a transversal'), lx + laneTotal / 2, y + 16, P.dim, { align: 'center', size: 10.5, face: 'body' });
+        const why = ln.key === 'X' ? '' : ln.res.transversal ? L('横截集：每条轨道取一个', 'transversal: one per orbit') : L('不是横截集', 'not a transversal');
+        if (why && measure(ctx, why, 10.5, 'body') <= laneTotal + gapX - 6) text(ctx, why, lx + laneTotal / 2, y + 16, P.dim, { align: 'center', size: 10.5, face: 'body' });
       }
     });
   }
@@ -365,12 +366,12 @@
       $('plotTitle').textContent = L('已查目录中列出 d 的个数', 'Catalogs checked so far that list d');
       $('plotMeta').textContent = `${C.cum[k]} / ${k}`;
     } else {
-      const F = flip(), g = kit.plot(cv, { x: [-0.5, 3.5], y: [-0.2, 2.2], pad: [44, 12, 8, 20] });
+      const F = flip(), g = kit.plot(cv, { x: [-0.5, 3.5], y: [-0.2, 2.2], pad: [42, 12, 8, 20] });
       for (let x = 0; x < 4; x++) {
         [[F.xor[x], 1.55], [F.xor[FLIP[x]], 0.45]].forEach(([v, y]) => g.rect(x - 0.3, y - 0.35, x + 0.3, y + 0.35, P.ink, { alpha: v ? 0.55 : 0.08 }));
         g.text(x, -0.2, `x${sub(x)}`, P.dim, { align: 'center', base: 'top', dy: 2, size: 10 });
       }
-      g.text(-0.5, 1.55, '(P⊕Q)(x)', P.dim, { align: 'right', dx: -4, size: 9.5 }); g.text(-0.5, 0.45, '(P⊕Q)(f x)', P.dim, { align: 'right', dx: -4, size: 9.5 });
+      g.text(-0.5, 1.55, 'x', P.dim, { align: 'right', dx: -4, size: 10 }); g.text(-0.5, 0.45, 'f(x)', P.dim, { align: 'right', dx: -4, size: 10 });
       $('plotTitle').textContent = L('P ⊕ Q 在 x 与 f(x) 上', 'P ⊕ Q at x and at f(x)');
       $('plotMeta').textContent = F.xorInvariant ? L('两行相同', 'the two rows agree') : L('两行不同', 'the two rows differ');
     }
@@ -454,6 +455,7 @@
     const leg = LEGEND[view()].map(([cl, zh, en]) => `<span><i class="sw ${cl}"></i>${L(zh, en)}</span>`).join('');
     if ($('legend')._h !== leg) { $('legend').innerHTML = leg; $('legend')._h = leg; }
     $('pillF').querySelector('strong').textContent = S.scene === 'flip' ? 'x₀↔x₁' : twistName();
+    $('pillDk').textContent = S.scene === 'table' ? 'd' : S.scene === 'census' ? 'n' : 'P⊕Q';
     $('pillD').querySelector('strong').textContent = S.scene === 'table' ? word(table().d) : S.scene === 'census' ? `${census().n} × ${census().n}` : word(flip().xor);
     $('pillV').querySelector('strong').textContent = verdict;
     const v = view();

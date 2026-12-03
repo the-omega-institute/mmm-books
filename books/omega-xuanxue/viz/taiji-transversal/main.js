@@ -9,6 +9,8 @@
   'use strict';
   const { kit, L } = TRV, { clamp } = kit, P = TRV.palette, TAU = kit.TAU;
   const $ = (id) => document.getElementById(id);
+  /** T with a bar drawn by CSS (a combining macron is lost in some fonts). */
+  const tb = (str) => String(str).replace(/T̄/g, '<span class="ov">T</span>');
 
   /* ---------- finite combinatorics (bit i of an integer is x_(i+1); x₁ is the bottom line) ---------- */
   const bit = (x, i) => (x >> i) & 1;
@@ -178,14 +180,15 @@
     ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     // arrows from the base point to everything that is not it
     const b = pts.find((p) => p.j === A.base), others = pts.filter((p) => p.j !== A.base);
-    const single = others.length === 1;
+    const single = others.filter((q) => q.pr >= 1).length === 1, arriving = Math.max(0, ...others.filter((q) => q.pr < 1).map((q) => q.pr));
     let mid = null;
     for (const q of others) {
-      const col = single ? P.cyan : P.warn;
+      const col = single && q.pr >= 1 ? P.cyan : P.warn;
       const m = curved(ctx, [b.x, b.y], [q.x, q.y], col, { alpha: q.pr, trimA: 16, trimB: 16, width: 2.4 * lw, glow: 8, head: 11 });
       if (!mid) mid = m;
     }
-    if (single) curved(ctx, [others[0].x, others[0].y], [b.x, b.y], P.cyan, { alpha: 0.55, trimA: 16, trimB: 16, width: 1.6 * lw, dash: [5, 4], head: 9 });
+    const only = others.find((q) => q.pr >= 1);
+    if (single && only) curved(ctx, [only.x, only.y], [b.x, b.y], P.cyan, { alpha: 0.55 * (1 - arriving), trimA: 16, trimB: 16, width: 1.6 * lw, dash: [5, 4], head: 9 });
     // the points
     for (const p of pts) {
       const isBase = p.j === A.base, col = isBase ? P.amber : p.j < 2 ? P.cyan : P.magenta;
@@ -195,9 +198,10 @@
       if (!TRV.thumbMode) text(ctx, String(p.j), p.x, p.y + 0.5, isBase ? P.amber : P.ink, { size: 13, weight: 600, alpha: p.pr });
     }
     if (!TRV.thumbMode) {
-      const oc = [(p0.x + p1.x) / 2, (p0.y + p1.y) / 2];
-      st.tag('old', [oc[0], oc[1] + 30], 'Ω<sub>old</sub>', 'num c-cy', { screen: true });
-      if (mid) st.tag('neg', mid, single ? `neg ${A.base}` : `neg ${A.base} = ?`, single ? 'num c-cy backed' : 'num c-wn backed', { screen: true });
+      // the label of the old universe sits at the end of its band, beyond the old point that is not the base
+      const [from, to] = A.base === 1 ? [p1, p0] : [p0, p1], bl = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+      st.tag('old', [to.x + (to.x - from.x) / bl * 40, to.y + (to.y - from.y) / bl * 40], 'Ω<sub>old</sub>', 'num c-cy', { screen: true });
+      if (mid) st.tag('neg', mid, single && !arriving ? `neg ${A.base}` : `neg ${A.base} = ?`, single && !arriving ? 'num c-cy backed' : 'num c-wn backed', { screen: true });
     }
     st.end();
   }
@@ -261,9 +265,11 @@
   function drawDescent(bx, s) {
     st.begin(); st.end();
     const pad = [bx.x, bx.W - bx.x - bx.w, bx.y, bx.H - bx.y - bx.h];
-    const g = kit.plot($('cv'), { x: [-0.55, 7.35], y: [-0.62, 1.62], pad, equal: true, minHeight: 80 }), ctx = g.ctx;
+    // the axes need not be equal (the turns are pictures of J and T̄); the vertical stretch is capped at 1.6
+    const xr = [-0.55, 7.35], iw = Math.max(1, bx.w), ih = Math.max(1, bx.h), sxu = iw / (xr[1] - xr[0]), half = Math.max(1.12, ih / (1.6 * sxu)) / 2;
+    const g = kit.plot($('cv'), { x: xr, y: [0.5 - half, 0.5 + half], pad, minHeight: 80 }), ctx = g.ctx;
     const D = descend(S.read), orbs = orbitsOf(3), lw = TRV.thumbMode ? 2 : 1, e = TRV.smooth ? TRV.smooth(s) : s;
-    const ang = Math.PI * e, unitPx = g.X(1) - g.X(0), r = clamp(unitPx * 0.24, 11, 19);
+    const ang = Math.PI * e, unitPx = g.X(1) - g.X(0), unitPy = g.Y(0) - g.Y(1), r = clamp(Math.min(unitPx, unitPy) * 0.24, 11, 19);
     // where each trigram is while J acts: the two ends of an orbit turn half a circle about the middle of their column
     const posL = {};
     orbs.forEach(([a, b], i) => {
@@ -290,7 +296,7 @@
     orbs.forEach(([a], i) => {
       const c = sx([i * 1.15, 0.5]);
       ctx.strokeStyle = P.dim; ctx.globalAlpha = 0.55; ctx.setLineDash([3, 4]); ctx.lineWidth = lw;
-      ctx.beginPath(); ctx.arc(c[0], c[1], unitPx * 0.5, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; void a;
+      ctx.beginPath(); ctx.ellipse(c[0], c[1], unitPx * 0.5, unitPy * 0.5, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; void a;
     });
     geo.desc = [];
     for (let x = 0; x < 8; x++) {
@@ -304,9 +310,9 @@
       plate(ctx, p[0], p[1], y, 2, fixed ? P.magenta : P.cyan, { r, width: 2.2 * lw });
     }
     if (!TRV.thumbMode) {
-      const top = g.Y(1.5);
+      const top = g.Y(1.1) - r - 18;
       st.tag('dl', [sx([1.725, 0])[0], top], L('八卦 𝔽₂³ 与 J', 'trigrams 𝔽₂³ and J'), 'ink', { screen: true });
-      st.tag('dr', [sx(ctr)[0], top], L('四象 𝔽₂² 与 T̄', 'four images 𝔽₂² and T̄'), 'ink', { screen: true });
+      st.tag('dr', [sx(ctr)[0], top], tb(L('四象 𝔽₂² 与 T̄', 'four images 𝔽₂² and T̄')), 'ink', { screen: true });
       for (let y = 0; y < 4; y++) { const p = sx(RIGHT(y)); st.tag(`y${y}`, [p[0] + (bit(y, 0) ? r + 22 : -r - 22), p[1]], word(y, 2), 'num', { screen: true }); }
     }
     st.end();
@@ -329,7 +335,7 @@
       g.axes({ yTicks: [0, 1, 2, 3, 4], xTicks: [[2, '|Ω| = 2'], [3, '3'], [4, '4'], [5, '5']] });
       g.hline(1, P.cyan, { dash: [4, 3], alpha: 0.8 });
       for (let k = 2; k <= 5; k++) g.rect(k - 0.28, 0, k + 0.28, k - 1, k === 2 ? P.cyan : P.warn, { alpha: 0.35, stroke: k === A.k ? P.amber : null, width: 2 });
-      g.text(5.55, 1, L('恰好一个点', 'exactly one point'), P.cyan, { align: 'right', base: 'bottom', dy: -3, size: 10.5 });
+      g.text(2.5, 1, L('恰好一个点', 'exactly one point'), P.cyan, { align: 'center', base: 'bottom', dy: -3, size: 10.5 });
       $('stripTitle').innerHTML = L('非我有几个点：|Ω ∖ {t}| = |Ω| − 1', 'How many points are not t: |Ω ∖ {t}| = |Ω| − 1');
       $('stripMeta').textContent = `${A.k} − 1 = ${A.k - 1}`;
       return;
@@ -340,7 +346,7 @@
       const ob = OBS[S.obs];
       if (ob && ob.parts) for (const k of ob.parts) rows.push({ name: OBS[k].name, f: OBS[k].f });
       rows.push({ name: ob ? ob.name : 'S', f: (x) => has(S.mask, x), main: true });
-      const left = 92, right = 74, headH = 32, rh = Math.min(28, (H - headH - 6) / rows.length), colW = (W - left - right) / orbs.length, off = clamp(colW * 0.2, 13, 24);
+      const left = 118, right = 84, headH = 32, rh = Math.min(28, (H - headH - 6) / rows.length), colW = (W - left - right) / orbs.length, off = clamp(colW * 0.2, 13, 24);
       orbs.forEach(([a, b], i) => {
         const cx = left + colW * (i + 0.5);
         glyph(ctx, cx - off, headH / 2 + 2, bitsOf(a, n), 18, P.dim); glyph(ctx, cx + off, headH / 2 + 2, bitsOf(b, n), 18, P.dim);
@@ -396,7 +402,7 @@
   };
   const DIMNAME = { 1: ['两仪', 'Two modes'], 2: ['四象', 'Four images'], 3: ['八卦', 'Trigrams'] };
   const KIND = { flip: ['翻转', 'flips'], inv: ['不变', 'invariant'], none: ['既不翻转也不变', 'neither flips nor is invariant'] };
-  const rows = (pairs) => pairs.forEach(([id, zh, en]) => { $(id).innerHTML = L(zh, en); });
+  const rows = (pairs) => pairs.forEach(([id, zh, en]) => { $(id).innerHTML = tb(L(zh, en)); });
   function drawText() {
     let big, sub, note;
     if (S.scene === 'atom') {
@@ -428,7 +434,7 @@
       rows([['roAside', 'J x = x ⊕ 1…1', 'J x = x ⊕ 1…1'], ['roKeyT', '判词 P 在 J 下', 'The verdict P under J'], ['roAT', '顶点 2ⁿ · 轨道 m', 'Vertices 2ⁿ · orbits m'],
         ['roBT', '轨道横截的个数 2ᵐ', 'Number of orbit transversals 2ᵐ'], ['roCT', 'S 与 J(S)', 'S and J(S)'], ['roDT', n === 3 ? '三爻任意置换下不变？' : '逐条轨道：相同或相反', n === 3 ? 'Unchanged by every permutation of the three lines?' : 'Orbit by orbit: the same or opposite']]);
       $('roKey').innerHTML = `<span class="${isT ? 'c-cy' : V.kind === 'inv' ? '' : 'c-wn'}">${L(KIND[V.kind][0], KIND[V.kind][1])}</span>`;
-      $('roKeySub').innerHTML = L(` · J 后 ${V.diff}/${2 ** n} 个顶点与原判词相反 <span class="nummark">枚举</span>`, ` · after J ${V.diff}/${2 ** n} vertices disagree with their verdict <span class="nummark">enumerated</span>`);
+      $('roKeySub').innerHTML = L(` · J 后 ${V.diff}/${2 ** n} 个顶点与原判词相反`, ` · after J, ${V.diff} of ${2 ** n} vertices disagree with their verdict`);
       $('roA').textContent = `${2 ** n} · ${m}`;
       $('roB').innerHTML = `2<sup>${m}</sup> = ${T.all.length} <span class="nummark">${T.all.length === 2 ** m ? '✓' : '✗'}</span>`;
       let img = 0; for (let x = 0; x <= full(n); x++) if (has(S.mask, x)) img |= 1 << Jn(x, n);
@@ -459,7 +465,7 @@
       $('pillSize').querySelector('strong').textContent = '8 → 4';
       $('pillVerdict').querySelector('strong').textContent = L(`${nf} 个不动点`, `${nf} fixed`);
     }
-    $('hudBig').textContent = big; $('hudSub').textContent = sub; $('roNote').textContent = note;
+    $('hudBig').textContent = big; $('hudSub').innerHTML = tb(sub); $('roNote').innerHTML = tb(note);
     const leg = LEGEND[S.scene].map(([cl, zh, en]) => `<span><i class="sw ${cl}"></i>${L(zh, en)}</span>`).join('');
     if ($('legend')._h !== leg) { $('legend').innerHTML = leg; $('legend')._h = leg; }
     for (const b of $('baseChips').querySelectorAll('[data-base]')) b.disabled = Number(b.dataset.base) >= kOf(clock.t);
@@ -577,6 +583,7 @@
     clock.set(0);
     if (booting) kit.autoplay(clock, $('stage')); else clock.play();
   }
+  for (const tbl of [NOTES, FIGURE_NOTES]) for (const k of Object.keys(tbl)) tbl[k] = tbl[k].map(tb);
   const cards = kit.cards($('presets'), { presets: PRESETS, notes: TRV.figure ? FIGURE_NOTES : NOTES, noteEl: $('presetNote'), tour: $('tour'), onPick: applyPreset,
     idle: ['自由探索：换场景、换判词、点顶点、拖时间轴。随时可以再选一张卡。', 'Free play: switch scenes, change the verdict, click vertices, scrub the rail. Pick a card again at any time.'] });
 

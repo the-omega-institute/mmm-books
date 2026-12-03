@@ -76,6 +76,10 @@ For single-world interventional laws versus cross-world counterfactual profiles,
 In Clause (1), because boolean negation $u \mapsto \neg u$ is a measure-preserving bijection on the uniform exogenous distribution $(\tfrac{1}{2}, \tfrac{1}{2})$, pushing forward the uniform distribution by $Y_{\mathrm{true}}(u) = u$ in $M_{\mathrm{stable}}$ and by $Y_{\mathrm{true}}(u) = \neg u$ in $M_{\mathrm{flip}}$ yields the exact same $(X,Y)$ interventional law; yet at the unit level, every unit $u \in \mathrm{Bool}$ satisfies $Y_{\mathrm{false}}(u) = u = Y_{\mathrm{true}}(u)$ in $M_{\mathrm{stable}}$ (total mass $1$ on agreement) and $Y_{\mathrm{false}}(u) = u \neq \neg u = Y_{\mathrm{true}}(u)$ in $M_{\mathrm{flip}}$ (total mass $1$ on disagreement). Clause (2) follows by quotient factorization across the equivalence fibers of $\mathrm{marginals}$.
 :::
 
+::: {.viz src="same-readings" preset="stableflip" height="500"}
+**Identical interventions, opposite counterfactuals.** The left table is the stable (no-effect) model $Y = u$, the right one the flip model; each row is an individual, and its two cells are its potential outcomes under $x = \mathrm{F}$ and $x = \mathrm{T}$. Under either treatment both tables show one T and one F, so the rungs Obs and Int are both a cyan “=”; yet every row of the left table has two equal cells, $P(Y_{\mathrm{F}} = Y_{\mathrm{T}}) = 1$, while every row of the right table carries a violet link marking a flip, so this probability is 0 there, and the rung CF is a magenta “≠” (Theorem [@thm-wp-ch04-s02-counterfactual-opposition-under-interventional-equivalence], clause (1)).
+:::
+
 ## 4.2.4 Preemption End-State Blindness and the Symmetric Overdetermination Impossibility Theorem
 
 Finally, we formalize the two celebrated obstacles to naive counterfactual attribution: **ordered causal preemption** and **symmetric causal overdetermination**.

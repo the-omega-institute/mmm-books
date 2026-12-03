@@ -308,7 +308,7 @@ SCENES.taiji = S => {
   const ra = at(S, 0, 0.6, 0.2) * out;
   panel(980, 228, 800, 590, ra, C.cyan, 'FOUR IMAGES · 四象 · J(x) = x ⊕ 11');
   const qJ = Q(S, 1, 'Flip both lines', 0.6), qP = Q(S, 1, 'Each line flips', 0.6), qX = Q(S, 1, 'exclusive or', 0.6);
-  const cols = { g: 1006, x: 1080, nm: 1150, j: 1310, p1: 1460, p2: 1560, x2: 1670 };
+  const cols = { g: 1006, x: 1080, nm: 1150, j: 1302, p1: 1460, p2: 1560, x2: 1670 };
   txt('x', cols.x, 290, { size: 20, fam: F.mono, w: 700, c: C.dim, a: ra });
   txt('J(x)', cols.j, 290, { size: 20, fam: F.mono, w: 700, c: C.dim, a: ra * qJ });
   txt('P₁', cols.p1, 290, { size: 22, fam: F.math, w: 700, align: 'center', c: C.dim, a: ra });
@@ -322,7 +322,7 @@ SCENES.taiji = S => {
     hexStack(XU.bits2(s), 2, cols.g, y - 26, 46, { h: 8, gap: 9, a: ri });
     txt(s, cols.x, y, { size: 30, fam: F.mono, w: 700, c: C.white, a: ri });
     txt(XU.IMG_NAME[s][0], cols.nm, y - 2, { size: 26, fam: F.zh, w: 700, c: C.white, a: ri });
-    txt(XU.IMG_NAME[s][1], cols.nm + 62, y - 2, { size: 17, fam: F.mono, c: C.dim, a: ri });
+    txt(XU.IMG_NAME[s][1], cols.nm + 60, y - 2, { size: 15, fam: F.mono, c: C.dim, a: ri });
     if (qJ > 0) {
       hexStack(XU.bits2(j), 2, cols.j, y - 26, 46, { h: 8, gap: 9, a: ri * qJ, c: C.cyan });
       txt(j, cols.j + 60, y, { size: 30, fam: F.mono, w: 700, c: C.cyan, a: ri * qJ });
@@ -651,12 +651,11 @@ SCENES.ming = S => {
   fillBox(170, 340, 2 * 110, 26, C.cyan, fb * 0.8); txt('2', 170 + 2 * 110 + 14, 362, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: fb });
   txt('荒年 bad year', 170, 430, { size: 24, fam: F.zh, w: 700, c: C.white, a: fb });
   fillBox(170, 450, 1 * 110, 26, C.cyan, fb * 0.8); txt('1', 170 + 110 + 14, 472, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: fb });
-  txt('weights · same for both', 170, 530, { size: 17, fam: F.mono, c: C.dim, a: fb });
+  txt('the same weights feed both losses', 170, 530, { size: 17, fam: F.mono, c: C.dim, a: fb });
   /* the two losses */
   const qc = Q(S, 1, 'cautious loss', 0.6) * out, qc2 = Q(S, 1, 'three against five', 0.6) * out;
   const qb = Q(S, 1, 'bold loss', 0.6) * out, qb2 = Q(S, 1, 'two against nine', 0.6) * out;
   const fl = Q(S, 1, 'one forecast', 0.6) * out;
-  arrow(612, 330, 656, 330, C.cyan, fl, 2.5);
   lossPanel(660, 228, 545, 'CAUTIOUS LOSS · 谨慎', XU.LOSS.cautious, fl, qc, qc2, 'hold');
   lossPanel(1245, 228, 545, 'BOLD LOSS · 进取', XU.LOSS.bold, fl, qb, qb2, 'expand');
   /* Lean: one prediction, opposite unique optima */

@@ -96,6 +96,10 @@
 
 上述第 2 项揭示了一个深刻的逻辑哲学事实：亚里士多德与古典逻辑之所以表现为二值结构，其精确的代数前提是“每个真值都有且仅有一个与之相异的对立真值”；一旦像海廷三值链 $0 < a < 1$ 或克里普克多世界框架那样允许多个非真状态，唯一相异替代前提即告破裂。而第 5 项 `escaped_of_fixedPointFree`（完全无公理 `[]`）则表明：对角线悖论并不需要完整的否定对合，**只要输出空间上存在一个无不动点扭转算子 $f$，任何用 $A$ 编码 $A \to Y$ 的目录都必定漏掉对角线对象**。
 
+::: {.viz src="diagonal-escape" preset="census" height="500"}
+**全部 16 张 $2 \times 2$ 目录，一张也列不出自己的 $d$。** 扭转取否定 $f = \neg$，逐张检查：品红框标出没有列出 $d$ 的目录，计数从头到尾是 $0$，与目录长什么样无关。这是 [@thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal] 第 5 项在最小有限情形里的样子。
+:::
+
 ## 四、 具体算例：二世界克里普克排中律反例与 $2 \times 2$ 劳维尔对角线表
 
 为了直观展现上述定理的边界，我们在最小有限载体上进行两组手工验算（`手工推导`）。
@@ -119,6 +123,10 @@
 所得对角线函数为 $d = (\mathrm{F}, \mathrm{F})$：它在坐标 $a_0$ 处与第 $a_0$ 行 $(\mathrm{T}, \mathrm{F})$ 相异（$\mathrm{F} \neq \mathrm{T}$），在坐标 $a_1$ 处与第 $a_1$ 行 $(\mathrm{T}, \mathrm{T})$ 相异（$\mathrm{F} \neq \mathrm{T}$），故 $d$ 严格不在目录 $\{g(a_0), g(a_1)\}$ 之中。
 :::
 
+::: {.viz src="diagonal-escape" preset="table2" height="500"}
+**算例二的目录，逐行读出。** 琥珀色的格是正在读的对角格，它的值经 $f = \neg$ 落进底部品红的 $d$；每读完一行，那一行的对角格上出现品红三角，标出 $d$ 与它不同的位置。两行读完，$d = (\mathrm{F}, \mathrm{F})$ 与两行都不同；右侧四种可能的行里目录只列出两种，$d$ 在没列出的两种之中。
+:::
+
 ## 五、 哲学史与逻辑文献坐标评注
 
 ::: {#rem-wphil-ch01-frege-tarski-lawvere-literature .remark title="康托尔、罗素、哥德尔与塔斯基在劳维尔对角线下的统一及形式化边界"}
@@ -140,3 +148,9 @@
 
 1. **[1.1 布尔对合、德摩根对偶与三段论切分判据](ch01-s01-boolean-duality-and-syllogistic-cuts.md)**：深入考察亚里士多德《解释篇》与《前分析篇》向布尔—德摩根代数逻辑的演进。定理 [@thm-wp-ch01-s01-atomic-negation-and-orbit-transversal] 证明了原子否定下的单点集余集定律、谓词逐点翻转与对合轨道横截集（`OrbitTransversal`）的充要等价性、双翻转可观测量的逐点异或不变性以及对合横截集正像余集对偶律；定理 [@thm-wp-ch01-s01-demorgan-relative-negation-and-syllogistic-cuts] 则确立了一阶半公式的德摩根代数实例、论域从 $U$ 扩张至 $V$ 时的相对否定分解方程 $V \setminus P = (U \setminus P) \cup (V \setminus U)$、有效读出提炼与布尔问题代数包含（$\mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{coarse}}) \subseteq \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{fine}})$）的 Stone 式对偶判据，以及驱动三段论第一格中词消去的读出提炼传递律。
 2. **[1.2 康托尔对角线、罗素悖论与拉维尔不动点逃逸](ch01-s02-cantor-diagonal-and-lawvere-fixed-points.md)**：系统展开拉维尔对角线二象性的正反两翼与自反类型壁垒。定理 [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape] 证明了目录行捕获扭转对角线时的拉维尔正向着陆不动点方程 $f(g(a_0, a_0)) = g(a_0, a_0)$、有不动点扭转下的目录捕获存在性见证，以及康托尔反历史布尔流对任意无穷布尔流目录与全可计算二元枚举器的严格超越；定理 [@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier] 则证明了满射解码目录上的相对语义对角线不可分解定理、塔斯基式布尔语义对角线 $\neg \delta(L(\delta))$ 相对于任意潜在坐标读出 $L$ 的不可回答性，以及一阶状态忠实性（$\mathrm{id}_{\mathrm{Bool}}$ 单射）与自反自描述闭包（内部二元求值器满射）之间的严格分离。
+
+上面两张图取自同一个完整实验室。实验室里还有康托尔流、求值器、潜在坐标与对合翻转的实验卡；可以改写目录的任何一格、换成恒等扭转，或在普查里逐张查看 $3 \times 3$ 的全部 512 张目录。
+
+::: {.viz src="diagonal-escape" height="620"}
+**对角线逃逸实验室。** 三个场景：一张目录的逐行读出、全部小目录的普查、对合翻转下的轨道横截集；九张实验卡分别对应本章与 1.1、1.2 节的算例。
+:::

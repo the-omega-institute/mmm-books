@@ -137,6 +137,10 @@ Because $\mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{mortal}}) \subseteq \mathcal{Q}_
 | Major $q_{\mathrm{mortal}}$ | $(\mathrm{T}, \mathrm{F}, \mathrm{T}, \mathrm{F})$ | $\{\{x_0, x_2\}, \{x_1, x_3\}\}$ | $2^2 = 4$ | $h = h_2 \circ h_1 : (0,1,2,3) \mapsto (\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{F})$ |
 :::
 
+::: {.viz src="diagonal-escape" preset="orbits" height="500"}
+**The four states of Part 1, carried once across $f$.** In each panel the two columns are the orbits $O_1 = \{x_0, x_1\}$ and $O_2 = \{x_2, x_3\}$, and dashed frames show the truth set before the move. The cyan $S_P = \{x_0, x_2\}$ and the magenta $S_Q = \{x_0, x_3\}$ each land on their complements, while $P \oplus Q$ is unchanged: $\mathrm{F}$ on $O_1$ and $\mathrm{T}$ on $O_2$ ([@thm-wp-ch01-s01-atomic-negation-and-orbit-transversal]).
+:::
+
 ## 5. Historical and Philosophical Literature Coordinates
 
 ::: {.remark #rem-wp-ch01-s01-aristotle-boole-demorgan-stone-coordinates title="Aristotle, Boole, De Morgan, and Stone Duality in Concept Dynamics"}

@@ -119,18 +119,18 @@
 
   /* ---------- the nets of jewels ---------- */
   const MODELS = {
-    triangle: { name: ['三珠环 · 同、同、异', 'Three jewels · same, same, different'], pearls: ['x₁', 'x₂', 'x₃'], layout: 'ring',
+    triangle: { name: ['三珠环', 'Three-jewel cycle'], pearls: ['x₁', 'x₂', 'x₃'], layout: 'ring',
       unit: [[0, -1], [0.866, 0.5], [-0.866, 0.5]],
       scopes: [{ label: 'sameLaw', vars: [0, 1], rows: ['00', '11'] }, { label: 'sameLaw', vars: [1, 2], rows: ['00', '11'] }, { label: 'differentLaw', vars: [0, 2], rows: ['01', '10'] }] },
     square: { name: ['四珠无弦环', 'Chordless four-cycle'], pearls: ['v₀', 'v₁', 'v₂', 'v₃'], layout: 'ring',
       unit: [[-0.707, -0.707], [0.707, -0.707], [0.707, 0.707], [-0.707, 0.707]],
       scopes: [{ label: 'e₀', vars: [0, 1], rows: ['00', '11'] }, { label: 'e₁', vars: [1, 2], rows: ['00', '11'] }, { label: 'e₂', vars: [2, 3], rows: ['00', '11'] }, { label: 'e₃', vars: [3, 0], rows: ['01', '10'] }] },
-    clique: { name: ['三变量团 · 值域 {0, 1}', 'Three-variable clique · values {0, 1}'], pearls: ['v₀', 'v₁', 'v₂'], layout: 'ring',
+    clique: { name: ['三变量团', 'Three-variable clique'], pearls: ['v₀', 'v₁', 'v₂'], layout: 'ring',
       unit: [[0, -1], [0.866, 0.5], [-0.866, 0.5]],
       scopes: [{ label: 'e₀₁', vars: [0, 1], rows: ['01', '10'] }, { label: 'e₁₂', vars: [1, 2], rows: ['01', '10'] }, { label: 'e₀₂', vars: [0, 2], rows: ['01', '10'] }] },
-    nori: { name: ['断流树 n₀ — n₁ — n₂', 'Tree n₀ — n₁ — n₂ without running intersection'], pearls: ['x₀', 'x₁'], layout: 'path', tree: [[0, 1], [1, 2]],
+    nori: { name: ['断流树', 'Tree without running intersection'], pearls: ['x₀', 'x₁'], layout: 'path', tree: [[0, 1], [1, 2]],
       scopes: [{ label: 'n₀', vars: [0], rows: ['0'] }, { label: 'n₁', vars: [1], rows: ['0'] }, { label: 'n₂', vars: [0], rows: ['1'] }] },
-    ritree: { name: ['流交树 n₁ — n₂', 'Running-intersection tree n₁ — n₂'], pearls: ['v₀', 'v₁', 'v₂', 'v₃'], layout: 'ring', tree: [[0, 1]], chord: [0, 2],
+    ritree: { name: ['流交树', 'Running-intersection tree'], pearls: ['v₀', 'v₁', 'v₂', 'v₃'], layout: 'ring', tree: [[0, 1]], chord: [0, 2],
       unit: [[-0.707, -0.707], [0.707, -0.707], [0.707, 0.707], [-0.707, 0.707]],
       scopes: [{ label: 'n₁', vars: [0, 1, 2], rows: ['111'] }, { label: 'n₂', vars: [0, 2, 3], rows: ['110'] }] }
   };
@@ -258,12 +258,12 @@
 
   /* ---------- the net: pearls, jewels and the row of all assignments ---------- */
   function netGeo(ctx, area, words) {
-    const Mo = M(), n = Mo.pearls.length, pr = words ? 15 : 12;
+    const Mo = M(), n = Mo.pearls.length, pr = words ? 15 : 12, compact = words && (area.w < 470 || area.h < 250);
     const boxes = Mo.scopes.map((e) => {
       if (!words) return { w: 22, h: 22 };
-      ctx.font = `10px ${face()}`; const w1 = ctx.measureText(`${e.label} · ${e.vars.map((i) => Mo.pearls[i]).join('')}`).width;
+      ctx.font = `10px ${face()}`; const w1 = compact ? 0 : ctx.measureText(`${e.label} · ${e.vars.map((i) => Mo.pearls[i]).join('')}`).width;
       ctx.font = `600 11.5px ${face()}`; const w2 = ctx.measureText(`{${e.rows.join(', ')}}`).width;
-      return { w: Math.ceil(Math.max(w1, w2 + 18)) + 18, h: 38 };
+      return { w: Math.ceil(Math.max(w1, w2 + 18)) + 18, h: compact ? 24 : 38, compact };
     });
     const cx = area.x + area.w / 2, cy = area.y + area.h / 2;
     if (Mo.layout === 'path') {
@@ -312,8 +312,8 @@
       rrect(ctx, x, y, b.w, b.h, 6); ctx.fillStyle = TRV.alpha(P.stage, 0.92); ctx.fill(); ctx.fillStyle = TRV.alpha(c, 0.14); ctx.fill();
       ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.stroke();
       if (words) {
-        text(ctx, `${e.label} · ${e.vars.map((i) => Mo.pearls[i]).join('')}`, x + 9, y + 12, P.dim, { size: 10 });
-        text(ctx, `{${e.rows.join(', ')}}`, x + 9, y + 27, P.ink, { size: 11.5, weight: 600 });
+        if (!b.compact) text(ctx, `${e.label} · ${e.vars.map((i) => Mo.pearls[i]).join('')}`, x + 9, y + 12, P.dim, { size: 10 });
+        text(ctx, `{${e.rows.join(', ')}}`, x + 9, b.compact ? y + b.h / 2 + 0.5 : y + 27, P.ink, { size: 11.5, weight: 600 });
         text(ctx, sat[k] ? '✓' : '✗', x + b.w - 8, y + b.h / 2, c, { size: 13, weight: 700, align: 'right' });
       }
     });
@@ -423,7 +423,7 @@
         ['key', L('断除 R 之后，“有”', 'After removing R, becoming'), `<span class="${arises ? 'c-cy' : 'c-mg'}">${arises ? L('仍生起', 'still arises') : L('止息', 'ceases')}</span> · ${L('是截断', 'a cut')} ${mark(!arises)}`],
         ['c', L('R 命中 S₁', 'R hits S₁'), mark(h1)], ['m', L('R 命中 S₂', 'R hits S₂'), mark(h2)],
         ['wide', L('极小支集（穷举 32 个子集；逐一删一个元素检查，得到同一族）', 'minimal supports (all 32 subsets; deleting one element at a time gives the same family)'),
-          `S₁ = ${setNames(S1)} · S₂ = ${setNames(S2)} ` + mark(MINSUP.length === 2 && DELMIN.join() === MINSUP.join())],
+          `S₁ = {${srcNodes(S1).map(tag).join(', ')}} · S₂ = {${srcNodes(S2).map(tag).join(', ')}} ` + mark(MINSUP.length === 2 && DELMIN.join() === MINSUP.join())],
         ['wide', L('32 个断除集：是截断 ⇔ 命中每个极小支集', 'all 32 removal sets: a cut ⇔ hits every minimal support'), `${AGREE}/32 ` + mark(AGREE === 32)],
         ['wide', L('最小截断 = 最小命中集', 'least cut = least hitting set'), `${RESILIENCE} = ${MIN_HIT} ` + mark(RESILIENCE === MIN_HIT)]
       ];
@@ -432,17 +432,16 @@
     } else {
       const Mo = M(), n = Mo.pearls.length, E = Mo.scopes.length, g = curG(), s = Mo.tally[g].filter(Boolean).length, ok = Mo.checked.filter((p) => p.equal).length;
       big = L(Mo.name[0], Mo.name[1]);
-      hud = L(`g = ${fmtG(g)} 满足 ${s}/${E} 颗宝珠 · ${Mo.size} 个赋值中全局态 ${Mo.globals.length} 个`, `g = ${fmtG(g)} satisfies ${s}/${E} jewels · global states among ${Mo.size} assignments: ${Mo.globals.length}`);
-      const special = S.model === 'clique' ? [L('鸽笼', 'pigeonhole'), L(`${n} 颗珠两两要不同，值只有 2 个`, `${n} pearls must differ pairwise, with only 2 values`)]
-        : S.model === 'nori' ? [L('x₀ 在树上断流', 'x₀ breaks along the tree'), L('n₀ 要 x₀ = 0，n₂ 要 x₀ = 1，中间的 n₁ 不含 x₀', 'n₀ wants x₀ = 0, n₂ wants x₀ = 1, and n₁ in between does not hold x₀')]
-          : S.model === 'ritree' ? [L('解码：每个变量取自第一个含它的节点', 'decode: each variable is read from the first node that holds it'), `g = (${Mo.decoded.join(', ')}) · ${L('限制回 n₁、n₂ 恰为两行', 'restricts to the rows of n₁ and n₂')} ` + mark(Mo.decodeOk && Mo.globals.length === 1 && Mo.globals[0] === Mo.decodedIndex)]
+      hud = L(`g = ${fmtG(g)}：满足 ${s}/${E} 颗宝珠 · ${Mo.size} 个赋值中全局态 ${Mo.globals.length} 个`, `g = ${fmtG(g)}: ${s}/${E} jewels · global states: ${Mo.globals.length} of ${Mo.size}`);
+      const special = S.model === 'clique' ? [L('鸽笼：可取的值的个数 < 两两要不同的珠子数', 'pigeonhole: values available < pearls that must differ pairwise'), `2 < ${n} ` + mark(2 < n)]
+        : S.model === 'nori' ? [L('x₀：n₀ 要的值，n₂ 要的值（中间的 n₁ 不含 x₀）', 'x₀: the value n₀ wants, the value n₂ wants (n₁ in between does not hold x₀)'), '0 ≠ 1']
+          : S.model === 'ritree' ? [L('解码（每个变量取自第一个含它的节点），限制回 n₁、n₂ 恰为两行', 'decoded (each variable read from the first node that holds it); it restricts to the rows of n₁ and n₂'), `(${Mo.decoded.join(', ')}) ` + mark(Mo.decodeOk && Mo.globals.length === 1 && Mo.globals[0] === Mo.decodedIndex)]
             : [L('环路奇偶 ω（每颗“同”记 0，“异”记 1）', 'cycle parity ω (0 for each "same", 1 for each "different")'), `ω = ${Mo.parity} ≠ 0 ` + mark(Mo.parity === 1)];
       rows = [
         ['key', L(`全局态（${Mo.size} 个赋值逐一检查）`, `global states (all ${Mo.size} assignments checked)`), `<span class="${Mo.globals.length ? 'c-cy' : 'c-mg'}">${Mo.globals.length}</span>`],
-        ['c wide', Mo.tree ? L('树边两端在交叠上的投影', 'projections on the overlap of each tree edge') : L('任意两颗宝珠在交叠上的投影', 'projections of every two jewels on their overlap'),
-          L(`${ok}/${Mo.checked.length} 对相同 `, `${ok}/${Mo.checked.length} pairs equal `) + mark(ok === Mo.checked.length)
-          + (S.model === 'nori' ? L(' · n₀ 与 n₂ 不是树边，投影不同', ' · n₀ and n₂, not a tree edge, differ') : '')],
-        ['wide', L('当前赋值 g', 'the current assignment g'), `${fmtG(g)} · ${L('满足', 'satisfies')} ${s}/${E} · ${L('最好的赋值也只满足', 'the best one satisfies')} ${Mo.best}/${E}`],
+        ['c wide', Mo.tree ? L('树边两端在交叠上的投影相同（n₀ 与 n₂ 不是树边）', 'tree edges whose two ends project equally on the overlap (n₀ and n₂ are not a tree edge)') : L('两两交叠上投影相同的宝珠对', 'pairs of jewels with equal projections on their overlap'),
+          `${ok}/${Mo.checked.length} ` + mark(ok === Mo.checked.length)],
+        ['wide', L('当前赋值 g 满足的宝珠 · 最好的赋值满足的宝珠', 'jewels the current g satisfies · jewels the best assignment satisfies'), `${s}/${E} · ${Mo.best}/${E}`],
         ['wide', special[0], special[1]]
       ];
       note = Mo.globals.length ? L('流交性质让局部证书一路传下去：解码出的全局态正是证书的两行。', 'Running intersection carries the local certificate along the tree: the decoded global state is exactly its two rows.')

@@ -116,6 +116,12 @@ Clause (3) is proved in `LanguagePostprocessingObstruction.lean` by direct congr
 
 :::
 
+Before she leaves the room, however many derivations Mary performs on her textbook readout, she only circles inside the same fibers of $q_{\mathrm{lang}}$.
+
+::: {.viz src="qualia-fibers" preset="room" height="500"}
+The four states of Mary's room: the two columns are the textbook readouts $q_{\mathrm{lang}} = \mathtt{0}$ and $\mathtt{1}$, cyan is the achromatic state $\mathtt{A}$ and magenta the red-seeing state $\mathtt{B}$. Mary derives for six rounds inside the room; every step is a function of the record so far, so the records of $w_0$ and $w_1$, and of $w_2$ and $w_3$, read alike symbol for symbol: the separation deficit stays at 4 ordered pairs and the partition topology keeps only $2^2 = 4$ open sets.
+:::
+
 ---
 
 ## 4.1.4 Worked Hand Audit of Mary's Four-State Room: Postprocessing Invariance and Deficit Collapse
@@ -142,6 +148,12 @@ Let the cognitive configuration space consist of four states $X = \{w_0, w_1, w_
 
 Upon adjoining $q_{\mathrm{chrom}}$, the separation deficit collapses to $\operatorname{separationDeficit}(\operatorname{conceptJoin}(q_{\mathrm{lang}}, q_{\mathrm{chrom}}), q_{\mathrm{phen}}) = \varnothing$, and the partition observation topology strictly refines from $4$ open sets to the discrete topology of $2^4 = 16$ open sets (`coordinate_inadequate_iff_strict_join_refinement`).
 
+:::
+
+Putting the second stage back on the same board shows where this cut falls.
+
+::: {.viz src="qualia-fibers" preset="outside" height="500"}
+In round 1 Mary walks out of the room, and the violet column of the ledger records the chromatic coordinate $q_{\mathrm{chrom}}$. It does not factor through $q_{\mathrm{lang}}$, and the violet dashed line cuts both fibers across: all four old deficit pairs are split, the deficit drops to zero, the blocks go from 2 to 4 and the open sets from 4 to $2^4 = 16$.
 :::
 
 ---

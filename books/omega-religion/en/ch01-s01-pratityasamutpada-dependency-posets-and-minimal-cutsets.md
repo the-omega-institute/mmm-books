@@ -29,6 +29,10 @@ $$
 
 This duality endows the classical twofold contemplation of dependent origination with a transparent geometric meaning: forward contemplation (*anuloma*) computes the minimal open neighborhood $\operatorname{upset}(x)$ of downstream consequences, whereas reverse contemplation (*paṭiloma*) computes the topological closure $\overline{\{x\}} = \operatorname{downset}(x)$ of upstream supporting conditions.
 
+::: {.viz src="nidana-indra-net" preset="cone" height="500"}
+The dependency graph of the twelve links with the bypass of aversion. Amber is craving $v_8$; the cyan upset $\{v_8, \dots, v_{12}\}$ opens downstream layer by layer along the condition edges and is the least open set containing $v_8$; the magenta downset $\{v_1, \dots, v_8\}$ traces upstream and is the closure of $\{v_8\}$. The page enumerates every open set among the $2^{13}$ subsets to check both facts.
+:::
+
 ## 1.1.2 Inclusion-Minimal Supports, Deletion Minimality, and the Infinite Minimal-Support Countermodel
 
 When auditing the upstream causal downset $\operatorname{downset}(x)$ of an affliction or phenomenon $x$, soteriological analysis asks: **Which subsets of conditions form irreducible, non-redundant minimal supports for the arising of $x$?**
@@ -137,6 +141,12 @@ Consider the directed chain of the twelve links of dependent origination (*dvād
    Applying [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality], clause (1) to $S_1$: erasing any single coordinate $c \in \{v_6, v_7, v_8, v_9\}$ leaves a 3-element set that contains neither $S_1$ nor $S_2$, verifying $\operatorname{DeletionMinimalSupport}$ and hence $\operatorname{InclusionMinimalSupport}$ (and similarly for $S_2$).
    By [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality], clause (2), any singleton cut from the intersection $S_1 \cap S_2 = \{v_6, v_7, v_9\}$—such as guarding sense contact $\{v_6\}$, mindful contemplation of feeling $\{v_7\}$, or relinquishing clinging $\{v_9\}$—hits both minimal supports simultaneously and achieves cessation with minimum cut cardinality $\operatorname{proofResilience} = 1$, whereas cutting $R = \{v_8\}$ alone misses $S_2$ ($R \cap S_2 = \emptyset$) and fails to form a source cut.
 
+:::
+
+The case in item 2 of the example where craving $v_8$ alone is removed can be seen directly in the checker below.
+
+::: {.viz src="nidana-indra-net" preset="craving" height="500"}
+Removing craving $v_8$ alone (amber cross): the cyan path $S_1$ breaks into a dashed line, while the violet path $S_2$ still runs from contact $v_6$ through aversion $v_{8'}$ to becoming $v_{10}$, so becoming still arises. $R = \{v_8\}$ misses $S_2$, does not hit every minimal support, and is therefore not a source cut.
 :::
 
 ::: {.remark #rem-rel-ch01-s01-assaji-kaccanagotta-sutta-philology title="Philological Citations: Assaji's Pratityasamutpada Verse and the Kaccanagotta-sutta on the Middle Way"}

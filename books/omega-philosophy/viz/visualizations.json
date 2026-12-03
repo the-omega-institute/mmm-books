@@ -110,12 +110,101 @@
     {
       "id": "qualia-fibers",
       "code": "QUALIA//FIBER",
-      "title": "感受质纤维",
-      "title_en": "Qualia fibers",
-      "summary": "",
-      "summary_en": "",
+      "title": "感受质纤维：公共盲区与切进纤维的新读出",
+      "title_en": "Qualia fibers: public blind spots and the readout that cuts them",
+      "summary": "四个状态排成 2 × 2：同一列公共读出相同，同一行内在读出相同。同一列里目标不同的两个状态就是盲区里的一对（僵尸见证、分离赤字、目标缺陷）。时间轴是对话的轮次，右侧账本记下每个状态的公共记录：只靠交谈时每条消息都是此前记录的函数，盲区一对也不会少；第 1 轮并入一个不经由公共读出分解的新读出（投饵探针、亲见红色、复制探针），盲区归零，块数从 2 变成 4、开集从 4 个变成 16 个。三个场景对应第四章濠梁四态、4.1 黑白玛丽与 4.2 双比特鱼；七张实验卡都可以在正文中单独引用。",
+      "summary_en": "Four states sit on a 2 × 2 board: states in one column have equal public readouts, states in one row equal inner readouts. Two states of one column with different targets are a pair of the blind spot (a zombie witness, a separation deficit, a target defect). The rail is the round of an exchange and the ledger on the right keeps the public record of every state: with talk alone every message is a function of the record so far and not one pair leaves the blind spot; when round 1 joins a readout that does not factor through the public one (a bait probe, seeing red, a copy probe) the blind spot empties, the blocks go from 2 to 4 and the open sets from 4 to 16. The three scenes are the four Hao River states of Chapter 4, Mary's room of 4.1 and the two-bit fish of 4.2; each of the seven experiment cards can be cited from the text on its own.",
       "path": "qualia-fibers/",
       "thumbnail": "qualia-fibers/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "tags": [
+        "感受质",
+        "僵尸见证",
+        "黑白玛丽",
+        "濠梁之辩",
+        "共同盲区",
+        "第四章"
+      ],
+      "tags_en": [
+        "qualia",
+        "zombie witness",
+        "Mary's room",
+        "Hao River debate",
+        "joint blind spot",
+        "chapter 4"
+      ],
+      "theory": [
+        {
+          "label": "本书第四章 · 第一人称、感受质与他心问题",
+          "label_en": "Chapter 4 of this book · First person, qualia and other minds",
+          "href": "../zh/ch04-spinor-spacetime-and-self-folding.html",
+          "href_en": "../en/ch04-spinor-spacetime-and-self-folding.html"
+        },
+        {
+          "label": "4.1 内格尔第一人称视角与现象附随性残差",
+          "label_en": "4.1 Nagel's first-person perspective and phenomenal residuals",
+          "href": "../zh/ch04-s01-nagel-first-person-perspectives-and-qualia-residuals.html",
+          "href_en": "../en/ch04-s01-nagel-first-person-perspectives-and-qualia-residuals.html"
+        },
+        {
+          "label": "4.2 庄惠濠梁之辩与他心可识别边界",
+          "label_en": "4.2 The Hao River debate and the limits of identifying other minds",
+          "href": "../zh/ch04-s02-hao-river-debate-and-behavioral-other-minds.html",
+          "href_en": "../en/ch04-s02-hao-river-debate-and-behavioral-other-minds.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/ResidualSeparationTopology.separationDeficit_join_law"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/RedundantCoordinateTopology.coordinate_inadequate_iff_strict_join_refinement"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Communication/LanguagePostprocessingObstruction.language_postprocessing_preserves_missing_distinction"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Discussion/CommonSourceEchoLimit.common_source_repetition_cannot_resolve_blind_target"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/RefinementFactorization/IndexedTargetDefectMonotonicity.larger_observation_budget_shrinks_target_defect"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.static_public_equality_with_dynamic_separation"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InterventionLaws/ExperimentalQuotientCharacterization.experimental_quotient_characterization"
+        }
+      ]
+    },
+    {
+      "id": "retention-windows",
+      "code": "RETENTION//WINDOW",
+      "title": "滞留窗口",
+      "title_en": "Retention windows",
+      "summary": "",
+      "summary_en": "",
+      "path": "retention-windows/",
+      "thumbnail": "retention-windows/thumb.jpg",
       "status": "draft",
       "added": "2026-12-03",
       "tags": [],

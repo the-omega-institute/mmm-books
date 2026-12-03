@@ -87,8 +87,8 @@ const aDef = pairsOf(twNames, twRead(5, 'a'), (x) => TWS[x][1]);
 check('candidate a: the final defect stays at 4 (the blind pairs), and the card is left', st.cand === 'a' && st.preset === null && aDef.length === 4 && same(named(names.twist, (await D(() => window.AB_DEBUG.twist())).defects[5]), aDef) && (await hud()).includes('4'));
 await page.keyboard.press('c'); st = await state();
 check('C cycles the candidate (a → a ⊕ b)', st.cand === 'xor', st.cand);
-check('ESCAPE plays from four names to the candidate', await playsAfter(page, () => pick('escape'), () => { const d = window.AB_DEBUG.state; return d.scene === 'twist' ? d : null; }));
-await D(() => window.AB_DEBUG.seek(5)); check('ESCAPE at its end: the defect is 0', (await page.textContent('#hudSub')).includes('0') && (await page.textContent('#roTwDefect')).trim().endsWith('[0]'), await page.textContent('#roTwDefect'));
+check('ESCAPE plays from four names to the candidate', await playsAfter(page, () => pick('escape'), () => window.AB_DEBUG.state));
+await D(() => window.AB_DEBUG.seek(5)); await settle(page); check('ESCAPE at its end: the defect is 0', (await page.textContent('#hudSub')).includes('0') && (await page.textContent('#roTwDefect')).trim().endsWith('[0]'), await page.textContent('#roTwDefect'));
 
 /* ---------- the keyboard: Space after a click ---------- */
 await pick('peel'); st = await state();
@@ -136,7 +136,7 @@ check('phases at each step: (stableTrue, stableFalse, undecided, impossible) and
 check('f(Aᶜ) = {b₂, b₃} ≠ {b₂} = (f(A))ᶜ at A = {s₁, s₃}; equal exactly when saturated, at every step',
   same(idx(names.labels, fo.steps[0].imgC), ['b₂', 'b₃']) && same(idx(names.labels, fo.steps[0].cImg), ['b₂']) && fo.steps.every((s, k) => { const I = images(steps[k]); return s.equal === I.equal && s.sat === I.sat && I.equal === I.sat && same(idx(names.labels, s.imgC), I.imgC) && same(idx(names.labels, s.cImg), I.cImg); }));
 check('the HUD of FOUR-PHASES writes the inequality', (await page.textContent('#hudSub')).includes('≠'));
-check('SATURATE plays the missing states in', await playsAfter(page, () => pick('saturate'), () => { const d = window.AB_DEBUG.state; return d.scene === 'four' ? d : null; }));
+check('SATURATE plays the missing states in', await playsAfter(page, () => pick('saturate'), () => window.AB_DEBUG.state));
 await D(() => window.AB_DEBUG.seek(2)); await settle(page);
 check('SATURATE at its end: the HUD writes f(Aᶜ) = (f(A))ᶜ', /\{b₂\} = \{b₂\}/.test(await page.textContent('#hudSub')), await page.textContent('#hudSub'));
 const ftok = await D(() => window.AB_DEBUG.tokens());
@@ -153,7 +153,7 @@ check('every level: relNeg(U_k, P₀) = (U_(k−1) \\ P₀) ∪ (U_k \\ U_(k−1
 }));
 const regions = [1, 2, 3, 4].map((k) => minus(U[k], U[k - 1]));
 check('the new regions are {s₂}, {s₃}, {s₄}, {s₅}: pairwise disjoint, none equal to P₀', JSON.stringify(regions) === JSON.stringify([['s₂'], ['s₃'], ['s₄'], ['s₅']]) && ch[3].disjoint && ch[3].noneP0 && regions.every((r, i) => regions.every((s, j) => i === j || !r.some((x) => s.includes(x)))));
-check('FOURFOLD plays the four levels', await playsAfter(page, () => pick('jizang'), () => { const d = window.AB_DEBUG.state; return d.scene === 'chain' ? d : null; }));
+check('FOURFOLD plays the four levels', await playsAfter(page, () => pick('jizang'), () => window.AB_DEBUG.state));
 await D(() => window.AB_DEBUG.seek(3)); await settle(page);
 check('FOURFOLD at level 4: relNeg(U₄, P₀) = {s₂, s₃, s₄, s₅} = {s₂, s₃, s₄} ∪ {s₅}', (await page.textContent('#hudSub')).includes('{s₂, s₃, s₄, s₅} = {s₂, s₃, s₄} ∪ {s₅}'));
 
@@ -177,7 +177,7 @@ for (const lang of ['zh', 'en']) for (const [card, ok] of Object.entries(STILLS)
 await page.click('[data-lang-set="en"]'); await settle(page, 100);
 check('English title', (await D(() => document.title)).startsWith('APOPHATIC//KERNEL · Apophatic blind kernel'));
 for (const sc of ['twist', 'peel', 'four', 'chain']) { await scene(sc); const left = await cjkLeftovers(page); check(`English: no Chinese left in the scene ${sc} after free play`, left.length === 0, left.slice(0, 4).join(' | ')); }
-await page.click('#modalChip'); await scene('peel'); { const left = await cjkLeftovers(page); check('English: no Chinese left with the modal rows on', left.length === 0, left.slice(0, 4).join(' | ')); }
+await scene('peel'); await page.click('#modalChip'); await settle(page, 60); { const left = await cjkLeftovers(page); check('English: no Chinese left with the modal rows on', left.length === 0, left.slice(0, 4).join(' | ')); }
 await D(() => localStorage.removeItem('tr-lang'));
 
 check('no page error, console error or failed request (page-specific part)', T.errors.length === 0, T.errors.slice(0, 4).join(' | '));

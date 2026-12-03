@@ -43,6 +43,12 @@ Building on [@def-phil-ch04-phenomenal-supervenience-and-zombie-witness], we fir
 
 First, **phenomenal supervenience and zombie witnesses stand in strict mutual exclusion** ([`supervenience_xor_zombie_witness`](lean:D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness)): in any fixed observation model, either the phenomenal readout is uniquely determined by the public readout (supervenience holds), or there exists at least one zombie witness pair agreeing publicly while differing phenomenally. The two alternatives form an exact logical exclusive disjunction.
 
+The four Hao River states of §4.4 draw such a pair: $s_0$ and $s_1$ lie in one public fiber, yet one is in distress and the other in joy.
+
+::: {.viz src="qualia-fibers" preset="zombie" height="500"}
+Round 0 of the four Hao River states. On the left each column is one public fiber (static public readout $(\mathtt{false}, \mathtt{false})$ or $(\mathtt{true}, \mathtt{true})$); cyan is distress and magenta is joy. The cyan and the magenta state of one column, joined by a red dashed link, form a zombie witness, and the blind spot holds 4 ordered pairs. The first column of the ledger on the right is the static public readout of each state, which separates only 2 blocks.
+:::
+
 Second, **public causal activity strictly excludes dynamic equivalence** ([`public_causal_activity_excludes_dynamic_equivalence`](lean:D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence)): this theorem exposes the epistemological Achilles' heel of epiphenomenalism and philosophical zombie arguments. If a philosopher simultaneously claims that "my philosophical zombie and I are dynamically equivalent across all past, present, and future physical and linguistic transitions" and that "my inner qualitative consciousness is what causally prompts me to utter reports and write essays about qualia," the two assertions contradict each other directly! Whenever a phenomenal difference exercises public causal activity under even a single probing intervention or dynamical transition step, the two states cannot remain dynamically equivalent at the public interface. Conversely, insisting on full dynamic equivalence forces the putative qualitative difference into complete causal inertness with respect to every public action and utterance.
 
 Third, **truthful public reporting blocks undetectable inverted spectra** ([`truthful_public_report_forces_phenomenal_agreement`](lean:D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement)): John Locke famously asked whether the inner color sensation produced in one person by a violet might match the inner sensation produced in another by a marigold, even though both learned to apply the public word "violet" in the same external circumstances. Our formal theorem clarifies the exact structural boundary: once the public report channel is truthful and faithful to the internal phenomenal readout, agreement at the public reporting interface necessarily forces agreement in phenomenal readout, leaving no room for a hidden spectrum inversion under that truthful channel.
@@ -78,6 +84,12 @@ q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}} \implies \mathcal{K}(q_{\mathrm{
 $$
 
 Every coarsening step monotonically shrinks the space of accessible knowledge, and any readout truncated through a finite-dimensional channel carries a strictly finite knowledge capacity! Furthermore, when Zhuangzi and Huizi (or any finite group of observers) debate while relying solely on their existing coarse readouts, Theorem [`bounded_discussion_cannot_remove_joint_blind_spot`](lean:D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot) delivers a decisive epistemological result: **whenever a pair of states $(x, y)$ lies inside the initial joint blind spot of all participants, it remains inside their joint blind spot after any finite number of rounds of bounded discussion.** Purely verbal exchange can only intersect and refine what is already separated by the participants' initial readouts; breaking a joint blind spot requires introducing a new probing intervention that cuts across the blind-spot fiber (precisely as Zhuangzi redirects Huizi from abstract sophistry back to their shared embodied encounter "on the Hao River bridge").
+
+Letting Zhuangzi and Huizi talk on the four Hao River states with nothing but the public readout shows this verdict round by round.
+
+::: {.viz src="qualia-fibers" preset="talk" height="500"}
+Zhuangzi and Huizi see only the public readout and speak in turn for six rounds. Each row of the ledger on the right is the public record of one state: every utterance depends only on the record so far, so the rows of $s_0$ and $s_1$, and of $s_2$ and $s_3$, read alike symbol for symbol (the red brackets on the right). After six rounds the blind spot still holds 4 ordered pairs and the joint readout still separates only 2 blocks.
+:::
 
 | Philosophy of Mind and Comparative Topic | Formal Model Counterpart | Core Theorem Verdict | Philosophical Significance |
 | :--- | :--- | :--- | :--- |
@@ -134,6 +146,12 @@ Let the finite state space be $X = \{s_0, s_1, s_2, s_3\}$, and let the internal
    - By Part 2 of [@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum], the phenomenal distinction $q_{\mathrm{phen}}(s_0) \ne q_{\mathrm{phen}}(s_1)$ is **publicly causally active**: it shatters dynamic equivalence between $s_0$ and $s_1$, while the combined two-step report $r(x) = (q_{\mathrm{pub}}^{(0)}(x), q_{\mathrm{pub}}^{(0)}(F_{\mathrm{probe}}(x)))$ forms a phenomenally truthful channel (Part 3), converting an internal qualitative difference hidden inside a static blind spot into a publicly verifiable dynamical bifurcation.
 :::
 
+Putting the bait probe of Case B back on the same board shows how a single intervention empties the blind spot.
+
+::: {.viz src="qualia-fibers" preset="probe" height="500"}
+Round 1 now casts bait: the probe $F_{\mathrm{probe}}$ leaves distress in place and makes joy dart ($s_1 \mapsto s_3$, $s_2 \mapsto s_0$), and the violet column of the ledger records $q_{\mathrm{pub}}^{(0)} \circ F_{\mathrm{probe}}$. Once this readout is joined, the violet dashed line cuts both fibers across, each of the four states becomes a block of its own and the blind spot drops from 4 ordered pairs to 0; the five rounds of talk that follow never merge them again.
+:::
+
 ::: {#rem-phil-ch04-nagel-chalmers-and-zhuangzi-haoliang .remark title="Historical Coordinates and Evidence Boundaries: Nagel, Chalmers, Wittgenstein, and the Hao River Debate"}
 The formal theorems of this chapter weave contemporary analytic philosophy of mind and classical Daoist epistemology into a unified framework while enforcing strict verification boundaries:
 
@@ -152,3 +170,9 @@ To develop the formal arguments of this chapter on first-person qualia and the p
 
 - In [4.1 Nagelian First-Person Perspectives, Phenomenal Supervenience Residuals, and the Explanatory Gap](ch04-s01-nagel-first-person-perspectives-and-qualia-residuals.md), we provide a demystified topological account of Nagel's bat, Jackson's Mary's Room knowledge argument, and Levine's explanatory gap: Theorem [@thm-oph-ch04-s01-supervenience-residual-and-inverted-spectrum] establishes the two-coordinate supervenience residual law, inverted-spectrum premise refutation under truthful reporting, and phenomenal difference under public causal inertia; Theorem [@thm-oph-ch04-s01-separation-deficit-join-and-postprocessing-obstruction] proves the topological separation deficit join law, the coordinate inadequacy criterion for strict observation refinement, and the preservation of missing phenomenal distinctions under deterministic linguistic postprocessing, connecting them to the *Mohist Canon* triad of hearsay (*wen*), inference (*shuo*), and direct acquaintance (*qin*).
 - In [4.2 The Hao River Debate, Public Behavioral Trajectory Criteria, and Other-Minds Identifiability](ch04-s02-hao-river-debate-and-behavioral-other-minds.md), we cast the Hao River debate between Zhuangzi and Huizi alongside Wittgenstein's outward criteria for inner processes into experimental quotient and dialogue refinement theory: Theorem [@thm-oph-ch04-s02-experimental-quotient-and-dynamic-separation] proves universal trace factorization through the experimental behavioral quotient, the exact classwise-constancy criterion for other-minds identifiability, and dynamic separation under static public equality; Theorem [@thm-oph-ch04-s02-budget-monotonicity-and-echo-limit] establishes monotonic shrinkage of the target defect under expanded observation budgets, the common-source repetition limit in verbal debate, and the equivalence between mutual recognition and joint world realizability.
+
+The three four-state models can be compared on one board: a column is one public fiber, a row is one inner readout. The lab below gathers the four Hao River states of this chapter, Mary's room of 4.1 and the two-bit fish of 4.2; switch scenes, choose what round 1 does, and scrub through the rounds.
+
+::: {.viz src="qualia-fibers" height="620"}
+A lab for the three four-state models: on the left the four states, in columns by public readout and in rows by inner readout; on the right the public record round by round. With talk alone the two rows of a fiber read alike and the blind spot keeps its 4 ordered pairs; once round 1 joins a new readout that does not factor through the public one, the blind spot empties and the blocks go from 2 to 4.
+:::

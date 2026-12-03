@@ -112,7 +112,8 @@
   let geo = { tokens: [], rows: [] };
   function drawBoard(ctx, b, words) {
     const m = M(), r = round(), f = clock.t - r, A = now(), cutOn = S.mode === 'cut' && r >= 1, cutting = S.mode === 'cut' && r === 0 ? ease(clamp(f, 0, 1)) : cutOn ? 1 : 0;
-    const left = words ? Math.min(92, b.w * 0.27) : 8, top = words ? 24 : 6;
+    const narrow = words && b.w < 420, wide = words && !narrow;   // a narrow board leaves the row names to the legend
+    const left = wide ? Math.min(92, b.w * 0.27) : 8, top = words ? 24 : 6;
     const cw = (b.w - left) / 2, ch = (b.h - top) / 2, R = clamp(Math.min(cw, ch) * 0.25, 10, words ? 30 : 56);
     const cx = (c) => b.x + left + cw * (c + 0.5), cy = (row) => b.y + top + ch * (row + 0.5);
     const pos = (x) => [cx(m.col[x]), cy(m.row[x])];
@@ -124,16 +125,16 @@
       ctx.fillStyle = TRV.alpha(P.ink, 0.035); ctx.fill(); ctx.strokeStyle = TRV.alpha(P.ink, 0.42); ctx.lineWidth = 1.4; ctx.stroke();
       if (words) text(ctx, m.colText[c], cx(c), b.y + top - 12, P.ink, { align: 'center', size: Math.min(12.5, cw / 6), halo: true });
     }
-    if (words) text(ctx, `${m.pubName} =`, b.x + left - 8, b.y + top - 12, P.dim, { align: 'right', size: Math.min(12, left / 6.5), halo: true });
+    if (wide) text(ctx, `${m.pubName} =`, b.x + left - 8, b.y + top - 12, P.dim, { align: 'right', size: Math.min(12, left / 6.5), halo: true });
     // row labels: the hidden coordinate
-    if (words) for (let row = 0; row < 2; row++) text(ctx, L(...m.rowText[row]), b.x + left - 8, cy(row), rowColor(row), { align: 'right', size: Math.min(12, left / 7.5), halo: true });
+    if (wide) for (let row = 0; row < 2; row++) text(ctx, L(...m.rowText[row]), b.x + left - 8, cy(row), rowColor(row), { align: 'right', size: Math.min(12, left / 7.5), halo: true });
     // the cut: rows become blocks of the new readout
     if (cutting > 0) {
       const yMid = (cy(0) + cy(1)) / 2;
       ctx.globalAlpha = cutting; ctx.setLineDash([6, 5]); ctx.strokeStyle = P.violet; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(b.x + left - 2, yMid); ctx.lineTo(b.x + b.w - 2, yMid); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
       for (let x = 0; x < 4; x++) { const [px, py] = pos(x); rrect(ctx, px - R - 5, py - R - 5, 2 * R + 10, 2 * R + 10, 7); ctx.globalAlpha = cutting; ctx.strokeStyle = P.violet; ctx.lineWidth = 1.6; ctx.stroke(); ctx.globalAlpha = 1; }
-      if (words && cutOn) {
+      if (wide && cutOn) {
         const sz = Math.min(11, left / 8);
         text(ctx, L(...m.cutShort[0]), b.x + left - 8, yMid - sz * 0.9, P.violet, { align: 'right', size: sz, halo: true });
         text(ctx, m.cutShort[1], b.x + left - 8, yMid + sz * 0.9, P.violet, { align: 'right', size: sz, halo: true });
@@ -230,7 +231,7 @@
       drawBoard(ctx, { x: bx.x, y: bx.y, w: bw, h: bx.h }, true);
       drawLedger(ctx, { x: bx.x + bw + 14, y: bx.y, w: bx.w - bw - 14, h: bx.h }, true);
     } else {
-      const bh = bx.h * 0.46;
+      const bh = bx.h * 0.5;
       drawBoard(ctx, { x: bx.x, y: bx.y, w: bx.w, h: bh }, true);
       drawLedger(ctx, { x: bx.x, y: bx.y + bh + 8, w: bx.w, h: bx.h - bh - 8 }, true);
     }
@@ -260,9 +261,11 @@
 
   /* ---------- words: HUD, legend, readouts, pills ---------- */
   function legendItems() {
-    const m = M(), items = [['cy', ...m.rowText[0]], ['mg', ...m.rowText[1]], ['dm box', '公共纤维', 'public fiber']];
-    if (S.mode === 'cut') items.push(['vi box', '新读出切出的块', 'blocks of the new readout']);
-    items.push(['wn', '盲区里的一对', 'a pair in the blind spot'], ['am', '选中的状态', 'the selected state']);
+    const m = M(), small = $('stage').clientWidth < 480, items = [['cy', ...m.rowText[0]], ['mg', ...m.rowText[1]]];
+    if (!small) items.push(['dm box', '公共纤维', 'public fiber']);
+    if (S.mode === 'cut') items.push(['vi box', small ? '新读出' : '新读出切出的块', small ? 'new readout' : 'blocks of the new readout']);
+    items.push(['wn', small ? '盲区' : '盲区里的一对', small ? 'blind pair' : 'a pair in the blind spot']);
+    if (!small) items.push(['am', '选中的状态', 'the selected state']);
     return items;
   }
   function drawText() {

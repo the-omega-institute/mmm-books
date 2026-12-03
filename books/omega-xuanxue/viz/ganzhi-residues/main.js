@@ -151,7 +151,7 @@
       if (!show[o]) continue;
       const path = ORB[o], last = Math.min(kk, PERIOD[o]);
       for (let i = 0; i <= Math.min(last, PERIOD[o] - 1); i++) { const [a, b] = path[i]; cellRect(ctx, g, a, b, TRV.alpha(colors[o], i === last % PERIOD[o] ? 0.18 : 0.3)); }
-      for (let i = 0; i < last; i++) hop(ctx, g, path[i], path[(i + 1) % PERIOD[o]], colors[o], 0.55);
+      for (let i = 0; i < last; i++) hop(ctx, g, path[i], path[(i + 1) % PERIOD[o]], colors[o], 0.4);
       if (words) {
         const fs = clamp(g.s * 0.34, 8, 15);
         for (let i = 0; i <= Math.min(last, PERIOD[o] - 1); i++) { const [a, b] = path[i]; text(ctx, String(i + 1), g.cx(b), g.cy(a), P.ink, { size: fs, alpha: 0.92 }); }
@@ -249,9 +249,8 @@
     for (let t = 0; t <= PERIOD[0]; t++) { g.dot(t, t % NA, P.cyan, t % NA === 0 ? 3.6 : 1.8); g.dot(t, t % NB, P.sigma, t % NB === 0 ? 3.6 : 1.8); }
     for (let t = 0; t <= PERIOD[0]; t += 1) if (t % NA === 0 && t % NB === 0) g.dot(t, 0, P.ink, 5.5);
     g.vline(kk, P.amber, { alpha: 0.75 });
-    g.legend([[P.cyan, L('天干 a = t mod 10', 'stem a = t mod 10')], [P.sigma, L('地支 b = t mod 12', 'branch b = t mod 12')], [P.ink, L('同时为 0', 'both 0')], [P.amber, L('当前一步', 'this step')]]);
     $('pTitle').textContent = L('两个计数器：各自归零，一起归零', 'Two counters: each returns to 0, both together');
-    $('pMeta').textContent = `lcm(10, 12) = ${PERIOD[0]}`;
+    $('pMeta').innerHTML = `<span class="c-cy">${L('天干', 'stem')} a = t mod 10</span> · ${L('地支', 'branch')} b = t mod 12 · ${L('同时为 0', 'both 0')}: t = 0, ${PERIOD[0]}`;
   }
   function plotXunTable(cv) {
     const u = xunNow(), g = kit.plot(cv, { x: [0, NB], y: [0, XUN.length], pad: [30, 12, 8, 20] }), ctx = g.ctx;
@@ -290,7 +289,7 @@
 
   /* ---------- words: HUD, legend, readouts, pills ---------- */
   const LEGEND = {
-    orbit: [['cy', '甲子出发的轨道', 'the orbit from Jiǎ Zǐ'], ['mg', '甲丑出发的轨道', 'the orbit from Jiǎ Chǒu'], ['dm', '暗格：a − b 为奇数', 'dark cells: a − b odd'], ['am', '当前一步', 'the current step']],
+    orbit: [['cy', '甲子出发的轨道', 'the orbit from Jiǎ Zǐ'], ['mg', '甲丑出发的轨道', 'the orbit from Jiǎ Chǒu', 'second'], ['dm', '暗格：a − b 为奇数', 'dark cells: a − b odd'], ['am', '当前一步', 'the current step']],
     xun: [['cy', '本旬的十天', 'the ten days of this decade'], ['mg', '本旬空出的两支', 'the two void branches of this decade'], ['am', '当前一步', 'the current step']],
     residue: [['cy', '候选：保留的余数都一致', 'candidates: every kept residue agrees'], ['am', '真实的日子', 'the true day'], ['dm', '被某个保留通道排除', 'ruled out by a kept channel']]
   };
@@ -336,7 +335,7 @@
     $('hudBig').textContent = big; $('hudSub').textContent = sub;
     if ($('ro')._h !== ro) { $('ro').innerHTML = ro; $('ro')._h = ro; }
     $('roNote').textContent = note;
-    const leg = LEGEND[S.scene].map(([cl, zh, en]) => `<span><i class="sw ${cl}"></i>${L(zh, en)}</span>`).join('');
+    const leg = LEGEND[S.scene].filter((e) => e[3] !== 'second' || S.second).map(([cl, zh, en]) => `<span><i class="sw ${cl}"></i>${L(zh, en)}</span>`).join('');
     if ($('legend')._h !== leg) { $('legend').innerHTML = leg; $('legend')._h = leg; }
     const t = S.scene === 'residue' ? kk : kk % PERIOD[0], [a, b] = ORB[0][t];
     $('pillT').querySelector('strong').textContent = String(kk);

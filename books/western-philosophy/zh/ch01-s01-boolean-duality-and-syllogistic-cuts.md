@@ -137,6 +137,10 @@
 | 大词读出 $q_{\mathrm{mortal}}$ | $(\mathrm{T}, \mathrm{F}, \mathrm{T}, \mathrm{F})$ | $\{\{x_0, x_2\}, \{x_1, x_3\}\}$ | $2^2 = 4$ | $h = h_2 \circ h_1 : (0,1,2,3) \mapsto (\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{F})$ |
 :::
 
+::: {.viz src="diagonal-escape" preset="orbits" height="500"}
+**第一步的四个状态，沿 $f$ 搬一遍。** 每块面板的两列是两条轨道 $O_1 = \{x_0, x_1\}$ 与 $O_2 = \{x_2, x_3\}$，虚框是搬运之前的真值集。青色的 $S_P = \{x_0, x_2\}$ 与品红的 $S_Q = \{x_0, x_3\}$ 搬过 $f$ 后各自落在补集上，而 $P \oplus Q$ 搬完不变：在 $O_1$ 上为 $\mathrm{F}$，在 $O_2$ 上为 $\mathrm{T}$（[@thm-wp-ch01-s01-atomic-negation-and-orbit-transversal]）。
+:::
+
 ## 五、 哲学史与逻辑文献坐标评注
 
 ::: {.remark #rem-wp-ch01-s01-aristotle-boole-demorgan-stone-coordinates title="亚里士多德、布尔、德摩根与斯通对偶在概念动力学中的统一"}

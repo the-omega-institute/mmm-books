@@ -96,6 +96,10 @@ Clauses 1 and 2 exploit the unique-distinct-alternative condition: fixing a base
 
 Clause 2 (`nonempty_iff_equiv_bool`) isolates the exact structural premise behind Aristotelian and Fregean bivalence: the moment one demands that every truth value possess a *unique* distinct alternative, any nonempty truth carrier collapses to the two-point Boolean domain $\mathrm{Bool}$. Conversely, multi-valued Heyting algebras and Kripke frames evade bivalence precisely by allowing multiple distinct non-true states. Meanwhile, Clause 5 (`escaped_of_fixedPointFree`, axiom-free `[]`) shows that diagonal escape requires no Boolean involution at all—**fixed-point avoidance alone suffices to defeat any purported complete catalog**.
 
+::: {.viz src="diagonal-escape" preset="census" height="500"}
+**None of the 16 catalogs of size $2 \times 2$ lists its own $d$.** With the twist $f = \neg$ every catalog is checked in turn: magenta frames mark the catalogs that do not list $d$, and the count stays at $0$ whatever the catalog looks like. This is Clause 5 of [@thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal] in its smallest finite case.
+:::
+
 ## 4. Worked Examples: A Two-World Kripke Countermodel and a $2 \times 2$ Diagonal Table
 
 We illustrate these theorems with two concrete finite calculations (`Worked Derivation`).
@@ -119,6 +123,10 @@ Take the two-element address set $A = \{a_0, a_1\}$, the Boolean output carrier 
 The twisted diagonal function is $d = (\mathrm{F}, \mathrm{F})$. It differs from Row $a_0 = (\mathrm{T}, \mathrm{F})$ at coordinate $a_0$ ($\mathrm{F} \neq \mathrm{T}$) and differs from Row $a_1 = (\mathrm{T}, \mathrm{T})$ at coordinate $a_1$ ($\mathrm{F} \neq \mathrm{T}$), confirming $d \notin \{g(a_0), g(a_1)\}$.
 :::
 
+::: {.viz src="diagonal-escape" preset="table2" height="500"}
+**The catalog of Calculation 2, read row by row.** The amber cell is the diagonal cell being read; its value passes through $f = \neg$ into the magenta $d$ at the bottom. Once a row has been read, a magenta triangle on its diagonal cell marks where $d$ differs from it. After both rows, $d = (\mathrm{F}, \mathrm{F})$ differs from each of them; of the four possible rows on the right the catalog lists two, and $d$ is one of the other two.
+:::
+
 ## 5. Historical and Logical Literature Coordinates
 
 ::: {#rem-wphil-ch01-frege-tarski-lawvere-literature .remark title="Unifying Cantor, Russell, Goedel, and Tarski via Lawvere Diagonalization and Formal Boundaries"}
@@ -140,3 +148,9 @@ Building on the foundational theorems above, this chapter unfolds into two speci
 
 1. **[1.1 Boolean Involution, De Morgan Duality, and Syllogistic Cut Criteria](ch01-s01-boolean-duality-and-syllogistic-cuts.md)**: Examines the passage from Aristotle's *De Interpretatione* and *Prior Analytics* to Boolean and De Morgan algebra. Theorem [@thm-wp-ch01-s01-atomic-negation-and-orbit-transversal] proves the singleton complement law under atomic negation, the equivalence between pointwise truth reversal and orbit transversals (`OrbitTransversal`), the exclusive-or invariance of dual-flipping observables, and the image-complement duality of involutive transversals; Theorem [@thm-wp-ch01-s01-demorgan-relative-negation-and-syllogistic-cuts] establishes the De Morgan connective instance on first-order NNF semiformulas, the relative complement expansion identity $V \setminus P = (U \setminus P) \cup (V \setminus U)$ under universe enlargement, the Stone-type duality between effective readout refinement and Boolean question inclusion ($\mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{coarse}}) \subseteq \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{fine}})$), and the transitivity of readout refinement powering middle-term elimination in first-figure syllogisms.
 2. **[1.2 Cantor Diagonalization, Russell's Paradox, and Lawvere Fixed-Point Escape](ch01-s02-cantor-diagonal-and-lawvere-fixed-points.md)**: Develops both wings of Lawvere's diagonal duality and the type barrier to reflexive self-description. Theorem [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape] proves the positive diagonal landing fixed-point equation $f(g(a_0, a_0)) = g(a_0, a_0)$, the existence of a captured diagonal under a fixed-point twist, and Cantor's antidiagonal Boolean stream escape across arbitrary stream catalogs and total computable binary evaluators; Theorem [@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier] proves relative semantic diagonal escape over surjective decoder catalogs, Tarskian unanswerability of the self-negating Boolean question $\neg \delta(L(\delta))$ relative to any latent coordinate assignment $L$, and the strict separation between state faithfulness (injectivity of $\mathrm{id}_{\mathrm{Bool}}$) and reflexive self-description closure.
+
+Both figures above come from one full lab, which also holds experiment cards for Cantor's streams, the evaluators, the latent coordinate and the involutive flip. In it you can rewrite any cell of the catalog, switch to the identity twist, or check all 512 catalogs of size $3 \times 3$ in the census.
+
+::: {.viz src="diagonal-escape" height="620"}
+**The diagonal escape lab.** Three scenes: one catalog read row by row, a census of every small catalog, and orbit transversals under an involutive flip; the nine experiment cards follow the worked examples of this chapter and of Sections 1.1 and 1.2.
+:::

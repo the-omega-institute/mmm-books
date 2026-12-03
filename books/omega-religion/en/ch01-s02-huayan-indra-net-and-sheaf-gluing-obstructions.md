@@ -29,6 +29,10 @@ $$
 
 The frozen theorem `decode_spec` (**`LEAN ✓`**) proves that for any valid local certificate $a$ selecting one admissible local row $a(n) \in \mathrm{rows}(n)$ per jewel that agrees on every tree-edge separator $S(p) \cap S(q)$ (`Valid T S rows a`), the explicit finite occurrence decoder $\operatorname{decode}(S, \mathrm{nodes}, \mathrm{hNodes}, a)$ reconstructs a global assignment whose restriction to every jewel scope $S(n)$ **recovers $a(n)$ identically**!
 
+::: {.viz src="nidana-indra-net" preset="ritree" height="500"}
+Decoding on a running-intersection tree. The chord $v_0 v_2$ (dashed, the separator $\{v_0, v_2\}$) splits the four-cycle into two three-variable jewels $n_1 = \{v_0, v_1, v_2\}$ and $n_2 = \{v_0, v_2, v_3\}$; the certificate is $a(n_1) = 111$ and $a(n_2) = 110$, whose rows agree on the separator. The amber pearls show the decoded state $g = (1, 1, 1, 0)$: both jewels are satisfied, and in the row of cells below it is the only full cell among the $16$ assignments.
+:::
+
 ## 1.2.2 Chordless Long-Cycle Obstructions, Nonconformal Clique Obstructions, and Tree Edge-Matching Failure Without Running Intersection
 
 What happens when a network of local perspectives violates acyclicity or running intersection? If every pair of local scopes has **identical projected relation sets across their entire intersection $S(e) \cap S(f)$**, is a global state guaranteed to exist? Three frozen obstruction theorems establish a decisive negative answer, isolating three distinct topological and combinatorial failure modes:
@@ -48,6 +52,24 @@ Each of these three obstructions carries a distinct structural lesson for compar
    Even if long chordless cycles are absent, suppose there is a finite subset of variables $C \subseteq V$ with $|C| \ge 3$ such that every pair of distinct elements $x \neq y \in C$ co-occurs in some local scope $S(e)$, yet no single jewel scope encompasses all of $C$ simultaneously ($\forall e,\ \neg(C \subseteq S(e))$—a **nonconformal clique** in hypergraph theory). `nonconformal_clique_obstruction` constructs nonempty finite local relations $R(e)$ valued in $\mathrm{Fin}(|C|-1)$ (consisting of tuples injective on $S(e) \cap C$): because every scope misses at least one vertex of $C$, $|S(e) \cap C| \le |C|-1$, so local injective embeddings exist everywhere and extend across every pairwise overlap $S(e) \cap S(f)$ via permutation extension (`Equiv.Perm.exists_extending_pair`); yet any global assignment $g : V \to \mathrm{Fin}(|C|-1)$ would have to map all $|C|$ vertices injectively into $|C|-1$ values, violating the pigeonhole principle (`Fintype.card_le_of_injective`)! Philosophically, this proves why Fazang's totality characteristic (*zongxiang*) cannot be replaced by fragmentary sub-views: when a clique of mutually conditioned factors lacks an overarching encompassing perspective, pairwise harmony can still collide with a global capacity obstruction.
 3. **Third Obstruction: Tree Edge-Matching Without Running Intersection (`edge_matching_without_ri_is_false`, `LEAN ✓`)**.
    Even on the acyclic 3-node tree $T = \mathrm{pathGraph}\,3$ ($0 - 1 - 2$), if scopes are assigned as $S(0) = \{0\}$, $S(1) = \{1\}$, and $S(2) = \{0\}$, the shared variable $0$ drops out at the middle node $1$, violating `RunningIntersection`. Here both tree-edge intersections $S(0) \cap S(1)$ and $S(1) \cap S(2)$ are empty ($\emptyset$), so singleton local rows setting $x_0 = 0$ at node $0$ and $x_0 = 1$ at node $2$ agree vacuously on every tree edge, yet admit no global assignment!
+
+All three obstructions can be seen one after another in the same checker. The first takes $n = 4$, with the rows of item 1 of the worked example in Section 1.2.3:
+
+::: {.viz src="nidana-indra-net" preset="square" height="500"}
+The chordless four-cycle. The pearls $v_0, \dots, v_3$ take the values $0$ and $1$; the jewels $e_0, e_1, e_2$ allow only $\{00, 11\}$ and $e_3$ only $\{01, 10\}$, cyan when satisfied and magenta when violated. All $6$ pairs of jewels have equal projections on their full overlaps; the rail runs through all $16$ assignments, and the row of cells below shows that none satisfies more than $3$ jewels: no cell is full, and there is no global state.
+:::
+
+The second replaces the cycle by a clique of three variables in pairs, with values in $\mathrm{Fin}(3-1) = \{0, 1\}$:
+
+::: {.viz src="nidana-indra-net" preset="clique" height="500"}
+The three-variable clique. Each jewel sees two pearls and allows only the injective rows $\{01, 10\}$; any two jewels overlap in one pearl, where both project to $\{0, 1\}$. Yet the three pearls would have to differ pairwise with only two values: the best of the $8$ assignments satisfies just $2$ jewels.
+:::
+
+The third happens on a tree, where a shared variable drops out halfway:
+
+::: {.viz src="nidana-indra-net" preset="nori" height="500"}
+The tree $n_0 - n_1 - n_2$ without running intersection. $n_0$ wants $x_0 = 0$, $n_1$ wants $x_1 = 0$ and $n_2$ wants $x_0 = 1$; both tree edges have empty overlaps, so the edges match. But $n_1$ in the middle does not hold $x_0$, so the two demands on $x_0$ never meet: the best of the $4$ assignments satisfies just $2$ jewels, and there is no global state.
+:::
 
 ## 1.2.3 Formal Definitions, Theorems, Four-Jewel Cycle Calculation, and Huayan Philology
 

@@ -11,3 +11,4 @@
   .hud-tl .sub { font-size: 11px; }
   .hud-bl { font-size: 10.5px; }
 }
+.ov { text-decoration: overline; text-decoration-thickness: 1px; }

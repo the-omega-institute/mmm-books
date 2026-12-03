@@ -48,6 +48,10 @@ $$
 
 更进一步，在部分与整体的形而上学（mereology）中，我们常常只能掌握若干局部视域或成对变量之间的局部规律（local laws），并试图将它们“粘合”（gluing）为统一的全局世界状态。在范畴论与拓扑层论（sheaf theory）中，若预层满足层条件，则重叠区域上相容的局部截面唯一粘合为全局截面；但在一般的约束与概率结构中，**成对局部边缘相容绝不保证全局状态的存在**。正如下文定理与手算算例所示，三个布尔变量上的局部相等与相异约束可以在每一个单变量投影边缘上完全一致（均覆盖 $\{\mathrm{false}, \mathrm{true}\}$），却因奇环阻挫（frustration cycle）而不存在任何全局三元组状态。
 
+::: {.viz src="same-readings" preset="frustrated" height="500"}
+**三条局部规律，没有一个整体。** 边 a–b、b–c 上的规律是“=”，边 a–c 上是“≠”；每个顶点旁标出的两条边投影都是 $\{\mathrm{F}, \mathrm{T}\}$，单看任何一个顶点都没有冲突。右边逐个检查 $\mathrm{Bool}^3$ 的 8 个候选：每一行至少有一个品红的 ✗，没有一行三条边全是青色的 ✓，三角形的顶点只剩问号（定理 [@thm-wphil-ch04-identity-operational-ontology-and-gluing] 第 6 项）。
+:::
+
 ::: {#def-wphil-ch04-relative-identity-and-scm-hierarchy .definition title="概念相对同一性、操作不可分辨核与布尔结构因果三层阶梯"}
 设 $X, C$ 为类型，$q : X \to C$ 为概念读出映射。
 
@@ -87,6 +91,10 @@ $$
 
 - 一方面，**观察核严格弱于干预核**（`observation_kernel_strictness_witness`）证明了存在两个结构因果模型 $M, N$，它们在事实观察机制下给出完全相同的分布（$\mathrm{Obs}(M) = \mathrm{Obs}(N)$），但在施加主动干预后立即分离（$\mathrm{Int}(M) \neq \mathrm{Int}(N)$）；
 - 另一方面，一旦给定具有父节点优先拓扑序（topological order）的有限结构因果模型，任何外生状态与外科干预赋值都唯一决定整个系统的因果求值轨迹（`parent_ordered_structure_evaluation_semantics`）。
+
+::: {.viz src="same-readings" preset="obsint" height="500"}
+**看见的一样，干预后分开。** 左表 M 的结果恒为 F，右表 N 的结果跟着处方 $x$ 走；实心青色是 T，空心是 F。只看 $x = \mathrm{F}$ 那一列，两表都是两个 F，阶梯最下一级 Obs 是青色的“=”；施加 $do(x = \mathrm{T})$ 后两列的计数不同，Int 一级成为品红的“≠”，两张表上的品红虚线框出这一层读到的两列（定理 [@thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions] 第 1 项）。
+:::
 
 20 世纪下半叶，分析形而上学与人工智能因果推理完成了决定性的合流。大卫·刘易斯在《因果性》（*Causation*, 1973）中用可能世界间的反事实依赖（“若原因 $C$ 未发生，则结果 $E$ 也不会发生”）定义因果；朱迪亚·珀尔在《因果性》（*Causality*, 2000）中将因果推理严格划分为三层阶梯（Causal Hierarchy / Ladder of Causation）：第一层是**观察（Seeing / $\mathrm{Obs}$）**，第二层是**干预（Doing / $\mathrm{Int}$）**，第三层是**反事实想象（Imagining / $\mathrm{CF}$）**；詹姆斯·伍德沃德则在《让事情发生》（*Making Things Happen*, 2003）中提出操纵主义因果论，指出因果解释的本质在于明确系统在理想外科干预序列下的不变量与响应商空间。
 
@@ -169,3 +177,9 @@ $$
 
 - 在 **[4.1 莱布尼茨不可分辨者同一、部分论粘合与局部—整体阻断](ch04-s01-leibniz-indiscernibility-and-mereological-gluing.md)** 中，我们首先证明莱布尼茨不可分辨者同一原理（PII）与属性读出族的联合单射性及对角线联合核之间的三等价判据（定理 [@thm-wp-ch04-s01-leibniz-joint-faithfulness-tfae]），以此解析布莱克对称双球宇宙；随后在操作本体论中建立真实验动作扩张收缩不可分辨核与重复动作标签保持有效商空间及对数容量 $\log_2 |X/{\sim}|$ 不变的对比定理（定理 [@thm-wp-ch04-s01-operational-ontology-expansion-and-redundancy-invariance]）；最后证明范畴层论中全局截面与成对重叠等化子的典范等价定理，并与三变量局部定律奇环阻挫形成精确对照（定理 [@thm-wp-ch04-s01-sheaf-equalizer-and-mereological-gluing-obstruction]）。
 - 在 **[4.2 伍德沃德操纵主义干预、反事实不变性与过度决定分离](ch04-s02-woodward-interventions-and-counterfactual-invariance.md)** 中，我们证明珀尔—伍德沃德硬外科干预的有效性、软干预的模块化局部机制替换公式、冗余干预递归复合不变性，以及微观更新能否无进位下降为宏观概念干预的充要判据（定理 [@thm-wp-ch04-s02-surgical-effectiveness-modularity-and-composition]）；进而通过稳态与翻转布尔模型证明两个系统可以在一切单世界完美干预下具有相同内生联合律、却在跨处方潜在结果上呈现概率为 $1$ 的反事实对立（定理 [@thm-wp-ch04-s02-counterfactual-opposition-under-interventional-equivalence]）；最后针对因果先占（preemption）与对称过度决定（symmetric overdetermination），证明布尔终态无法恢复先占生效原因，且任何对称不变的过度决定事件均不存在满足置换等变性的单一罪魁祸首归因规则（定理 [@thm-wp-ch04-s02-preemption-and-symmetric-overdetermination]）。
+
+上面三组论题共用一个交互实验室：读出族与它的联合核、三角形上的局部规律与局部截面、两个布尔因果模型的逐层比较，都可以在下图中改动并逐步播放。
+
+::: {.viz src="same-readings" height="620"}
+**同样的读数：完整实验室。** “同一”场景逐个施加读出，看联合核何时缩成对角线；“粘合”场景逐个检查 8 个候选全局状态，可以点边改规律或截面；“阶梯”场景逐层比较两个模型，可以点表格改结果（定理 [@thm-wphil-ch04-identity-operational-ontology-and-gluing]、[@thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions]）。
+:::
