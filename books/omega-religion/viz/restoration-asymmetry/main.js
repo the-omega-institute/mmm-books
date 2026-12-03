@@ -66,7 +66,7 @@
   const collisions = (log, k) => defect(range(k), (i) => rec(i, log), (i) => i);
 
   /* ---------- the two-doctrine scale ---------- */
-  const scaleAt = (k) => ({ a10: 20 - k, b10: 11 + k });           // α = a10 / 10, β = b10 / 10
+  const scaleAt = (k) => ({ a10: 20 - k, b10: 10 + k });           // α = a10 / 10, β = b10 / 10
   const util10 = (s, d, a) => (d && a ? s.a10 : !d && !a ? s.b10 : 0);
   const E20 = (s, a) => util10(s, true, a) + util10(s, false, a);    // E(a) = (½ u(true, a) + ½ u(false, a)), in twentieths
   const prefers = (s, d) => [true, false].filter((a) => [true, false].every((b) => b === a || util10(s, d, a) > util10(s, d, b)));
