@@ -117,15 +117,15 @@ In the worked example below, we audit all $12$ affine lines of $\operatorname{AG
 
    | Parallel Pencil Class | Line Equation ($\bmod\, 3$) | Three Palaces (Trigram & Number) | $(\mathbf{A}, \mathbf{B})$ Coordinate Triple | $\bmod\, 3$ Vector Sum | Integer Sum $\sum L$ | Lo Shu Magic Line? |
    | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-   | **Horizontal Rows** | $i \equiv -1$ | *Xùn* $4$, *Lí* $9$, *Kūn* $2$ | $(1,0),(2,2),(0,1)$ | $(0,0)$ | $4+9+2 = 15$ | **Yes** (Top row) |
+   | **Horizontal Rows** | $i \equiv +1$ | *Xùn* $4$, *Lí* $9$, *Kūn* $2$ | $(1,0),(2,2),(0,1)$ | $(0,0)$ | $4+9+2 = 15$ | **Yes** (Top row) |
    | (Slope $0$) | $i \equiv 0$ | *Zhèn* $3$, Center $5$, *Duì* $7$ | $(0,2),(1,1),(2,0)$ | $(0,0)$ | $3+5+7 = 15$ | **Yes** (Middle row) |
-   | | $i \equiv +1$ | *Gèn* $8$, *Kǎn* $1$, *Qián* $6$ | $(2,1),(0,0),(1,2)$ | $(0,0)$ | $8+1+6 = 15$ | **Yes** (Bottom row) |
-   | **Vertical Columns** | $j \equiv -1$ | *Xùn* $4$, *Zhèn* $3$, *Gèn* $8$ | $(1,0),(0,2),(2,1)$ | $(0,0)$ | $4+3+8 = 15$ | **Yes** (Left column) |
+   | | $i \equiv -1$ | *Gèn* $8$, *Kǎn* $1$, *Qián* $6$ | $(2,1),(0,0),(1,2)$ | $(0,0)$ | $8+1+6 = 15$ | **Yes** (Bottom row) |
+   | **Vertical Columns** | $j \equiv +1$ | *Xùn* $4$, *Zhèn* $3$, *Gèn* $8$ | $(1,0),(0,2),(2,1)$ | $(0,0)$ | $4+3+8 = 15$ | **Yes** (Left column) |
    | (Slope $\infty$) | $j \equiv 0$ | *Lí* $9$, Center $5$, *Kǎn* $1$ | $(2,2),(1,1),(0,0)$ | $(0,0)$ | $9+5+1 = 15$ | **Yes** (Middle column) |
-   | | $j \equiv +1$ | *Kūn* $2$, *Duì* $7$, *Qián* $6$ | $(0,1),(2,0),(1,2)$ | $(0,0)$ | $2+7+6 = 15$ | **Yes** (Right column) |
+   | | $j \equiv -1$ | *Kūn* $2$, *Duì* $7$, *Qián* $6$ | $(0,1),(2,0),(1,2)$ | $(0,0)$ | $2+7+6 = 15$ | **Yes** (Right column) |
    | **Main-Diagonal Pencil** | $i - j \equiv 0$ | *Xùn* $4$, Center $5$, *Qián* $6$ | $(1,0),(1,1),(1,2)$ | $(0,0)$ | $4+5+6 = 15$ | **Yes** (Main diagonal) |
-   | (Slope $+1$) | $i - j \equiv +1$ | *Zhèn* $3$, *Kǎn* $1$, *Kūn* $2$ | $(0,2),(0,0),(0,1)$ | $(0,0)$ | $3+1+2 = 6 \neq 15$ | **No** (Broken, $\mathbf{A}\equiv 0$) |
-   | | $i - j \equiv -1$ | *Lí* $9$, *Duì* $7$, *Gèn* $8$ | $(2,2),(2,0),(2,1)$ | $(0,0)$ | $9+7+8 = 24 \neq 15$ | **No** (Broken, $\mathbf{A}\equiv 2$) |
+   | (Slope $+1$) | $i - j \equiv -1$ | *Zhèn* $3$, *Kǎn* $1$, *Kūn* $2$ | $(0,2),(0,0),(0,1)$ | $(0,0)$ | $3+1+2 = 6 \neq 15$ | **No** (Broken, $\mathbf{A}\equiv 0$) |
+   | | $i - j \equiv +1$ | *Lí* $9$, *Duì* $7$, *Gèn* $8$ | $(2,2),(2,0),(2,1)$ | $(0,0)$ | $9+7+8 = 24 \neq 15$ | **No** (Broken, $\mathbf{A}\equiv 2$) |
    | **Anti-Diagonal Pencil** | $i + j \equiv 0$ | *Kūn* $2$, Center $5$, *Gèn* $8$ | $(0,1),(1,1),(2,1)$ | $(0,0)$ | $2+5+8 = 15$ | **Yes** (Anti-diagonal) |
    | (Slope $-1$) | $i + j \equiv -1$ | *Xùn* $4$, *Duì* $7$, *Kǎn* $1$ | $(1,0),(2,0),(0,0)$ | $(0,0)$ | $4+7+1 = 12 \neq 15$ | **No** (Broken, $\mathbf{B}\equiv 0$) |
    | | $i + j \equiv +1$ | *Lí* $9$, *Zhèn* $3$, *Qián* $6$ | $(2,2),(0,2),(1,2)$ | $(0,0)$ | $9+3+6 = 18 \neq 15$ | **No** (Broken, $\mathbf{B}\equiv 2$) |
