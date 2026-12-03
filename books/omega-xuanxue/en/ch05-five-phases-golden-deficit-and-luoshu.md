@@ -159,7 +159,7 @@ The worked example below performs a complete hand calculation verifying all $8$ 
 :::
 
 ::: {.viz src="luoshu-torus" preset="shift" height="500"}
-**Window on 9: the diagonals are no longer 15.** Move the window centre to $9$ (plane cell $(-1, 0)$) and the window reads $816 / 492 / 357$: the cyan rows and columns still give $15$, but the magenta diagonals give $8 + 9 + 7 = 24$ and $6 + 9 + 3 = 18$. They are exactly two wrap-around broken diagonals of the original window, with the sums $24$ and $18$ found in item 2; their $(\Sigma A, \Sigma B)$ on the right are $(6, 3)$ and $(3, 6)$, still zero mod $3$.
+**Window on 9: the diagonals are no longer 15.** Move the window centre to $9$ (book coordinates $(i, j) = (1, 0)$) and the window reads $816 / 492 / 357$: the cyan rows and columns still give $15$, but the magenta diagonals give $8 + 9 + 7 = 24$ and $6 + 9 + 3 = 18$. They are exactly two wrap-around broken diagonals of the original window, with the sums $24$ and $18$ found in item 2; their $(\Sigma A, \Sigma B)$ on the right are $(6, 3)$ and $(3, 6)$, still zero mod $3$.
 :::
 
 ::: {#rem-xuan-ch05-hetu-loshu-and-combinatorial-design .remark title="Historical Notes: Mingtang Nine Halls, Yang Hui's Magic Squares, and Euler's Graeco-Latin Designs"}

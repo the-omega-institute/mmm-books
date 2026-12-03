@@ -258,7 +258,7 @@
       dotAt(ctx, p, on ? P.cyan : P.dim, on ? dr * 1.5 : dr * 0.8, on ? 1 : 0.6);
       geo.ring.push({ x: y, p, r: Math.max(4, (R * TAU) / M60 / 2) });
     }
-    for (const y of [0, 15, 30, 45]) { const p = at(y, R + 18); text(ctx, String(y), p[0], p[1], P.dim, { size: 10 }); }
+    for (const y of [0, 15, 30, 45]) { const p = at(y, R + 23); text(ctx, String(y), p[0], p[1], P.dim, { size: 10 }); }
     ring(ctx, at(x), dr * 1.5 + 4, P.amber, 2.2);
     // the current test: (m/p) · x on the ring
     const cur = st.ev.find((ev) => ev.kind === 'test' && ev.n === k);
@@ -326,7 +326,7 @@
     }
     // ε, and the chosen x
     ctx.strokeStyle = P.orange; ctx.lineWidth = 2.4; ctx.strokeRect(x0 + eps[1] * cs + 2, y0 + eps[0] * cs + 2, cs - 4, cs - 4);
-    if (cs >= 22) text(ctx, 'ε', x0 + eps[1] * cs + 7, y0 + eps[0] * cs + 8, P.orange, { size: 10, align: 'left' });
+    if (cs >= 22) text(ctx, 'ε', x0 + eps[1] * cs + 7, y0 + (eps[0] + 1) * cs - 9, P.orange, { size: 11, align: 'left' });
     ctx.strokeStyle = P.ink; ctx.lineWidth = 1.6; ctx.strokeRect(x0 + c.j * cs - 1, y0 + c.i * cs - 1, cs + 2, cs + 2);
     // the walk t · x: the step number in the corner of each cell reached
     for (let s = 0; s <= k && s < o; s++) {
@@ -336,11 +336,11 @@
     }
     if (c.even && t >= o / 2 - 1e-9) {
       const hp = at(c.h[0], c.h[1]);
-      ring(ctx, hp, cs * 0.44, c.cls === 'sync' ? P.cyan : P.magenta, 3, 1);
+      ring(ctx, hp, cs * 0.38, c.cls === 'sync' ? P.cyan : P.magenta, 3, 1);
       if (cs >= 22) text(ctx, 'ord/2', hp[0], hp[1] + cs * 0.62, c.cls === 'sync' ? P.cyan : P.magenta, { size: 10, back: true });
     }
     const cur = at(mod(k * c.i, a), mod(k * c.j, b));
-    ring(ctx, cur, cs * 0.36, P.amber, 2.4, 1); dotAt(ctx, cur, P.amber, 0.1, 1, 10);
+    ring(ctx, cur, cs * 0.3, P.amber, 2.4, 1); dotAt(ctx, cur, P.amber, 0.1, 1, 10);
     geo.grid = { x0, y0, cs, a, b };
   }
 
