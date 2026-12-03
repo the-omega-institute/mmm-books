@@ -6,6 +6,12 @@ Philosophical inquiry into what a situated observer can know begins with reflect
 
 In 1715-1716, G. W. Leibniz challenged the foundations of Newtonian metaphysics in his correspondence with Samuel Clarke through a classic thought experiment: suppose space were an absolute container independent of objects, equipped with a privileged origin $a_0$; if God shifted every material body in the universe three feet to the right while preserving all pairwise differences $x - y$, any internal readout invariant under global translation would remain unchanged. Because the two worlds are indistinguishable across all possible internal observations, Leibniz argued, an absolute origin that differs between them is an empty metaphysical fiction. Across the ancient world in Warring States China, the later Mohist school in the *Mohist Canon* (*Mo Jing*, comprising *Canons A* and *Explanations A*) analyzed the interplay of sameness and difference (*tong yi jiao de*) and measurement standards (*fa*), reaching a parallel insight: every comparison (*bi*) requires a concrete classifying standard—such as a compass for circularity or a carpenter's square for rectangularity—to draw boundaries of sameness and difference among objects, whereas sameness or difference detached from all criteria of comparison is vacuous.
 
+The figure below draws this thought experiment on the integer line: a pair of positions is shifted by three, both absolute coordinates change, and the difference $x - y$ never does.
+
+::: {.viz src="observer-cuts" preset="shift" height="500"}
+Everything shifted by three. On the upper line the cyan $x$ and the magenta $y$ move from $(2, 1)$ to $(5, 4)$, and the bracket shows the difference $x - y = 1$ throughout; the dim circles are other pairs on the same shift orbit. The lower line is the internal readout $x - y$: every pair is sent to the same value $1$ (amber), so nothing leads back from the readout to the origin.
+:::
+
 This chapter brings Leibniz's relational argument and the Mohist theory of standards into Formal Concept Dynamics. We first prove that on any nontrivial candidate origin space acted upon pretransitively by a symmetry group (such as global translations), every invariant internal readout is necessarily constant, admitting neither a left-inverse decoder nor an internal origin-duplicating process (`no_absolute_origin_reconstruction`). We then establish the four-role kernel (`CUT`, `FLOW`, `ADMIT`, `ANCHOR`) of the **C-IRPT** (Concept-Interface-Remainder-Process-Topology) architecture together with its canonical quotient-cut normal form (`cutKernel_relation_iff`, `quotient_cut_kernel_normal_form`), and prove dependent concept fiber decomposition (`concept_fiber_decomposition`), universal least common refinement via product joins (`concept_join_universal`), and the order duality between effective concept classes and equivalence-relation lattices (`concept_kernel_order_duality`).
 
 ---
@@ -141,6 +147,12 @@ Let the state space consist of four binary pairs $X = \{0, 1\}^2 = \{s_{00}, s_{
 Notice how the first row illustrates Theorem [@thm-phil-ch01-concept-fiber-and-universal-join], clause (3)(iv): because $s_{00} \sim_{q_1} s_{01}$, $s_{01} \sim_{q_2} s_{11}$, and $s_{11} \sim_{q_1} s_{10}$, the transitive equivalence closure `Relation.EqvGen.setoid` of the union of the two kernels chains all 4 states into a single equivalence class, forcing the greatest common coarsening of $q_1$ and $q_2$ to be the constant readout $q_{\top}$!
 :::
 
+The figure below makes the cuts in the order of the second part of the example: first $q_1$, then $q_2$.
+
+::: {.viz src="observer-cuts" preset="join" height="500"}
+Two knives on $X = \{0,1\}^2$. On the left are the four states, and the boxed groups are the fibers of the current readout: one group before any cut, a top and a bottom group after $q_1$, and four single states after the joint readout $\operatorname{conceptJoin}(q_1, q_2)$. On the right is the kernel matrix, where cell $(x, y)$ is coloured exactly when $x$ and $y$ share a fiber: the cells drop from $16$ to $8$ to $4$, which is $\operatorname{Setoid.ker}(q_1) \sqcap \operatorname{Setoid.ker}(q_2)$; a separated cell shows the number of knives $k^*$ at which it was first cut.
+:::
+
 ---
 
 ## 1.5 Comparative Philosophical Horizon: Leibnizian Relationalism and the Mohist Canon on *Bi* and *Fa*
@@ -158,4 +170,10 @@ Having established the basic grammar by which an observer uses conceptual cuts (
 - In [1.2 Four-Role Epistemic Kernel Decomposition, Visible-Blind Orthogonality, and Boundary Stability](ch01-s02-four-role-epistemic-nuclei-and-horizon-boundaries.md), we prove the mutual independence of the four primitive C-IRPT semantic roles (`CUT`, `FLOW`, `ADMIT`, `ANCHOR`), the fourfold union decomposition of unified residuals, and the conservation of off-diagonal pairs across the sixteen-bucket role signature histogram ([@thm-oph-ch01-s02-four-role-independence-and-residual-union]); we establish the partition-topology continuity criterion for target recovery, the epistemic change trichotomy with the world fixed, and the exclusion of vacuous omniscience on inhabited fibers ([@thm-oph-ch01-s02-visible-blind-orthogonality-and-epistemic-trichotomy]); and we prove precision separation persistence and inverse-limit laws along compatible refinement towers ([@thm-oph-ch01-s02-boundary-separation-persistence-and-inverse-limit]).
 
 We then face a deeper question: **When an observer uses a concept inside a horizon $H$ to name a determinate region and negate its opposite, does every act of naming necessarily leave an unnamed remainder within that horizon? And what happens to negation itself when the observer's horizon $H$ expands, or when fine-grained positive and negative concepts are projected through a coarse-grained public readout?** That is the subject of [Chapter 2](ch02-relations-as-entities.md): Laozi's Dao-name boundary and Zhuangzi's perspectival logic in the *Qiwulun*.
+:::
+
+The examples of this chapter and its two sections can all be worked in the lab below, where the origin, cuts and frames scenes share one rail. The numbers on the screen are computations on finite models; the conclusions rest on Lean.
+
+::: {.viz src="observer-cuts" height="620"}
+The full lab: shift a pair of positions in the origin scene; in the cuts scene make the cuts one by one, merge along the chain of the common coarsening, or split level by level along the four-role tower while the kernel matrix follows; in the frames scene walk once round the three stations and see whether the carried value returns to $0$.
 :::

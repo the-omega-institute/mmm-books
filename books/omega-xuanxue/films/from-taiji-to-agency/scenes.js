@@ -174,10 +174,9 @@ function modelTag(s, x, y, a, o = {}) {
   const wh = tw(head, hs, F.zh, 700, 1) + 20, ws = tw(s, sz, F.zh, 400);
   const x0 = o.align === 'center' ? x - (wh + 12 + ws) / 2 : x;
   ctx.save(); ctx.globalAlpha = a;
-  ctx.fillStyle = rgba(C.argued, 0.18); ctx.fillRect(x0, y - 20, wh, 28);
-  ctx.strokeStyle = C.argued; ctx.lineWidth = 1.4; ctx.strokeRect(x0, y - 20, wh, 28);
+  ctx.fillStyle = rgba(C.argued, 0.9); ctx.fillRect(x0, y - 20, wh, 28);
   ctx.restore();
-  txt(head, x0 + 10, y - 1, { size: hs, fam: F.zh, w: 700, c: C.argued, a, ls: 1 });
+  txt(head, x0 + 10, y - 1, { size: hs, fam: F.zh, w: 700, c: C.white, a, ls: 1 });
   txt(s, x0 + wh + 12, y, { size: sz, fam: F.zh, c: C.white, a: a * 0.88 });
 }
 /* one line of a hexagram: yang solid, yin broken */
@@ -208,8 +207,8 @@ function icon(i, cx, cy, a) {
   if (a <= 0.003) return;
   if (i === 0) {        /* two poles and negation */
     disc(cx - 52, cy, 28, C.cyan, a); disc(cx + 52, cy, 28, C.mag, a);
-    txt('0', cx - 52, cy + 10, { size: 28, fam: F.orb, w: 700, align: 'center', c: C.cyan, a });
-    txt('1', cx + 52, cy + 10, { size: 28, fam: F.orb, w: 700, align: 'center', c: C.mag, a });
+    txt('0', cx - 52, cy + 10, { size: 28, fam: F.math, w: 700, align: 'center', c: C.cyan, a });
+    txt('1', cx + 52, cy + 10, { size: 28, fam: F.math, w: 700, align: 'center', c: C.mag, a });
     shortArrow(cx - 52, cy - 6, cx + 52, cy - 6, 30, 30, C.white, a * 0.8, 2); shortArrow(cx + 52, cy + 6, cx - 52, cy + 6, 30, 30, C.white, a * 0.8, 2);
   } else if (i === 1) { /* a hexagram (Tai: three yang lines below) */
     hexStack(7, 6, cx - 50, cy - 52, 100, { h: 11, gap: 7, a });
@@ -236,7 +235,7 @@ const TILES = [
   ['02', 'HEXAGRAMS', '六十四卦', 'the hexagrams'],
   ['03', 'FIVE PHASES', '五行生克', 'the five phases'],
   ['04', 'STEMS · BRANCHES', '天干地支', 'a sixty-day cycle'],
-  ['05', 'LUO SHU', '九宫洛书', 'a magic square'],
+  ['05', 'LO SHU', '九宫洛书', 'a magic square'],
   ['06', 'FATE · AGENCY', '知命立命', 'and fate']
 ];
 function tile(i, x, y, w, h, a, hot = 0) {
@@ -259,7 +258,7 @@ SCENES.open = S => {
   txt(DATA.film.title_zh, W / 2, ty, { size: 104 * sc, fam: F.zh, w: 900, align: 'center', c: C.white, a: ta * clamp(p * 1.6), ab: 4 * sc });
   txt(scramble(DATA.film.title.toUpperCase(), p, 3), W / 2, ty + 78 * sc, { size: 40 * sc, fam: F.orb, w: 900, align: 'center', c: C.white, a: ta, ls: 6 * sc, ab: 2 });
   /* the six chapters, each as it is named */
-  const tw0 = 262, gap = 20, x0 = W / 2 - (6 * tw0 + 5 * gap) / 2;
+  const tw0 = 240, gap = 18, x0 = W / 2 - (6 * tw0 + 5 * gap) / 2;
   TILES.forEach((t, i) => {
     const q = Q(S, 0, t[3], 0.5);
     tile(i, x0 + i * (tw0 + gap), 380, tw0, 270, q * out, Q(S, 0, t[3], 0.3) * (1 - Q(S, 0, t[3], 0.6, 1.0)));
@@ -309,7 +308,7 @@ SCENES.taiji = S => {
   const ra = at(S, 0, 0.6, 0.2) * out;
   panel(980, 228, 800, 590, ra, C.cyan, 'FOUR IMAGES · 四象 · J(x) = x ⊕ 11');
   const qJ = Q(S, 1, 'Flip both lines', 0.6), qP = Q(S, 1, 'Each line flips', 0.6), qX = Q(S, 1, 'exclusive or', 0.6);
-  const cols = { g: 1006, x: 1080, nm: 1150, j: 1320, p1: 1478, p2: 1580, x2: 1700 };
+  const cols = { g: 1006, x: 1080, nm: 1150, j: 1310, p1: 1460, p2: 1560, x2: 1670 };
   txt('x', cols.x, 290, { size: 20, fam: F.mono, w: 700, c: C.dim, a: ra });
   txt('J(x)', cols.j, 290, { size: 20, fam: F.mono, w: 700, c: C.dim, a: ra * qJ });
   txt('P₁', cols.p1, 290, { size: 22, fam: F.math, w: 700, align: 'center', c: C.dim, a: ra });
@@ -334,11 +333,11 @@ SCENES.taiji = S => {
     };
     pv(XU.P1, cols.p1); pv(XU.P2, cols.p2);
     const xv = XU.P1(s) ^ XU.P2(s), xj = XU.P1(j) ^ XU.P2(j);
-    if (qX > 0) fillBox(cols.x2 - 50, y - 30, 100, 42, rgba(C.now, 0.14), ri * qX);
+    if (qX > 0) fillBox(cols.x2 - 54, y - 30, 108, 42, rgba(C.now, 0.14), ri * qX);
     txt(qX > 0 ? `${xv} → ${xj}` : String(xv), cols.x2, y, { size: 26, fam: F.mono, w: 700, align: 'center', c: qX > 0 ? C.now : C.white, a: ri });
   });
-  txt('orbit {00, 11}', 1760, 462, { size: 15, fam: F.mono, align: 'right', c: C.dim, a: ra * qJ });
-  txt('orbit {01, 10}', 1760, 650, { size: 15, fam: F.mono, align: 'right', c: C.dim, a: ra * qJ });
+  txt('orbit {00, 11}', 1006, 466, { size: 15, fam: F.mono, c: C.dim, a: ra * qJ });
+  txt('orbit {01, 10}', 1006, 652, { size: 15, fam: F.mono, c: C.dim, a: ra * qJ });
   txt('P₁: line 1 yang · P₂: line 2 yang · both flip, their xor does not', 1006, 694, { size: 18, fam: F.math, c: C.dim, a: ra * qP });
   leanChip(1006, 752, LEAN.xor, Q(S, 1, 'Lean proves that too', 0.6) * out, { size: 22, maxW: 740 });
 };
@@ -378,11 +377,13 @@ SCENES.cube = S => {
   for (let k = 0; k < 7; k++) {
     txt(`k=${k}`, CUBE.x0 + k * CUBE.dx, 226, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.dim, a: shellA(k) });
     const qa = u >= c0 + (c1 - c0) * k / 7 ? clamp((u - c0 - (c1 - c0) * k / 7) / 0.35) : 0;
-    txt(String(XU.shells[k].length), CUBE.x0 + k * CUBE.dx, 808, { size: 38, fam: F.orb, w: 900, align: 'center', c: kk === k ? C.now : C.white, a: qa * out });
+    txt(String(XU.shells[k].length), CUBE.x0 + k * CUBE.dx, 808, { size: 38, fam: F.math, w: 700, align: 'center', c: kk === k ? C.now : C.white, a: qa * out });
   }
   /* labels of the focus corner */
   if (f1 > 0) {
-    const p = cubePos(focus), nm = HEX_NAME[focus];
+    const p = cubePos(focus), nm = HEX_NAME[focus], right = XU.where[focus][0] === 6;
+    const lw = tw(`${nm[0]} ${nm[1]}`, 22, F.zh, 700) + 16, lx = right ? p[0] - 24 - lw : p[0] + 8;
+    fillBox(lx, p[1] - 40, lw, 34, C.bg, 0.8 * f1 * out);
     txt(`${nm[0]} ${nm[1]}`, p[0] + (XU.where[focus][0] === 6 ? -16 : 16), p[1] - 14, { size: 22, fam: F.zh, w: 700, align: XU.where[focus][0] === 6 ? 'right' : 'left', c: C.now, a: f1 * out });
   }
   /* right panel */
