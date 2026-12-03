@@ -48,6 +48,10 @@ Two structural consequences follow immediately from Definition `[@def-xuan-ch03-
   $$
   Thus Mutual Generation and Mutual Overcoming are algebraically isomorphic dynamical systems: relabeling the phases by the automorphism $A$ turns the generation cycle directly into the overcoming cycle.
 
+::: {.viz src="wuxing-cycle" preset="ke" height="500"}
+The star of overcoming. Overcoming $k = g^2$: Wood $\to$ Earth $\to$ Water $\to$ Fire $\to$ Metal $\to$ Wood, skipping one phase each time yet still visiting all five in one stroke, back at Wood after $5$ moves. The faint outer pentagon holds the $5$ edges of generation; together they are exactly the $10$ edges of $K_5$. The orders and the edge counts here are the page's finite enumeration.
+:::
+
 ---
 
 ## 3.2 Exact Order Verification by Prime-Factor Stripping and Half-Order Involution Synchronization
@@ -78,6 +82,10 @@ For item 1 (`stripFactors_correct`), induction on single-prime stripping `stripF
 :::
 
 Theorem `[@thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization]` explains two key structural features of cyclic systems: in $\mathbb{Z}_5$, where $m = 5$ is prime ($P = [5]$), checking $x^{5/5} = x \neq 0$ immediately certifies via `stripFactors_correct` that every non-trivial translation (whether $+1$ generation or $+2$ overcoming) has exact order $5$; in multi-channel even-order cyclic products ($\prod_{i \in I} G_i$ with $|I| \ge 2$), `failure_count_le` proves that simultaneous half-period polarity reversal across all channels requires strict alignment of 2-adic order valuations and occupies at most a $2^{-( |I|-1 )}$ fraction of the joint state space.
+
+::: {.viz src="wuxing-cycle" preset="sync" height="500"}
+Half-period synchronization in two channels. In $\mathbb{Z}_4 \times \mathbb{Z}_6$, $\epsilon = (2, 3)$, and each cell shows the order of its element. The element $x = (2, 1)$ has order $\operatorname{lcm}(2, 6) = 6$, and at $t = 3$, $3 \cdot x = (2, 3) = \epsilon$: both components reach their elements of order $2$ at the same time. The cyan cells (half period on $\epsilon$) and the blue cells (odd order) number $6$, and $6 \cdot 2 = 12 \le 24$ is exactly the bound of `failure_count_le` for $|I| = 2$; for the other $18$ elements the half period is not $\epsilon$. These counts are the page's finite enumeration.
+:::
 
 ---
 
@@ -162,6 +170,12 @@ With the phase encoding $0:\text{Wood},\; 1:\text{Fire},\; 2:\text{Earth},\; 3:\
 | **3** | **Exact Period Certification from Returning Exponents** | Prime-factor stripping algorithm `stripFactors` | $x^m=1 \Longrightarrow \mathrm{stripFactors}\;x\;P\;m = \mathrm{orderOf}\;x$ | `VerifiedPrimeFactorStripping.stripFactors_correct` | `LEAN ✓` |
 | **4** | **Multi-Channel Half-Period Polarity Synchronization** | Alignment of 2-adic order valuations across $\prod_{i\in I} G_i$ | Synchronized count $\times 2^{|I|-1} \le \prod_{i\in I} |G_i|$ | `HalfOrderSynchronization.failure_count_le` | `LEAN ✓` |
 | **5** | **Limits of Power-Map Conjugacy and Spectral Matching** | Square-cube conjugacy separation and identity-Jordan minpoly contrast | $\neg\exists f$ jointly conjugating $p^2,p^3$; $\mathrm{minpoly}(\rho_0)\neq\mathrm{minpoly}(\rho_{\mathrm{uni}})$ | `PowerMapSeparation.result`, `identity_jordan_generator_contrast_package` | `LEAN ✓` |
+
+The lab below puts the three objects of this chapter on one page: the four steps and the relabelling by multipliers on the wheel of the Five Phases, prime-factor stripping in $\mathbb{Z}_{60}$, and half-period synchronization in products.
+
+::: {.viz src="wuxing-cycle" height="500"}
+The full Five Phases cycle lab. The three scenes share one timeline, and the experiment cards on the left are the pictures cited in this chapter and in Sections 3.1 and 3.2; every number on the page comes from enumerating finite sets and is only a numerical demonstration, while the theorems rest on the frozen declarations listed on the right.
+:::
 
 ::: {#rem-xuan-ch03-hongfan-zouyan-and-prime-five-minimality .remark title="Mathematical Note: Why Five Phases? The Minimal Prime Theorem for Dual Hamiltonian Cycles"}
 Why did classical Chinese natural philosophy settle specifically on **five** phases (*Wuxing*) rather than three, four, or six to model a self-regulating network of generation and overcoming? Cyclic group combinatorics supplies a striking arithmetic answer:

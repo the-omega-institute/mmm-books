@@ -48,6 +48,10 @@ $$
   $$
   这表明相生循环 $g$ 与相克循环 $k$ 在对称群 $S_5$（乃至仿射群 $\mathrm{AGL}(1, \mathbb{F}_5)$）中属于同一个共轭类：通过自同构重标号 $A$，“顺生”在代数结构上完全同构于“隔克”。
 
+::: {.viz src="wuxing-cycle" preset="ke" height="500"}
+相克的五角星。相克 $k = g^2$：木 $\to$ 土 $\to$ 水 $\to$ 火 $\to$ 金 $\to$ 木，每次隔一相，仍一笔走遍五相，$5$ 步回到木。淡色的外五边形是相生的 $5$ 条边，两者合起来正是 $K_5$ 的 $10$ 条边。这里的阶与边数都是页面的有限枚举。
+:::
+
 ---
 
 ## 3.2 精确群阶的素因子剥离验证与多通道循环群半阶对合同步
@@ -78,6 +82,10 @@ $$
 :::
 
 定理 `[@thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization]` 对理解周期系统有重要启示：在五阶群 $\mathbb{Z}_5$ 中，因为 $m = 5$ 是奇素数，$P = [5]$，任何非零元素 $x \neq 0$ 都满足 $x^{5/5} = x^1 \neq 0$，由 `stripFactors_correct` 知全部四个非零相位（无论步长是 $+1$ 相生还是 $+2$ 相克）的精确阶皆为 $5$，不存在任何真子周期退化；而在包含多个偶数周期通道的复合历法或节律系统（$|I| \ge 2$）中，定理 `failure_count_le` 证明了“各通道在半周期处同时翻转极性”要求各分量的 $2$-幂次阶严格对齐，其容许状态比例随通道数 $|I|$ 以 $2^{-( |I|-1 )}$ 指数衰减。
+
+::: {.viz src="wuxing-cycle" preset="sync" height="500"}
+两个通道的半周期同步。在 $\mathbb{Z}_4 \times \mathbb{Z}_6$ 中 $\epsilon = (2, 3)$，格子里的数是元素的阶。图中 $x = (2, 1)$ 的阶是 $\operatorname{lcm}(2, 6) = 6$，走到 $t = 3$ 时 $3 \cdot x = (2, 3) = \epsilon$，两个分量同时落在各自的二阶元上。青色格（半周期落在 $\epsilon$）与蓝色格（阶为奇数）共 $6$ 个，$6 \cdot 2 = 12 \le 24$，正是 `failure_count_le` 在 $|I| = 2$ 时的上界；其余 $18$ 个元素的半周期都不是 $\epsilon$。这些计数是页面的有限枚举。
+:::
 
 ---
 
@@ -162,6 +170,12 @@ $$
 | **3** | **周期回归与最小真周期核验** | 幺半群元素阶的素因子剥离算法 `stripFactors` | $x^m=1 \Longrightarrow \mathrm{stripFactors}\;x\;P\;m = \mathrm{orderOf}\;x$ | `VerifiedPrimeFactorStripping.stripFactors_correct` | `LEAN ✓` |
 | **4** | **多通道节律半周期对合同步** | 有限循环群直积 $\prod_{i\in I} G_i$ 上的 $2$-adic 阶对齐 | 同步子集基数 $\times 2^{|I|-1} \le \prod_{i\in I} |G_i|$ | `HalfOrderSynchronization.failure_count_le` | `LEAN ✓` |
 | **5** | **高阶幂映射与剪切演化的不可约性** | 平方／立方幂共轭分离与恒等／若尔当极小多项式对比 | $\neg\exists f$ 联合共轭 $p^2,p^3$；$\mathrm{minpoly}(\rho_0)\neq\mathrm{minpoly}(\rho_{\mathrm{uni}})$ | `PowerMapSeparation.result`、`identity_jordan_generator_contrast_package` | `LEAN ✓` |
+
+下面的实验把本章的三个对象放在同一页上：五行圈上的四个步长与倍乘重标号、$\mathbb{Z}_{60}$ 中的素因子剥离，以及直积中的半周期同步。
+
+::: {.viz src="wuxing-cycle" height="500"}
+完整的五行循环实验。三个场景共用一条时间轴，左侧的实验卡就是本章与 3.1、3.2 两节引用的图；页面上的数字都来自对有限集合的逐一枚举，只是数值演示，定理依据是右侧列出的冻结声明。
+:::
 
 ::: {#rem-xuan-ch03-hongfan-zouyan-and-prime-five-minimality .remark title="数理评注：为什么“五行”必须是素数 p = 5？最小双哈密顿圈素数定理"}
 从《尚书·洪范》到董仲舒《春秋繁露》，中国古典自然哲学为何不取“三行”“四行”或“六行”，而独取**五**行来构建“相生”与“相克”的双重反馈循环？有限循环群论为此提供了一个极为干净的算术充要解释：

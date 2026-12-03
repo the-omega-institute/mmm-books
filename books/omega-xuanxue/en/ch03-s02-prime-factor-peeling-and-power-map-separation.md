@@ -92,6 +92,10 @@ Theorem [@thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation] delivers tw
 - By clause (1) (`stripTwos_correct`), whenever a fivefold cycle ($\operatorname{orderOf}(x) = 5$, odd) is embedded inside an even composite calendar period $m = 2^k \cdot 5$ (such as $m = 10$ or $m = 60$), `stripTwos` strips away the entire dyadic factor $2^k$ and leaves an odd exponent $M$, cleanly separating the binary Yin-Yang polarity layer from the odd-prime Five-Phase core.
 - By clause (2) (`PowerMapSeparation.result`), the fact that a single automorphism $A_v \in \operatorname{Aut}(\mathbb{Z}/5\mathbb{Z})$ simultaneously intertwines all power maps on $\mathbb{Z}/5\mathbb{Z}$ is a consequence of abelian cyclic structure; in non-abelian finite groups, the square map (stride-2 analog) and cube map (stride-3 analog) develop joint topological invariants that obstruct simultaneous conjugacy.
 
+::: {.viz src="wuxing-cycle" preset="half" height="500"}
+Dyadic halving. In $\mathbb{Z}/60\mathbb{Z}$ take $x = 6$, of order $10$: $30 \cdot 6 \equiv 0$, so $60 \to 30$; $15 \cdot 6 \equiv 30 \neq 0$, so `stripTwos` stops at $M_2 = 30$. Then $30 / 10 = 3$ is odd and $15 \cdot 6 \equiv 5 \cdot 6 \equiv 30$: when the order is even, the half-period power survives, as clause (1) states. For the five-phase element $x = 12$, of order $5$, halving stops at the odd number $15$.
+:::
+
 ---
 
 ## 3.2.4 Worked Example: Prime-Factor Peeling Traces on $\mathbb{Z}/5\mathbb{Z}$ and $\mathbb{Z}/60\mathbb{Z}$ and Shift Power Separation
@@ -116,6 +120,10 @@ We now trace `stripTwos` and `stripFactorsCost` explicitly on elements of $\math
 
    - **Discrete Logarithm (Relative Power Exponent) Separation**: By [@thm-xuan-ch03-s01-cyclic-generator-order-and-card], clause (1), every shift is a unique power $g_u = g_1^u$ ($u \in \{1, 2, 3, 4\}$). Acting once on the origin $0$ (Wood) yields $g_u(0) = u \in \{1(\text{Fire}), 2(\text{Earth}), 3(\text{Metal}), 4(\text{Water})\}$, separating all four shifts in a single step.
    - **Undirected Chord Spectrum and Directed Chirality Separation**: Pairing each shift with its inverse separates the generation pair $\{g_1, g_4 = g_1^{-1}\}$ (whose symmetrized operator $g_1 + g_1^{-1}$ has real eigenvalue $2\cos(2\pi/5) = \frac{\sqrt{5}-1}{2} > 0$, outer pentagon edges) from the overcoming pair $\{g_2, g_3 = g_2^{-1}\}$ (whose symmetrized operator $g_2 + g_2^{-1}$ has real eigenvalue $2\cos(4\pi/5) = -\frac{\sqrt{5}+1}{2} < 0$, inner pentagram chords), while the sign of the imaginary Fourier component $\sin(2\pi u / 5)$ separates forward shifts ($u \in \{1, 2\}$) from backward shifts ($u \in \{3, 4\}$).
+:::
+
+::: {.viz src="wuxing-cycle" preset="peel" height="500"}
+The test record of prime-factor stripping for $x = 12$, $m = 60$, $P = [2, 3, 5]$. By the definition of `stripFactorCost`, a power test is made only when $p$ divides the current $m$: $p = 2$ makes two tests ($60 \to 30 \to 15$) and stops because $2 \nmid 15$; $p = 3$ makes one ($5 \cdot 12 \equiv 0$, $15 \to 5$) and stops because $3 \nmid 5$; $p = 5$ makes one ($1 \cdot 12 \not\equiv 0$, so $m$ stays $5$). That is $2 + 1 + 1 = 4$ tests, giving the order $5$ within the bound $8$. The page makes the same count for all $60$ elements of $\mathbb{Z}/60\mathbb{Z}$, and every count is $3$ or $4$.
 :::
 
 To summarize the contrast between abelian prime cycles and general non-abelian finite groups, we tabulate the invariants of the four shift powers on $\mathbb{Z}/5\mathbb{Z}$ alongside the order-$4374$ separation phenomenon:

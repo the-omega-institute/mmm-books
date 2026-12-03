@@ -31,12 +31,16 @@
 
   /* ---------- the Lo Shu on the plane ---------- */
   const LS = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
-  /** The number in plane cell (i, j): row i counted downwards, column j rightwards, 5 at (0, 0); period 3 both ways. */
+  /** The number in plane cell (r, c): row r counted downwards, column c rightwards, 5 at (0, 0); period 3 both ways.
+      Internal only. The reader sees the book's centred coordinates (i, j) = (−r, −c): i grows upwards, j leftwards,
+      so that v = 3A + B + 1 with A = (i − j + 1) mod 3 and B = (i + j + 1) mod 3 (9 at (1, 0), 3 at (0, 1)). */
   const val = (i, j) => LS[mod(i + 1, 3)][mod(j + 1, 3)];
+  const bookIJ = ([r, c]) => [0 - r, 0 - c];
   /** The two ternary digits of v = 3A + B + 1. */
   const AB = (v) => [Math.floor((v - 1) / 3), (v - 1) % 3];
   /** The twelve lines of AG(2, 3), as offsets (row, column) from the window centre. The wrap-around ones are straight in
-      the plane and leave the window by one cell; that cell carries the same number as its twin three cells away. */
+      the plane and leave the window by one cell; that cell carries the same number as its twin three cells away. Their
+      names use the book's (i, j) = (−row, −column): i − j = column − row, i + j = −(row + column). */
   const LINES = [
     { kind: 'row', cells: [[-1, -1], [-1, 0], [-1, 1]], name: ['上行', 'top row'] },
     { kind: 'row', cells: [[0, -1], [0, 0], [0, 1]], name: ['中行', 'middle row'] },
@@ -46,10 +50,10 @@
     { kind: 'col', cells: [[-1, 1], [0, 1], [1, 1]], name: ['右列', 'right col.'] },
     { kind: 'diag', cells: [[-1, -1], [0, 0], [1, 1]], name: ['主对角', 'diagonal'] },
     { kind: 'diag', cells: [[-1, 1], [0, 0], [1, -1]], name: ['副对角', 'anti-diag.'] },
-    { kind: 'wrap', cells: [[-1, 0], [0, 1], [1, 2]], name: ['i−j≡−1', 'i−j≡−1'] },
-    { kind: 'wrap', cells: [[-1, -2], [0, -1], [1, 0]], name: ['i−j≡+1', 'i−j≡+1'] },
-    { kind: 'wrap', cells: [[-1, 0], [0, -1], [1, -2]], name: ['i+j≡−1', 'i+j≡−1'] },
-    { kind: 'wrap', cells: [[-1, 2], [0, 1], [1, 0]], name: ['i+j≡+1', 'i+j≡+1'] }
+    { kind: 'wrap', cells: [[-1, 0], [0, 1], [1, 2]], name: ['i−j≡+1', 'i−j≡+1'] },
+    { kind: 'wrap', cells: [[-1, -2], [0, -1], [1, 0]], name: ['i−j≡−1', 'i−j≡−1'] },
+    { kind: 'wrap', cells: [[-1, 0], [0, -1], [1, -2]], name: ['i+j≡+1', 'i+j≡+1'] },
+    { kind: 'wrap', cells: [[-1, 2], [0, 1], [1, 0]], name: ['i+j≡−1', 'i+j≡−1'] }
   ];
   function lineAt(c, ln) {
     const cells = ln.cells.map(([di, dj]) => [c[0] + di, c[1] + dj]), vs = cells.map(([i, j]) => val(i, j)), ab = vs.map(AB);
@@ -387,7 +391,8 @@
       const c = S.c, LL = linesAt(c), eight = LL.slice(0, 8), n15 = eight.filter((x) => x.sum === 15).length, tr = triples(c), W3 = windowAt(c);
       const wraps = LL.slice(8).map((x) => x.sum).join(L('、', ', '));
       big = L(`${kk} 条线 · ${LL.slice(0, kk).filter((x) => x.sum === 15).length} 条和为 15`, `${kk} line${kk === 1 ? '' : 's'} · ${LL.slice(0, kk).filter((x) => x.sum === 15).length} sum to 15`);
-      sub = L(`窗口中心 ${val(c[0], c[1])} · 平面坐标 (${c[0]}, ${c[1]}) · ${W3.map((r) => r.join('')).join(' / ')}`, `window centre ${val(c[0], c[1])} · plane cell (${c[0]}, ${c[1]}) · ${W3.map((r) => r.join('')).join(' / ')}`);
+      const ij = bookIJ(c);
+      sub = L(`窗口中心 ${val(c[0], c[1])} · 书中坐标 (i, j) = (${ij[0]}, ${ij[1]}) · ${W3.map((r) => r.join('')).join(' / ')}`, `window centre ${val(c[0], c[1])} · book coordinates (i, j) = (${ij[0]}, ${ij[1]}) · ${W3.map((r) => r.join('')).join(' / ')}`);
       ro += row('key', L('过中心的八条线里和为 15 的', 'Lines through the centre summing to 15'), `<b>${n15} / 8</b>${L(`对角线 ${eight[6].sum}、${eight[7].sum} · 四条环绕线 ${wraps}`, `diagonals ${eight[6].sum}, ${eight[7].sum} · wrap-around lines ${wraps}`)}`);
       ro += row('c', L('十二条线 (ΣA, ΣB) ≡ (0, 0) mod 3', 'Twelve lines with (ΣA, ΣB) ≡ (0, 0) mod 3'), `${LL.filter((x) => x.zero).length} / 12`);
       ro += row('', L('84 个三点组：共线 ⇔ 零和', '84 triples: collinear ⇔ zero sum'), L(`${tr.agree} / ${tr.total} 一致 · 共线 ${tr.coll} · 零和 ${tr.zero}`, `${tr.agree} / ${tr.total} agree · ${tr.coll} collinear · ${tr.zero} zero-sum`));
@@ -530,7 +535,7 @@
       const T = TOR;
       return {
         scene: S.scene, t: clock.t, k: k(), max: clock.max, playing: clock.playing, preset: cards.current,
-        c: S.c.slice(), window: windowAt(S.c), lines: linesAt(S.c).map((x) => ({ vs: x.vs.slice(), sum: x.sum, sA: x.sA, sB: x.sB, zero: x.zero })),
+        c: S.c.slice(), window: windowAt(S.c), ij: bookIJ(S.c), lines: linesAt(S.c).map((x) => ({ vs: x.vs.slice(), sum: x.sum, sA: x.sA, sB: x.sB, zero: x.zero, name: x.ln.name.slice() })),
         triples: triples(S.c), magicCentres: MAGIC_CENTRES.map((c) => c.slice()),
         search: { count: SEARCH.count, hist: SEARCH.hist.slice(), magic: SEARCH.magic.slice() }, images: IMAGES.map(sq), inD4: IN_D4, centre5: CENTRE5,
         torus: { n: T.n, m: T.m, act: T.act, side: T.side, g: T.g, classes: T.big.count, small: T.small.count, hmin: T.hmin, vmin: T.vmin, fH: T.fH, fV: T.fV, chain: T.chain.slice(), chainOk: T.chainOk.slice(), D: T.D },
@@ -540,7 +545,7 @@
     seek: (t) => { clock.pause(); clock.set(t); }, scene: (sc, t) => setScene(sc, t),
     /** The class label of plane cell (x, y) of the symmetric torus pattern, and the colour index of the arbitrary one. */
     torusClass: (x, y) => TOR.big.at(x, y), torusF: (x, y) => TOR.fAt(x, y),
-    /** Viewport coordinates of the centre of plane cell (i, j) in the scene of the twelve lines. */
+    /** Viewport coordinates of the centre of plane cell (row i, column j; internal, not the book's) in the scene of the twelve lines. */
     cell: (i, j) => { const r = $('cv').getBoundingClientRect(); return geo && geo.kind === 'plane' ? { x: r.left + geo.X(j), y: r.top + geo.Y(i) } : null; }
   };
   /** Cover: the plane with the window on 5 and all twelve lines, wordless. */

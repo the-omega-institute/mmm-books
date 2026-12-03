@@ -15,6 +15,10 @@
 
 在代数语言中，“天次之序”赋予五相一个典范循环群坐标 $\mathbb{Z}/5\mathbb{Z} = \{0, 1, 2, 3, 4\}$，而“比”与“间”则恰好对应循环群 $\mathbb{Z}/5\mathbb{Z}$ 的两组非平凡生成元步长 $\{\pm 1\}$ 与 $\{\pm 2\}$。
 
+::: {.viz src="wuxing-cycle" preset="sheng" height="500"}
+比相生。相生 $g_1(x) = x + 1$：木 $\to$ 火 $\to$ 土 $\to$ 金 $\to$ 水 $\to$ 木，沿外五边形走 $5$ 步回到木。淡色的五角星是间相胜的 $5$ 条边；任意两相之间不是相生就是相克。
+:::
+
 ::: {.definition #def-xuan-ch03-s01-wuxing-cayley-and-automorphism title="五行循环群 Z/5Z、生克有向凯莱图与自同构共轭作用"}
 （**MODEL**）在模 $5$ 剩余类加群 $\mathbb{Z}/5\mathbb{Z}$ 及其乘法同构载体 $\operatorname{Cyclic}(5) = \operatorname{Multiplicative}(\operatorname{ZMod}\,5)$ 上，定义以下四项代数与图论结构：
 
@@ -91,6 +95,10 @@
 
 1. 在五阶群 $N = \mathbb{Z}/5\mathbb{Z}$ 上，自同构群 $\operatorname{Aut}(\mathbb{Z}/5\mathbb{Z}) = \{A_1, A_2, A_3, A_4\} \cong \mathbb{Z}/4\mathbb{Z}$ 中除恒等变换 $A_1$ 外的三个非平凡自同构 $A_2(x)=2x$、$A_3(x)=3x$、$A_4(x)=4x$ 均为**无不动点自同构**（仅固定原点 $0$）。它们在四个非零步长 $\{+1, +2, +3, +4\}$ 上正则传递作用，将“我生（$+1$）”“我克（$+2$）”“克我（$+3$）”“生我（$+4$）”四个有向五边形圈在固定原点 $0$（木）的前提下严格共轭互换。
 2. 当把五行的五阶循环视为五元置换群中的五重轴时，$S_5$ 中的 $24$ 个五阶循环恰好划分为 $24 / 4 = 6$ 条无向五重循环轴（每条轴包含 $g, g^2, g^3, g^4$ 四个生成元，即一条轴同时承载了一对正逆相生圈 $g, g^4$ 与一对正逆相克圈 $g^2, g^3$），且由 `icosahedral_axis_orbits` 知全部 $6$ 条五重轴在偶置换群 $A_5$ 下彼此共轭。
+
+::: {.viz src="wuxing-cycle" preset="conj" height="500"}
+倍乘重标号。$A_2(x) = 2x$ 把每一相移到 $2x$ 的位置：火到土、土到水、水到金、金到火，木不动；相生的箭头随之移动，走完时正好落在步长 $2$ 的相克五角星上，即 $A_2 g_1 A_2^{-1} = g_2$。紫色圈标出唯一的不动点 $0$（木），与 `prime_automorphism_fixedPointFree` 在 $N = \mathbb{Z}/5\mathbb{Z}$ 上的结论一致；逐相核对是页面的有限枚举。
+:::
 
 ---
 

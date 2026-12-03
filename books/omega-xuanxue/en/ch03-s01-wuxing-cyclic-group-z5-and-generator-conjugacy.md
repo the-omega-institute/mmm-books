@@ -15,6 +15,10 @@ In the *Wuxing zhi Yi* (*Meaning of the Five Phases*) chapter of the *Chunqiu Fa
 
 Algebraically, the "heavenly order" assigns the five phases to the residue classes of $\mathbb{Z}/5\mathbb{Z} = \{0, 1, 2, 3, 4\}$, while "adjacent" and "alternating" correspond precisely to the two nontrivial undirected generator step classes $\{\pm 1\}$ and $\{\pm 2\}$ of $\mathbb{Z}/5\mathbb{Z}$.
 
+::: {.viz src="wuxing-cycle" preset="sheng" height="500"}
+Adjacent generation. Generation $g_1(x) = x + 1$: Wood $\to$ Fire $\to$ Earth $\to$ Metal $\to$ Water $\to$ Wood, five moves round the outer pentagon back to Wood. The faint star holds the $5$ edges of alternating overcoming; any two phases are related either by generation or by overcoming.
+:::
+
 ::: {.definition #def-xuan-ch03-s01-wuxing-cayley-and-automorphism title="The Five-Phase Cyclic Group Z/5Z, Directed Generation-Overcoming Cayley Graphs, and Automorphism Conjugation"}
 (**MODEL**) On the additive cyclic group $\mathbb{Z}/5\mathbb{Z}$ and its multiplicative carrier $\operatorname{Cyclic}(5) = \operatorname{Multiplicative}(\operatorname{ZMod}\,5)$, we define four algebraic and graph-theoretic structures:
 
@@ -91,6 +95,10 @@ Theorem [@thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy] illu
 
 1. On $N = \mathbb{Z}/5\mathbb{Z}$, the three non-trivial automorphisms $A_2(x)=2x$, $A_3(x)=3x$, and $A_4(x)=4x$ in $\operatorname{Aut}(\mathbb{Z}/5\mathbb{Z}) \cong \mathbb{Z}/4\mathbb{Z}$ are all **fixed-point-free** outside $0$. They act regularly and transitively on the four non-zero step sizes $\{+1, +2, +3, +4\}$, conjugating Generating ($+1$), Overcoming ($+2$), Being Overcome ($+3$), and Being Generated ($+4$) into one another while holding the origin $0$ (Wood) fixed.
 2. Viewing a five-phase ordering as a 5-cycle in the symmetric group $S_5$, the $24$ elements of order $5$ partition into $24 / 4 = 6$ undirected fivefold cyclic axes (each axis containing $g, g^2, g^3, g^4$, thereby bundling one pair of generation cycles $g, g^4$ with its complementary pair of overcoming cycles $g^2, g^3$), and `icosahedral_axis_orbits` proves that all $6$ fivefold axes form a single conjugacy orbit even under the alternating subgroup $A_5$.
+
+::: {.viz src="wuxing-cycle" preset="conj" height="500"}
+Relabelling by a multiplier. $A_2(x) = 2x$ moves each phase to the place of $2x$: Fire to Earth, Earth to Water, Water to Metal and Metal to Fire, while Wood stays. The generation arrows travel along and end exactly on the overcoming star of step $2$, that is, $A_2 g_1 A_2^{-1} = g_2$. The violet ring marks the only fixed point, $0$ (Wood), as `prime_automorphism_fixedPointFree` says for $N = \mathbb{Z}/5\mathbb{Z}$; the phase-by-phase check is the page's finite enumeration.
+:::
 
 ---
 

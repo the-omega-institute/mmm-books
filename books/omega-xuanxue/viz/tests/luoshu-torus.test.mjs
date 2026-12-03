@@ -23,6 +23,17 @@ const AG_LINES = [];
 for (let x = 0; x < 9; x++) for (let y = x + 1; y < 9; y++) for (let z = y + 1; z < 9; z++)
   if (m3(PTS[x][0] + PTS[y][0] + PTS[z][0]) === 0 && m3(PTS[x][1] + PTS[y][1] + PTS[z][1]) === 0) AG_LINES.push([x, y, z]);
 const sortedKey = (vs) => [...vs].sort((a, b) => a - b).join(',');
+/** The book's centred coordinates (i, j) ∈ {−1, 0, 1}²: A = (i − j + 1) mod 3, B = (i + j + 1) mod 3, v = 3A + B + 1. */
+const bookV = (i, j) => 3 * m3(i - j + 1) + m3(i + j + 1) + 1;
+const BOOK_IJ = new Map(); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) BOOK_IJ.set(bookV(i, j), [i, j]);
+/** The class a line of three numbers belongs to in the book's coordinates: i − j or i + j constant and nonzero mod 3. */
+const bookClass = (vs) => {
+  const ij = vs.map((v) => BOOK_IJ.get(v)), out = [];
+  for (const [op, f] of [['−', ([i, j]) => m3(i - j)], ['+', ([i, j]) => m3(i + j)]]) {
+    const d = ij.map(f); if (d.every((x) => x === d[0]) && d[0] !== 0) out.push(`i${op}j≡${d[0] === 1 ? '+1' : '−1'}`);
+  }
+  return out;
+};
 const isMagic = (W) => [0, 1, 2].every((r) => W[r][0] + W[r][1] + W[r][2] === 15) && [0, 1, 2].every((c) => W[0][c] + W[1][c] + W[2][c] === 15)
   && W[0][0] + W[1][1] + W[2][2] === 15 && W[0][2] + W[1][1] + W[2][0] === 15;
 
@@ -121,12 +132,28 @@ check('wrap-around lines parallel to the main diagonal sum to 6 and 24, to the a
   && JSON.stringify(s.lines.slice(8, 10).map((x) => x.sum).sort((a, b) => a - b)) === '[6,24]' && JSON.stringify(s.lines.slice(10).map((x) => x.sum).sort((a, b) => a - b)) === '[12,18]',
   JSON.stringify(s.lines.slice(8).map((x) => x.sum)));
 check('the page lists the wrap-around sums in the book\'s order 24, 6, 18, 12', JSON.stringify(s.lines.slice(8).map((x) => x.sum)) === '[24,6,18,12]');
+// the book's coordinates: the formula gives each of 1 … 9 once, 9 at (1, 0), 3 at (0, 1), 4 at (1, 1), 6 at (−1, −1),
+// and the page's window on 5 shows bookV(i, j) at row −i, column −j (i grows upwards, j leftwards, as the drawer says)
+const at = (v) => JSON.stringify(BOOK_IJ.get(v));
+check('the book\'s A, B formula: nine distinct numbers, 9 at (1, 0), 3 at (0, 1), 4 at (1, 1), 6 at (−1, −1)',
+  BOOK_IJ.size === 9 && at(9) === '[1,0]' && at(3) === '[0,1]' && at(4) === '[1,1]' && at(6) === '[-1,-1]' && at(5) === '[0,0]');
+check('the window on 5 shows the book\'s v(i, j) at row −i, column −j',
+  [-1, 0, 1].every((i) => [-1, 0, 1].every((j) => s.window[1 - i][1 - j] === bookV(i, j))) && JSON.stringify(s.ij) === '[0,0]', JSON.stringify(s.window));
+// each wrap-around label, recomputed from the book's coordinates of its three numbers
+const wrapClasses = s.lines.slice(8).map((x) => bookClass(x.vs));
+check('wrap-around labels follow the book: 24 is i−j≡+1, 6 is i−j≡−1, 18 is i+j≡+1, 12 is i+j≡−1',
+  wrapClasses.every((c) => c.length === 1) && s.lines.slice(8).every((x, n) => x.name[0] === wrapClasses[n][0] && x.name[1] === wrapClasses[n][0])
+  && JSON.stringify(wrapClasses.flat()) === '["i−j≡+1","i−j≡−1","i+j≡+1","i+j≡−1"]',
+  JSON.stringify({ book: wrapClasses, page: s.lines.slice(8).map((x) => x.name) }));
+check('the eight lines through the centre carry no wrap-around label', s.lines.slice(0, 8).every((x) => bookClass(x.vs).length === 0 && !/≡/.test(x.name[0]) && !/≡/.test(x.name[1])));
 check('TWELVE plays the four wrap-around lines in', await playsAfter(page, () => pick('twelve')));
 s = await seek(99);
 check('TWELVE at its end: all twelve lines', s.k === 12 && s.preset === 'twelve', JSON.stringify({ k: s.k }));
 await pick('shift'); s = await st();
 check('SHIFTED: window on 9 at (−1, 0) reads 816 / 492 / 357; rows and columns 15, diagonals 24 and 18',
   JSON.stringify(s.c) === '[-1,0]' && JSON.stringify(s.window) === '[[8,1,6],[4,9,2],[3,5,7]]' && s.lines.slice(0, 6).every((x) => x.sum === 15) && s.lines[6].sum === 24 && s.lines[7].sum === 18, JSON.stringify(s.lines.map((x) => x.sum)));
+check('SHIFTED: the HUD gives the centre 9 in the book\'s coordinates (i, j) = (1, 0)',
+  JSON.stringify(s.ij) === '[1,0]' && JSON.stringify(BOOK_IJ.get(9)) === '[1,0]' && /书中坐标 \(i, j\) = \(1, 0\)/.test(s.sub), s.sub);
 // clicking a cell outside the middle three: the window moves to the equivalent centre within one cell of 5
 let xy = await page.evaluate(() => window.LS_DEBUG.cell(2, 3));
 await page.mouse.click(xy.x, xy.y); s = await st();
@@ -214,6 +241,8 @@ check('key 1 goes back to the scene of the lines', s.scene === 'nine' && s.k ===
 const en = await T.open(BOOK, ID, '?lang=en&preset=shift'); await en.evaluate(() => document.fonts && document.fonts.ready); await settle(en);
 const roEn = await en.textContent('#ro');
 check('English readouts of SHIFTED: diagonals 24 and 18', /diagonals 24, 18/.test(roEn) && /6 \/ 8/.test(roEn), roEn.slice(0, 160));
+const subEn = await en.textContent('#hudSub');
+check('English HUD of SHIFTED: book coordinates (i, j) = (1, 0)', /book coordinates \(i, j\) = \(1, 0\)/.test(subEn), subEn);
 await en.context().close();
 
 /* ---------- the stills the chapters cite ---------- */
