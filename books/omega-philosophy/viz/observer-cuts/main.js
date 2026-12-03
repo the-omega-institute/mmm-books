@@ -19,6 +19,7 @@
   const sub = (n) => String(n).split('').map((d) => SUB[+d]).join('');
   const num = (v) => { const r = Math.round(v * 100) / 100, a = Math.abs(r); return (r < 0 ? MINUS : '') + (Number.isInteger(a) ? String(a) : a.toFixed(2)); };
   const mod4 = (v) => ((v % 4) + 4) % 4;
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = (n) => String(n).split('').map((d) => SUP[+d]).join('');
 
   /* ---------- the finite models ---------- */
   const MODES = {
@@ -354,7 +355,7 @@
         $('plotTitle').textContent = L(`签名直方图（q${sub(level())}）`, `Signature histogram (q${sub(level())})`);
         $('plotMeta').textContent = `${keys.map((s) => h[s]).join(' + ')} = ${keys.reduce((a, s) => a + h[s], 0)}`;
       } else {
-        const g = kit.plot(cv, { x: [lo, n], y: [0, 17], pad: [30, 12, 10, 22] }), ks = [], os = [];
+        const g = kit.plot(cv, { x: [lo, n], y: [0, 23], pad: [30, 12, 10, 22] }), ks = [], os = [];
         for (let l = lo; l <= n; l++) { ks.push([l, kernelSize(mode, l)]); os.push([l, mode === 'coarsen' ? null : 2 ** classesAt(mode, l).length]); }
         g.axes({ yTicks: [0, 4, 8, 12, 16], xTicks: ks.map(([l]) => [l, String(l)]), xLabel: mode === 'coarsen' ? L('链', 'links') : L('刀数', 'knives') });
         g.line(ks, P.cyan, { width: 2 }); ks.forEach(([l, v]) => g.dot(l, v, P.cyan, 3.5));
@@ -422,7 +423,7 @@
       aside = 'ker q';
       keyName = mode === 'coarsen' ? ['类的个数', 'classes'] : ['纤维个数', 'fibers'];
       key = String(cls.length); keySub = L(` · 核 ${m} 格`, ` · kernel ${m} cells`);
-      a = mode === 'coarsen' ? [['闭包中的格', 'cells in the closure'], `${m} / 16`] : [['划分拓扑的开集', 'open sets of the partition topology'], `2^${cls.length} = ${2 ** cls.length}`];
+      a = mode === 'coarsen' ? [['闭包中的格', 'cells in the closure'], `${m} / 16`] : [['划分拓扑的开集', 'open sets of the partition topology'], `2${sup(cls.length)} = ${2 ** cls.length}`];
       if (pk) {
         const same = sameAt(mode, k, pk[0], pk[1]);
         let extra = '';
@@ -595,8 +596,8 @@
       line: (v) => (geo.origin ? at(geo.origin.X(v), geo.origin.yA) : null)
     }
   };
-  /** Cover: the four-role tower at q₂, nested fibers beside the kernel matrix with its signatures. */
-  window.TRV_THUMB = () => { S.mode = 'roles'; S.pick = null; setScene('cuts', 2); paint.now(); };
+  /** Cover: the four-role tower at q₀ while the knife of q_tar cuts, beside the kernel matrix with its signatures. */
+  window.TRV_THUMB = () => { S.mode = 'roles'; S.pick = null; setScene('cuts', 0.55); paint.now(); };
   cards.pick(cards.initial('join'));   // a chapter may cite another card: ::: {.viz src="observer-cuts" preset="tower"}
   booting = false;
   paint();

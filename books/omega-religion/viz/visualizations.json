@@ -126,16 +126,77 @@
       "code": "APOPHATIC//KERNEL",
       "title": "否定盲核 · 剥离滤链、扭转盲对与四句四相",
       "title_en": "Apophatic blind kernel · the peeling filtration, the twisted blind pair and the four phases",
-      "summary": "",
-      "summary_en": "",
+      "summary": "肯定词库再怎么扩充，在全部名号下读数相同、目标却不同的状态对（盲残差）一对也去不掉；只有被隐藏对称翻转的否定谓词，或扩大的论域，才能把它们分开。四个场景：四态扭转盲对与结构化否定逃逸、六态剥离滤链与纤维知识、五态证据纤维四相与像补饱和、吉藏四重二谛的扩域相对否定。",
+      "summary_en": "However far the affirmative lexicon is extended, the pairs of states that every name reads alike but the target tells apart (the blind residual) all survive; only a negation flipped by the hidden symmetry, or a wider universe, separates them. Four scenes: the twisted blind pair and the structured negation escape on four states, the peeling filtration and fiber knowledge on six states, the four evidence phases and image-complement saturation on five states, and the widening relative negation of Jizang's fourfold two truths.",
       "path": "apophatic-blind-kernel/",
       "thumbnail": "apophatic-blind-kernel/thumb.jpg",
       "status": "draft",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "否定神学",
+        "盲残差",
+        "定义逃逸",
+        "纤维知识",
+        "四句",
+        "四重二谛"
+      ],
+      "tags_en": [
+        "apophatic theology",
+        "blind residual",
+        "definition escape",
+        "fiber knowledge",
+        "tetralemma",
+        "fourfold two truths"
+      ],
+      "theory": [
+        {
+          "label": "第四章 · 否定神学与不可言说性",
+          "label_en": "Chapter 4 · Apophatic theology and ineffability",
+          "href": "../zh/ch04-karma-records-and-dream-erasure.html",
+          "href_en": "../en/ch04-karma-records-and-dream-erasure.html"
+        },
+        {
+          "label": "4.1 伪狄奥尼修斯剥离滤链",
+          "label_en": "4.1 Pseudo-Dionysius and the peeling filtration",
+          "href": "../zh/ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.html",
+          "href_en": "../en/ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.html"
+        },
+        {
+          "label": "4.2 四句离相与四重二谛",
+          "label_en": "4.2 The tetralemma and the fourfold two truths",
+          "href": "../zh/ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.html",
+          "href_en": "../en/ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/InvolutiveBlindResidual.structured_negation_escape_chain"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/BlindKernelObstruction.blind_kernel_obstruction"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/EscapeRefinementAntitone.escape_refinement_antitone"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/DefinitionKernelGalois.languageExtension_defect_eq_blindResidual"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/DefinitionKernelGalois.not_mem_semanticClosure_iff_kernel_witness"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Evidence/EvidenceFourPhaseLaw.finite_classical_four_phase_law"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion"
+        }
+      ]
     },
     {
       "id": "covenant-testimony",
