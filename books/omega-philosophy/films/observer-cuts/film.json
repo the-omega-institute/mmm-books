@@ -1,0 +1,24 @@
+{
+  "title": "The Observer's Cuts",
+  "title_zh": "观察者的切分",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-03",
+  "duration": "0:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · deterministic canvas",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_observer-cuts_720p_narrated.mp4",
+    "cover": "omega-philosophy_observer-cuts_cover.jpg"
+  }
+}

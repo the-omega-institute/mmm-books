@@ -1,0 +1,24 @@
+{
+  "title": "From the Organon to the Proof Kernel",
+  "title_zh": "从工具论到证明内核",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-03",
+  "duration": "0:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · deterministic canvas",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "western-philosophy_organon-to-kernel_720p_narrated.mp4",
+    "cover": "western-philosophy_organon-to-kernel_cover.jpg"
+  }
+}
