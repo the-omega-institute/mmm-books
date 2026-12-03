@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="diagonal-repair">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="DIAGONAL//REPAIR">DIAGONAL<b>//</b>REPAIR</h1>
       <div class="tagline">
-        <span class="zh">对角逃逸与辩证修复 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Diagonal escape and dialectical repair · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">对角逃逸与辩证修复 · <em>没有不动点的扭转让对角线逃出任何目录；同一纤维里后果不同的一对状态，逼着读出并入它的一步未来，直到不再有这样的对。</em></span>
+        <span class="en">Diagonal escape and dialectical repair · <em>a twist without fixed points sends the diagonal out of every catalog; a pair in one fiber with different futures forces the readout to take in its next step, until no such pair is left.</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill" id="pillScene"><span class="zh">场景</span><span class="en">SCENE</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillKey"><span id="pillKeyName">—</span> <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,35 +35,53 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="escape" aria-pressed="false"><span class="code">ESCAPE</span><span class="cn zh">否定扭转：对角线逃出目录</span><span class="cn en">A negating twist: the diagonal escapes</span></button>
+        <button class="preset" data-preset="land" aria-pressed="false"><span class="code">LAND</span><span class="cn zh">恒等扭转：着陆在不动点</span><span class="cn en">The identity twist lands on a fixed point</span></button>
+        <button class="preset" data-preset="endomap" aria-pressed="false"><span class="code">ENDOMAP</span><span class="cn zh">两行列不全四个自映射</span><span class="cn en">Two rows cannot list four endomaps</span></button>
+        <button class="preset" data-preset="carry" aria-pressed="false"><span class="code">CARRY</span><span class="cn zh">同一纤维，后果不同</span><span class="cn en">One fiber, different futures</span></button>
+        <button class="preset" data-preset="synthesis" aria-pressed="false"><span class="code">SYNTHESIS</span><span class="cn zh">并入一步未来：合题</span><span class="cn en">Join the next step: the synthesis</span></button>
+        <button class="preset" data-preset="blind" aria-pressed="false"><span class="code">BLIND</span><span class="cn zh">常值观察者：无进位也无区分</span><span class="cn en">A constant observer: no carry, no distinction</span></button>
+        <button class="preset" data-preset="window" aria-pressed="false"><span class="code">WINDOW</span><span class="cn zh">时间窗两轮修复后稳定</span><span class="cn en">The window settles after two repairs</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+    <section class="panel sec" data-scenes="diagonal">
+      <h2><span class="zh">扭转 f</span><span class="en">The twist f</span><span class="aside">f : Y → Y</span></h2>
+      <div class="chips" id="twistChips" role="group" aria-label="扭转" data-aria-en="Twist">
+        <button class="chip" data-twist="not" aria-pressed="true"><span class="zh">否定 ¬（无不动点）</span><span class="en">negation ¬ (no fixed point)</span></button><button class="chip" data-twist="id" aria-pressed="false"><span class="zh">恒等 id</span><span class="en">identity id</span></button>
       </div>
+      <h2><span class="zh">目录 g</span><span class="en">The catalog g</span><span class="aside">g : A → A → Y</span></h2>
+      <div class="chips" id="catChips" role="group" aria-label="目录" data-aria-en="Catalog">
+        <button class="chip" data-cat="rows" aria-pressed="true"><span class="zh">常零行与常一行</span><span class="en">all-0 and all-1 rows</span></button><button class="chip" data-cat="zero" aria-pressed="false"><span class="zh">常零目录</span><span class="en">all-0 catalog</span></button><button class="chip" data-cat="endo" aria-pressed="false"><span class="zh">f₀₀ 与 f₀₁</span><span class="en">f₀₀ and f₀₁</span></button>
+      </div>
+      <p class="note"><span class="zh">点矩阵中的格子可切换 g(a, b)：A = Y = {0, 1} 上共有 16 张目录，条带逐张给出结论。</span><span class="en">Click a cell of the matrix to flip g(a, b): there are 16 catalogs on A = Y = {0, 1}, and the strip gives the verdict for each.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="repair" hidden>
+      <h2><span class="zh">观察者</span><span class="en">Observer</span><span class="aside">current</span></h2>
+      <div class="chips" id="obsChips" role="group" aria-label="观察者" data-aria-en="Observer">
+        <button class="chip" data-obs="q" aria-pressed="true"><span class="zh">正题 q = (A, A, B)</span><span class="en">thesis q = (A, A, B)</span></button><button class="chip" data-obs="const" aria-pressed="false"><span class="zh">常值 q_const</span><span class="en">constant q_const</span></button>
+      </div>
+      <p class="note"><span class="zh">F 把 s₀ 推到 s₁、s₁ 推到 s₂，s₂ 不动。时间轴：当前读出 → 一步未来 → 合题。</span><span class="en">F moves s₀ to s₁ and s₁ to s₂, and fixes s₂. The rail: current readout → next step → synthesis.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="window" hidden>
+      <h2><span class="zh">时间窗</span><span class="en">Window</span><span class="aside">W_n</span></h2>
+      <p class="note"><span class="zh">四个状态沿 F 移位，在 s₃ 吸收；q₀ = (0, 0, 0, 1)。时间轴 n 把 q₀∘F, …, q₀∘Fⁿ 逐行并入读出。</span><span class="en">Four states shift along F and are absorbed at s₃; q₀ = (0, 0, 0, 1). The rail n joins q₀∘F, …, q₀∘Fⁿ to the readout one row at a time.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：二元目录的对角线与扭转；三个状态的读出、一步未来与合题；四个状态的时间窗读出" data-aria-en="Stage: the diagonal of a binary catalog and its twist; the readout, next step and synthesis of three states; the window readouts of four states">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="diagonal" aria-pressed="true"><span class="zh">对角</span><span class="en">Diagonal</span></button>
+        <button class="chip" data-scene="repair" aria-pressed="false"><span class="zh">修复</span><span class="en">Repair</span></button>
+        <button class="chip" data-scene="window" aria-pressed="false"><span class="zh">时间窗</span><span class="en">Window</span></button>
       </div>
+      <div class="hud-bl" id="legend"></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
     <div class="tour" id="tour">
@@ -76,31 +91,40 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-label="本场景沿时间轴变化的量" data-aria-en="What changes along the rail in this scene"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside">—</span></h2>
       <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
+        <div class="key"><dt id="roKeyName">—</dt><dd><b id="roKey">—</b><span id="roKeySub"></span></dd></div>
+        <div class="c"><dt id="roAName">—</dt><dd id="roA">—</dd></div>
+        <div class="m"><dt id="roBName">—</dt><dd id="roB">—</dd></div>
+        <div class="wide"><dt id="roCName">—</dt><dd id="roC">—</dd></div>
       </dl>
       <p class="note" id="roNote"></p>
     </section>
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean" data-scenes="diagonal"><span class="ok">LEAN ✓</span><span><span class="zh">若目录的某一行 g(a₀) 等于扭转对角线 diagonal(f, g) = (a ↦ f(g(a, a)))，则 f(g(a₀, a₀)) = g(a₀, a₀)。已冻结：</span><span class="en">If a row g(a₀) of the catalog equals the twisted diagonal diagonal(f, g) = (a ↦ f(g(a, a))), then f(g(a₀, a₀)) = g(a₀, a₀). Frozen: </span><a class="leanref" data-lean-gid="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed" href="#" target="_blank" rel="noopener"><code>diagonal_landing_fixed</code></a></span></div>
+      <div class="lean" data-scenes="diagonal"><span class="ok">LEAN ✓</span><span><span class="zh">若 f 对每个 y 都有 f(y) ≠ y，则对任意目录 g : A → A → Y，扭转对角线不是 g 的任何一行（IsEscaped f g）。已冻结：</span><span class="en">If f(y) ≠ y for every y, then for every catalog g : A → A → Y the twisted diagonal is no row of g (IsEscaped f g). Frozen: </span><a class="leanref" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree" href="#" target="_blank" rel="noopener"><code>escaped_of_fixedPointFree</code></a></span></div>
+      <div class="lean" data-scenes="diagonal"><span class="ok">LEAN ✓</span><span><span class="zh">无不动点的前提不能省：存在 f : Bool → Bool 与目录 g : Unit → Unit → Bool，使扭转对角线不逃逸。已冻结：</span><span class="en">The fixed-point-free premise cannot be dropped: there are f : Bool → Bool and a catalog g : Unit → Unit → Bool whose twisted diagonal does not escape. Frozen: </span><a class="leanref" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint" href="#" target="_blank" rel="noopener"><code>exists_captured_listing_of_fixedPoint</code></a></span></div>
+      <div class="lean" data-scenes="diagonal"><span class="ok">LEAN ✓</span><span><span class="zh">对任意目录 g 与无不动点的扭转 f，没有任何一行等于 a ↦ f(g(a, a))。已冻结：</span><span class="en">For any catalog g and any twist f without fixed points, no row equals a ↦ f(g(a, a)). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscape/ConstructiveDiagonalEscape.constructive_diagonal_escape" href="#" target="_blank" rel="noopener"><code>constructive_diagonal_escape</code></a></span></div>
+      <div class="lean" data-scenes="diagonal"><span class="ok">LEAN ✓</span><span><span class="zh">读出 R 单射时，可观测谓词的拉回是双射，但任何由 A 索引的谓词目录 A → (range R → Bool) 都不是满射。这里 R = id，A = Bool。已冻结：</span><span class="en">For an injective readout R the pullback of observable predicates is a bijection, yet no catalog A → (range R → Bool) indexed by A is surjective. Here R = id and A = Bool. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/LosslessReadoutReflexiveGap.lossless_observation_strict_reflexive_gap" href="#" target="_blank" rel="noopener"><code>lossless_observation_strict_reflexive_gap</code></a></span></div>
+      <div class="lean" data-scenes="diagonal"><span class="ok">LEAN ✓</span><span><span class="zh">Bool 上的恒等读出是单射（状态忠实），但 Bool 没有同阶自描述闭包：不存在满射 Bool → (Bool → Bool)。已冻结：</span><span class="en">The identity readout on Bool is injective (state-faithful), yet Bool has no self-description closure: there is no surjection Bool → (Bool → Bool). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Representation/DiagonalEscapeNeedsTypeExtension.state_faithfulness_not_self_description_closure" href="#" target="_blank" rel="noopener"><code>state_faithfulness_not_self_description_closure</code></a></span></div>
+      <div class="lean" data-scenes="repair" hidden><span class="ok">LEAN ✓</span><span><span class="zh">合题 conceptJoin(current, target ∘ process) 精化 current 与 target ∘ process；任何同时精化二者的概念都精化合题；只要有进位见证，target ∘ process 就不经 current 分解。已冻结：</span><span class="en">The synthesis conceptJoin(current, target ∘ process) refines current and target ∘ process; every concept refining both refines the synthesis; and any carry witness shows that target ∘ process does not factor through current. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair.minimal_dialectical_repair" href="#" target="_blank" rel="noopener"><code>minimal_dialectical_repair</code></a></span></div>
+      <div class="lean" data-scenes="repair" hidden><span class="ok">LEAN ✓</span><span><span class="zh">一步修复 conceptJoin(q, q ∘ F) 精化 q 与 q ∘ F；若 r 配有 a、b 使 q = a ∘ r、q ∘ F = b ∘ r，则它等于 (c ↦ (a(c), b(c))) ∘ r。已冻结：</span><span class="en">The one-step repair conceptJoin(q, q ∘ F) refines q and q ∘ F; if r comes with a, b such that q = a ∘ r and q ∘ F = b ∘ r, it equals (c ↦ (a(c), b(c))) ∘ r. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Dialectics/OneStepReadoutRepair.one_step_readout_repair" href="#" target="_blank" rel="noopener"><code>one_step_readout_repair</code></a></span></div>
+      <div class="lean" data-scenes="repair" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若 q_Y ∘ flow = descended ∘ q_X，则不存在关于 q_Y ∘ flow 的进位见证：同一 q_X 纤维里的两个状态流过去读数相同。已冻结：</span><span class="en">If q_Y ∘ flow = descended ∘ q_X, there is no carry witness for q_Y ∘ flow: two states in one q_X fiber read the same after the flow. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Dialectics/ExactDescentNoCarry.exact_descent_has_no_carry" href="#" target="_blank" rel="noopener"><code>exact_descent_has_no_carry</code></a></span></div>
+      <div class="lean" data-scenes="repair" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对 q : X → B 与 F : X → X，五个条件等价：零步核 = 一步核、接口同余、ker q = 完整轨迹核、有效下降、没有进位见证；并且有进位见证当且仅当一步核严格细于零步核。已冻结：</span><span class="en">For q : X → B and F : X → X five conditions are equivalent: depth-zero kernel = depth-one kernel, interface congruence, ker q = the kernel of the complete itinerary, effective descent, and no carry witness; and a carry witness exists exactly when the depth-one kernel is strictly finer. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence" href="#" target="_blank" rel="noopener"><code>one_step_closure_fivefold_equivalence</code></a></span></div>
+      <div class="lean" data-scenes="repair" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在非平凡的 X 上，常值观察者对任意动力学都有效下降、没有自身的进位见证，但它不是单射，任何区分了某一对状态的目标都不经它分解。已冻结：</span><span class="en">On a nontrivial X the constant observer has effective descent and no carry witness of its own for any dynamics, yet it is not injective, and no target that separates some pair factors through it. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Dialectics/ConstantObserverClosureContrast.constant_observer_closure_can_be_coarse" href="#" target="_blank" rel="noopener"><code>constant_observer_closure_can_be_coarse</code></a></span></div>
+      <div class="lean" data-scenes="window" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对每个 n，三者等价：时间窗核 ker W_n = ker W_{n+1}；W_n 对 F 接口同余；F 在 W_n 的像上有效下降。已冻结：</span><span class="en">For every n three statements are equivalent: the window kernels satisfy ker W_n = ker W_{n+1}; W_n is an interface congruence for F; F descends effectively through the image of W_n. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Dialectics/FiniteWindowStabilityIsDescent.finite_window_stability_congruence_descent_tfae" href="#" target="_blank" rel="noopener"><code>finite_window_stability_congruence_descent_tfae</code></a></span></div>
+      <div class="lean" data-scenes="window" hidden><span class="ok">LEAN ✓</span><span><span class="zh">有限集合上逐步精化的分划序列终将不变，严格变化的步数不超过 |X| 减初始块数。已冻结：</span><span class="en">On a finite set a sequence of partitions that only refines eventually stays constant, and it changes strictly at most |X| minus the initial number of blocks times. Frozen: </span><a class="leanref" data-lean-gid="D5/S1/FixedPoints/FiniteRepairTermination.finite_strict_repairs_stabilize" href="#" target="_blank" rel="noopener"><code>finite_strict_repairs_stabilize</code></a></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把对角逃逸读成费希特的自我设定与有限语言的表达边界，把进位见证与合题读成黑格尔的规定性否定与扬弃、《易传》的“穷则变，变则通”，是本书的诠释模型，不是定理。</span><span class="en">Reading diagonal escape as Fichte's self-positing and the expressive limit of a finite language, and the carry witness and synthesis as Hegel's determinate negation and <i>Aufhebung</i> or the <i>Yìzhuàn</i>'s "when exhausted, change; through change, continue", is this book's interpretive model, not a theorem.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：16 张目录的逃逸与捕获、进位见证、合题与时间窗的分划都在两到四个状态上逐个枚举算出。一般结论来自上面的 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: escape and capture for all 16 catalogs, the carry witnesses, the synthesis and the window partitions are enumerated on two to four states. The general statements come from the Lean theorems above.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +139,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="4" step="any" value="0" aria-label="时间轴：对角构造的步骤、修复的步骤或时间窗阶数" data-aria-en="Rail: the steps of the diagonal construction, the steps of the repair or the order of the window">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> <span class="zh">场景</span><span class="en">scenes</span>
     </div>
   </footer>
 </div>
@@ -127,20 +151,22 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">自指与修复的三个有限场景：二元目录的扭转对角线何时逃逸、何时着陆；三个状态的读出遇到进位见证后怎样并入一步未来；四个状态的时间窗读出经过几轮严格修复后稳定。本页是有限集合上的数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>对角。</b>A = Y = {0, 1}，目录 g 是 2 × 2 的 0/1 矩阵，第 a 行是函数 b ↦ g(a, b)。读出主对角线，再用 f 扭转，得到 d(a) = f(g(a, a))，逐行比较。f = ¬ 时 d 在第 a 行的对角格上与该行不同，16 张目录全部逃逸；f = id 时有 12 张目录捕获了 d，捕获它的行在对角格上满足 f(g(a, a)) = g(a, a)。两行最多列出 Bool → Bool 的 4 个函数中的 2 个。</li>
+        <li><b>修复。</b>F 把 s₀ → s₁ → s₂，s₂ 不动；正题 q = (A, A, B)。s₀ 与 s₁ 同在纤维 A，一步后读数 A 与 B 不同：这是进位见证。合题 (q, q ∘ F) 读作 (A, A)、(A, B)、(B, B)，进位对被拆开，F 在合题上有确定的下降律。常值观察者也没有进位，但它分不开任何一对状态。</li>
+        <li><b>时间窗。</b>F 把 s₀ → s₁ → s₂ → s₃，s₃ 不动；q₀ = (0, 0, 0, 1)。W_n 记录 q₀ 在时刻 0 到 n 的读数。块数 2 → 3 → 4 → 4：两次严格修复，等于 |X| − |B₀| = 4 − 2；ker W₂ = ker W₃ 之后不再变化。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch03-substrate-free-self-reference.html#thm-phil-ch03-diagonal-landing-vs-escape" target="_top">第三章 · 对角着陆与逃逸</a> · <a href="../../zh/ch03-substrate-free-self-reference.html#thm-phil-ch03-minimal-dialectical-repair-and-closure" target="_top">最小辩证修复与一步闭合</a> · <a href="../../zh/ch03-s01-reflexive-closure-and-diagonal-witness-escape.html#thm-oph-ch03-s01-lossless-reflexive-gap-and-diagonal-escape" target="_top">3.1 无损读出的自反鸿沟</a> · <a href="../../zh/ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.html#thm-oph-ch03-s02-one-step-repair-and-window-descent" target="_top">3.2 一步修复与时间窗下降</a> · <a href="../../zh/ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.html#thm-oph-ch03-s02-finite-repair-stabilization-and-underdetermination" target="_top">有限修复终止</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">Three finite scenes of self-reference and repair: when the twisted diagonal of a binary catalog escapes and when it lands; how a readout of three states takes in its next step once a carry witness appears; after how many strict repairs the window readouts of four states settle. The page is a numerical illustration on finite sets, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Diagonal.</b> A = Y = {0, 1}, the catalog g is a 2 × 2 matrix of 0s and 1s, and row a is the function b ↦ g(a, b). Read the main diagonal, twist it by f to get d(a) = f(g(a, a)), and compare d with each row. With f = ¬, d differs from row a on its diagonal cell, so all 16 catalogs escape; with f = id, 12 catalogs capture d, and the capturing row satisfies f(g(a, a)) = g(a, a) on its diagonal cell. Two rows list at most 2 of the 4 functions Bool → Bool.</li>
+        <li><b>Repair.</b> F sends s₀ → s₁ → s₂ and fixes s₂; the thesis is q = (A, A, B). s₀ and s₁ share the fiber A, yet one step later they read A and B: a carry witness. The synthesis (q, q ∘ F) reads (A, A), (A, B), (B, B); the carry pair is split, and F has a definite descent law on the synthesis. A constant observer has no carry either, but it separates no pair at all.</li>
+        <li><b>Window.</b> F sends s₀ → s₁ → s₂ → s₃ and fixes s₃; q₀ = (0, 0, 0, 1). W_n records q₀ at times 0 to n. The block counts go 2 → 3 → 4 → 4: two strict repairs, equal to |X| − |B₀| = 4 − 2; from ker W₂ = ker W₃ on nothing changes.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch03-substrate-free-self-reference.html#thm-phil-ch03-diagonal-landing-vs-escape" target="_top">Chapter 3 · Diagonal landing and escape</a> · <a href="../../en/ch03-substrate-free-self-reference.html#thm-phil-ch03-minimal-dialectical-repair-and-closure" target="_top">Minimal dialectical repair and one-step closure</a> · <a href="../../en/ch03-s01-reflexive-closure-and-diagonal-witness-escape.html#thm-oph-ch03-s01-lossless-reflexive-gap-and-diagonal-escape" target="_top">3.1 The reflexive gap of lossless readouts</a> · <a href="../../en/ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.html#thm-oph-ch03-s02-one-step-repair-and-window-descent" target="_top">3.2 One-step repair and window descent</a> · <a href="../../en/ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.html#thm-oph-ch03-s02-finite-repair-stabilization-and-underdetermination" target="_top">Finite repair termination</a></p>
     </div>
   </div>
 </div>

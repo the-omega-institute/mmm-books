@@ -1,3 +1,6 @@
-/* DAO//HORIZON: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
-   visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+/* DAO//HORIZON: the shared lab layout (../assets/theme.css) carries the page; colours come from the tokens. */
+#cv { cursor: pointer; touch-action: none; }
+/* The table of definitions needs room even in a short full lab. Cited figures fit their frame. */
+.lab .center > #stage { min-height: 390px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.deck .chips { flex-wrap: wrap; }

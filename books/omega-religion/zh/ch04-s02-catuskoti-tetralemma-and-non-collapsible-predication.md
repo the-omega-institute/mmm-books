@@ -26,6 +26,12 @@
 
 定理 `finite_classical_four_phase_law` 证明：对任意有限纤维 $\mathrm{fiber}$ 与谓词 $P$，**存在且仅存在唯一一个相位（`∃! phase, PhaseHolds fiber P phase`）成立**。这彻底消解了所谓“中观四句违背经典逻辑”的迷思：第三相“亦有亦无”并非在同一个点 $x$ 上同时断言 $P(x) \land \neg P(x)$，而是揭示谓词 $P$ 切割了世俗读出纤维（$\exists x, y \in \mathrm{fiber},\ P(x) \land \neg P(y)$）；第四相“非有非无”则是指出问句所预设的世俗自性纤维为空集（$\mathrm{fiber} = \emptyset$，如同追问“石女之子是黑是白”）。
 
+在 4.2.3 节的五态算例里，四相同时出现。
+
+::: {.viz src="apophatic-blind-kernel" preset="four" height="500"}
+**每根纤维恰落一相。** 读出 $f$ 把 $s_1, s_2, s_3, s_4, s_5$ 依次送到 $b_1, b_2, b_3, b_3, b_3$，$b_4$ 没有原像；谓词的真集是 $A = \{s_1, s_3\}$。$b_1$ 的纤维全在 $A$ 中（稳真），$b_2$ 的全不在（稳假），$b_3$ 的两边都有（未决），$b_4$ 的纤维为空（不可得）。
+:::
+
 不仅如此，定理 `admissible_expressions_are_proper_parts`（**`LEAN ✓`**）证明：只要每一个可容许名言表达 $e \in \mathrm{Expression}$ 所指称的外延 $\operatorname{meaning}(e) \subseteq \mathrm{horizon}$ 都在终极视界内留下非空余数 $(\mathrm{horizon} \setminus \operatorname{meaning}(e)).\mathrm{Nonempty}$，则每个表达都只能指称视界的**严格真子集**（$\operatorname{meaning}(e) \subset \mathrm{horizon}$）。而直接像补集饱和定理 `image_complement_iff_saturated`（**`LEAN ✓`**）则揭示了为何世俗表层语言中的“取反”常常失效：对于满射读出 $f : X \to B$ 与底层子集 $A \subseteq X$，表层像的补集等于底层补集的表层像，**当且仅当** $A$ 是完整读出纤维的饱和并集：
 
 $$
@@ -33,6 +39,12 @@ f\!\big(A^{\mathrm{c}}\big) = \big(f(A)\big)^{\mathrm{c}} \iff A = f^{-1}\!\big(
 $$
 
 一旦底层区分 $A$ 切割了某根读出纤维（即落入第三相 `undecided`，未饱和 $A \subsetneq f^{-1}(f(A))$），表层标签空间中的否定 $(f(A))^{\mathrm{c}}$ 就会与底层真实补集的投影 $f(A^{\mathrm{c}})$ 发生严格偏离！
+
+把 $b_3$ 纤维里缺的点逐个补进 $A$，可以看到两边何时重新相等。
+
+::: {.viz src="apophatic-blind-kernel" preset="saturate" height="500"}
+**补满纤维，取补与取像才可交换。** 补集都在像 $f(X) = \{b_1, b_2, b_3\}$ 中取。$A = \{s_1, s_3\}$ 时，$f(A^{\mathrm{c}}) = \{b_2, b_3\} \neq \{b_2\} = (f(A))^{\mathrm{c}}$；把 $s_4$、$s_5$ 依次补进 $A$，补完后 $A = f^{-1}(f(A))$ 饱和，$b_3$ 变为稳真，两边都等于 $\{b_2\}$。
+:::
 
 ---
 
@@ -58,6 +70,12 @@ $$
    $$
    且新旧补集相等当且仅当 $\operatorname{newRegion}(j) = \emptyset$，补集读出相等当且仅当新区域荷为零（在 $C, D$ 皆平衡 `Balanced` 时自动成立）。
 3. **截面提升否定的对合充要判据（`sectionLift_involutive_iff_leftInverse`）**：设表层商空间 $Q$ 上带有对合否定 $\neg_Q : Q \to Q$（$\neg_Q \circ \neg_Q = \mathrm{id}_Q$），且 $s : Q \to X$ 是读出 $q : X \to Q$ 的右逆截面（$q \circ s = \mathrm{id}_Q$）。定义通过表层否定再取截面代表元的提升算子 $\operatorname{sectionLift}(q, \neg_Q, s)(x) = s(\neg_Q(q(x)))$。定理证明：该提升算子在总空间 $X$ 上构成对合（即双重否定能精确还原每一个状态 $x$），**当且仅当**截面 $s$ 同时也是 $q$ 的**左逆**（$s \circ q = \mathrm{id}_X$，即 $q$ 为双射、不存在任何隐藏纤维自由度）！只要世俗读出 $q$ 折叠了多于一点的纤维，表层双重否定提升就会永久丢失纤维内部的结构坐标。
+
+第一条分解律可以在 4.2.3 节的扩域链上逐重看到。
+
+::: {.viz src="apophatic-blind-kernel" preset="jizang" height="500"}
+**每一重吸纳一块新域。** $P_0 = \{s_1\}$，论域 $U_1 \subsetneq U_2 \subsetneq U_3 \subsetneq U_4$ 每重多一个状态。每一重的相对否定都拆成旧的一份与新准入的一份，例如 $\operatorname{relativeNegation}(U_4, P_0) = \{s_2, s_3, s_4\} \cup \{s_5\}$。第一重的 $\{s_2\} = U_1 \setminus P_0$ 与此后各重新准入的 $\{s_3\}, \{s_4\}, \{s_5\}$ 两两不交，没有一重绕回 $P_0$。
+:::
 
 ---
 

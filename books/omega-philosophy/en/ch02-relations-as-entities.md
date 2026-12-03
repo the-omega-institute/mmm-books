@@ -134,6 +134,18 @@ Look at the exact set arithmetic for the non-saturated concept $A_{\mathrm{mix}}
 Only when the observer refines the readout from $f$ to a finer concept $r$ that separates $s_2$ from $s_3$ ($\operatorname{Setoid.ker} r \le \operatorname{Setoid.ker} f$) does `observable_event_algebra_duality` admit $A_{\mathrm{mix}}$ into the enlarged observable event algebra $\operatorname{observableEventAlgebra}(r)$ and restore non-overlapping Boolean complementation.
 :::
 
+The two figures below draw the two parts of this example. First the old horizon of the first part:
+
+::: {.viz src="dao-name-horizon" preset="name" height="500"}
+The name $P = \{s_1\}$ in the old horizon $U_{\mathrm{old}} = \{s_1, s_2, s_3\}$. The solid frame is the horizon $U$, the cyan frame is $P$, and the magenta frame is the relative remainder $U \setminus P = \{s_2, s_3\}$. The remainder is nonempty, so $P$ is a proper part of $U$, and its relative negation is exactly this remainder. Drag the rail to move the horizon from $\{s_1\}$ to $X$: at $U = \{s_1\} = P$ the remainder is empty and the name fills the horizon.
+:::
+
+The mixed fiber of the second part can be explored by clicking on the readout:
+
+::: {.viz src="dao-name-horizon" preset="mixed" height="500"}
+The readout $f$ sends $s_2$ and $s_3$ to the same label $b_{\mathrm{mix}}$ (the grey frames are the three fibers of $f$). The filled cyan states form $A_{\mathrm{mix}} = \{s_1, s_2\}$ and the hollow magenta states form $A_{\mathrm{mix}}^c = \{s_3, s_4\}$. On the labels below, the cyan ring marks $f(A_{\mathrm{mix}})$ and the magenta ring marks $f(A_{\mathrm{mix}}^c)$; they collide on mix, so $f(A_{\mathrm{mix}}^c) \ne (f(A_{\mathrm{mix}}))^c$. Click $s_3$ on the stage to add it to $A$: this gives the saturated set $A_{\mathrm{sat}} = \{s_1, s_2, s_3\}$, and the image of the complement equals the complement of the image again. The rail runs through all 16 subsets of $X$, and exactly $8 = 2^3$ of them are saturated.
+:::
+
 ---
 
 ## 2.5 Comparative Philosophical Horizon: Laozi on the Named and the Unnamed, Zhuangzi's Equalization, and Kant's Limit Concepts
@@ -151,4 +163,10 @@ In the two companion subchapters that follow, we develop Laozi's Dao-name bounda
 - In [2.2 Zhuangzi's Qiwulun, That-and-This Co-Arising Duality, and Cross-Perspective Commutation](ch02-s02-zhuangzi-qiwulun-and-perspectival-commutation.md), we prove the exact frontier increment of relative negation under horizon expansion, the equivalence and strict coarseness of concept-relative identity, and plural identity disagreement across perspectives ([@thm-oph-ch02-s02-relative-negation-increment-and-plural-identity]); we establish unique surjective quotient descent and target-relative bi-interpretation answerability transport without global bijectivity—formalizing Zhuangzi's "Pivot of Dao" (*daoshu*) ([@thm-oph-ch02-s02-quotient-refinement-and-target-biinterpretation]); and we demarcate the exact boundary between commuting descriptive announcements, mutually nondisturbing observations, faithful observation commutation, and non-commuting conflicting belief revisions on three states ([@thm-oph-ch02-s02-perspectival-commutation-and-revision-noncommutation]).
 
 Once we recognize that conceptual cuts and horizons are not static molds, the next question arises immediately: **What happens when an observer or evaluation catalog turns back upon itself in self-reference, or when a current conceptual cut $q$ encounters an internal contradiction—a pair of states in the same fiber that evolve under a process $F$ into opposite outcomes? How does a conceptual system repair itself and achieve dialectical synthesis?** This brings us to Volume II, [Chapter 3](ch03-substrate-free-self-reference.md): Self-Reference, Fixed Points, and Minimal Dialectical Repair.
+:::
+
+Here is the full lab of this chapter. Its three scenes share one rail: relative negation under a growing horizon, complement and image under a readout, and the blind residual of a definition package.
+
+::: {.viz src="dao-name-horizon" height="620"}
+The *Dao*-name horizon lab. The Horizon scene widens the horizon of the name $P = \{s_1\}$ one state at a time, and each time the relative negation gains exactly the newly admitted state. The Readout scene runs the rail through all 16 subsets and compares $f(A^c)$ with $(f(A))^c$; they agree on exactly the 8 saturated subsets. The Define scene joins $d_1$ and $d_2$ one by one and draws magenta arcs between states that share a class but not a target. The cards on the left give the views cited in this chapter and its two sections.
 :::

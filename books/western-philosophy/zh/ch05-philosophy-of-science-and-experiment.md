@@ -27,6 +27,10 @@
 2. 特别地，在有限模型类 $\mathrm{Fin}\,n$ 上，无需苛求某一个单枪匹马的“全能关键实验”：只要所选有限实验套件 $\mathrm{selected}$ 的分离对并集恰好覆盖基线证据尚未解决、且目标量存在分歧的全部无序模型对（pair cover），该实验套件整体就构成了相对于目标量的联合关键实验，哪怕辅助假说之间的无关分歧依然保留！
 3. 反之，一项新实验协议 $\mathrm{protocolLaw}$ 能带来实质性的判别创新（protocol innovation），当且仅当它严格切开了当前读出纤维内部的至少一对同读出模型。
 
+::: {.viz src="crucial-pairs" preset="paircover" height="500"}
+**两项实验各留一对，合起来盖满。** 三个模型 $0, 1, 2$ 的基线读数相同，目标是认出模型本身，三条连线就是三个要分开的对子。`changeX` 切开 $\{0, 1\}$ 与 $\{1, 2\}$，只留下品红虚线 $\{0, 2\}$；加入 `changeY` 后三条线全部变成青色，旁边标出切开它们的实验；去掉任何一项都会漏掉一对（定理 [@thm-wphil-ch05-underdetermination-crucial-suite-and-induction] 第 2 项，定理 [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability] 第 1 项）。
+:::
+
 更深刻的是**精确分布可识别性（identifiability）**与**有限样本可估计性（finite-sample estimability）**之间的裂谷。卡尔·波普尔在《科学发现的逻辑》（1934）中试图以演绎证伪绕开休谟归纳问题，但在随机实验流中，即使两个状态 $\mathrm{false}$ 与 $\mathrm{true}$ 诱导的无穷观测流测度相互奇异（$\mathrm{stateLaw}(\mathrm{false}) \perp_m \mathrm{stateLaw}(\mathrm{true})$，因而在无穷极限下完全可识别），它们在任意有限前缀长度 $m \in \mathbb{N}$ 上的边缘分布却可以相互绝对连续（$\ll$），共享完全相同的零测集！
 
 这意味着没有任何正有限样本容量 $n$ 能够提供对两个状态同时几乎必然零误差的精确估计器（`identifiable_not_finite_sample_accurate`）。这与休谟归纳核心定理（`hume_inductive_core`）相呼应：仅凭抹除状态差异的有限过去记录，绝不可能在逻辑上强制导出唯一的未来预测律；唯有当预测映射通过已实现历史像集下降（descent）时，从过去到未来的归纳推理才具备严格的函数分解基础。
@@ -72,6 +76,10 @@
 ## 5.2 布莱克威尔实验设计、费希尔—奈曼充分统计量与卡特赖特—珀尔外部效度
 
 当单个实验无法分辨全部竞争模型时，科学家应当如何设计实验组合？大卫·布莱克威尔（1951, 1953）开创了实验的信息序比较，而序贯分析（sequential analysis，亚伯拉罕·瓦尔德 Abraham Wald）进一步提问：固定一次性做完所有测试的**静态设计（static design）**，与根据前一步观测结果决定是否提前停止的**自适应设计（adaptive early stopping）**相比，究竟能节省多少实验成本？定理 [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability] 的前两项给出了严格回答：在三模型空间 $\mathrm{Fin}\,3$ 上，两项各自非单射的布尔测试 `changeX` 与 `changeY` 组合成精确静态设计，且任何能识别全部模型的固定子集都必须同时包含这两项测试（静态代价恒为 $2$）；但在三态先验分布 $(1-2\varepsilon, \varepsilon, \varepsilon)$（$0 < \varepsilon < 1/2$）下，自适应早停协议在保持完全单射可识别性的同时，将期望测试次数严格降至 $1 + 2\varepsilon < 2$。
+
+::: {.viz src="crucial-pairs" preset="adaptive" height="500"}
+**先问一个问题：期望 1.2 次。** 取 $\varepsilon = 0.1$，三个状态 none、some false、some true 的先验是 $(0.8, 0.1, 0.1)$。左边的决策树先问 isNone，分支粗细与概率成正比，答“是”就停；右边按先验累加测试次数：静态设计恒为 $2$，自适应设计为 $0.8 \times 1 + 0.2 \times 2 = 1.2$，两种记录都把三个状态完全分开（定理 [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability] 第 2 项）。
+:::
 
 在数据降维与理论简化方面，罗纳德·费希尔（R. A. Fisher, 1922）与耶日·奈曼（Jerzy Neyman, 1935）提出了**充分统计量（sufficient statistic）**概念：一个数据摘要若保留了关于目标参数的全部信息，则称为充分的。我们在概念动力学中证明了**普适充分性因子分解定理**（`universal_sufficiency_factorization`）：概念摘要 $q_C : X \to B$ 对目标 $T : X \to Y$ 充分，当且仅当 $T$ 在 $q_C$ 的每个纤维上恒定：
 
@@ -156,4 +164,10 @@ $$
 - 第一，`validity_reflected_by_admitted_surjection` 具有**零公理闭包（`axioms = []`，且通过 `strict_omega` 严格零公理检验）**；
 - 第二，`identifiable_not_finite_sample_accurate` 中的 `Estimable` 谓词刻画的是固定正有限样本下的几乎必然零误差恢复，它严格区分了“精确分布层面的理论可识别性”与“有限次经验观测的绝对确定性”，至于渐近一致性与置信区间收敛速率则属于统计估计论的定量扩展；
 - 第三，外部效度可迁移性定理明确指出，数学本身不替研究者免费附赠跨总体不变性——唯有当选择图（selection diagram）或实验覆盖假设保证了 $\mathrm{defectRelation} = \varnothing$ 或获准满射覆盖时，实验室结论向现实社会的迁移才具备演绎合法性。当这种迁移进入伦理决策、法律问责与公共制度时，我们便迎来了[第六章](ch06-ethics-agency-and-political-philosophy.md)的实践哲学主题。
+:::
+
+本章的关键实验套件、迪昂—蒯因四捆绑、临床四态与自适应早停共用一个交互实验室：可以换模型空间、目标与实验，逐步播放成对覆盖，也可以拖动 $\varepsilon$ 看期望测试次数如何变化。
+
+::: {.viz src="crucial-pairs" height="620"}
+**关键对子：完整实验室。** “成对覆盖”场景逐项加入实验，看基线留下的目标分歧对何时被盖满，点一条连线可以查看这一对由谁切开；“自适应”场景把三个状态依次送进早停决策树，并按先验累加测试次数（定理 [@thm-wphil-ch05-underdetermination-crucial-suite-and-induction]、定理 [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability]）。
 :::

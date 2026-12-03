@@ -156,6 +156,196 @@
           "gid": "D5/S3/ConceptDynamics/InterventionsExchange/StableFlipCounterfactualOpposition.stable_flip_intervention_equivalent_counterfactual_opposite"
         }
       ]
+    },
+    {
+      "id": "crucial-pairs",
+      "code": "CRUCIAL//PAIRS",
+      "title": "关键对子 · 实验套件、成对覆盖与自适应早停",
+      "title_en": "Crucial pairs · experiment suites, pair cover and adaptive stopping",
+      "summary": "一项实验只切开几对竞争模型；一组实验能否裁决，只看它们切开的对子合起来是否盖满基线留下、目标又要分开的每一对。成对覆盖场景逐对核对三模型（changeX、changeY 各留一对，合起来盖满）、迪昂—蒯因四捆绑（e₁、e₂ 之后 {x₁, x₄} 始终分不开，e₃ 一项切开全部；认全四个状态两项布尔实验刚好够）与临床四态（迁移缺陷关系与宏观干预的进位对）；自适应场景把三个状态依次送进早停决策树，期望测试次数从 2 降到 1 + 2ε。七张实验卡都可以在正文中单独引用。",
+      "summary_en": "Each experiment cuts only some pairs of rival models; a suite settles the question exactly when the pairs it cuts together cover every pair the baseline leaves open and the target must tell apart. The pair-cover scene checks this pair by pair on three models (changeX and changeY each leave a pair and together cover all three), on the Duhem–Quine four-bundle (after e₁ and e₂, {x₁, x₄} never part, while e₃ alone cuts all four pairs; telling all four states apart takes exactly two Boolean experiments) and on four clinical states (the defect relation of transport and the carry pairs of a macro intervention); the adaptive scene sends three states through an early-stopping tree, bringing the expected number of tests down from 2 to 1 + 2ε. Each of the seven experiment cards can be cited from the text on its own.",
+      "path": "crucial-pairs/",
+      "thumbnail": "crucial-pairs/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "tags": [
+        "关键实验",
+        "迪昂—蒯因",
+        "成对覆盖",
+        "辨识容量",
+        "自适应设计",
+        "外部效度",
+        "第五章"
+      ],
+      "tags_en": [
+        "crucial experiment",
+        "Duhem–Quine",
+        "pair cover",
+        "identification capacity",
+        "adaptive design",
+        "external validity",
+        "chapter 5"
+      ],
+      "theory": [
+        {
+          "label": "本书第五章 · 科学哲学与实验",
+          "label_en": "Chapter 5 of this book · Philosophy of science and experiment",
+          "href": "../zh/ch05-philosophy-of-science-and-experiment.html",
+          "href_en": "../en/ch05-philosophy-of-science-and-experiment.html"
+        },
+        {
+          "label": "5.1 迪昂—蒯因非充分决定论与关键实验判据",
+          "label_en": "5.1 Duhem–Quine underdetermination and crucial test criteria",
+          "href": "../zh/ch05-s01-duhem-quine-underdetermination-and-crucial-tests.html",
+          "href_en": "../en/ch05-s01-duhem-quine-underdetermination-and-crucial-tests.html"
+        },
+        {
+          "label": "5.2 费希尔充分统计量与跨总体外部效度迁移",
+          "label_en": "5.2 Fisher sufficiency and cross-population transportability",
+          "href": "../zh/ch05-s02-fisher-sufficiency-and-causal-transportability.html",
+          "href_en": "../en/ch05-s02-fisher-sufficiency-and-causal-transportability.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Experiment/FiniteExperimentCoverCriterion.finite_experiment_cover_criterion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ExperimentDesign/StaticExactExperimentDesign.static_exact_design"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ExperimentDesign/EvidenceRelativeExperimentCoverCriterion.evidence_relative_experiment_cover_criterion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ExperimentBoundary/FiniteIdentificationOutputCapacity.finite_identification_output_capacity"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Transportability/ModelClassTransportabilityCriterion.model_class_transportability_criterion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Transportability/MacroInterventionCarryCharacterization.macro_intervention_carry_characterization"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ExperimentDesign/ThreeStateAdaptiveEarlyStopping.three_state_adaptive_early_stopping_strict_advantage"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Sufficiency/UniversalSufficiencyFactorization.universal_sufficiency_factorization"
+        }
+      ]
+    },
+    {
+      "id": "fiber-knowledge",
+      "code": "KNOW//FIBER",
+      "title": "证据纤维上的知识 · 分辨不出的每种可能里都成立，才算知道",
+      "title_en": "Knowledge on evidence fibers · it counts only if it holds in every possibility you cannot tell apart",
+      "summary": "知道 P，就是 P 在一切分辨不出的可能里都成立：K P = {x | R(x) ⊆ P}。页面逐个世界算出 K P、K K P、不知道的集合与二阶无知：证据把世界切成纤维时，知道的知道自己知道，不知道的也知道自己不知道；换成不传递的误差裕度，每加一层 K 就在边界上少一个世界；Sierpiński 空间里正内省仍在，负内省失效；盖梯尔算例里锚点真、信、有据，同一证据下的容许状态却让它不是知识。另两个场景比较两份证据的先后（冲突重置的修正与描述性条件化），并演示只靠讨论切不开联合盲区（定理均已由 Lean 内核验证并冻结；误差裕度论证为文献结果）。八张实验卡都可以在正文中单独引用。",
+      "summary_en": "To know P is for P to hold in every possibility that cannot be told apart: K P = {x | R(x) ⊆ P}. The page computes, world by world, K P, K K P, the unknown set and second-order ignorance: when the evidence cuts the worlds into fibers, what is known is known to be known and what is not known is known to be unknown; with a non-transitive margin of error each layer of K loses one world at the edge; on the Sierpinski space positive introspection stays while negative introspection fails; in the Gettier example the anchor is true, believed and justified, yet an admissible state with the same evidence makes it no knowledge. Two more scenes compare the order of two pieces of evidence (revision with reset on conflict, and descriptive conditioning) and show that discussion alone cannot cut a joint blind spot (the theorems are kernel-verified in Lean and frozen; the margin-of-error argument is a literature result). Each of the eight experiment cards can be cited from the text on its own.",
+      "path": "fiber-knowledge/",
+      "thumbnail": "fiber-knowledge/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "tags": [
+        "知识",
+        "盖梯尔",
+        "内省",
+        "Sierpiński",
+        "信念修正",
+        "公共宣告",
+        "第二章"
+      ],
+      "tags_en": [
+        "knowledge",
+        "Gettier",
+        "introspection",
+        "Sierpinski",
+        "belief revision",
+        "public announcement",
+        "chapter 2"
+      ],
+      "theory": [
+        {
+          "label": "第二章 · 知识论与信念修正：盖梯尔反例与模态知识定律",
+          "label_en": "Chapter 2 · Epistemology and belief revision: Gettier cases and modal knowledge laws",
+          "href": "../zh/ch02-epistemology-and-belief-revision.html",
+          "href_en": "../en/ch02-epistemology-and-belief-revision.html"
+        },
+        {
+          "label": "2.1 克里普克认知框架、正内省公理与高阶无知边界",
+          "label_en": "2.1 Kripke epistemic frames, positive introspection and higher-order ignorance",
+          "href": "../zh/ch02-s01-kripke-frames-and-kk-failure.html",
+          "href_en": "../en/ch02-s01-kripke-frames-and-kk-failure.html"
+        },
+        {
+          "label": "2.2 AGM 信念收缩、有界证据核与动态公共宣告",
+          "label_en": "2.2 AGM belief contraction, bounded evidence kernels and dynamic public announcements",
+          "href": "../zh/ch02-s02-agm-belief-contraction-and-dynamic-updates.html",
+          "href_en": "../en/ch02-s02-agm-belief-contraction-and-dynamic-updates.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_iff"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_concrete_examples"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/PartitionKnowledgeNegativeIntrospection.partition_knowledge_negative_introspection"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/FiberInteriorEquivalence.fiber_interior_equivalence"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/TopologicalKnowledgeOperator.topological_knowledge_operator_laws"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/PartitionAndGeneralNegativeIntrospectionContrast.partition_and_general_negative_introspection_contrast"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Revision/RevisionConflictNoncommutation.revision_conflict_noncommutation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Epistemic/DescriptiveAnnouncementCommutation.descriptive_announcement_commutation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot"
+        }
+      ]
+    },
+    {
+      "id": "luck-and-agenda",
+      "code": "LUCK//AGENDA",
+      "title": "运气与议程 · 道德运气商、标度翻转与多数循环",
+      "title_en": "Luck and agenda · the moral-luck quotient, scale reversal and majority cycles",
+      "summary": "",
+      "summary_en": "",
+      "path": "luck-and-agenda/",
+      "thumbnail": "luck-and-agenda/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "naming-loop",
+      "code": "NAMING//LOOP",
+      "title": "名字沿路走 · 每一段都说得通，绕一圈回来却对不上",
+      "title_en": "Names along a path · every step makes sense, yet the loop does not close",
+      "summary": "",
+      "summary_en": "",
+      "path": "naming-loop/",
+      "thumbnail": "naming-loop/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
     }
   ]
 }

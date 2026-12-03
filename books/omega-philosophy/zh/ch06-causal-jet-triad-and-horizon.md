@@ -26,6 +26,12 @@ $$
 \end{aligned}
 $$
 
+下图在三个角色上把这一生成关系逐步走出来。
+
+::: {.viz src="role-orbits" preset="generate" height="500"}
+三个角色 $I = \{1, 2, 3\}$。只交替施加两个相邻对换 $\tau_{12}$、$\tau_{23}$，六步绕左侧六边形一圈，走遍 $S_3$ 的全部 $6$ 个置换后回到恒等。右侧 $3 \times 3$ 网格是施受规则 $V(i, j)$：只看 $i = j$ 与否的互惠规则在每一步都 $0$ 格破缺，所以它在整个 $\operatorname{Perm}(I)$ 下不变。
+:::
+
 而且，当我们针对具体的二元行动规则考察“施动者将行动镜像反射到自身是否同样可被接受”这一恕道可普遍化检验时，定理 [`observer_action_rule_decidability`](lean:D5/S3/ConceptDynamics/NormativeStructure/ObserverActionRuleDecidability.observer_action_rule_decidability) 证明：在有限角色与可判定谓词下，这一镜像自反与角色对称检验是严格**有限可判定的（Decidable）**。
 
 ::: {#def-phil-ch06-role-swap-and-orbit-quotient .definition title="成对角色对换、全角色对称不变性与角色置换轨道商分解"}
@@ -131,6 +137,12 @@ $$
    - 当儒家语境 $C_{\mathrm{Conf}}$ 与墨家语境 $C_{\mathrm{Moh}}$ 分别评估上述三角色伦理秩序时，不同的历史背景与评估目标可使两者在带亲疏图扩展空间上选出不同的局部不动点 $m_{\mathrm{Conf}} \ne m_{\mathrm{Moh}}$（[@thm-phil-ch06-cross-tradition-interpretation-and-common-factor]第 1 项）；但在同侪无差等子集上的角色对换商因子映射 $\operatorname{factor}$ 下，两者严格共享同一个不变共同因子 $\operatorname{factor}(m_{\mathrm{Conf}}) = \operatorname{factor}(m_{\mathrm{Moh}}) = c_*$（第 2 项）。
 :::
 
+第 2 项的双轨道分解可以跟着一个格子看出来。
+
+::: {.viz src="role-orbits" preset="orbits" height="500"}
+跟随格子 $(1, 2)$ 走完六步：琥珀色虚线依次经过 $6$ 个非对角格，而对角格只在 $(1,1)$、$(2,2)$、$(3,3)$ 之间移动。$9$ 个角色对分成 $\mathcal{O}_{\mathrm{self}}$ 与 $\mathcal{O}_{\mathrm{other}}$ 两条轨道，$3 + 6 = 9$；互惠规则在每条轨道上取常值，正是轨道商上的函数 $\bar{V}$。
+:::
+
 ::: {#rem-phil-ch06-confucius-mozi-kant-and-comparative-philosophy .remark title="思想史坐标与证据边界：孔子恕道、墨子兼爱、康德定言令式与跨传统元哲学"}
 本章的两组定理为东西方比较伦理学与元哲学争论提供了清晰的数学甄别：
 
@@ -139,5 +151,9 @@ $$
 :::
 
 在本章随后的两个专题分节中，我们将分别深入角色对称的定量分配理论与跨传统比较元哲学的不可通约性边界：在[6.1 儒家恕道推己及人、墨家兼爱无差等与对称群轨道分解](ch06-s01-confucian-shu-and-mohist-impartial-orbit-averages.md)中，我们证明四元结构普遍核心的角色同构自然性、具名特权的非普遍性与成对角色对换轨道商分解定理（[@thm-oph-ch06-s01-universal-core-and-orbit-factorization]），并确立对称事件的 $1/n$ 均匀责任分配、对合互补平均、双人合作剩余平分与二元对称投票平局不可能性定理（[@thm-oph-ch06-s01-symmetric-responsibility-gain-and-tie-impossibility]）；在[6.2 跨传统概念不可通约性、结构同态保持与比较元哲学不变量](ch06-s02-cross-tradition-translation-and-meta-philosophical-invariants.md)中，我们证明翻译损失单调性、语言后加工盲区保持与跨传统联合无损通信及等价核交商下降定理（[@thm-oph-ch06-s02-translation-loss-and-joint-lossless-criterion]），进而证明休谟描述—规范分离、完备信息下的规范分歧、跨学派基数效用标度翻转以及多维概念修复不可比性与协调均衡非唯一性定理（[@thm-oph-ch06-s02-descriptive-normative-and-scale-incomparability]）。
+
+::: {.viz src="role-orbits" height="620"}
+角色轨道实验室：施受网格、责任份额与二人投票三个场景共用一条对称操作时间轴。可以换规则、点选格子或投票规则，逐步检查每个置换在哪里造成破缺；份额与投票两个场景对应第 6.1 节的定量结果。
+:::
 
 随着角色置换轨道分解与跨传统不变共同因子判据的确立，本专著三卷六章的形式哲学之旅已全部合龙。在接下来的[终章](coda.md)中，我们将把六章的核心命题融汇为一幅完整的“观察者、视角与东西比较哲学全景图”，并直面跨传统形式可通约性的开放前沿问题。

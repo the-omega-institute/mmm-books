@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="CRUCIAL//PAIRS · Crucial pairs · experiment suites, pair cover and adaptive stopping">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRUCIAL//PAIRS 关键对子 · 实验套件、成对覆盖与自适应早停</title>
+<meta name="description" content="一项实验只切开几对竞争模型；一组实验能否裁决，只看它们切开的对子合起来是否盖满基线留下、目标又要分开的每一对。成对覆盖：三模型、迪昂—蒯因四捆绑与临床四态上逐对核对；容量：完全识别四个状态至少要两项布尔实验；自适应：先问一个问题、答案明确就停，期望测试次数从 2 降到 1 + 2ε。Each experiment cuts only some pairs of rival models; a suite settles the question exactly when the pairs it cuts together cover every pair the baseline leaves open and the target must tell apart. Pair cover, checked pair by pair on three models, the Duhem–Quine four-bundle and a four-state clinic; capacity, since telling four states apart takes at least two Boolean experiments; adaptive stopping, which asks one question first and stops when the answer settles it, so the expected number of tests drops from 2 to 1 + 2ε.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="crucial-pairs">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="CRUCIAL//PAIRS">CRUCIAL<b>//</b>PAIRS</h1>
+      <div class="tagline">
+        <span class="zh">关键对子 · <em>一组实验能否裁决，只看它切开的对子是否盖满所有该分开的对</em></span>
+        <span class="en">Crucial pairs · <em>a suite settles the question exactly when the pairs it cuts cover every pair that must be told apart</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill hot" id="pillScene"><span class="zh">场景</span><span class="en">SCENE</span> <strong>—</strong></span>
+      <span class="pill" id="pillKey"><span id="pillKeyName"></span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="paircover" aria-pressed="false"><span class="code">PAIR-COVER</span><span class="cn zh">两项实验各留一对，合起来盖满</span><span class="cn en">Each leaves a pair; together they cover</span></button>
+        <button class="preset" data-preset="duhem" aria-pressed="false"><span class="code">DUHEM</span><span class="cn zh">补偿辅设：一对始终分不开</span><span class="cn en">A compensating auxiliary: one pair never parts</span></button>
+        <button class="preset" data-preset="crucial" aria-pressed="false"><span class="code">CRUCIAL</span><span class="cn zh">一项实验切开全部四对</span><span class="cn en">One experiment cuts all four pairs</span></button>
+        <button class="preset" data-preset="fullid" aria-pressed="false"><span class="code">FULL-ID</span><span class="cn zh">认全四个状态：两项实验刚好够</span><span class="cn en">All four states: two experiments, just enough</span></button>
+        <button class="preset" data-preset="adaptive" aria-pressed="false"><span class="code">ADAPTIVE</span><span class="cn zh">先问一个问题：期望 1.2 次</span><span class="cn en">Ask one question first: 1.2 tests on average</span></button>
+        <button class="preset" data-preset="transport" aria-pressed="false"><span class="code">TRANSPORT</span><span class="cn zh">只凭标志物迁移不了疗效</span><span class="cn en">The marker alone cannot carry the effect over</span></button>
+        <button class="preset" data-preset="carry" aria-pressed="false"><span class="code">CARRY</span><span class="cn zh">同一宏观读数，干预后分家</span><span class="cn en">Same macro reading, split by the intervention</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" data-scenes="pairs">
+      <h2><span class="zh">模型与实验</span><span class="en">Models and experiments</span><span class="aside">X · target · E</span></h2>
+      <div class="chips" id="worldChips" role="group" aria-label="模型空间" data-aria-en="Model space">
+        <button class="chip" data-world="fin3" aria-pressed="false"><span class="zh">三模型</span><span class="en">Three models</span></button>
+        <button class="chip" data-world="bundle" aria-pressed="true"><span class="zh">四个捆绑</span><span class="en">Four bundles</span></button>
+        <button class="chip" data-world="clinic" aria-pressed="false"><span class="zh">临床四态</span><span class="en">Clinic</span></button>
+      </div>
+      <div class="sub-h"><span class="zh">目标</span><span class="en">Target</span></div>
+      <div class="chips" id="targetChips" role="group" aria-label="目标" data-aria-en="Target"></div>
+      <div class="sub-h"><span class="zh">实验（点一下加入或移除）</span><span class="en">Experiments (click to add or remove)</span></div>
+      <div class="chips toggles" id="expChips" role="group" aria-label="实验" data-aria-en="Experiments"></div>
+      <p class="note"><span class="zh">时间轴按加入的先后逐个施加实验。点舞台上的一条连线，看这一对模型为什么要分开、被谁切开。</span><span class="en">The rail applies the experiments in the order they were added. Click a line on the stage to see why that pair must be told apart and what cuts it.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="adaptive" hidden>
+      <h2><span class="zh">先验</span><span class="en">Prior</span><span class="aside">0 &lt; ε &lt; 1/2</span></h2>
+      <div class="field">
+        <label for="eps"><span class="zh">两个罕见状态各自的概率</span><span class="en">Probability of each rare state</span></label>
+        <output for="eps" id="epsOut"></output>
+        <input type="range" id="eps" min="1" max="49" step="1" value="10" aria-label="ε 滑块" data-aria-en="Slider for ε">
+      </div>
+      <p class="note"><span class="zh">时间轴依次把三个状态送进决策树；每走完一个，就按它的先验把测试次数记进右边的账。点舞台上的一片叶子，直接看那个状态。</span><span class="en">The rail sends the three states through the tree one after another; once a state is through, its number of tests goes into the tally on the right, weighted by its prior. Click a leaf on the stage to jump to that state.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：竞争模型、基线纤维与需要分开的对子；自适应早停的决策树与期望测试次数" data-aria-en="Stage: rival models, the baseline fibres and the pairs that must be told apart; the decision tree of adaptive stopping and the expected number of tests">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="pairs" aria-pressed="true"><span class="zh">成对覆盖</span><span class="en">Pair cover</span></button>
+        <button class="chip" data-scene="adaptive" aria-pressed="false"><span class="zh">自适应</span><span class="en">Adaptive</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="pATitle"></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="本场景的第一张小图" data-aria-en="First small plot of the scene"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2 id="pBTitle"></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="本场景的第二张小图" data-aria-en="Second small plot of the scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="ro0t"></dt><dd><b id="ro0"></b></dd></div>
+        <div class="wide"><dt id="ro1t"></dt><dd id="ro1"></dd></div>
+        <div class="wide"><dt id="ro2t"></dt><dd id="ro2"></dd></div>
+        <div class="wide"><dt id="ro3t"></dt><dd id="ro3"></dd></div>
+        <div class="wide"><dt id="ro4t"></dt><dd id="ro4"></dd></div>
+        <div class="wide"><dt id="ro5t"></dt><dd id="ro5"></dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="pairs"><span class="ok">LEAN ✓</span><span><span class="zh">在有限模型 Fin n 上，给定基线 baseline、目标 target 与有限实验集 selected：基线与 selected 的联合读出都相同的两个模型目标必相同，当且仅当“基线相同、目标不同”的无序对集合，等于各 e ∈ selected 所读出不同的这类对的并。已冻结：</span><span class="en">On finitely many models Fin n, with a baseline, a target and a finite set selected of experiments: any two models with the same baseline and the same joint readout of selected have the same target, exactly when the set of unordered pairs with equal baseline and different targets is the union, over e ∈ selected, of those such pairs that e reads differently. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Experiment/FiniteExperimentCoverCriterion.finite_experiment_cover_criterion" href="#" target="_blank" rel="noopener"><code>finite_experiment_cover_criterion</code></a></span></div>
+      <div class="lean" data-scenes="pairs" data-worlds="fin3"><span class="ok">LEAN ✓</span><span><span class="zh">在 Fin 3 上令 changeX(m) = (m = 1)、changeY(m) = (m = 2)：两者各自都不是单射；二者的联合读出是单射；任何联合读出为单射的子集 selected ⊆ {changeX, changeY} 必是全集。已冻结：</span><span class="en">On Fin 3 let changeX(m) = (m = 1) and changeY(m) = (m = 2): neither alone is injective; their joint readout is; and any subset selected of {changeX, changeY} whose joint readout is injective is the whole set. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ExperimentDesign/StaticExactExperimentDesign.static_exact_design" href="#" target="_blank" rel="noopener"><code>static_exact_design</code></a></span></div>
+      <div class="lean" data-scenes="pairs" data-worlds="bundle"><span class="ok">LEAN ✓</span><span><span class="zh">对任意模型类：target 经过 (baseline, selected 的联合读出) 分解，当且仅当每个基线相同、目标不同的有序对 (x, y) 都被某个 e ∈ selected 读出不同。已冻结：</span><span class="en">For any class of models: the target factors through (baseline, joint readout of selected) exactly when every ordered pair (x, y) with equal baseline and different targets is read differently by some e ∈ selected. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ExperimentDesign/EvidenceRelativeExperimentCoverCriterion.evidence_relative_experiment_cover_criterion" href="#" target="_blank" rel="noopener"><code>evidence_relative_experiment_cover_criterion</code></a></span></div>
+      <div class="lean" data-scenes="pairs" data-worlds="bundle"><span class="ok">LEAN ✓</span><span><span class="zh">若有限协议族的联合读出在有限非空的 X 上是单射，则 |X| ≤ ∏<sub>p</sub> |range readout<sub>p</sub>|，log₂ |X| ≤ Σ<sub>p</sub> log₂ |range readout<sub>p</sub>|；若每个 |range readout<sub>p</sub>| ≤ b（b &gt; 1），协议个数至少是 ⌈log<sub>b</sub> |X|⌉。已冻结：</span><span class="en">If the joint readout of a finite family of protocols is injective on a finite nonempty X, then |X| ≤ ∏<sub>p</sub> |range readout<sub>p</sub>| and log₂ |X| ≤ Σ<sub>p</sub> log₂ |range readout<sub>p</sub>|; if every |range readout<sub>p</sub>| ≤ b with b &gt; 1, there are at least ⌈log<sub>b</sub> |X|⌉ protocols. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ExperimentBoundary/FiniteIdentificationOutputCapacity.finite_identification_output_capacity" href="#" target="_blank" rel="noopener"><code>finite_identification_output_capacity</code></a></span></div>
+      <div class="lean" data-scenes="pairs" data-worlds="clinic" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对证据 evidence 与目标 target：存在唯一的 compute : range(evidence) → range(target) 与两者的值域分解相容，当且仅当缺陷关系 defectRelation(evidence, target)（证据相同、目标不同的有序对）为空，当且仅当 ker(evidence) ≤ ker(target)。已冻结：</span><span class="en">For evidence and a target: there is a unique compute : range(evidence) → range(target) compatible with their range factorizations, exactly when the defect relation defectRelation(evidence, target), the ordered pairs with equal evidence and different targets, is empty, exactly when ker(evidence) ≤ ker(target). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Transportability/ModelClassTransportabilityCriterion.model_class_transportability_criterion" href="#" target="_blank" rel="noopener"><code>model_class_transportability_criterion</code></a></span></div>
+      <div class="lean" data-scenes="pairs" data-worlds="clinic" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对微观干预 F : X → X 与读出 C : X → Z：若有环境宏观干预 G（对每个 x，G(C x) = C(F x)），则没有进位对（C 相同而 C ∘ F 不同的对）；没有进位对时，在 range(C) 上恰有一个下降的干预；任何一个进位对都否决环境宏观干预。已冻结：</span><span class="en">For a micro intervention F : X → X and a readout C : X → Z: if there is an ambient macro intervention G (G(C x) = C(F x) for every x), there is no carry pair (equal under C, different under C ∘ F); with no carry pair, exactly one intervention descends to range(C); and any single carry pair rules out an ambient macro intervention. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Transportability/MacroInterventionCarryCharacterization.macro_intervention_carry_characterization" href="#" target="_blank" rel="noopener"><code>macro_intervention_carry_characterization</code></a></span></div>
+      <div class="lean" data-scenes="adaptive" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对 0 &lt; ε &lt; 1/2，在 Option Bool 上取先验 (1 − 2ε, ε, ε)、第一读出 isNone、第二读出“是否 some true”：固定两步的记录与早停记录都是单射；早停记录最长为 2，且能取到 2；静态期望长度为 2，早停期望长度为 1 + 2ε，严格更小。已冻结：</span><span class="en">For 0 &lt; ε &lt; 1/2, on Option Bool with the prior (1 − 2ε, ε, ε), the first readout isNone and the second readout “is it some true”: both the fixed two-step transcript and the early-stopping transcript are injective; the early-stopping transcript has length at most 2, and 2 is reached; the static expected length is 2 and the early-stopping one is 1 + 2ε, strictly smaller. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ExperimentDesign/ThreeStateAdaptiveEarlyStopping.three_state_adaptive_early_stopping_strict_advantage" href="#" target="_blank" rel="noopener"><code>three_state_adaptive_early_stopping_strict_advantage</code></a></span></div>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的有限核对，不是证明：基线留下的目标分歧对、每项实验切开的对子、覆盖与否，以及“基线与联合读出相同则目标相同”是否成立，都逐对算出；容量一行数的是联合读出的不同输出；期望测试次数按先验以百分之一为单位精确求和。一般结论来自 Lean 定理。</span><span class="en">Finite checks on the page, not a proof: the target pairs the baseline leaves open, the pairs each experiment cuts, whether they are covered, and whether equal baseline and joint readout force equal targets are all computed pair by pair; the capacity line counts the distinct joint outputs; expected numbers of tests are summed exactly, in hundredths, against the prior. The general statements come from the Lean theorems.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">诠释：把 x₁ … x₄ 读成“核心假说 + 辅助假说”的捆绑，把 e₁、e₂、e₃ 读成水中光速、辅设校准与相位干涉实验，把 s₁ … s₄ 读成临床总体，都是本书为哲学论题选的模型；读数表取自正文的手算例，不是真实实验的数据。</span><span class="en">Interpretation: reading x₁ … x₄ as bundles of a core hypothesis and an auxiliary one, e₁, e₂, e₃ as the speed of light in water, an auxiliary calibration and a phase interference experiment, and s₁ … s₄ as clinical populations are models this book chooses for the philosophical theses; the readout tables come from the worked examples in the text, not from real experiments.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：已施加的实验数，或已走完决策树的状态数" data-aria-en="Rail: experiments applied, or states sent through the tree">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>2</kbd> <span class="zh">场景</span><span class="en">scene</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">两个场景回答同一个问题：要在竞争的理论之间作出裁决，需要哪些实验、平均要做几次？本页是有限情形的数值演示，不是证明。</p>
+      <ol>
+        <li><b>成对覆盖。</b>每个圆点是一个候选模型，下面写着它的目标值；底色框是基线证据的纤维，框里的模型基线读数相同。框内目标不同的两个模型连一条线：这就是基线留下、目标又要求分开的对子。实验一项项加入；一条线一旦被某项实验读出不同，就由品红虚线变成青色实线，旁边标出切开它的实验。全部线都变青，恰好就是“基线与联合读出相同的两个模型目标必相同”：这是成对覆盖判据。目标相同的对（灰色点线）不必分开：识别核心假说，并不要求把辅助假说也测准。三模型里 changeX、changeY 各留一对，合起来盖满；四个捆绑里 e₁、e₂ 之后 {x₁, x₄} 仍读数全同（迪昂—蒯因），e₃ 一项就切开全部四对；要认全四个状态，两项布尔实验刚好够，因为 2 × 2 = 4。临床四态里基线换成宏观摘要 q = b，这时的未决对就是迁移缺陷关系；把目标换成 q(do<sub>X</sub> s)，未决对就是宏观干预的进位对。</li>
+        <li><b>自适应。</b>三个状态 none、some false、some true 的先验是 (1 − 2ε, ε, ε)。静态设计总是做完两项测试；自适应设计先问 isNone，答“是”就停。时间轴把三个状态依次送进决策树，右边按先验累加测试次数：静态恒为 2，自适应为 1 + 2ε。两种设计都把三个状态完全分开，自适应只是在常见状态上省掉了第二项测试。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch05-philosophy-of-science-and-experiment.html#thm-wphil-ch05-underdetermination-crucial-suite-and-induction" target="_top">第五章 · 关键实验成对覆盖</a> · <a href="../../zh/ch05-philosophy-of-science-and-experiment.html#thm-wphil-ch05-experiment-design-sufficiency-and-transportability" target="_top">静态与自适应实验设计</a> · <a href="../../zh/ch05-s01-duhem-quine-underdetermination-and-crucial-tests.html#thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity" target="_top">5.1 证据相对覆盖与输出容量</a> · <a href="../../zh/ch05-s01-duhem-quine-underdetermination-and-crucial-tests.html#ex-wp-ch05-s01-four-bundle-duhem-quine-crucial-test-table" target="_top">四捆绑手算</a> · <a href="../../zh/ch05-s02-fisher-sufficiency-and-causal-transportability.html#thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability" target="_top">5.2 可迁移性与进位</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">Two scenes answer one question: to decide between rival theories, which experiments are needed, and how many does it take on average? The page is a numerical illustration of finite cases, not a proof.</p>
+      <ol>
+        <li><b>Pair cover.</b> Each disc is a candidate model, with its target value written under it; a shaded frame is a fibre of the baseline evidence, and the models in it share their baseline reading. Two models in one frame with different targets are joined by a line: a pair the baseline leaves open while the target demands that it be told apart. Experiments are added one at a time; once some experiment reads the two ends of a line differently, the line turns from a dashed magenta into a solid cyan, labelled with the experiments that cut it. Every line turning cyan is exactly the statement that two models with the same baseline and the same joint readout have the same target: the pair-cover criterion. Pairs with the same target (dotted grey) need not be parted: identifying the core hypothesis does not require pinning down the auxiliary one. With three models, changeX and changeY each leave one pair and together cover all three; among the four bundles, {x₁, x₄} still read alike after e₁ and e₂ (Duhem–Quine), while e₃ alone cuts all four pairs; telling all four states apart takes exactly two Boolean experiments, because 2 × 2 = 4. In the clinic the baseline becomes the macro summary q = b, and the open pairs are the defect relation of transport; with the target q(do<sub>X</sub> s), the open pairs are the carry pairs of the macro intervention.</li>
+        <li><b>Adaptive.</b> The three states none, some false and some true have the prior (1 − 2ε, ε, ε). The static design always runs both tests; the adaptive design asks isNone first and stops on “yes”. The rail sends the three states through the tree one after another, and the tally on the right adds up the tests against the prior: always 2 for the static design, 1 + 2ε for the adaptive one. Both designs tell the three states apart completely; the adaptive one merely skips the second test on the common state.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch05-philosophy-of-science-and-experiment.html#thm-wphil-ch05-underdetermination-crucial-suite-and-induction" target="_top">Chapter 5 · Pair cover of crucial suites</a> · <a href="../../en/ch05-philosophy-of-science-and-experiment.html#thm-wphil-ch05-experiment-design-sufficiency-and-transportability" target="_top">Static and adaptive design</a> · <a href="../../en/ch05-s01-duhem-quine-underdetermination-and-crucial-tests.html#thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity" target="_top">5.1 Evidence-relative cover and output capacity</a> · <a href="../../en/ch05-s01-duhem-quine-underdetermination-and-crucial-tests.html#ex-wp-ch05-s01-four-bundle-duhem-quine-crucial-test-table" target="_top">The four-bundle example</a> · <a href="../../en/ch05-s02-fisher-sufficiency-and-causal-transportability.html#thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability" target="_top">5.2 Transportability and carry</a></p>
+    </div>
+    <h3 class="evh"><span class="zh">全部依据</span><span class="en">All evidence</span></h3>
+    <div id="allEvidence"></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">在非空的 X 上，摘要 q<sub>C</sub> 对目标 T 充分（T 的规范目标读出精化于 q<sub>C</sub>），当且仅当存在因子 factor 使 canonicalTargetReadout(T) = factor ∘ q<sub>C</sub>，当且仅当 q<sub>C</sub> 相同的两个状态 T 也相同。已冻结：</span><span class="en">On a nonempty X, a summary q<sub>C</sub> is sufficient for a target T (the canonical target readout of T refines through q<sub>C</sub>) exactly when some factor gives canonicalTargetReadout(T) = factor ∘ q<sub>C</sub>, exactly when two states with the same q<sub>C</sub> have the same T. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Sufficiency/UniversalSufficiencyFactorization.universal_sufficiency_factorization" href="#" target="_blank" rel="noopener"><code>universal_sufficiency_factorization</code></a></span></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

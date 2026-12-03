@@ -23,6 +23,12 @@ $$
 
 如果一个观察者拒绝保留这层内部记忆，坚持只用当前的粗粒度宏观读出 $q(x) \in B$ 来直接预测下一步的宏观读出 $q(F(x)) \in B$（即试图构造无记忆的宏观闭合动力学 $\bar{F} : B \to B$ 使得 $\bar{F} \circ q = q \circ F$），会发生什么？定理 [`deterministic_three_state_process_has_no_macro_factorization`](lean:D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization) 证明：哪怕在仅含 $3$ 个底层状态、演化完全确定性的极简系统中，同一根当前宏观纤维内的两个状态也可以走向不同的未来纤维，从而彻底摧毁无记忆的宏观确定性分解！
 
+下图用 §5.4 的三态过程把这件事摊开：每个状态一行，第 $k$ 格是它的未来读数。
+
+::: {.viz src="retention-windows" preset="witness" height="500"}
+三态过程 $0 \mapsto 0$、$1 \mapsto 2$、$2 \mapsto 2$，钟表走到 $t = 1$。每个状态一行，第 $k$ 格是未来读数 $q(F^k(x))$，紫框是滞留窗口 $W_1 = (q_0, q_1)$。$0$ 与 $1$ 的第 0 格都是 $A$，第 1 格一个是 $A$、一个是 $B$：琥珀色圈出的就是最早未来见证 $k^* = 1$。同一根 $A$ 纤维走向两根不同的纤维，所以没有宏观过程 $\bar{F}$ 使 $q \circ F = \bar{F} \circ q$。
+:::
+
 ::: {#def-phil-ch05-earliest-future-witness-and-refinement-depth .definition title="最早未来见证、钟表步数与观测精化深度"}
 设 $X$ 为状态空间，$F : X \to X$ 为确定性一步演化算子，$q : X \to B$ 为当前观测读出映射。
 
@@ -38,6 +44,12 @@ $$
 柏格森在《时间与自由意志》中提出过一个影响深远的哲学命题：物理学家笔下的钟表时间 $t$ 只是把时间空间化为均匀排列的刻度，而意识所体验到的真实“绵延”（durée）则是质的不断生成与记忆层次的实质深化。一段在钟表上同样持续十秒钟的经历，在毫无新意的机械重复中可能只在意识里留下一瞬的空白，而在惊心动魄的顿悟或高密度认知探索中却能展开深邃的层次。
 
 在形式概念动力学中，这一洞见不再只是文学化的直觉，而是由定理 [`clock_time_does_not_determine_refinement_depth`](lean:D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth) 严格确立的数学事实：**外部钟表时间 $t$ 不能唯一决定观察者的内在精化深度！** 具体而言，存在两个具有完全相同外部钟表步数 $t$ 的观察演化过程（例如一个在既有纤维内空转或同义重复，另一个在每一步都切开新的未来见证纤维），它们在相同时刻 $t$ 具有截然不同的观测精化深度。外部钟表记录的只是算子迭代的次数，而经验时间的厚度则取决于最早未来见证不断将潜伏余量转化为显式概念区分的精化深度。
+
+在同一个三态过程上让钟表多走几步，就能看到两者怎样脱钩。
+
+::: {.viz src="retention-windows" preset="clock" height="500"}
+钟表从 $t = 0$ 走到 $t = 5$。窗口只在第 1 步切出新块（表头的紫色 $+1$），块数从 2 变成 3 之后就停住：钟表时间是 5，精化深度是 1。切到“脉冲”场景，同样走 5 步，深度是 2。
+:::
 
 ::: {#thm-phil-ch05-memory-witness-and-clock-depth-separation .theorem lean="D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization" title="记忆即最早未来见证、钟表时间与精化深度分离及三态宏观分解不可能性定理"}
 在观察者记忆动力学与预测证书模型中，以下三项基本定理成立：
@@ -129,6 +141,12 @@ $$
    - 表中清晰可见：纤维 $q^{-1}(A) = \{0, 1\}$ 内部的 $\ln 2$ 条件熵恰恰对应于“下一步是留在 $A$ 还是跳向 $B$”的预测分岔信息；保留这一比特记忆即可实现零误差前摄预测，而遗忘它则使系统熵负载下降 $H(X \mid Y) = \frac{1}{2}\ln 2$（在纤维 $A$ 内净降 $\ln 2$），代价是永远丧失在宏观层面上区分 $0$ 与 $1$ 的精化能力。
 :::
 
+算例第 3 项的熵账可以直接在图上读出。
+
+::: {.viz src="retention-windows" preset="entropy" height="500"}
+三态过程在 $t = 0$：窗口里只有当下读数 $q$，$\{0, 1\}$ 同在一块。右侧是先验 $p = (\tfrac14, \tfrac14, \tfrac12)$ 与只留窗口时忘掉的熵 $H(X \mid W_0) = \tfrac12 \ln 2$；左侧圆盘是当前状态分布，底行 $H(p_k)$ 记下 $F$ 每走一步后的熵：第一步把 $1$ 送到 $2$，熵从 $\tfrac32 \ln 2$ 降到 $2 \ln 2 - \tfrac34 \ln 3$。
+:::
+
 ::: {#rem-phil-ch05-locke-husserl-bergson-and-zuowang .remark title="思想史坐标与证据边界：洛克同一性、胡塞尔时间意识、柏格森绵延与庄子坐忘"}
 本章的两组定理为东西方关于记忆、遗忘与时间体验的四大经典学说建立了统一的数学坐标系：
 
@@ -138,5 +156,11 @@ $$
 :::
 
 在本章接下来的两个专题分节中，我们将沿上述两条主线展开深入的形式化推演与手算审计：在[5.1 洛克人格同一性、胡塞尔内时间滞留链与最早未来见证](ch05-s01-locke-husserl-memory-chains-and-retention-windows.md)中，我们证明分岔记忆非恒等与有限滞留窗口的泛极小充分性定理（[@thm-oph-ch05-s01-branching-memory-and-window-sufficiency]），并确立最早未来见证判据、有限历史一步永久稳定与延迟脉冲预测的 $m+2$ 态记忆容量下界（[@thm-oph-ch05-s01-earliest-witness-stability-and-pulse-gap]）；在[5.2 庄子坐忘、遗忘不可逆商投影与精化深度同钟表时间的分离](ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.md)中，我们进一步证明二时纤维遗忘反例判据、记忆—遗忘—追忆证书链与钟表—精化深度分离定理（[@thm-oph-ch05-s02-two-time-forgetting-and-clock-depth-separation]），以及有限态稳定深度、下一步条件预测熵归零判据与“坐忘”极小预测记忆的香农熵下界定理（[@thm-oph-ch05-s02-stable-depth-and-predictive-entropy-bound]）。
+
+下面的完整实验把本章与两个分节的三个模型放在同一条钟表时间轴上：可以换场景、拖动时间轴，或在舞台上点两行组成一对。
+
+::: {.viz src="retention-windows" height="620"}
+滞留窗口实验室：三态过程、延迟脉冲 $m = 2$ 与四态坐忘。紫框是滞留窗口 $W_t$，表头的紫色 $+1$ 数出精化深度，琥珀色标出选中一对的最早未来见证；下方两条曲线比较三个模型的精化深度，以及给定窗口时下一步读数的条件熵。
+:::
 
 至此，我们已经从个体观察者的概念切分、道名边界、辩证自指、第一人称感受质一路走到了历时记忆与经验时间。在全书压轴的[第六章](ch06-causal-jet-triad-and-horizon.md)中，我们将迈出最后、也是最辽阔的一步：当多个拥有各自视角、记忆与偏好的观察者相遇在同一个社会与跨文化世界中时，从儒家的“恕道”、墨家的“兼爱”到康德的普遍法则与跨传统经典诠释，普遍的道德与元哲学客观性究竟如何从**角色置换的不变轨道**中涌现出来？

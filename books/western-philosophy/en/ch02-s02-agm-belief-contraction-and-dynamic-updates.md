@@ -58,6 +58,10 @@ Clause 1 argues by contraposition: if $\mathrm{Adm}_L = \mathrm{Adm}_R$, $e_L = 
 
 Comparing Theorem [@thm-wp-ch02-s02-trichotomy-commutation-and-pullback], clauses (2)–(3), against our parent chapter's theorem [@thm-wphil-ch02-bounded-knowledge-announcement-and-revision], clauses (6)–(7), explains both sources of non-commutativity in belief dynamics: pure intersection announcements commute (`descriptive_announcement_commutation`) precisely as long as no conflict forces an AGM contraction/reset of the admitted horizon $\mathrm{Adm}$ (clause (1)); likewise, forward evolution commutes with evidential conditioning as soon as future evidence $E_{\mathrm{fut}} \subseteq Y$ is pulled back to its pre-evolution counterpart $f^{-1}(E_{\mathrm{fut}}) \subseteq X$ (`evolution_evidence_pullback_identity`).
 
+::: {.viz src="fiber-knowledge" preset="commute" height="500"}
+**The two descriptive announcements of Calculation 3, in both orders.** The four bit pairs $(x_1, x_2)$ are written $x_1 x_2$ in the figure, and the initial admitted set holds all four; $P = \{00, 01, 10\}$ and $Q = \{00, 10, 11\}$. With intersection only, each step of either path only removes worlds, and both end at $\{00, 10\} = A \cap P \cap Q$. Switch the update in the lab to reset on conflict and make one step disjoint, and you are back at the non-commutation of Clause (6) of [@thm-wphil-ch02-bounded-knowledge-announcement-and-revision].
+:::
+
 ## 3. Conflicting Evidence Aggregation, Non-Explosion, and Persistence of Joint Blind Spots
 
 Before an agent executes an AGM contraction to resolve contradictory reports, how can conflicting evidence be recorded without triggering deductive explosion? And when multiple agents exchange public announcements during deliberation, can internal discussion ever overcome a shared observational blind spot? Our next two theorems provide the exact answers.
@@ -99,6 +103,10 @@ Clause 1 inducts over the reflexive-transitive closure `ReflTransGen`: the zero-
 :::
 
 Theorem [@thm-wp-ch02-s02-announcement-reachability-and-blind-spot], clause (2), draws a fundamental boundary around public deliberation: public announcements can elevate **distributed knowledge** (distinctions already present in the joint readout $J = (q_1, \dots, q_n)$) into **common knowledge**, as in classic Muddy Children puzzles, *only when* $\mathrm{Refines}(T, J)$ already holds. Whenever a target question cuts across a fiber of the joint readout $J$ itself ($\neg \mathrm{Refines}(T, J)$), no sequence of internal announcements or Socratic dialogues derived from $J$ can ever break the joint blind spot.
+
+::: {.viz src="fiber-knowledge" preset="blindspot" height="500"}
+**The two-agent discussion of Calculation 2, five rounds.** Both agents see only the first bit, so $J(x_1, x_2) = (x_1, x_1)$ glues $(0, 0)$ with $(0, 1)$ into one fiber and $(1, 0)$ with $(1, 1)$ into another. Each message $m_k$ is a function of $J$ and takes one value on each fiber; after five rounds both fibers are still whole, and the second bit $T = x_2$ takes both $0$ and $1$ on each of them (magenta). Turn round 3 into an experiment that looks at $x_2$, the second hypothesis no longer holds, and the blind spot is cut.
+:::
 
 ## 4. Worked Example: Belnap Four-Valued Non-Explosion and a Four-State Joint Blind Spot
 

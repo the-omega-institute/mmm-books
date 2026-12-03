@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TWO//TRUTHS 二谛纤维板 · 审察怎样切开同一假名</title>
-<meta name="description" content="二谛纤维板 · 审察怎样切开同一假名 · Two-truths fiber board · how inspection splits one conventional name">
+<meta name="description" content="读出把状态折成纤维：每加一个读出或审察动作，纤维只会被切细；切到目标需要的地步就够了，被动静观并在一起的状态要靠主动试探才分得开。页面穷举检查绳蛇、车喻、毒箭、顺逆境与同义标签五个有限模型里的每个数，定理已由 Lean 内核验证并冻结。A readout folds states into fibers: each added readout or probe only cuts the fibers finer; cutting as far as the target needs is enough, and states that passive watching merges take an active probe to separate. The page checks every number of five finite models (rope and snake, the chariot, the poisoned arrow, retreat and provocation, synonymous labels) by enumeration; the theorems are kernel-verified in Lean and frozen.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="two-truths-fibers">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="TWO//TRUTHS">TWO<b>//</b>TRUTHS</h1>
       <div class="tagline">
-        <span class="zh">二谛纤维板 · 审察怎样切开同一假名 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Two-truths fiber board · how inspection splits one conventional name · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">二谛纤维板 · <em>每加一个读出，纤维只会切细；切到目标需要的地步就够了；静观并在一起的，要靠试探分开</em></span>
+        <span class="en">Two-truths fiber board · <em>each added readout only cuts the fibers finer; cutting as far as the target needs is enough; what watching merges, a probe separates</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillFocus">Σ <strong>—</strong></span>
+      <span class="pill" id="pillVerdict"><span class="zh">纤维</span><span class="en">FIBERS</span> <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +35,58 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="dusk" aria-pressed="false"><span class="code">DUSK</span><span class="cn zh">暮色远观：绳、蛇、水迹同一纤维</span><span class="cn en">A glance at dusk: rope, snake and stream in one fiber</span></button>
+        <button class="preset" data-preset="lamp" aria-pressed="false"><span class="code">LAMP</span><span class="cn zh">持灯近前：两核之交分开四态</span><span class="cn en">Bring a lamp: the two kernels meet in four singletons</span></button>
+        <button class="preset" data-preset="chariot" aria-pressed="false"><span class="code">CHARIOT</span><span class="cn zh">车喻：第二重语境分开冲突</span><span class="cn en">The chariot: a second context separates the conflict</span></button>
+        <button class="preset" data-preset="labels" aria-pressed="false"><span class="code">LABELS</span><span class="cn zh">同义标签：6 个名，仍是 1 bit</span><span class="cn en">Synonyms: six labels, still one bit</span></button>
+        <button class="preset" data-preset="factor" aria-pressed="false"><span class="code">FACTOR</span><span class="cn zh">实现像上的唯一因子</span><span class="cn en">The unique factor on realized images</span></button>
+        <button class="preset" data-preset="arrow" aria-pressed="false"><span class="code">ARROW</span><span class="cn zh">毒箭：最粗的充分商</span><span class="cn en">The poisoned arrow: the coarsest sufficient quotient</span></button>
+        <button class="preset" data-preset="retreat" aria-pressed="false"><span class="code">RETREAT</span><span class="cn zh">顺境看不出，逆境才分开</span><span class="cn en">Retreat cannot tell, provocation separates</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+
+    <section class="panel sec" data-scenes="fibers">
+      <h2><span class="zh">有限模型</span><span class="en">Finite model</span><span class="aside">X · readouts</span></h2>
+      <div class="chips" id="modelChips" role="group" aria-label="有限模型" data-aria-en="Finite model">
+        <button class="chip" data-model="rope" aria-pressed="true"><span class="zh">绳蛇</span><span class="en">Rope</span></button>
+        <button class="chip" data-model="chariot" aria-pressed="false"><span class="zh">车喻</span><span class="en">Chariot</span></button>
+        <button class="chip" data-model="arrow" aria-pressed="false"><span class="zh">毒箭</span><span class="en">Arrow</span></button>
+        <button class="chip" data-model="retreat" aria-pressed="false"><span class="zh">顺逆境</span><span class="en">Retreat</span></button>
       </div>
+    </section>
+
+    <section class="panel sec" data-scenes="fibers">
+      <h2><span class="zh">用哪些读出</span><span class="en">Which readouts to use</span><span class="aside">Σ</span></h2>
+      <div class="chips" id="rdChips" role="group" aria-label="所用读出 Σ" data-aria-en="The readouts in use Σ"></div>
+      <p class="note"><span class="zh">点一个读出把它加入或移出 Σ。时间轴依次走过 Σ 的全部 4 种取法。</span><span class="en">Click a readout to add it to Σ or take it out. The rail runs through all 4 choices of Σ.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="factor" hidden>
+      <h2><span class="zh">细读出 r 与粗读出 q</span><span class="en">Fine readout r, coarse readout q</span><span class="aside">r → q</span></h2>
+      <div class="chips" id="pairChips" role="group" aria-label="读出对" data-aria-en="Pair of readouts"></div>
+      <p class="note"><span class="zh">四对读出都取自绳蛇模型。时间轴依次走过这四对。</span><span class="en">All four pairs come from the rope-and-snake model. The rail runs through the four pairs.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="labels" hidden>
+      <h2><span class="zh">动作标签的剖面</span><span class="en">Profiles of action labels</span><span class="aside">profile</span></h2>
+      <p class="note"><span class="zh">每个标签做完后有两项后续检查：心是否安住，是否生起洞见。剖面就是这两项的结果。时间轴每步加一个同义标签。</span><span class="en">After each label two follow-up checks are made: does the mind settle, does insight arise. The profile is the pair of results. Each step of the rail adds one synonymous label.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：有限状态按所用读出折成纤维，或细读出到粗读出的因子映射，或同义动作标签的有效类" data-aria-en="Stage: finite states folded into fibers by the readouts in use, or the factor map from a fine readout to a coarse one, or the effective classes of synonymous action labels">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="fibers" aria-pressed="true"><span class="zh">纤维</span><span class="en">Fibers</span></button>
+        <button class="chip" data-scene="factor" aria-pressed="false"><span class="zh">因子</span><span class="en">Factor</span></button>
+        <button class="chip" data-scene="labels" aria-pressed="false"><span class="zh">标签</span><span class="en">Labels</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +95,33 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pTitle"></h2><span id="pMeta"></span></div>
+        <canvas id="plot" aria-label="本场景沿时间轴的小图" data-aria-en="Small plot of the scene along the rail"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
-      <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
-      </dl>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro" id="roList"></dl>
       <p class="note" id="roNote"></p>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean" data-scenes="fibers" data-models="rope"><span class="ok">LEAN ✓</span><span><span class="zh">对任意读出 q，“q(x) = q(y)”是等价关系；x = y 推出它，但反过来不成立：常值读出 Bool → Unit 把 false 与 true 判为同一。已冻结：</span><span class="en">For any readout q, "q(x) = q(y)" is an equivalence relation; x = y implies it, but not conversely: the constant readout Bool → Unit identifies false and true. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_equivalence" href="#" target="_blank" rel="noopener"><code>concept_identity_equivalence</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_strictly_coarser_than_equality" href="#" target="_blank" rel="noopener"><code>concept_identity_strictly_coarser_than_equality</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="rope"><span class="ok">LEAN ✓</span><span><span class="zh">动作集从 Σ 扩张到 Σ′ ⊇ Σ 时，Σ′ 下不可分辨的对都在 Σ 下不可分辨；新动作若给两态不同的观察，这一对就被剔除；反向包含一般不成立。已冻结：</span><span class="en">When the action set grows from Σ to Σ′ ⊇ Σ, every pair indistinguishable under Σ′ is indistinguishable under Σ; a new action that observes the two states differently removes the pair; the reverse inclusion fails in general. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law" href="#" target="_blank" rel="noopener"><code>action_expansion_indistinguishability_law</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="rope"><span class="ok">LEAN ✓</span><span><span class="zh">非单射的投影没有左逆，并且（规范值至少两个时）有两个不同的、在纤维上取常值的指派；联合读出 (q_J, q_K) 同时精化两者，是公共精化中最小的，其核等于 ker q_J ⊓ ker q_K。已冻结：</span><span class="en">A noninjective projection has no left inverse and (with at least two normative values) admits two different fiber-constant assignments; the joint readout (q_J, q_K) refines both, is the least common refinement, and its kernel is ker q_J ⊓ ker q_K. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Identity/MultilayerIdentityInsufficiency.noninjective_layer_cannot_recover" href="#" target="_blank" rel="noopener"><code>noninjective_layer_cannot_recover</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Refinement/LeastCommonReadoutRefinement.least_common_readout_refinement" href="#" target="_blank" rel="noopener"><code>least_common_readout_refinement</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="chariot" hidden><span class="ok">LEAN ✓</span><span><span class="zh">两个读出可以对同一对状态给出相反的同一判断；若 q_C(x) = q_C(y)、support(x) 而 ¬support(y)、且 q_D(x) ≠ q_D(y)，则联合读出分开 x 与 y，没有一个联合语境同时承载两者。已冻结：</span><span class="en">Two readouts can judge the same pair of states oppositely; if q_C(x) = q_C(y), support(x) but not support(y), and q_D(x) ≠ q_D(y), the joint readout separates x and y, and no single joined context carries both. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Identity/PluralIdentityTheoryJudgments.identity_theories_can_disagree_on_distinct_propositions" href="#" target="_blank" rel="noopener"><code>identity_theories_can_disagree_on_distinct_propositions</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ContextRefinementConflictSeparation.context_refinement_separates_conflict" href="#" target="_blank" rel="noopener"><code>context_refinement_separates_conflict</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="chariot" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在读出拉回的划分拓扑中，两点不可分当且仅当读出值相同；把概念族扩张到它的定义闭包，划分拓扑不变。已冻结：</span><span class="en">In the partition topology pulled back along a readout, two points are inseparable iff their readout values agree; extending a family of concepts to its definitional closure leaves the partition topology unchanged. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel" href="#" target="_blank" rel="noopener"><code>partition_inseparable_iff_kernel</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/SemanticClosureTopologyInvariance.partitionTopology_definitionClosure_eq" href="#" target="_blank" rel="noopener"><code>partitionTopology_definitionClosure_eq</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="arrow" hidden><span class="ok">LEAN ✓</span><span><span class="zh">每个目标都唯一地经目标剖面的商投影下沉；凡能回答全部目标的读出，其核都含于剖面的核；两态任务同一当且仅当全部目标在其上一致，任务同一是单射当且仅当剖面是单射。已冻结：</span><span class="en">Every target descends uniquely through the quotient projection of the target profile; every readout that answers all targets has its kernel inside the profile kernel; two states are task-identical iff all targets agree on them, and task identity is injective iff the profile is. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/SufficiencyQuotient/TargetFamilyMinimalQuotient.target_family_minimal_quotient" href="#" target="_blank" rel="noopener"><code>target_family_minimal_quotient</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/SufficiencyQuotient/TaskIdentityGlobalIdentityCriterion.task_identity_global_identity_criterion" href="#" target="_blank" rel="noopener"><code>task_identity_global_identity_criterion</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="retreat" hidden><span class="ok">LEAN ✓</span><span><span class="zh">被动动作集含于控制动作集时，控制同一精化被动同一，控制下的不可分辨对含于被动下的；在 Bool 上取被动 {false}、act(a, s) = 若 a 则 s 否则 false，反向精化失败。已冻结：</span><span class="en">When the passive actions are among the control actions, the control identity refines the passive one and the control indistinguishable pairs lie inside the passive ones; on Bool with passive {false} and act(a, s) = if a then s else false, the reverse refinement fails. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.control_identity_refines_passive" href="#" target="_blank" rel="noopener"><code>control_identity_refines_passive</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.reverse_control_refinement_can_fail" href="#" target="_blank" rel="noopener"><code>reverse_control_refinement_can_fail</code></a></span></div>
+      <div class="lean" data-scenes="fibers" data-models="retreat" hidden><span class="ok">LEAN ✓</span><span><span class="zh">幺半群作用下的控制商恢复当前读出、与每个动作交换、决定每个动作后的结果，满足这三条的候选在实现像上唯一地经它分解；控制剖面的核等于有限干预动态闭包的核。已冻结：</span><span class="en">Under a monoid action the control quotient recovers the current readout, commutes with every action and determines every post-action outcome; any candidate with these three properties factors uniquely through it on realized images; the kernel of the control profile equals the kernel of the finite-intervention dynamic closure. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Control/ControlQuotientUniversalMinimality.control_quotient_universal_minimality" href="#" target="_blank" rel="noopener"><code>control_quotient_universal_minimality</code></a></span></div>
+      <div class="lean" data-scenes="factor" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若粗读出 q 经细读出 r 分解，r 相等的两态 q 也相等；在实现像之间存在唯一的因子 range(r) → range(q)，当且仅当 ker r ≤ ker q。已冻结：</span><span class="en">If the coarse readout q factors through the fine readout r, states equal under r are equal under q; a unique factor range(r) → range(q) between the realized images exists iff ker r ≤ ker q. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/RefinementFactorization/RefinementShrinksIndistinguishability.refinement_shrinks_indistinguishability" href="#" target="_blank" rel="noopener"><code>refinement_shrinks_indistinguishability</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/RefinementFactorization/RealizedImageKernelFactorization.realized_image_unique_factorization_iff_reverse_kernel" href="#" target="_blank" rel="noopener"><code>realized_image_unique_factorization_iff_reverse_kernel</code></a></span></div>
+      <div class="lean" data-scenes="labels" hidden><span class="ok">LEAN ✓</span><span><span class="zh">加入剖面与已有动作完全相同的标签后，由保留原标签诱导的有效商映射是双射，log₂ 容量不变。已冻结：</span><span class="en">After adding labels whose profiles duplicate existing actions, the map of effective quotients induced by keeping the original labels is a bijection and the log₂ capacity is unchanged. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/OperationalOntology/DuplicateActionLabelInvariance.duplicate_action_labels_preserve_effective_space" href="#" target="_blank" rel="noopener"><code>duplicate_action_labels_preserve_effective_space</code></a></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把绳蛇、车喻、毒箭、顺逆境与止观同义名读成有限状态、读出与动作，把世俗谛读成粗读出的纤维、把胜义审察读成精化，是本书的模型诠释，不是数学定理，也不对中观或吠檀多教义作数学断言。</span><span class="en">Reading the rope and the snake, the chariot, the poisoned arrow, retreat and provocation and the synonyms of calm and insight as finite states, readouts and actions, conventional truth as the fibers of a coarse readout and ultimate analysis as refinement, is this book's model, not a mathematical theorem, and makes no mathematical claim about Madhyamaka or Vedānta doctrine.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：纤维、不可分辨对、全部划分、全部映射与有限动作词都由页面穷举算出。有限的检查只覆盖这几个模型，一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: fibers, indistinguishable pairs, every partition, every map and the finite action words are all enumerated by the page. A finite check covers only these models; the general statements come from the Lean theorems.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +136,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：所用读出 Σ、读出对或已加入的标签数" data-aria-en="Rail: the readouts in use Σ, the pair of readouts or the number of labels added">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
     </div>
   </footer>
 </div>
@@ -127,20 +148,22 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">一个读出 q 把有限状态集 X 按读出值折成纤维：同一纤维里的状态在 q 下“同一”，这是世俗名言的同一，不是底层相等。三个场景各看一面：加读出（或加审察动作）怎样切细纤维，细读出怎样唯一地回到粗读出，以及给同一动作再起几个名字为何不增加分辨力。本页是数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>纤维。</b>四个有限模型各有两个读出与一个目标。时间轴依次走过所用读出 Σ 的 4 种取法；纤维框青色表示目标在这条纤维上取常值（读出已足以回答目标），品红虚线表示纤维里目标不定。绳蛇：远观 a₀ 把绳、蛇、水迹并在一起，持灯 a₁ 把绳与枝并在一起，两者联合分开全部四态。车喻：材质读出下同一纤维里既能载人又不能载人，加结构读出后冲突分开。毒箭：只读苦灭就够回答解脱目标，箭杆材质被并掉。顺逆境：顺境 p 把两种心都变成平静，只有逆境 t 才分开它们。</li>
+        <li><b>因子。</b>左列是细读出 r 实际取到的值，右列是粗读出 q 实际取到的值。每个左框里的状态若都去右边同一个框，箭头只有一条（青色）；若分叉（品红），就没有因子。页面穷举实现像之间的全部映射，数出交换的个数：恰为 1 当且仅当 ker r ≤ ker q。把 r 的整个值域（含未实现的值）算上，因子就不再唯一。</li>
+        <li><b>标签。</b>两个基本动作止与观有不同的剖面。每步加一个同义标签，剖面等于它的代表元。标签从 2 个增到 6 个，按剖面分出的有效类始终是 2 个，容量 log₂ 2 = 1 bit。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch02-self-observation-error-and-maya.html#thm-relig-ch02-concept-relative-identity-and-action-expansion" target="_top">第二章 · 概念相对同一与动作集扩张</a> · <a href="../../zh/ch02-self-observation-error-and-maya.html#ex-relig-ch02-rope-snake-and-two-tier-readout" target="_top">绳蛇算例</a> · <a href="../../zh/ch02-s01-nagarjuna-dependent-designation-and-emptiness-of-svabhava.html#ex-rel-ch02-s01-chariot-designation-and-synonymous-action-labels" target="_top">2.1 车喻与同义名相算例</a> · <a href="../../zh/ch02-s02-two-truths-quotient-and-soteriological-indistinguishability.html#ex-rel-ch02-s02-soteriological-quotient-and-active-vs-passive-readout" target="_top">2.2 箭喻与顺逆境算例</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">A readout q folds a finite set of states X into fibers by its values: states in one fiber are "the same" under q, which is the sameness of a conventional name, not equality underneath. The three scenes show one face each: how adding readouts (or probing actions) cuts the fibers finer, how a fine readout returns uniquely to a coarse one, and why giving the same action more names adds no discrimination. The page is a numerical illustration, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Fibers.</b> Four finite models, each with two readouts and a target. The rail runs through the 4 choices of the readouts in use Σ; a cyan fiber box means the target is constant on that fiber (the readout already answers the target), a dashed magenta one means the target is mixed. Rope and snake: the glance a₀ merges rope, snake and stream, the lamp a₁ merges rope and stick, and the two together separate all four states. The chariot: under the material readout one fiber both carries a rider and does not; the structural readout separates the conflict. The poisoned arrow: reading the poison alone answers the target, and the material of the shaft is merged away. Retreat and provocation: retreat p makes both minds calm, and only provocation t separates them.</li>
+        <li><b>Factor.</b> The left column holds the values the fine readout r actually takes, the right column those of the coarse readout q. If the states of a left box all go to one right box there is a single (cyan) arrow; if they fork (magenta) there is no factor. The page enumerates every map between the realized images and counts those that commute: exactly 1 iff ker r ≤ ker q. Over the whole codomain of r, unrealized values included, the factor is no longer unique.</li>
+        <li><b>Labels.</b> The two basic actions, calm and insight, have different profiles. Each step adds one synonymous label whose profile is that of its representative. The labels grow from 2 to 6, the effective classes by profile stay at 2, and the capacity stays at log₂ 2 = 1 bit.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch02-self-observation-error-and-maya.html#thm-relig-ch02-concept-relative-identity-and-action-expansion" target="_top">Chapter 2 · concept-relative identity and action expansion</a> · <a href="../../en/ch02-self-observation-error-and-maya.html#ex-relig-ch02-rope-snake-and-two-tier-readout" target="_top">the rope-and-snake example</a> · <a href="../../en/ch02-s01-nagarjuna-dependent-designation-and-emptiness-of-svabhava.html#ex-rel-ch02-s01-chariot-designation-and-synonymous-action-labels" target="_top">2.1 the chariot and the synonymous labels</a> · <a href="../../en/ch02-s02-two-truths-quotient-and-soteriological-indistinguishability.html#ex-rel-ch02-s02-soteriological-quotient-and-active-vs-passive-readout" target="_top">2.2 the poisoned arrow and the trial</a></p>
     </div>
   </div>
 </div>

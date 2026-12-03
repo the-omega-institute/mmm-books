@@ -94,16 +94,103 @@
       "code": "TWO//TRUTHS",
       "title": "二谛纤维板 · 审察怎样切开同一假名",
       "title_en": "Two-truths fiber board · how inspection splits one conventional name",
-      "summary": "",
-      "summary_en": "",
+      "summary": "一个读出把有限状态折成纤维，同一纤维里的状态在这个读出下“同一”。纤维：绳蛇、车喻、毒箭、顺逆境四个模型各有两个读出与一个目标，时间轴走过所用读出的 4 种取法，每加一个读出纤维只会切细，联合读出的核是两核之交；只读“毒”就足以回答解脱目标，静处看不出的潜伏之嗔要靠逆境试探才分得开。因子：细读出在实现像上唯一地决定粗读出，当且仅当 ker r ≤ ker q，算上未实现的值就不再唯一。标签：同义动作名从 2 个增到 6 个，有效类仍是 2 个，容量仍是 1 bit。页面穷举检查每个数，定理已由 Lean 内核验证并冻结；七张实验卡都可以在正文中单独引用。",
+      "summary_en": "A readout folds finite states into fibers, and states in one fiber are \"the same\" under that readout. Fibers: four models (rope and snake, the chariot, the poisoned arrow, retreat and provocation), each with two readouts and a target; the rail runs through the 4 choices of readouts, each added readout only cuts the fibers finer, and the kernel of the joint readout is the intersection of the two kernels; reading the poison alone answers the soteriological target, and the dormant anger that retreat cannot show takes provocation to separate. Factor: a fine readout determines a coarse one uniquely on realized images exactly when ker r ≤ ker q, and counting the unrealized values loses uniqueness. Labels: synonymous action names grow from 2 to 6 while the effective classes stay at 2 and the capacity at 1 bit. The page checks every number by enumeration; the theorems are kernel-verified in Lean and frozen, and each of the seven experiment cards can be cited from the text on its own.",
       "path": "two-truths-fibers/",
       "thumbnail": "two-truths-fibers/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "二谛",
+        "中观",
+        "绳蛇之喻",
+        "车喻",
+        "读出纤维",
+        "充分商",
+        "第二章"
+      ],
+      "tags_en": [
+        "two truths",
+        "Madhyamaka",
+        "rope and snake",
+        "chariot",
+        "readout fibers",
+        "sufficient quotient",
+        "chapter 2"
+      ],
+      "theory": [
+        {
+          "label": "本书第二章 · 中观二谛与依待施设",
+          "label_en": "Chapter 2 of this book · Madhyamaka two truths and dependent designation",
+          "href": "../zh/ch02-self-observation-error-and-maya.html",
+          "href_en": "../en/ch02-self-observation-error-and-maya.html"
+        },
+        {
+          "label": "2.1 龙树中论、无自性空与语境相对同一性",
+          "label_en": "2.1 Nagarjuna, emptiness of svabhava and context-relative identity",
+          "href": "../zh/ch02-s01-nagarjuna-dependent-designation-and-emptiness-of-svabhava.html",
+          "href_en": "../en/ch02-s01-nagarjuna-dependent-designation-and-emptiness-of-svabhava.html"
+        },
+        {
+          "label": "2.2 世俗谛与胜义谛双层读出商与不坏假名",
+          "label_en": "2.2 Conventional and ultimate readout quotients and preserving designation",
+          "href": "../zh/ch02-s02-two-truths-quotient-and-soteriological-indistinguishability.html",
+          "href_en": "../en/ch02-s02-two-truths-quotient-and-soteriological-indistinguishability.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_equivalence"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_strictly_coarser_than_equality"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Identity/MultilayerIdentityInsufficiency.noninjective_layer_cannot_recover"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Refinement/LeastCommonReadoutRefinement.least_common_readout_refinement"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Identity/PluralIdentityTheoryJudgments.identity_theories_can_disagree_on_distinct_propositions"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ContextRefinementConflictSeparation.context_refinement_separates_conflict"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/SemanticClosureTopologyInvariance.partitionTopology_definitionClosure_eq"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/SufficiencyQuotient/TargetFamilyMinimalQuotient.target_family_minimal_quotient"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/SufficiencyQuotient/TaskIdentityGlobalIdentityCriterion.task_identity_global_identity_criterion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.control_identity_refines_passive"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.reverse_control_refinement_can_fail"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Control/ControlQuotientUniversalMinimality.control_quotient_universal_minimality"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/RefinementFactorization/RefinementShrinksIndistinguishability.refinement_shrinks_indistinguishability"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/RefinementFactorization/RealizedImageKernelFactorization.realized_image_unique_factorization_iff_reverse_kernel"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/OperationalOntology/DuplicateActionLabelInvariance.duplicate_action_labels_preserve_effective_space"
+        }
+      ]
     },
     {
       "id": "seed-itineraries",
@@ -130,7 +217,7 @@
       "summary_en": "However far the affirmative lexicon is extended, the pairs of states that every name reads alike but the target tells apart (the blind residual) all survive; only a negation flipped by the hidden symmetry, or a wider universe, separates them. Four scenes: the twisted blind pair and the structured negation escape on four states, the peeling filtration and fiber knowledge on six states, the four evidence phases and image-complement saturation on five states, and the widening relative negation of Jizang's fourfold two truths.",
       "path": "apophatic-blind-kernel/",
       "thumbnail": "apophatic-blind-kernel/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
       "tags": [
         "否定神学",
@@ -203,16 +290,80 @@
       "code": "COVENANT//TESTIMONY",
       "title": "盟约与见证 · 誓愿账本、契约接口与见证链",
       "title_en": "Covenant and testimony · the vow ledger, the contract interface and the witness chain",
-      "summary": "",
-      "summary_en": "",
+      "summary": "每追加一条誓愿，可行的行动就少一个；而只看物理终态、只看外在仪文、或几路见证共享同一个母本的读数，会把该分开的状态并在一起，承诺、义务与见证的韧性就从那里漏掉。四个场景：三阶誓愿账本、同终态异承诺的两条历史、Bool × Bool 上的仪文界面与见证链、三路见证图的截断与共同母本。",
+      "summary_en": "Each vow appended leaves one action fewer; a readout that sees only the physical endpoint, only the outward ritual, or witnesses sharing one source merges states that should stay apart, and commitments, obligations and the resilience of testimony leak out there. Four scenes: the three-stage vow ledger, two histories with one endpoint and different commitments, the ritual interface and the witness chain on Bool × Bool, and cuts and the common source in a three-witness graph.",
       "path": "covenant-testimony/",
       "thumbnail": "covenant-testimony/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "誓愿",
+        "盟约",
+        "契约接口",
+        "见证链",
+        "溯源",
+        "共同母本"
+      ],
+      "tags_en": [
+        "vows",
+        "covenant",
+        "contract interface",
+        "witness chain",
+        "provenance",
+        "common source"
+      ],
+      "theory": [
+        {
+          "label": "第五章 · 盟约、誓愿与见证信靠",
+          "label_en": "Chapter 5 · Covenant, vows and testimonial faith",
+          "href": "../zh/ch05-divine-lila-and-awakening-props.html",
+          "href_en": "../en/ch05-divine-lila-and-awakening-props.html"
+        },
+        {
+          "label": "5.1 盟约传统、阿奎那誓愿神学与单调契约精化",
+          "label_en": "5.1 The covenant tradition, Thomistic vow theology and monotone contract refinement",
+          "href": "../zh/ch05-s01-biblical-covenant-refinement-and-vow-binding.html",
+          "href_en": "../en/ch05-s01-biblical-covenant-refinement-and-vow-binding.html"
+        },
+        {
+          "label": "5.2 见证传承链与多源信任复合",
+          "label_en": "5.2 Apostolic testimony chains and multi-source trust composition",
+          "href": "../zh/ch05-s02-apostolic-testimony-chains-and-fiduciary-trust.html",
+          "href_en": "../en/ch05-s02-apostolic-testimony-chains-and-fiduciary-trust.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Agency/SelfConstraintMonotonicity.appended_record_shrinks_consistent_actions"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeStructure/CommitmentNormativeStateJoin.commitment_normative_state_join"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeStructure/HistorySensitiveOutcomeReductionObstruction.history_sensitive_evaluation_not_outcome_reducible"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Contracts/FutureObligationIncompleteness.nonfaithful_interface_future_incomplete"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Contracts/VerificationCollisionContractIncompleteness.verification_collision_contract_incomplete"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Trust/TypedTrustComposition.typed_trust_composes_iff_interfaces_align"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Provenance/AcyclicSourceFormulaCorrectness.source_formula_iff_valid_source_proof"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InstitutionalCapture/ThresholdCollapseByCommonProvenance.threshold_collapse_by_common_provenance"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ProvenanceAdmissionCountermodel.equal_content_does_not_determine_admission"
+        }
+      ]
     },
     {
       "id": "restoration-asymmetry",

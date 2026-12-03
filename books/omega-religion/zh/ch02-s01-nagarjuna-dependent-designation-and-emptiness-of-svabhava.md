@@ -24,6 +24,12 @@ $$
 2. 在联合语境空间 $C \times D$ 中，**绝不存在**任何一个同时承载 $\mathrm{support}(x)$ 与 $\neg\mathrm{support}(y)$ 的碰撞联合语境 `joinedContext`；
 3. 原先隐匿在同一粗语境 $c_0 = q_C(x) = q_C(y)$ 下的正反支持判断，被精确拆解为 $(c_0, d_+) \neq (c_0, d_-)$ 两个互不重叠的精化语境坐标！
 
+2.1.3 节算例一的车喻把这三条落在两个状态上：
+
+::: {.viz src="two-truths-fibers" preset="chariot" height="500"}
+那先车喻。组装的车与拆散的零件在材质读出 $q_C$ 下都取 $c_0$，同一条品红虚线纤维里既能载人又不能载人；加入结构读出 $q_D$ 后，两态落到联合语境 $(c_0, d_+) \neq (c_0, d_-)$，各成一条青色纤维，没有一个联合语境同时承载两者。读数里还列出划分拓扑：开集有 $2^f$ 个，两点不可分当且仅当同在一条纤维，加入全部纤维常值的派生读出后开集不变。
+:::
+
 ## 2.1.2 观察划分拓扑、定义闭包不变性与冗余动作标签的容量守恒
 
 龙树在《中论》24.18 中将“空性（*śūnyatā*）”与“假名施设（*upādāya prajñapti*）”相提并论，引发了后世中观哲学中一个极为关键的诠释学问题：**当论师们在基础名言施设之上构建出庞繁的阿毗达磨定义体系或同义施设词汇时，这些派生定义是否创造了新的本体论分层？**
@@ -49,6 +55,10 @@ $$
 在佛教哲学中，这就是“名相戏论（*prapañca*）不增损实相分辨力”的严格拓扑表述：只要派生名相没有引入跨越原联合纤维的新观测维度，一切同义复合与逻辑重组在观察拓扑上都是零增量的！
 
 第三，在操作本体论层面，如果我们将有限动作标签集 $\mathrm{Action}$ 扩充为更大的标签集 $\mathrm{ExtendedAction}$（例如用梵语、巴利语、汉文或不同部派术语为同一禅观操作冠以多重名称），只要保留嵌入 $\mathrm{retain} : \mathrm{Action} \to \mathrm{ExtendedAction}$ 具有左逆代表元映射 $\mathrm{representative} : \mathrm{ExtendedAction} \to \mathrm{Action}$（`retracts`），且每个扩展标签的延续结果剖面都复制其代表元的行为（$\forall a,\ \mathrm{extendedProfile}(a) = \mathrm{profile}(\mathrm{representative}(a))$），形式化定理 `duplicate_action_labels_preserve_effective_space`（**`LEAN ✓`**）就证明：规范动作商集映射 `actionLabelQuotientMap` 是严格双射，且有效动作商空间的对数信息容量（以 $2$ 为底的 $\operatorname{Real.logb}\,2$）严格守恒！
+
+::: {.viz src="two-truths-fibers" preset="labels" height="500"}
+同义动作标签。止与观两个基本动作的剖面不同（心是否安住、是否生起洞见），有效类 $2$ 个，容量 $\log_2 2 = 1$ bit。时间轴每步加入一个同义标签（奢摩他、毗婆舍那、samatha、vipaśyanā），其剖面等于它的代表元：标签从 $2$ 个增到 $6$ 个，有效类始终是 $2$ 个，由保留原标签诱导的类映射是双射，容量仍是 $1$ bit。
+:::
 
 ## 2.1.3 形式化定义、定理、那先车喻算例与中观文献考据
 

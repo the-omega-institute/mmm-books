@@ -62,6 +62,12 @@ Clause (2) tests `NamedPrivilege false` against the Boolean transposition `Equiv
 Clause (3) combines the universal quotient property (`Quotient.lift`) with symmetric-group generation by transpositions: on any role type, invariance under $\operatorname{Perm}(I)$ means constancy on each orbit equivalence class $x \sim_{\mathrm{orb}} y$, which holds if and only if the predicate factors through $\pi_{\mathrm{orb}}$ (`full_role_invariance_iff_orbit_factorization`). When the role type is finite, every permutation $\sigma \in \operatorname{Perm}(I)$ decomposes into a finite product of pairwise swaps $\tau_{ij}$, so pairwise swap invariance implies full permutation invariance by induction along the product (`role_swap_full_invariance_orbit_factorization`). The full proof is checked by the Lean kernel.
 :::
 
+A named privilege breaks at a single swap. The figure below shows this on three roles, the same $\operatorname{Fin} 3$ case as item 1 of 6.1.4.
+
+::: {.viz src="role-orbits" preset="privilege" height="500"}
+The page labels the roles $0, 1, 2$ of $\operatorname{Fin} 3$ as $1, 2, 3$, so the privilege rule $R(i, j) \iff i = 1$ is `NamedPrivilege 0` and $\tau_{12}$ is $\tau_{01}$. The first swap sends $(1, 2)$ to $(2, 1)$: $R(1, 2) = \mathtt{T}$ while $R(2, 1) = \mathtt{F}$, and together with rows 1 and 2, $6$ cells break, so the rule is not universal.
+:::
+
 ---
 
 ## 6.1.3 Quantitative Symmetry Laws of Mohist Mutual Benefit: Uniform Responsibility, Involutive Complement Averages, and Symmetric Tie Impossibility
@@ -93,6 +99,12 @@ Clause (1) applies equivariance $w(\sigma \cdot e, \sigma(i)) = w(e, i)$ to the 
 Clause (2) follows from real linear algebra: $\frac{\theta + (1 - \theta)}{2} = \frac{1}{2}$, and solving the linear system $x_1 + x_2 = 1$ and $x_1 - d_1 = x_2 - d_2$ uniquely yields $x_1 = d_1 + \frac{1 - d_1 - d_2}{2}$ and $x_2 = d_2 + \frac{1 - d_1 - d_2}{2}$, whose common net gain $\frac{1 - d_1 - d_2}{2}$ is nonnegative whenever $d_1 + d_2 \le 1$.
 
 Clause (3) evaluates a putative rule $f$ at the split profile $(\mathtt{true}, \mathtt{false})$: voter-swap symmetry gives $f(\mathtt{true}, \mathtt{false}) = f(\mathtt{false}, \mathtt{true})$, while simultaneous negation neutrality gives $f(\mathtt{false}, \mathtt{true}) = f(\neg\mathtt{true}, \neg\mathtt{false}) = \neg f(\mathtt{true}, \mathtt{false})$, forcing $f(\mathtt{true}, \mathtt{false}) = \neg f(\mathtt{true}, \mathtt{false})$, which is impossible on $\mathrm{Bool}$. The full proof is checked by the Lean kernel.
+:::
+
+The equivariance demand of clause (1) can be checked one permutation at a time.
+
+::: {.viz src="role-orbits" preset="uniform" height="500"}
+An event $e^*$ in which the three roles take part alike is fixed by every permutation, so equivariance demands $w(e^*, \sigma(i)) = w(e^*, i)$. The filled bars are $w(i)$ and the dashed outlines are the shares after the permutation, $w(\sigma(i))$. The biased allocation $(\tfrac12, \tfrac13, \tfrac16)$ fails for $2$ roles at the first swap, while the uniform $\tfrac13$ survives every permutation of $S_3$. The biased allocation is the page\'s own foil.
 :::
 
 ---
@@ -131,6 +143,18 @@ We audit qualitative orbit factorization, quantitative responsibility and surplu
    | $(\mathtt{F}, \mathtt{F})$ (unanimous no) | $(\mathtt{F}, \mathtt{F})$ | $(\mathtt{T}, \mathtt{T})$ | No cross-profile constraint | $f(\mathtt{T}, \mathtt{T}) = \neg f(\mathtt{F}, \mathtt{F})$ | Compatible |
    | $(\mathtt{T}, \mathtt{F})$ (split tie 1) | $(\mathtt{F}, \mathtt{T})$ | $(\mathtt{F}, \mathtt{T})$ | $f(\mathtt{T}, \mathtt{F}) = f(\mathtt{F}, \mathtt{T})$ | $f(\mathtt{F}, \mathtt{T}) = \neg f(\mathtt{T}, \mathtt{F})$ | **Contradiction!** $f(\mathtt{T}, \mathtt{F}) = \neg f(\mathtt{T}, \mathtt{F})$ has no Boolean solution |
    | $(\mathtt{F}, \mathtt{T})$ (split tie 2) | $(\mathtt{T}, \mathtt{F})$ | $(\mathtt{T}, \mathtt{F})$ | $f(\mathtt{F}, \mathtt{T}) = f(\mathtt{T}, \mathtt{F})$ | $f(\mathtt{T}, \mathtt{F}) = \neg f(\mathtt{F}, \mathtt{T})$ | **Contradiction!** $0$ of the $16$ Boolean functions survive |
+:::
+
+The surplus split of item 2 is drawn to scale below.
+
+::: {.viz src="role-orbits" preset="surplus" height="500"}
+Baselines $d_1 = 0.2$ and $d_2 = 0.4$ leave a cooperative surplus of $1 - 0.2 - 0.4 = 0.4$. Split evenly, it gives each side a gain of $0.2$ and $x = (0.4, 0.6)$; the small triangle below marks the average $0.5$ of $x_1$ and $1 - x_1$.
+:::
+
+The exhaustive elimination of item 3 can be watched step by step as well: swapping the two votes removes $8$ rules first, and negating both votes removes the other $8$.
+
+::: {.viz src="role-orbits" preset="tie" height="500"}
+All $16$ rules for two voters with two options. Step 1 applies the role swap (anonymity) and removes the $8$ rules with $f(\mathtt{T}, \mathtt{F}) \ne f(\mathtt{F}, \mathtt{T})$; step 2 applies the negation of both inputs (neutrality) and removes the remaining $8$. On the left are the outputs of the selected rule on the four profiles: on the split votes $(\mathtt{T}, \mathtt{F})$ and $(\mathtt{F}, \mathtt{T})$ the swap asks for the same value and the negation for opposite values.
 :::
 
 ::: {.remark #rem-oph-ch06-s01-confucius-mozi-kant-rawls-commentary title="Historical Coordinates and Evidence Boundaries: Confucius, Mozi, Rawls's Veil of Ignorance, and Nash Bargaining"}

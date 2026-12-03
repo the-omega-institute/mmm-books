@@ -144,6 +144,18 @@ The table exhibits three key features of minimal dialectical repair:
 - **Contrast with the constant blind observer $q_{\mathrm{const}}(x) \equiv ()$**: Collapsing the readout to $q_{\mathrm{const}}$ would also eliminate self-carry, but as `constant_observer_closure_can_be_coarse` proves, it would forfeit the ability to distinguish $q(s_0) = A \ne B = q(s_2)$. Genuine dialectical synthesis always **refines upward (shrinking the kernel via $\sqcap$)** rather than collapsing downward into indifference.
 :::
 
+The two figures below follow the two parts of this example. First the escape of part one:
+
+::: {.viz src="diagonal-repair" preset="escape" height="500"}
+The two rows of the binary catalog $g$ are the all-zero row $(0, 0)$ and the all-one row $(1, 1)$ (cyan). The violet frames mark the main diagonal $(g(0,0), g(1,1)) = (0, 1)$, and twisting it by $f_{\neg}$ gives the magenta $d = (1, 0)$. It differs from row $0$ at $b = 0$ and from row $1$ at $b = 1$, so it is no row. The figure also lists all 4 functions on $\{0, 1\}$: the two rows of the catalog in cyan, $d$ in magenta. Clicking the cells of the matrix gives other catalogs: under $f_{\neg}$ all 16 catalogs escape, while with the identity twist the diagonal of the all-zero catalog lands on row $0$.
+:::
+
+The carry antithesis and the synthesis of part two:
+
+::: {.viz src="diagonal-repair" preset="synthesis" height="500"}
+Under $F$ the three states move $s_0 \to s_1 \to s_2$ and $s_2$ stays put (grey arrows). The three rows below are the thesis $q = (A, A, B)$, its next step $q \circ F = (A, B, B)$ and the synthesis $(q, q \circ F)$. $s_0$ and $s_1$ share the fiber $A$ but read differently one step later, and the magenta arc marks this carry witness. The synthesis reads $(A, A)$, $(A, B)$, $(B, B)$; its three classes are framed in cyan, the carry pair is split, and the descent law $(A, A) \to (A, B) \to (B, B) \to (B, B)$ is definite.
+:::
+
 ---
 
 ## 3.5 Comparative Philosophical Horizon: Hegelian Determinate Negation, Fichtean Self-Positing, and *Biantong* in the *Classic of Changes*
@@ -169,3 +181,9 @@ To develop the two main threads of this chapter in full formal detail, the follo
 
 - In [3.1 Reflexive Closure, Diagonal Witness Escape, and Expressive Incompleteness of Finite Languages](ch03-s01-reflexive-closure-and-diagonal-witness-escape.md), we establish the strict separation between injective state faithfulness and same-level self-description closure: Theorem [@thm-oph-ch03-s01-lossless-reflexive-gap-and-diagonal-escape] proves that even under a completely lossless injective readout, every state-indexed catalog of realized-image Boolean predicates undergoes observable diagonal escape; Theorem [@thm-oph-ch03-s01-topological-escape-and-type-extension] establishes the fourfold topological settlement of latent-relative diagonals, the failure of same-level self-description closure on $\operatorname{Bool}$, and the formal structure of Fichte's self-positing ego and Nishida Kitarō's logic of self-awareness (*jikaku*).
 - In [3.2 Hegelian Aufhebung, Yijing Creative Becoming, and Minimal Dialectical Repair Operators](ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.md), we extend one-step dialectical repair to iterative finite observation windows: Theorem [@thm-oph-ch03-s02-one-step-repair-and-window-descent] proves the universal paired factorization of one-step readout repair together with the three-way equivalence among finite-window kernel stability, forward interface congruence, and effective deterministic descent; Theorem [@thm-oph-ch03-s02-finite-repair-stabilization-and-underdetermination] establishes the finitary stabilization bound $|X| - |B_0|$ for strict dialectical repairs alongside the directional underdetermination of static countermodel patching, uniting the categorical spiral of Hegel's *Science of Logic* with *Yijing* creative becoming (*shengsheng zhi wei yi*).
+
+The three scenes of this chapter come together in the full lab below: the diagonal construction, one-step repair and finite windows.
+
+::: {.viz src="diagonal-repair" height="620"}
+The diagonal escape and dialectical repair lab. The Diagonal scene steps through the catalog, its main diagonal, the twisted diagonal and the row-by-row comparison, with the verdict for all 16 catalogs in the strip. The Repair scene goes from the thesis through the carry witness to the synthesis, with the constant observer for contrast. The Window scene joins $q_0 \circ F^{[i]}$ one order at a time, and the block count goes $2 \to 3 \to 4 \to 4$. The cards on the left give the views cited in this chapter and its two sections.
+:::

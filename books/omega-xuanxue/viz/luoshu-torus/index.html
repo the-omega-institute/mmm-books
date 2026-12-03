@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUOSHU//TORUS 洛书环面 · 九宫十二线与矩形环面的公约数下降</title>
-<meta name="description" content="洛书环面 · 九宫十二线与矩形环面的公约数下降 · Lo Shu torus · twelve lines of the nine palaces and the gcd descent">
+<meta name="description" content="把洛书铺满整个平面，3 × 3 窗口里的九宫就是三阶仿射平面 AG(2, 3)：十二条直线的 (A, B) 坐标之和模 3 都是零，但整数和只有过中宫的八条是 15，四条环绕泛对角线是 24、6、18、12。穷举 9! 种排列，正规三阶幻方恰有 8 个，都是洛书在 D4 下的像。再看矩形环面：n × m 周期图案若在交换两轴的对称下不变，它的周期就降到 gcd(n, m)（Lean 内核已验证并冻结）。Tile the plane with the Lo Shu square and the nine cells of a 3 × 3 window form the affine plane AG(2, 3): along all twelve lines the (A, B) coordinates sum to zero mod 3, but only the eight lines through the centre sum to 15 as integers; the four wrap-around diagonals give 24, 6, 18 and 12. Exhaustive search over the 9! arrangements finds exactly 8 normal magic squares of order 3, the images of the Lo Shu under D4. Then the rectangular torus: an n × m periodic pattern that is invariant under a symmetry swapping the two axes has its periods reduced to gcd(n, m) (kernel-verified in Lean and frozen).">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="luoshu-torus">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="LUOSHU//TORUS">LUOSHU<b>//</b>TORUS</h1>
       <div class="tagline">
-        <span class="zh">洛书环面 · 九宫十二线与矩形环面的公约数下降 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Lo Shu torus · twelve lines of the nine palaces and the gcd descent · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">洛书环面 · <em>十二条线模 3 都零和，只有八条和为 15；换轴对称把周期压到 gcd</em></span>
+        <span class="en">Lo Shu torus · <em>twelve lines sum to zero mod 3, only eight to 15; an axis swap squeezes the periods to the gcd</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillA">— <strong>—</strong></span>
+      <span class="pill" id="pillB">— <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,35 +35,52 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="luoshu" aria-pressed="false"><span class="code">LO-SHU</span><span class="cn zh">八条线都是 15</span><span class="cn en">Eight lines, all 15</span></button>
+        <button class="preset" data-preset="twelve" aria-pressed="false"><span class="code">TWELVE</span><span class="cn zh">再加四条环绕线：24、6、18、12</span><span class="cn en">Four wrap-around lines: 24, 6, 18, 12</span></button>
+        <button class="preset" data-preset="shift" aria-pressed="false"><span class="code">SHIFTED</span><span class="cn zh">窗口移到 9：对角线不再是 15</span><span class="cn en">Window on 9: diagonals break</span></button>
+        <button class="preset" data-preset="eight" aria-pressed="false"><span class="code">EIGHT-SQUARES</span><span class="cn zh">穷举 9!：恰有 8 个幻方</span><span class="cn en">All 9!: exactly 8 magic squares</span></button>
+        <button class="preset" data-preset="descent" aria-pressed="false"><span class="code">GCD-DESCENT</span><span class="cn zh">10 × 12 加对角反射：周期降到 2</span><span class="cn en">10 × 12 with a diagonal mirror: period 2</span></button>
+        <button class="preset" data-preset="coprime" aria-pressed="false"><span class="code">COPRIME</span><span class="cn zh">9 × 5：只剩一种颜色</span><span class="cn en">9 × 5: one colour left</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+
+    <section class="panel sec" data-scenes="nine">
+      <h2><span class="zh">窗口</span><span class="en">Window</span><span class="aside">3 × 3</span></h2>
+      <div class="chips"><button class="chip" id="home"><span class="zh">窗口回到中宫 5</span><span class="en">Window back on 5</span></button></div>
+      <p class="note"><span class="zh">点平面上任意一格，3 × 3 窗口的中心就移到那里；十二条线跟着窗口走。</span><span class="en">Click any cell of the plane to centre the 3 × 3 window there; the twelve lines move with the window.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="torus" hidden>
+      <h2><span class="zh">矩形环面</span><span class="en">Rectangular torus</span><span class="aside">n × m</span></h2>
+      <div class="num-field">
+        <label for="nNum"><span class="zh">水平周期 n</span><span class="en">Horizontal period n</span></label>
+        <div class="stepper"><button type="button" id="nDec" aria-label="n 减一" data-aria-en="Decrease n">−</button><input type="number" id="nNum" min="1" max="12" step="1" value="10" inputmode="numeric" aria-label="n 的值" data-aria-en="Value of n"><button type="button" id="nInc" aria-label="n 加一" data-aria-en="Increase n">+</button></div>
       </div>
+      <div class="num-field">
+        <label for="mNum"><span class="zh">竖直周期 m</span><span class="en">Vertical period m</span></label>
+        <div class="stepper"><button type="button" id="mDec" aria-label="m 减一" data-aria-en="Decrease m">−</button><input type="number" id="mNum" min="1" max="12" step="1" value="12" inputmode="numeric" aria-label="m 的值" data-aria-en="Value of m"><button type="button" id="mInc" aria-label="m 加一" data-aria-en="Increase m">+</button></div>
+      </div>
+      <div class="chips" id="actChips" role="group" aria-label="换轴对称" data-aria-en="Axis-swapping symmetry">
+        <button class="chip" data-act="rf" aria-pressed="true">rf (y, x)</button><button class="chip" data-act="r" aria-pressed="false">r (y, −x)</button><button class="chip" data-act="r3" aria-pressed="false">r3 (−y, x)</button><button class="chip" data-act="r3f" aria-pressed="false">r3f (−y, −x)</button>
+      </div>
+      <p class="note"><span class="zh">四个按钮是交换两轴的四种对称（对角反射与 ±90° 旋转），平移与换色都取恒等。</span><span class="en">The four buttons are the four symmetries that swap the axes (the two diagonal mirrors and the ±90° turns), with no shift and no change of colours.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="铺满洛书的平面与 3 × 3 窗口里的十二条线；八个三阶幻方；或一个矩形环面图案及其周期" data-aria-en="The plane tiled with the Lo Shu and the twelve lines of a 3 × 3 window; the eight magic squares of order 3; or a rectangular torus pattern and its periods">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="nine" aria-pressed="true"><span class="zh">十二线</span><span class="en">Lines</span></button>
+        <button class="chip" data-scene="eight" aria-pressed="false"><span class="zh">八幻方</span><span class="en">Eight</span></button>
+        <button class="chip" data-scene="torus" aria-pressed="false"><span class="zh">环面</span><span class="en">Torus</span></button>
       </div>
+      <div class="hud-bl" id="legend"></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
     <div class="tour" id="tour">
@@ -76,31 +90,25 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pTitle"></h2><span id="pMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图：十二条线的和、9! 种排列的幻线数分布或各候选周期" data-aria-en="The small plot of the scene: the sums of the twelve lines, how many lines sum to 15 over the 9! arrangements, or the candidate periods"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
-      <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
-      </dl>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">AG(2, 3) · ℤ²</span></h2>
+      <dl class="ro" id="ro"></dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="nine"><span class="ok">LEAN ✓</span><span><span class="zh">三元势求值：在点集上给一组三元组，任两点至多同在一个三元组里；取锚定三元势空间（维数 d）的一组基，求值 value : I → (ZMod 3)^d 是满射且各纤维等大；点数恰为 3^d 时它是单射，并且对不同的 i、j，k 是它们的第三点当且仅当 value k = −(value i + value j)。已冻结：</span><span class="en">Ternary potential evaluations: given triples on a point set in which two points lie in at most one triple, and a basis of the anchored ternary potential space (of dimension d), the evaluation value : I → (ZMod 3)^d is surjective with fibres of equal size; when there are exactly 3^d points it is injective, and for distinct i, j, k is their third point exactly when value k = −(value i + value j). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Combinatorics/Matroids/RankThreeOmissionPotentialFibers.point_potential_evaluations" href="#" target="_blank" rel="noopener"><code>point_potential_evaluations</code></a></span></div>
+      <div class="lean" data-scenes="torus" hidden><span class="ok">LEAN ✓</span><span><span class="zh">矩形环面的公约数下降：n、m &gt; 0，F(x, y) = f(x mod n, y mod m)。若对某个交换两轴的作用 a ∈ {r, r3, rf, r3f}、平移 shift、center 与换色 ρ，处处有 F(linear a (z + shift) + center) = ρ(F z)，则存在 H : ZMod g → ZMod g → T（g = gcd(n, m) &gt; 0），使 F 与 H 的平面提升处处相等。已冻结：</span><span class="en">Gcd descent on a rectangular torus: n, m &gt; 0 and F(x, y) = f(x mod n, y mod m). If for some axis-swapping action a ∈ {r, r3, rf, r3f}, shifts shift and center and a recolouring ρ we have F(linear a (z + shift) + center) = ρ(F z) everywhere, then there is H : ZMod g → ZMod g → T with g = gcd(n, m) &gt; 0 whose plane lift equals F everywhere. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Combinatorics/TorusTilings/KageyKeehnRectangularTorus.rectangular_torus_gcd_descent" href="#" target="_blank" rel="noopener"><code>rectangular_torus_gcd_descent</code></a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：把九宫读成三阶仿射平面 AG(2, 3)，把洛书数写成 3A + B + 1，把宫位配后天八卦，是本书的建模选择。Lean 定理讲的是一般的三元组族；九宫就是 3² = 9 个点、十二条线的那个实例，页面上的 (A, B) 零和是对这个实例的数值核对。</span><span class="en">Model: reading the nine palaces as the affine plane AG(2, 3), writing each Lo Shu number as 3A + B + 1 and attaching the trigrams to the palaces are this book's modelling choices. The Lean theorem is about general families of triples; the nine palaces are the instance with 3² = 9 points and twelve lines, and the zero sums of (A, B) on the page are a numerical check of that instance.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：十二条线的和、84 个三点组的零和判据、9! = 362880 种排列的穷举、环面的等价类（并查集）与周期都是页面实时算出的。三阶正规幻方在 D4 下唯一是经典结果，这里只做了穷举核对，没有 Lean 证明。</span><span class="en">A numerical illustration on the page, not a proof: the sums of the twelve lines, the zero-sum test on all 84 triples, the search through all 9! = 362880 arrangements, and the classes (by union-find) and periods of the torus are computed live. That the normal magic square of order 3 is unique up to D4 is a classical result; here it is only checked by exhaustive search, with no Lean proof.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +123,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="12" step="any" value="8" aria-label="时间轴：画出的线数、幻方数或下降的步数" data-aria-en="Rail: lines drawn, squares shown or steps of the descent">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
     </div>
   </footer>
 </div>
@@ -127,20 +135,24 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">洛书 492 / 357 / 816 铺满整个平面（每 3 格重复一次）。读者移动的是 3 × 3 窗口，或者一个矩形环面的周期 n、m；不变的是：十二条线模 3 都零和，换轴对称的图案周期总落到 gcd(n, m)。本页是数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>十二条线。</b>以窗口中心为原点、行 i、列 j ∈ {−1, 0, 1}，九格就是 AG(2, 3)：3 行、3 列、2 条过中心的对角线，再加 4 条在平面上越出窗口一格的环绕对角线（i − j ≡ ±1，i + j ≡ ±1）。每个数写成 3A + B + 1，页面检查每条线上 (A, B) 之和模 3 为 (0, 0)，并检查全部 84 个三点组：共线当且仅当 (A, B) 之和为零。</li>
+        <li><b>整数和。</b>窗口在 5 上时，过中心的八条线和为 15，四条环绕线为 24、6、18、12。页面对 9 个窗口位置逐一计算，只有中心在 5 的那一个让八条线都是 15：平移窗口会破坏对角线。</li>
+        <li><b>八个幻方。</b>页面穷举 1 到 9 的全部 9! = 362880 种排列，数出八条线都为 15 的恰有 8 个，再把洛书依次旋转、反射，确认这 8 个正是它在 D4 下的像。</li>
+        <li><b>环面下降。</b>先画一个水平周期 n、竖直周期 m 的任意图案；再要求它在交换两轴的对称（如 (x, y) → (y, x)）下不变：满足两条要求的图案在 lcm(n, m) 的环面上只能按并查集得到的类着色。页面接着按辗转相除列出 n、m、余数……逐个验证它们都是两个方向的周期，最后一个就是 g = gcd(n, m)。等价类的个数与 g × g 小环面上的类数相同。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch05-five-phases-golden-deficit-and-luoshu.html#thm-xuan-ch05-torus-gcd-descent-and-coxeter-magic" target="_top">第五章 · 矩形环面的公约数下降</a> · <a href="../../zh/ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.html#thm-xuan-ch05-s01-ternary-point-potential-and-zero-sum-line" target="_top">5.1 · 三元势与零和共线</a> · <a href="../../zh/ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.html#ex-xuan-ch05-s01-ag23-twelve-lines-and-d4-eight-squares" target="_top">5.1 · 十二线与八个幻方</a> · <a href="../../zh/ch05-s02-torus-tiling-gcd-descent-and-three-valued-carry-deficit.html#thm-xuan-ch05-s02-torus-gcd-descent-and-modular-fibers" target="_top">5.2 · 环面下降</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">The Lo Shu square 492 / 357 / 816 tiles the whole plane (repeating every 3 cells). The reader moves a 3 × 3 window, or the periods n and m of a rectangular torus; what stays the same is that all twelve lines sum to zero mod 3, and that a pattern with an axis-swapping symmetry always falls to period gcd(n, m). The page is a numerical illustration, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Twelve lines.</b> With the window centre as origin and rows i, columns j ∈ {−1, 0, 1}, the nine cells form AG(2, 3): 3 rows, 3 columns, the 2 diagonals through the centre, and 4 wrap-around diagonals (i − j ≡ ±1, i + j ≡ ±1) that leave the window by one cell in the plane. Each number is written as 3A + B + 1; the page checks that (A, B) sums to (0, 0) mod 3 along every line, and checks all 84 triples: three cells are collinear exactly when their (A, B) sum to zero.</li>
+        <li><b>Integer sums.</b> With the window on 5, the eight lines through the centre sum to 15 and the four wrap-around lines to 24, 6, 18 and 12. The page tries all 9 window positions; only the one centred on 5 gives 15 on all eight lines, so moving the window breaks the diagonals.</li>
+        <li><b>Eight magic squares.</b> The page runs through all 9! = 362880 arrangements of 1 to 9, finds exactly 8 with all eight lines equal to 15, and checks, by turning and mirroring the Lo Shu, that these 8 are its images under D4.</li>
+        <li><b>The torus descent.</b> First an arbitrary pattern with horizontal period n and vertical period m; then require it to be invariant under an axis swap such as (x, y) → (y, x). A pattern that meets both requirements can only be coloured by the classes that union-find produces on the torus of side lcm(n, m). The page then lists n, m and the remainders of the Euclidean algorithm, checks that each is a period in both directions, and ends at g = gcd(n, m). The number of classes equals the number on the small g × g torus.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch05-five-phases-golden-deficit-and-luoshu.html#thm-xuan-ch05-torus-gcd-descent-and-coxeter-magic" target="_top">Chapter 5 · The gcd descent on a rectangular torus</a> · <a href="../../en/ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.html#thm-xuan-ch05-s01-ternary-point-potential-and-zero-sum-line" target="_top">5.1 · Ternary potentials and zero-sum lines</a> · <a href="../../en/ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.html#ex-xuan-ch05-s01-ag23-twelve-lines-and-d4-eight-squares" target="_top">5.1 · Twelve lines and eight squares</a> · <a href="../../en/ch05-s02-torus-tiling-gcd-descent-and-three-valued-carry-deficit.html#thm-xuan-ch05-s02-torus-gcd-descent-and-modular-fibers" target="_top">5.2 · The torus descent</a></p>
     </div>
   </div>
 </div>

@@ -61,6 +61,12 @@
 
 这里有三条环环相扣的形式化定律。第一，`source_formula_iff_valid_source_proof` 保证了在有限无环传承规则图（DAG）中，结论节点的递归布尔溯源公式求值为真，当且仅当存在一棵仅使用真实可用源头的有效证明树。第二，`source_cutset_hitting_duality` 建立了传承网络抗污染/抗轶失韧性的精确对偶律：**要彻底摧毁一项教义结论的可证性（构成源截断集），当且仅当被移除或污染的源集合击中了该结论的每一个极小证明见证集**；因此，传承网络的最小破坏代价（证明韧性）精确等于极小证明见证集族的**最小击中集基数（Minimum Hitting Cardinality）**。第三，`threshold_collapse_by_common_provenance` 揭示了文献批评学（如圣经源流批评与圣训伪链辨析）中最深刻的陷阱：如果 $n$ 个见证角色拥有**真正独立的源头**，要同时篡改或捕获全部 $n$ 个分支的读出，至少需要控制全部 $n$ 个源通道（捕获阈值 $= n$）；但若这 $n$ 个看似并立的见证分支在底层**共享同一个单点上游母本（Shared Common Provenance）**，则只需篡改该单一上游通道，全部 $n$ 个分支就会同时沦陷，捕获阈值从 $n$ 瞬间坍缩为 $1$（参见 [@thm-rel-ch05-s02-acyclic-provenance-and-threshold-collapse]）。
 
+取 5.2.5 算例的三路见证图，逐个移除源：
+
+::: {.viz src="covenant-testimony" preset="independent" height="500"}
+**三源独立：要断三处才失效。** 见证 $R_1, R_2, R_3$ 各自溯源至 $s_1, s_2, s_3$，结论 $c$ 只要一路成立即可确认，溯源公式是 $s_1 \lor s_2 \lor s_3$。时间轴依次移除源：移除两个后 $c$ 仍有一条有效证明，移除第三个才截断。极小证明支撑是三个单点，最小截断与最小击中集的大小都是 $3$，捕获数也是 $3$。
+:::
+
 ::: {.theorem #thm-rel-ch05-s02-acyclic-provenance-and-threshold-collapse title="无环溯源公式正确性、源截断—击中集韧性对偶与共同溯源捕获阈值坍缩定理" lean="D5/S3/ConceptDynamics/Provenance/AcyclicSourceFormulaCorrectness.source_formula_iff_valid_source_proof D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality D5/S3/ConceptDynamics/InstitutionalCapture/ThresholdCollapseByCommonProvenance.threshold_collapse_by_common_provenance"}
 在 [@def-rel-ch05-s02-testimony-dag-provenance-and-capture] 的无环传承图与多源印证模型中，以下三条结构定理成立：
 
@@ -135,6 +141,12 @@
 | **架构 A：$\mathcal{G}_{\mathrm{ind}}$** | $3$（$R_1, R_2, R_3$） | $s_1 \lor s_2 \lor s_3$ | $\{\{s_1\}, \{s_2\}, \{s_3\}\}$ | $\{s_1, s_2, s_3\}$ | **$3$** | **真多源收敛**：需同时破坏 3 个独立源头才失效 |
 | **架构 B：$\mathcal{G}_{\mathrm{shared}}$** | $3$（$R_1, R_2, R_3$） | $s_0 \lor s_0 \lor s_0 \equiv s_0$ | $\{\{s_0\}\}$ | $\{s_0\}$ | **$1$** | **共同溯源阈值坍缩**：单点母本 $s_0$ 失真即三路全毁 |
 
+:::
+
+架构 B 只改了一处：三路见证都抄自同一个母本。
+
+::: {.viz src="covenant-testimony" preset="shared" height="500"}
+**共同母本：一处断，三路全失。** $R_1, R_2, R_3$ 都溯源至 $s_0$，溯源公式 $s_0 \lor s_0 \lor s_0$ 坍缩为 $s_0$。移除 $s_0$ 一个源，$c$ 就不可证；最小截断与捕获数都从 $3$ 跌到 $1$。图中虚线的 $R_4$ 即算例第 3 条的伪本 $R_{\mathrm{forged}}$：内容与 $R_1$ 相同，签名未通过，不被准入。
 :::
 
 ::: {.remark #rem-rel-ch05-s02-augustine-newman-isnad-paradosis title="文献考据与模型边界：奥古斯丁《论信之有益》、纽曼《信仰赞同论》、圣训传述链（Isnād）与佛典结集"}

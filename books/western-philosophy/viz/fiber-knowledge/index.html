@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="KNOW//FIBER · Knowledge on evidence fibers · it counts only if it holds in every possibility you cannot tell apart">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KNOW//FIBER 证据纤维上的知识 · 分辨不出的每种可能里都成立，才算知道</title>
+<meta name="description" content="知道 P，就是 P 在一切分辨不出的可能里都成立。页面逐个世界算出知识 K P、K K P、不知道的集合与二阶无知：证据把世界切成纤维时，知道与不知道都能被自己知道；换成不传递的误差裕度，K K P 一层层缩小；换成 Sierpiński 空间，正内省仍在，负内省失效。另两个场景比较两份证据的先后次序（冲突重置的修正与描述性条件化），以及只靠讨论能否切开联合盲区。定理均已由 Lean 内核验证并在 trureturing 中冻结。To know P is for P to hold in every possibility you cannot tell apart. The page computes, world by world, the knowledge K P, K K P, the unknown set and second-order ignorance: when the evidence cuts the worlds into fibers, both knowing and not knowing are known; with a non-transitive margin of error, K K P shrinks layer by layer; on the Sierpinski space positive introspection stays while negative introspection fails. Two more scenes compare the order of two pieces of evidence (revision with reset on conflict, and descriptive conditioning) and ask whether discussion alone can cut a joint blind spot. The theorems are kernel-verified in Lean and frozen in trureturing.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="fiber-knowledge">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="KNOW//FIBER">KNOW<b>//</b>FIBER</h1>
+      <div class="tagline">
+        <span class="zh">证据纤维上的知识 · <em>分辨不出的每种可能里都成立才算知道；这一圈的形状决定你能否知道自己知道，而只靠讨论切不开它</em></span>
+        <span class="en">Knowledge on evidence fibers · <em>it counts only if it holds in every possibility you cannot tell apart; the shape of that blur decides whether you know that you know, and talk alone cannot cut it</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="pillA"><span id="pillAk">P</span> <strong>—</strong></span>
+      <span class="pill" id="pillB"><span id="pillBk">K P</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillV"><span class="zh">结论</span><span class="en">VERDICT</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="gettier" aria-pressed="false"><span class="code">GETTIER-7</span><span class="cn zh">真、信、有据，可同一证据下的 1 让它不是知识</span><span class="cn en">True, believed, justified, yet state 1 with the same evidence makes it no knowledge</span></button>
+        <button class="preset" data-preset="partition" aria-pressed="false"><span class="code">PARTITION-5</span><span class="cn zh">证据切成纤维：不知道的，知道自己不知道</span><span class="cn en">Evidence cuts fibers: what you do not know, you know you do not know</span></button>
+        <button class="preset" data-preset="margin" aria-pressed="false"><span class="code">MARGIN-3</span><span class="cn zh">误差裕度：w₀ 知道 P，却不知道自己知道</span><span class="cn en">Margin of error: w₀ knows P but does not know that it knows</span></button>
+        <button class="preset" data-preset="sorites" aria-pressed="false"><span class="code">SORITES-6</span><span class="cn zh">六个世界的误差链：每加一层 K 就少一个世界</span><span class="cn en">A chain of six worlds: each layer of K loses one more world</span></button>
+        <button class="preset" data-preset="sierpinski" aria-pressed="false"><span class="code">SIERPINSKI</span><span class="cn zh">K K P = K P，但 F 不知道自己不知道</span><span class="cn en">K K P = K P, yet F does not know that it does not know</span></button>
+        <button class="preset" data-preset="agm" aria-pressed="false"><span class="code">AGM-3</span><span class="cn zh">冲突时重置：先 P 后 Q 得 {1}，先 Q 后 P 得 {1, 2}</span><span class="cn en">Reset on conflict: P then Q gives {1}, Q then P gives {1, 2}</span></button>
+        <button class="preset" data-preset="commute" aria-pressed="false"><span class="code">ANNOUNCE-2×2</span><span class="cn zh">描述性宣告只取交集：两种次序都得 {00, 10}</span><span class="cn en">Descriptive announcements only intersect: both orders give {00, 10}</span></button>
+        <button class="preset" data-preset="blindspot" aria-pressed="false"><span class="code">BLIND-SPOT</span><span class="cn zh">两人都只看第一位：讨论五轮，第二位还是读不出</span><span class="cn en">Both see only the first bit: after five rounds the second bit is still unreadable</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" data-scenes="know">
+      <h2><span class="zh">分辨不出的范围</span><span class="en">What cannot be told apart</span><span class="aside">K P = {x | R(x) ⊆ P}</span></h2>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">框架</span><span class="en">Frame</span></span>
+        <span class="chips" id="frameChips" role="group" aria-label="框架" data-aria-en="Frame">
+          <button class="chip" data-frame="partition" aria-pressed="true"><span class="zh">证据纤维</span><span class="en">evidence fibers</span></button>
+          <button class="chip" data-frame="margin" aria-pressed="false"><span class="zh">误差裕度</span><span class="en">margin of error</span></button>
+          <button class="chip" data-frame="sierpinski" aria-pressed="false">Sierpiński</button>
+          <button class="chip" data-frame="gettier" aria-pressed="false"><span class="zh">盖梯尔</span><span class="en">Gettier</span></button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">问题</span><span class="en">Question</span></span>
+        <span class="chips" id="questionChips" role="group" aria-label="问题" data-aria-en="Question">
+          <button class="chip" data-question="pos" aria-pressed="true"><span class="zh">知道自己知道？K, K K, …</span><span class="en">know that you know? K, K K, …</span></button>
+          <button class="chip" data-question="neg" aria-pressed="false"><span class="zh">知道自己不知道？</span><span class="en">know that you do not know?</span></button>
+        </span>
+      </div>
+      <div class="ctl" data-frames="margin">
+        <span class="lbl"><span class="zh">世界数</span><span class="en">Worlds</span></span>
+        <span class="chips" id="sizeChips" role="group" aria-label="世界数" data-aria-en="Number of worlds">
+          <button class="chip" data-size="3" aria-pressed="true">3</button><button class="chip" data-size="4" aria-pressed="false">4</button><button class="chip" data-size="5" aria-pressed="false">5</button><button class="chip" data-size="6" aria-pressed="false">6</button><button class="chip" data-size="7" aria-pressed="false">7</button>
+        </span>
+      </div>
+      <div class="ctl" data-frames="gettier">
+        <span class="lbl"><span class="zh">信念与证据</span><span class="en">Belief and evidence</span></span>
+        <span class="chips" id="beliefChips" role="group" aria-label="锚点的信念" data-aria-en="Belief at the anchor">
+          <button class="chip" data-belief="0" aria-pressed="true"><span class="zh">相信“n = 0”</span><span class="en">believes "n = 0"</span></button>
+          <button class="chip" data-belief="1" aria-pressed="false"><span class="zh">相信“n = 1”</span><span class="en">believes "n = 1"</span></button>
+        </span>
+        <span class="chips" id="evidenceChips" role="group" aria-label="证据" data-aria-en="Evidence">
+          <button class="chip" data-evidence="const" aria-pressed="true"><span class="zh">证据恒为 7</span><span class="en">evidence always 7</span></button>
+          <button class="chip" data-evidence="split" aria-pressed="false"><span class="zh">证据分开 0 与其余</span><span class="en">evidence separates 0</span></button>
+        </span>
+      </div>
+      <div class="chips"><button class="chip" id="random"><span class="zh">随机命题</span><span class="en">Random proposition</span></button></div>
+      <p class="note"><span class="zh">点 P 一行的格子改写命题；盖梯尔框架里点上方的世界切换它是否容许。</span><span class="en">Click a cell of the row P to rewrite the proposition; in the Gettier frame, click a world above to switch whether it is admissible.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="order">
+      <h2><span class="zh">两份证据</span><span class="en">Two pieces of evidence</span><span class="aside">A, P, Q</span></h2>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">更新方式</span><span class="en">Update</span></span>
+        <span class="chips" id="opChips" role="group" aria-label="更新方式" data-aria-en="Update">
+          <button class="chip" data-op="revise" aria-pressed="true"><span class="zh">冲突时重置</span><span class="en">reset on conflict</span></button>
+          <button class="chip" data-op="condition" aria-pressed="false"><span class="zh">只取交集</span><span class="en">intersect only</span></button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">世界</span><span class="en">Worlds</span></span>
+        <span class="chips" id="worldChips" role="group" aria-label="世界" data-aria-en="Worlds">
+          <button class="chip" data-worlds="fin3" aria-pressed="true">{0, 1, 2}</button>
+          <button class="chip" data-worlds="bits" aria-pressed="false">{00, 01, 10, 11}</button>
+        </span>
+      </div>
+      <p class="note"><span class="zh">点 A、P、Q 三行的格子改写信念与证据。</span><span class="en">Click a cell of the rows A, P, Q to rewrite the beliefs and the evidence.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="discuss">
+      <h2><span class="zh">两个人和一个问题</span><span class="en">Two agents and a question</span><span class="aside">J = (q₁, q₂)</span></h2>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">q₁ 看到</span><span class="en">q₁ sees</span></span>
+        <span class="chips" id="q1Chips" role="group" aria-label="第一个人看到" data-aria-en="What agent 1 sees">
+          <button class="chip" data-q1="x1" aria-pressed="true">x₁</button><button class="chip" data-q1="x2" aria-pressed="false">x₂</button><button class="chip" data-q1="xor" aria-pressed="false">x₁ ⊕ x₂</button><button class="chip" data-q1="and" aria-pressed="false">x₁ ∧ x₂</button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">q₂ 看到</span><span class="en">q₂ sees</span></span>
+        <span class="chips" id="q2Chips" role="group" aria-label="第二个人看到" data-aria-en="What agent 2 sees">
+          <button class="chip" data-q2="x1" aria-pressed="true">x₁</button><button class="chip" data-q2="x2" aria-pressed="false">x₂</button><button class="chip" data-q2="xor" aria-pressed="false">x₁ ⊕ x₂</button><button class="chip" data-q2="and" aria-pressed="false">x₁ ∧ x₂</button>
+        </span>
+      </div>
+      <div class="ctl">
+        <span class="lbl"><span class="zh">要回答的 T</span><span class="en">The target T</span></span>
+        <span class="chips" id="targetChips" role="group" aria-label="目标" data-aria-en="Target">
+          <button class="chip" data-target="x2" aria-pressed="true">x₂</button><button class="chip" data-target="x1" aria-pressed="false">x₁</button><button class="chip" data-target="xor" aria-pressed="false">x₁ ⊕ x₂</button><button class="chip" data-target="and" aria-pressed="false">x₁ ∧ x₂</button>
+        </span>
+      </div>
+      <div class="chips"><button class="chip" id="experiment" aria-pressed="false"><span class="zh">第 3 轮改做实验：看 x₂</span><span class="en">Round 3 is an experiment: look at x₂</span></button></div>
+      <p class="note"><span class="zh">每一轮的消息都是联合读出 J 的某个函数，由页面随机挑选；实验那一轮不是。</span><span class="en">Each round's message is some function of the joint readout J, picked at random by the page; the experiment round is not.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：一组世界、分辨不出的范围与逐层算出的知识；两份证据的两种次序；或两人讨论后的联合读出" data-aria-en="Stage: a set of worlds, what cannot be told apart and the knowledge computed layer by layer; two orders of two pieces of evidence; or the joint readout after a discussion">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="know" aria-pressed="true"><span class="zh">知识</span><span class="en">Knowledge</span></button>
+        <button class="chip" data-scene="order" aria-pressed="false"><span class="zh">次序</span><span class="en">Order</span></button>
+        <button class="chip" data-scene="discuss" aria-pressed="false"><span class="zh">讨论</span><span class="en">Discussion</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图" data-aria-en="Small plot of the scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside">K P = {x | R(x) ⊆ P}</span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="kT"></dt><dd><b id="kV">—</b><span id="kS"></span></dd></div>
+        <div id="r1"><dt id="r1T"></dt><dd id="r1V">—</dd></div>
+        <div id="r2"><dt id="r2T"></dt><dd id="r2V">—</dd></div>
+        <div class="wide" id="r3"><dt id="r3T"></dt><dd id="r3V">—</dd></div>
+        <div class="wide" id="r4"><dt id="r4T"></dt><dd id="r4V">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+      <div class="lean" data-views="gettier" hidden><span class="ok">LEAN ✓</span><span><span class="zh">盖梯尔状态的定义展开：锚点 x₀ 是盖梯尔状态，当且仅当 P(x₀)、belief(e, P, x₀)、justified(e(x₀), P) 都成立，且有一个容许状态 w 使 e(w) = e(x₀) 而 ¬P(w)。已冻结：</span><span class="en">Unfolding the definition: the anchor x₀ is a Gettier state if and only if P(x₀), belief(e, P, x₀) and justified(e(x₀), P) hold and some admissible state w has e(w) = e(x₀) and ¬P(w). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_iff" href="#" target="_blank" rel="noopener"><code>gettier_iff</code></a></span></div>
+      <div class="lean" data-views="gettier" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在 ℕ 上取 P(n) ⇔ n = 0、证据恒为 7、justified(v) ⇔ v = 7、容许 ⇔ n = 1：信念“n = 0”使锚点 0 成为盖梯尔状态；只把信念换成“n = 1”，锚点 0 就不是。已冻结：</span><span class="en">On ℕ with P(n) ⇔ n = 0, evidence constantly 7, justified(v) ⇔ v = 7 and admissible ⇔ n = 1: the belief "n = 0" makes the anchor 0 a Gettier state, and with only the belief changed to "n = 1" the anchor 0 is not one. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_concrete_examples" href="#" target="_blank" rel="noopener"><code>gettier_concrete_examples</code></a></span></div>
+      <div class="lean" data-views="partition"><span class="ok">LEAN ✓</span><span><span class="zh">对任意读出 q，纤维知识 K(P) = {x | 凡 q(y) = q(x) 必有 y ∈ P} 满足 K(P) ⊆ P、单调、K(K(P)) = K(P)、K(P ∩ Q) = K(P) ∩ K(Q)；同一纤维上的可能性 M 外延、单调、幂等，且 K(P) = (M(Pᶜ))ᶜ。已冻结：</span><span class="en">For every readout q, fiber knowledge K(P) = {x | q(y) = q(x) implies y ∈ P} satisfies K(P) ⊆ P, monotonicity, K(K(P)) = K(P) and K(P ∩ Q) = K(P) ∩ K(Q); possibility M on the same fibers is extensive, monotone and idempotent, and K(P) = (M(Pᶜ))ᶜ. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws" href="#" target="_blank" rel="noopener"><code>fiber_knowledge_and_possibility_operator_laws</code></a></span></div>
+      <div class="lean" data-views="partition"><span class="ok">LEAN ✓</span><span><span class="zh">对任意读出 q 与命题 P：(K(P))ᶜ 在划分拓扑中是开集，并且 x ∉ K(P) ⇒ x ∈ K((K(P))ᶜ)。已冻结：</span><span class="en">For every readout q and proposition P: (K(P))ᶜ is open in the partition topology, and x ∉ K(P) implies x ∈ K((K(P))ᶜ). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/PartitionKnowledgeNegativeIntrospection.partition_knowledge_negative_introspection" href="#" target="_blank" rel="noopener"><code>partition_knowledge_negative_introspection</code></a></span></div>
+      <div class="lean" data-views="partition"><span class="ok">LEAN ✓</span><span><span class="zh">在读出 q 诱导的划分拓扑中，x ∈ interior(P) 当且仅当对一切 y，q(y) = q(x) ⇒ y ∈ P。已冻结：</span><span class="en">In the partition topology induced by a readout q, x ∈ interior(P) if and only if q(y) = q(x) implies y ∈ P for every y. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/FiberInteriorEquivalence.fiber_interior_equivalence" href="#" target="_blank" rel="noopener"><code>fiber_interior_equivalence</code></a></span></div>
+      <div class="lean" data-views="sierpinski" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在任意拓扑空间中，内部算子满足 interior(P) ⊆ P、单调、interior(P ∩ Q) = interior(P) ∩ interior(Q)、interior(interior(P)) = interior(P)。已冻结：</span><span class="en">In every topological space the interior operator satisfies interior(P) ⊆ P, monotonicity, interior(P ∩ Q) = interior(P) ∩ interior(Q) and interior(interior(P)) = interior(P). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/TopologicalKnowledgeOperator.topological_knowledge_operator_laws" href="#" target="_blank" rel="noopener"><code>topological_knowledge_operator_laws</code></a></span></div>
+      <div class="lean" data-views="sierpinski" hidden><span class="ok">LEAN ✓</span><span><span class="zh">划分知识对一切读出都满足负内省；而在 Prop 的 Sierpiński 拓扑中，并非对一切 x 都有 x ∉ interior({True}) ⇒ x ∈ interior((interior({True}))ᶜ)。已冻结：</span><span class="en">Partition knowledge satisfies negative introspection for every readout, while in the Sierpinski topology on Prop it is not the case that x ∉ interior({True}) implies x ∈ interior((interior({True}))ᶜ) for every x. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/PartitionAndGeneralNegativeIntrospectionContrast.partition_and_general_negative_introspection_contrast" href="#" target="_blank" rel="noopener"><code>partition_and_general_negative_introspection_contrast</code></a></span></div>
+      <div class="lean argued" data-views="margin" hidden><span class="ok">ARGUED</span><span><span class="zh">文献结果，未在本书形式化：威廉姆森（2000）的误差裕度论证用自反、对称而不传递的分辨关系反驳 K P → K K P。页面上的误差链只是有限的逐格演算。</span><span class="en">Literature result, not formalized in this book: Williamson's margin-of-error argument (2000) uses a reflexive, symmetric, non-transitive relation of indiscriminability against K P → K K P. The chain on the page is only a finite computation, cell by cell.</span></span></div>
+      <div class="lean" data-views="revise" hidden><span class="ok">LEAN ✓</span><span><span class="zh">修正 rev(P, A) 在 A ∩ P 非空时取 A ∩ P，否则重置为 P。在 Fin 3 上取 A = {0}、P = {1, 2}、Q = {0, 1}：rev(Q, rev(P, A)) = {1}，rev(P, rev(Q, A)) = {1, 2}，两者不等。已冻结：</span><span class="en">Revision rev(P, A) is A ∩ P when that is nonempty and resets to P otherwise. On Fin 3 with A = {0}, P = {1, 2}, Q = {0, 1}: rev(Q, rev(P, A)) = {1} and rev(P, rev(Q, A)) = {1, 2}, which differ. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Revision/RevisionConflictNoncommutation.revision_conflict_noncommutation" href="#" target="_blank" rel="noopener"><code>revision_conflict_noncommutation</code></a></span></div>
+      <div class="lean" data-views="condition" hidden><span class="ok">LEAN ✓</span><span><span class="zh">描述性条件化 cond_P(A) = A ∩ P：对任意 P、Q，cond_P ∘ cond_Q = cond_Q ∘ cond_P。已冻结：</span><span class="en">Descriptive conditioning cond_P(A) = A ∩ P: for every P and Q, cond_P ∘ cond_Q = cond_Q ∘ cond_P. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Epistemic/DescriptiveAnnouncementCommutation.descriptive_announcement_commutation" href="#" target="_blank" rel="noopener"><code>descriptive_announcement_commutation</code></a></span></div>
+      <div class="lean" data-views="discuss" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若目标 T 不能由两人的联合读出 (q₁, q₂) 因子分解，而每条讨论消息都能由 (q₁, q₂) 因子分解，则把全部消息并入联合读出之后，T 仍不能被因子分解。已冻结：</span><span class="en">If the target T does not factor through the joint readout (q₁, q₂) of the two agents and every discussion message does, then after all messages are joined to the readout T still does not factor through it. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot" href="#" target="_blank" rel="noopener"><code>bounded_discussion_cannot_remove_joint_blind_spot</code></a></span></div>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：把状态叫作世界、把读出叫作证据或感知、把消息叫作讨论，是哲学读法；定理本身只谈集合、函数与拓扑。</span><span class="en">Model interpretation: calling states worlds, readouts evidence or perception, and messages a discussion is a philosophical reading; the theorems speak only of sets, functions and topologies.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：每一层 K、补集、二阶无知、两种次序的修正与讨论后的读出都在页面上逐个世界算出。页面只看到几个有限的例子；一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: every layer of K, the complements, second-order ignorance, both orders of revision and the readout after the discussion are computed world by world on the page. The page sees a few finite examples; the general statements come from the Lean theorems.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：算到第几层、走到第几步，或讨论到第几轮" data-aria-en="Rail: the layer being computed, the step reached, or the round of the discussion">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>R</kbd> <span class="zh">随机</span><span class="en">random</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">在世界 x 上知道 P，就是 P 在 x 分辨不出的每个世界 R(x) 里都成立：K P = {x | R(x) ⊆ P}。本页是数值演示，不是证明。</p>
+      <ol>
+        <li><b>知识。</b>上方是世界和分辨不出的范围：证据纤维是框，误差裕度是相邻世界之间的弧，Sierpiński 空间里 F 分辨不出 T 而 T 分辨得出 F。下方一行一行算：时间轴每走一格，就把上一行代入 K（或取补集），逐个世界检查 R(x) 是否落在上一行里。纤维框架下 K K P = K P，并且不知道的集合本身就被知道，二阶无知为空；误差链上每加一层 K 都在边界上少一个世界；Sierpiński 空间里 K K P = K P，但 F 不知道自己不知道。盖梯尔框架复算书中的算例：锚点 0 真、信、有据，同一证据 7 下的容许状态 1 不满足 P。</li>
+        <li><b>次序。</b>两条路径分别先收到 P 再收到 Q、先收到 Q 再收到 P。冲突时重置的修正在 A ∩ P 为空时丢掉旧信念、改信 P，于是两种次序可以得到不同的信念；只取交集的描述性宣告不论次序都得到 A ∩ P ∩ Q。</li>
+        <li><b>讨论。</b>四个世界是两个比特 (x₁, x₂)。两人各看到一个读出，联合读出 J 把世界分成纤维。每一轮讨论都把 J 的某个函数说出来，纤维不会变细：联合盲区（纤维里 T 取两个值）一直都在。把第 3 轮换成看 x₂ 的实验，前提不再成立，盲区就能被切开。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch02-epistemology-and-belief-revision.html#thm-wphil-ch02-gettier-and-modal-knowledge-laws" target="_top">第二章 · 盖梯尔反例与模态知识定律</a> · <a href="../../zh/ch02-epistemology-and-belief-revision.html#ex-wphil-ch02-gettier-and-three-state-agm-revision" target="_top">盖梯尔与 AGM 算例</a> · <a href="../../zh/ch02-s01-kripke-frames-and-kk-failure.html#thm-wp-ch02-s01-topological-s4-and-sierpinski-ignorance" target="_top">2.1 · 拓扑知识与 Sierpiński 二阶无知</a> · <a href="../../zh/ch02-s02-agm-belief-contraction-and-dynamic-updates.html#thm-wp-ch02-s02-announcement-reachability-and-blind-spot" target="_top">2.2 · 有界讨论与联合盲区</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">To know P at a world x is for P to hold at every world R(x) that x cannot tell apart from itself: K P = {x | R(x) ⊆ P}. The page is a numerical illustration, not a proof.</p>
+      <ol>
+        <li><b>Knowledge.</b> At the top are the worlds and what cannot be told apart: evidence fibers are boxes, a margin of error is an arc between neighbouring worlds, and on the Sierpinski space F cannot tell T apart while T can tell F apart. Below, row by row: each step of the rail feeds the previous row into K (or takes its complement) and checks world by world whether R(x) lies inside the previous row. With fibers K K P = K P, and the unknown set is itself known, so second-order ignorance is empty; on the margin chain each layer of K loses one world at the edge; on the Sierpinski space K K P = K P, yet F does not know that it does not know. The Gettier frame recomputes the book's example: the anchor 0 is true, believed and justified, while the admissible state 1 with the same evidence 7 fails P.</li>
+        <li><b>Order.</b> One path receives P and then Q, the other Q and then P. Revision with reset on conflict drops the old beliefs and takes P whenever A ∩ P is empty, so the two orders can end in different beliefs; descriptive announcements only intersect and give A ∩ P ∩ Q in either order.</li>
+        <li><b>Discussion.</b> The four worlds are two bits (x₁, x₂). Each agent sees one readout, and the joint readout J cuts the worlds into fibers. Each round of the discussion says some function of J aloud, and the fibers never get finer: the joint blind spot (a fiber on which T takes two values) stays. Turn round 3 into an experiment that looks at x₂, the hypothesis no longer holds, and the blind spot can be cut.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch02-epistemology-and-belief-revision.html#thm-wphil-ch02-gettier-and-modal-knowledge-laws" target="_top">Chapter 2 · Gettier cases and modal knowledge laws</a> · <a href="../../en/ch02-epistemology-and-belief-revision.html#ex-wphil-ch02-gettier-and-three-state-agm-revision" target="_top">the Gettier and AGM example</a> · <a href="../../en/ch02-s01-kripke-frames-and-kk-failure.html#thm-wp-ch02-s01-topological-s4-and-sierpinski-ignorance" target="_top">2.1 · topological knowledge and Sierpinski ignorance</a> · <a href="../../en/ch02-s02-agm-belief-contraction-and-dynamic-updates.html#thm-wp-ch02-s02-announcement-reachability-and-blind-spot" target="_top">2.2 · bounded discussion and the joint blind spot</a></p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

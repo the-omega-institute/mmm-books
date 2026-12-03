@@ -37,6 +37,12 @@ Clauses (1) and (2) of [@def-rel-ch05-s01-covenant-ledger-and-normative-join] fo
 
 Furthermore, as an agent progressively appends vows to a normative ledger $L$—moving from basic lay precepts to formal monastic vows or the Thomistic evangelical counsels of poverty, chastity, and obedience—each appended record $r$ monotonically shrinks the set of consistent actions at any state $x$: $\mathrm{consistentActions}(L \mathbin{+\!+} [r], x) \subseteq \mathrm{consistentActions}(L, x)$. Far from being an arbitrary loss of agency, this self-imposed restriction ensures that every permitted atomic action preserves the covenantal safe set $S \subseteq X$, so that any finite sequence of permitted actions maintains the community within $S$ (see [@thm-rel-ch05-s01-monotone-refinement-and-vow-ledger]).
 
+Take the four actions and three records of the example in 5.1.5 and append the records to the ledger one at a time.
+
+::: {.viz src="covenant-testimony" preset="vows" height="500"}
+**Each vow closes one path.** In the situation $x_0$ there are four actions: $a_1$ predatory self-enrichment, $a_2$ neutral self-preservation, $a_3$ discretionary almsgiving, $a_4$ vow-bound perpetual almsgiving. $r_1$ rules out $a_1$, $r_2$ rules out $a_2$, and $r_3$ rules out $a_3$. As the ledger grows from $L_0 = []$ to $L_3 = [r_1, r_2, r_3]$, the consistent actions $\mathrm{consistentActions}(L_k, x_0)$ narrow from $4$ to $1$, each stage a subset of the one before.
+:::
+
 ::: {.theorem #thm-rel-ch05-s01-monotone-refinement-and-vow-ledger title="Strong-to-Weak Covenantal Refinement, Vow-Ledger Monotone Shrinkage, and Finite-Sequence Rights Invariance" lean="D5/S3/ConceptDynamics/Contracts/ContractRefinement.strong_contract_refines_weak D5/S3/ConceptDynamics/Agency/SelfConstraintMonotonicity.appended_record_shrinks_consistent_actions D5/S3/ConceptDynamics/Rights/FiniteActionRightsInvariance.finite_action_sequence_preserves_rights"}
 Within the covenant and vow-ledger model of [@def-rel-ch05-s01-covenant-ledger-and-normative-join], the following three theorems hold:
 
@@ -69,6 +75,12 @@ Suppose an observer records only the instantaneous physical outcome $\mathrm{end
 
 Theorems `commitment_normative_state_join` and `history_sensitive_evaluation_not_outcome_reducible` prove two decisive consequences: whenever two histories share a physical endpoint while differing in committed permissions or covenantal evaluation, **neither committed permissions nor history-sensitive moral evaluation can factor through the physical endpoint alone**; furthermore, any normative state concept $\mathrm{normativeState}$ that retains both the physical endpoint and the committed permissions must refine their **concept join** $\mathrm{conceptJoin}(\mathrm{endpoint}, \mathrm{committedPermissions})$ (see [@thm-rel-ch05-s01-normative-join-and-history-irreducibility]).
 
+The two histories of the example in 5.1.5 are such a pair.
+
+::: {.viz src="covenant-testimony" preset="endpoint" height="500"}
+**One endpoint, two commitments.** $h_{\mathrm{free}}$ holds the ledger $L_2$ and chooses $a_3$; $h_{\mathrm{vowed}}$ holds $L_3$ and chooses $a_4$. Both give ten silver coins, so both end in the physical state $e_0$. The rail switches through three readouts. Read by the endpoint, the two histories look the same but are evaluated differently, and none of the $16$ candidates for a $\mathrm{statePermissions}$ that reads only the endpoint works. The committed permissions $\{a_3, a_4\}$ and $\{a_4\}$ tell them apart, and so does their concept join, from which the evaluation can be read.
+:::
+
 ::: {.theorem #thm-rel-ch05-s01-normative-join-and-history-irreducibility title="Universal Property of the Commitment Normative State Join and Outcome-Irreducibility of History-Sensitive Evaluation" lean="D5/S3/ConceptDynamics/NormativeStructure/CommitmentNormativeStateJoin.commitment_normative_state_join D5/S3/ConceptDynamics/NormativeStructure/HistorySensitiveOutcomeReductionObstruction.history_sensitive_evaluation_not_outcome_reducible"}
 Within the historical commitment and evaluation model of [@def-rel-ch05-s01-covenant-ledger-and-normative-join], the following three properties hold:
 
@@ -98,6 +110,12 @@ In Clause (1), if a map $\mathrm{statePermissions}$ satisfied $\mathrm{committed
 If covenantal permissions cannot be collapsed into instantaneous physical outcomes, can an external ritual interface or a frozen historical archive conversely determine every future obligation and present covenantal consent?
 
 Jeremiah 31:31–34 and Aquinas's distinction between an interior vow of the heart and a merely external vow of the lips (*ST* II-II, q. 88, a. 1) correspond to a pair of complementary boundary theorems. First, `nonfaithful_interface_future_incomplete` proves that whenever an external ritual verification interface $\mathrm{interface} : X \to B$ is non-injective—merging two distinct inner dispositions $x \neq y$ into the same outward ritual mark $\mathrm{interface}(x) = \mathrm{interface}(y)$—the collision-separating Boolean obligation $\mathrm{collisionObligation}(x)$ cannot factor through $\mathrm{interface}$; conversely, completeness across all Boolean obligations forces $\mathrm{interface}$ to be **injective** (inscribed directly upon the full internal state $X$). Second, `current_consent_not_history_only` proves that whenever present living consent $\mathrm{currentConsent} : \mathrm{Concept}(X, \mathrm{Bool})$ does not factor through a recorded history readout $\mathrm{history}$, no rule factoring solely through $\mathrm{history}$ can reproduce $\mathrm{currentConsent}$ (see [@thm-rel-ch05-s01-interface-incompleteness-and-consent-limit]).
+
+On the four states used in Section 5.4 of the chapter, the injective half can be seen directly.
+
+::: {.viz src="covenant-testimony" preset="heart" height="500"}
+**Written on the heart: an injective interface.** The heart interface $q(a, b) = (a, b)$ puts each of the four states in its own fiber, so there is no colliding pair, and all $16$ Boolean obligations on $X = \mathrm{Bool} \times \mathrm{Bool}$ can be written $c \circ q$. Switch back to the ritual interface $q(a, b) = a$ and only $4$ remain.
+:::
 
 ::: {.theorem #thm-rel-ch05-s01-interface-incompleteness-and-consent-limit title="Future Obligation Incompleteness of Non-Faithful Ritual Interfaces and Irreducibility of Current Consent to History Logs" lean="D5/S3/ConceptDynamics/Contracts/FutureObligationIncompleteness.nonfaithful_interface_future_incomplete D5/S3/ConceptDynamics/NormativeStructure/CurrentConsentFactorization.current_consent_not_history_only"}
 Within the verification interface and history readout model of [@def-rel-ch05-s01-covenant-ledger-and-normative-join], the following three boundary properties hold:

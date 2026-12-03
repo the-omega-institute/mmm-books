@@ -140,6 +140,12 @@ The number of strict refinement steps is $\operatorname{strictSteps} = 2 = 4 - 2
 
 :::
 
+The windows above can be followed one order at a time along the rail:
+
+::: {.viz src="diagonal-repair" preset="window" height="500"}
+Four states shift along $F$ and are absorbed at $s_3$ (grey arrows). The rows below hold the readings of $q_0$, $q_0 \circ F$, $q_0 \circ F^{[2]}$ and $q_0 \circ F^{[3]}$, with the rows already joined into $W_n$ in cyan; the cyan frames are the blocks of $\ker W_n$ and the magenta arcs are the carry witnesses of $W_n$. For $n = 0, 1, 2, 3$ the block count is $2, 3, 4, 4$: two strict repairs, equal to $|X| - |B_0| = 2$, after which $\ker W_2 = \ker W_3$ and no carry witness is left.
+:::
+
 ---
 
 ## 3.2.5 Comparative Philosophical Commentary: The Spiral of Hegel's *Logic* and *Yijing* Creative Becoming

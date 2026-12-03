@@ -135,6 +135,18 @@ $$
 2. **结构化否定逃逸链**：现在引入满足对合翻转条件 $\mathrm{candidate}(\tau(x)) = \neg\mathrm{candidate}(x)$ 的否定神学候选读出（如 $\mathrm{candidate}(a,b) = a \oplus b$ 或 $\neg b$）。根据 `structured_negation_escape_chain`，$\mathrm{candidate}$ 在盲残差点对 $(s_0^+, s_0^-)$ 上取值相反，实现了对盲核的**生产性分离（Productive Separation）**，并且严格逃逸出肯定词库 $\Gamma$ 的语义闭包（$\mathrm{candidate} \notin \mathrm{SemanticClosure}(\Gamma)$）。
 :::
 
+把上面的手算放到舞台上：依次并入 $d_0, d_1, d_2, d_3$，可以看到缺陷有序对在哪一步减少、又停在哪里。
+
+::: {.viz src="apophatic-blind-kernel" preset="twist" height="500"}
+**名号用尽，盲对仍在。** 四个状态 $(a, b)$，目标是 $b$。词库 $\Gamma = \{0, 1, a, \neg a\}$ 只看 $a$，在 $\tau(a, b) = (a, \neg b)$ 下不变；四个名号依次并入后，缺陷有序对从 $8$ 降到 $4$ 便停住。剩下的四对两两由 $\tau$ 连着，就是上面算出的 $\mathrm{blindResidual}(\Gamma, q, \mathrm{target})$。
+:::
+
+再并入一个被 $\tau$ 翻转的候选谓词，这两对盲对才被分开。
+
+::: {.viz src="apophatic-blind-kernel" preset="escape" height="500"}
+**翻转的候选分开盲对。** 并入 $a \oplus b$ 后，它在 $(s_0^+, s_0^-)$ 与 $(s_1^+, s_1^-)$ 上都取不同的值，缺陷从 $4$ 降到 $0$。在完整实验里把候选换成 $a$：它在 $\tau$ 下不变，缺陷仍停在 $4$。
+:::
+
 ::: {#rem-relig-ch04-dionysius-cusa-and-catuskoti-literature .remark title="文献考据与模型边界：伪狄奥尼修斯《神秘神学》、库萨的尼古拉与龙树四句"}
 本章将东西方否定神学与离言哲学对齐到定义逃逸与结构化否定定理时，严格遵守以下文献依据与模型边界：
 
@@ -151,5 +163,11 @@ $$
 
 - **[4.1 伪狄奥尼修斯否定神学、埃克哈特剥离滤链与神圣盲核](ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.md)**：聚焦尼萨的格里高利《摩西生平》、伪狄奥尼修斯《神秘神学》与埃克哈特大师的“超然剥离（*Abgeschiedenheit*）”，证明肯定词库扩张下的目标缺陷反单调收缩律、全语言扩展缺陷与盲残差的恒等式，以及目标跳出语义闭包 $\operatorname{SemanticClosure}(\Gamma)$ 的共同核见证充要判据（[@thm-rel-ch04-s01-escape-antitone-and-galois-blind-residual]）；同时建立读出纤维上的知识内部算子与可能闭包算子对偶律、满射目录语义对角不可充分性，以及与粗糙常值静默读出的严格对比（[@thm-rel-ch04-s01-epistemic-fiber-modality-and-diagonal-inadequacy]）；
 - **[4.2 佛教四句离相、超绝谓词逃逸与不可坍缩否定链](ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.md)**：聚焦龙树《中论》的四句（*catuṣkoṭi*）与吉藏《大乘玄论》的四重二谛，证明有限证据纤维上的经典四相唯一划分律（`stableTrue`、`stableFalse`、`undecided`、`impossible`）、留有余数的可容许表达必为视界真子集、以及满射读出下直接像保补的纤维饱和充要定理（[@thm-rel-ch04-s02-four-phase-law-and-proper-part-boundary]），并进一步证明论域扩张下的相对否定不相交分解律、截面补集提升成为总空间对合的左逆充要判据及档案语境扩展下的补集荷差定理（[@thm-rel-ch04-s02-relative-complement-expansion-and-section-lift]）。
+
+本章的四态算例与两个分节的算例放在同一个实验里，可以随时切换对照：
+
+::: {.viz src="apophatic-blind-kernel" height="500"}
+**否定盲核实验。** 四个场景对应四个有限算例：“扭转”是 4.4 节的四态盲对与逃逸候选，“剥离”是分节 4.1 的六态剥离滤链与纤维模态，“四相”与“四重”是分节 4.2 的四相划分、像补饱和与吉藏扩域否定。每张卡把实验放到正文讲到的那一步；右栏的数都由页面在有限状态上逐一算出，绿色框只列本章各节引用的 Lean 定理，神学读法标为模型诠释。
+:::
 
 既然任何静态名言词库面对终极范畴都存在定义逃逸与盲核边界，宗教共同体与修行传统如何在历史时间中维系跨世代的实践承诺、戒律誓愿与经典传承？当外在礼仪或文字界面无法穷尽未来的具体伦理情境时，信仰与见证信任又是如何复合传递的？这正是下一章“盟约、誓愿与见证信靠”所要展开的核心主题。

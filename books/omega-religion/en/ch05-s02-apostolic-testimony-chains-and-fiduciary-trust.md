@@ -61,6 +61,12 @@ Having established vertical chain alignment, we turn to the core structural clai
 
 Three linked theorems govern this architecture. First, `source_formula_iff_valid_source_proof` proves that in any finite acyclic rule graph, the recursive provenance formula for a conclusion holds if and only if a valid proof tree uses only available primary source labels. Second, `source_cutset_hitting_duality` proves the exact combinatorial duality of testimonial resilience: **removing or corrupting a set of sources $K \subseteq S$ destroys the provability of a teaching if and only if $K$ intersects every inclusion-minimal proving witness set**; hence the network's proof resilience (least cutset size) equals the minimum hitting set cardinality. Third, `threshold_collapse_by_common_provenance` formalizes the fundamental hazard of textual and institutional criticism: for $n > 0$ witness roles, if the $n$ roles rest on **genuinely independent primary sources**, capturing all $n$ branches requires corrupting all $n$ source channels (capture threshold $= n$); if, however, all $n$ branches secretly factor through a **single shared upstream archetype**, corrupting that single source captures all $n$ branches simultaneously, collapsing the capture threshold from $n$ to $1$ (see [@thm-rel-ch05-s02-acyclic-provenance-and-threshold-collapse]).
 
+Take the three-witness graph of the example in 5.2.5 and remove its sources one at a time.
+
+::: {.viz src="covenant-testimony" preset="independent" height="500"}
+**Three independent sources: three cuts to fail.** The witnesses $R_1, R_2, R_3$ trace back to $s_1, s_2, s_3$, and the conclusion $c$ holds as soon as one of them does, so its source formula is $s_1 \lor s_2 \lor s_3$. The rail removes the sources in turn: with two removed, $c$ still has a valid proof, and only the third removal cuts it. The minimal proof supports are three singletons; the least cut and the least hitting set both have size $3$, and so does the capture number.
+:::
+
 ::: {.theorem #thm-rel-ch05-s02-acyclic-provenance-and-threshold-collapse title="Acyclic Source Formula Correctness, Source Cutset-Hitting Set Duality, and Threshold Collapse by Common Provenance" lean="D5/S3/ConceptDynamics/Provenance/AcyclicSourceFormulaCorrectness.source_formula_iff_valid_source_proof D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality D5/S3/ConceptDynamics/InstitutionalCapture/ThresholdCollapseByCommonProvenance.threshold_collapse_by_common_provenance"}
 Within the acyclic provenance and multi-witness model of [@def-rel-ch05-s02-testimony-dag-provenance-and-capture], the following three theorems hold:
 
@@ -135,6 +141,12 @@ The resilience and capture metrics across the two provenance architectures are s
 | **Architecture A: $\mathcal{G}_{\mathrm{ind}}$** | $3$ ($R_1, R_2, R_3$) | $s_1 \lor s_2 \lor s_3$ | $\{\{s_1\}, \{s_2\}, \{s_3\}\}$ | $\{s_1, s_2, s_3\}$ | **$3$** | **Genuine multi-source resilience**: all 3 sources must fail |
 | **Architecture B: $\mathcal{G}_{\mathrm{shared}}$** | $3$ ($R_1, R_2, R_3$) | $s_0 \lor s_0 \lor s_0 \equiv s_0$ | $\{\{s_0\}\}$ | $\{s_0\}$ | **$1$** | **Common-provenance collapse**: single point of failure at $s_0$ |
 
+:::
+
+Architecture B changes only one thing: all three witnesses copy the same source.
+
+::: {.viz src="covenant-testimony" preset="shared" height="500"}
+**A common source: one cut, all three lost.** $R_1, R_2, R_3$ all trace back to $s_0$, and the source formula $s_0 \lor s_0 \lor s_0$ collapses to $s_0$. Removing the single source $s_0$ makes $c$ unprovable; the least cut and the capture number both fall from $3$ to $1$. The dashed $R_4$ is the forged copy $R_{\mathrm{forged}}$ of item 3: it has the content of $R_1$, fails the signature check, and is not admitted.
 :::
 
 ::: {.remark #rem-rel-ch05-s02-augustine-newman-isnad-paradosis title="Textual Provenance and Model Boundaries: Augustine's De Utilitate Credendi, Newman's Grammar of Assent, Isnād Criticism, and Canonical Councils"}

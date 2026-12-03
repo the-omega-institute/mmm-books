@@ -10,7 +10,7 @@
       "summary_en": "Under a global shift the difference of a pair stays the same, so no readout recovers the origin; readouts cut four states into fibers and one more cut only splits them (the joint readout, the common coarsening, four-role signatures and the refinement tower); three stations' ℤ/4 frames glue into a global frame exactly when the transitions sum to 0 round the loop.",
       "path": "observer-cuts/",
       "thumbnail": "observer-cuts/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
       "tags": [
         "无原点比较",
@@ -80,32 +80,158 @@
       "code": "DAO//HORIZON",
       "title": "道名视界：相对否定、饱和事件与定义盲核",
       "title_en": "Dao and name: relative negation, saturated events, blind kernels",
-      "summary": "",
-      "summary_en": "",
+      "summary": "名 P = {s₁} 在视域里的相对否定是视域减去 P，视域每扩一格，否定恰好多出新纳入的状态；读出 f 下补的像等于像的补，当且仅当子集由整根纤维组成，16 个子集中恰有 8 个；定义库并入后同类而目标不同的状态对就是盲核余量，余量非空时任何有限挑选都恢复不了目标。",
+      "summary_en": "The relative negation of the name P = {s₁} is the horizon minus P, and each state the horizon admits joins the negation; under a readout f the image of the complement equals the complement of the image exactly when a subset is made of whole fibers, 8 of the 16 subsets here; pairs that share a class of the extended readout but not a target form the blind residual, and while it is nonempty no finite selection of definitions recovers the target.",
       "path": "dao-name-horizon/",
       "thumbnail": "dao-name-horizon/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "道名边界",
+        "相对否定",
+        "纤维饱和",
+        "可观测事件代数",
+        "盲核余量"
+      ],
+      "tags_en": [
+        "Dao-name boundary",
+        "relative negation",
+        "fiber saturation",
+        "observable event algebra",
+        "blind residual"
+      ],
+      "theory": [
+        {
+          "label": "第二章 道可道与名可名",
+          "label_en": "Chapter 2 The Dao that can be named",
+          "href": "../zh/ch02-relations-as-entities.html",
+          "href_en": "../en/ch02-relations-as-entities.html"
+        },
+        {
+          "label": "2.1 老子有名无名之辨与定义逃逸核",
+          "label_en": "2.1 Laozi on the Named and the Nameless and definition escape kernels",
+          "href": "../zh/ch02-s01-laozi-nameless-boundary-and-apophatic-cuts.html",
+          "href_en": "../en/ch02-s01-laozi-nameless-boundary-and-apophatic-cuts.html"
+        },
+        {
+          "label": "2.2 庄子齐物论与跨视角换位不变性",
+          "label_en": "2.2 Zhuangzi's Qiwulun and cross-perspective commutation",
+          "href": "../zh/ch02-s02-zhuangzi-qiwulun-and-perspectival-commutation.html",
+          "href_en": "../en/ch02-s02-zhuangzi-qiwulun-and-perspectival-commutation.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.whole_horizon_leaves_no_remainder"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_new_region"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraRepresentation.observable_event_algebra_representation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/BlindKernelObstruction.blind_kernel_obstruction"
+        }
+      ]
     },
     {
       "id": "diagonal-repair",
       "code": "DIAGONAL//REPAIR",
       "title": "对角逃逸与辩证修复",
       "title_en": "Diagonal escape and dialectical repair",
-      "summary": "",
-      "summary_en": "",
+      "summary": "二元目录的主对角线经无不动点的扭转后不再是任何一行，16 张目录全部逃逸；恒等扭转下对角线着陆处是不动点；三个状态的读出在同一纤维里遇到一步后读数不同的进位见证，并入一步未来得到合题；四个状态的时间窗经两次严格修复后稳定，正好是 |X| 减初始块数。",
+      "summary_en": "Twisted by a map without fixed points, the main diagonal of a binary catalog is no row, and all 16 catalogs escape; under the identity twist the diagonal lands on a fixed point; a readout of three states meets a carry witness, two states in one fiber that read differently one step later, and joining the next step gives the synthesis; the window readouts of four states settle after two strict repairs, exactly |X| minus the initial number of blocks.",
       "path": "diagonal-repair/",
       "thumbnail": "diagonal-repair/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "对角线逃逸",
+        "不动点",
+        "自描述闭包",
+        "进位见证",
+        "最小辩证修复",
+        "有限时间窗"
+      ],
+      "tags_en": [
+        "diagonal escape",
+        "fixed point",
+        "self-description closure",
+        "carry witness",
+        "minimal dialectical repair",
+        "finite window"
+      ],
+      "theory": [
+        {
+          "label": "第三章 自指、不动点与辩证最小修复",
+          "label_en": "Chapter 3 Self-reference, fixed points and minimal dialectical repair",
+          "href": "../zh/ch03-substrate-free-self-reference.html",
+          "href_en": "../en/ch03-substrate-free-self-reference.html"
+        },
+        {
+          "label": "3.1 自反闭包与对角线见证逃逸",
+          "label_en": "3.1 Reflexive closure and diagonal witness escape",
+          "href": "../zh/ch03-s01-reflexive-closure-and-diagonal-witness-escape.html",
+          "href_en": "../en/ch03-s01-reflexive-closure-and-diagonal-witness-escape.html"
+        },
+        {
+          "label": "3.2 黑格尔扬弃与最小辩证修复算子",
+          "label_en": "3.2 Hegelian Aufhebung and minimal dialectical repair operators",
+          "href": "../zh/ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.html",
+          "href_en": "../en/ch03-s02-hegelian-aufhebung-and-minimal-dialectical-repair.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscape/ConstructiveDiagonalEscape.constructive_diagonal_escape"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/LosslessReadoutReflexiveGap.lossless_observation_strict_reflexive_gap"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Representation/DiagonalEscapeNeedsTypeExtension.state_faithfulness_not_self_description_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair.minimal_dialectical_repair"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Dialectics/OneStepReadoutRepair.one_step_readout_repair"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Dialectics/ExactDescentNoCarry.exact_descent_has_no_carry"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Dialectics/ConstantObserverClosureContrast.constant_observer_closure_can_be_coarse"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Dialectics/FiniteWindowStabilityIsDescent.finite_window_stability_congruence_descent_tfae"
+        },
+        {
+          "gid": "D5/S1/FixedPoints/FiniteRepairTermination.finite_strict_repairs_stabilize"
+        }
+      ]
     },
     {
       "id": "qualia-fibers",
@@ -199,18 +325,168 @@
     {
       "id": "retention-windows",
       "code": "RETENTION//WINDOW",
-      "title": "滞留窗口",
-      "title_en": "Retention windows",
-      "summary": "",
-      "summary_en": "",
+      "title": "滞留窗口：最早未来见证、稳定深度与遗忘",
+      "title_en": "Retention windows: the earliest future witness, stable depth and forgetting",
+      "summary": "确定性演化 F 下，每个状态留下一行未来读数 q(x), q(F(x)), q(F²(x)), …。时间轴是钟表步数 t，滞留窗口 W_t 覆盖前 t + 1 格，窗口相同的状态归为一块。当下读数相同的两个状态要等窗口伸到它们第一次分岔的那一格（最早未来见证 k*）才分得开；窗口真正切出新块的步数就是精化深度，切分停一步就永远停下，此时下一步读数的条件熵也恰好归零。左侧圆盘是沿 F 流动的状态分布，演示确定性一步的熵降。三个场景对应第五章三态过程、5.1 延迟脉冲与 5.2 四态坐忘；七张实验卡都可以在正文中单独引用。",
+      "summary_en": "Under a deterministic evolution F every state leaves a row of future readings q(x), q(F(x)), q(F²(x)), …. The rail is clock time t; the retention window W_t covers the first t + 1 cells, and states with identical windows form one block. Two states that read alike now are told apart only once the window reaches the first cell where they differ (the earliest future witness k*); the number of steps at which the window really cuts a new block is the refinement depth, a window that stops cutting for one step stops for good, and at that step the entropy of the next reading drops to zero. The discs on the left are the state law flowing along F, showing the entropy drop of one deterministic step. The three scenes are the three-state process of Chapter 5, the delayed pulse of 5.1 and the four-state zuowang model of 5.2; each of the seven experiment cards can be cited from the text on its own.",
       "path": "retention-windows/",
       "thumbnail": "retention-windows/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "记忆",
+        "最早未来见证",
+        "精化深度",
+        "滞留窗口",
+        "坐忘",
+        "第五章"
+      ],
+      "tags_en": [
+        "memory",
+        "earliest future witness",
+        "refinement depth",
+        "retention window",
+        "zuowang",
+        "chapter 5"
+      ],
+      "theory": [
+        {
+          "label": "本书第五章 · 记忆、遗忘与经验时间",
+          "label_en": "Chapter 5 of this book · Memory, forgetting and lived time",
+          "href": "../zh/ch05-observer-is-universe.html",
+          "href_en": "../en/ch05-observer-is-universe.html"
+        },
+        {
+          "label": "5.1 洛克人格同一性、胡塞尔滞留链与最早未来见证",
+          "label_en": "5.1 Locke, Husserl's retention chains and the earliest future witness",
+          "href": "../zh/ch05-s01-locke-husserl-memory-chains-and-retention-windows.html",
+          "href_en": "../en/ch05-s01-locke-husserl-memory-chains-and-retention-windows.html"
+        },
+        {
+          "label": "5.2 庄子坐忘、遗忘熵与精化深度",
+          "label_en": "5.2 Zhuangzi's sitting in forgetfulness, forgetting entropy and refinement depth",
+          "href": "../zh/ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.html",
+          "href_en": "../en/ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth"
+        },
+        {
+          "gid": "D5/S3/Entropy/Forgetting/DeterministicEntropyStep.deterministic_entropy_step"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/PredictionCertificates/FiniteHistoryPermanentStability.finite_history_relation_stable_forever"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Prediction/DelayedPulseMemoryGap.delayed_pulse_memory_gap"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_memory_is_not_equality"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/PredictionCertificates/FiniteStableDepth.finite_state_has_stable_depth"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Prediction/ConditionalEntropyStability.prediction_stability_depth_eq_conditional_entropy_zero"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Prediction/PredictiveMemoryEntropyLowerBound.predictive_memory_entropy_lower_bound"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/TwoTimeKnowledge.forgot_iff_later_fiber_counterexample"
+        },
+        {
+          "gid": "D5/S3/Entropy/Forgetting/CompletionEntropyMinimality.completion_conditional_entropy_le_of_factorization"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Discussion/ForgottenDistinctionPrecludesRefinement.forgotten_distinction_precludes_refinement"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Sufficiency/FiniteWindowMinimalSufficiency.finite_window_minimal_sufficiency"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Sufficiency/SufficiencyIsTargetRelative.finite_window_sufficient_but_all_future_not"
+        }
+      ]
+    },
+    {
+      "id": "role-orbits",
+      "code": "ROLE//ORBIT",
+      "title": "角色轨道：两个对换生成全部置换、均分与对称平局",
+      "title_en": "Role orbits: two swaps generate every permutation, even shares and the symmetric tie",
+      "summary": "三个角色之间，只用两个相邻对换 τ₁₂、τ₂₃ 交替施加，六步就走遍 S₃ 的全部 6 个置换。右侧 3 × 3 网格是“施动者 i 对受动者 j”的准入规则：每施加一个置换，页面逐格检查 V(σ·x) 是否等于 V(x)。只看 i = j 与否的互惠规则从不破缺，9 个角色对只分成对角 3 格与非对角 6 格两条轨道；给角色 1 特权的规则在第一次对换就有 6 格破缺。“份额”场景检查三方同样参与的事件：偏置分配 (1/2, 1/3, 1/6) 在第一步就不等变，只有各 1/3 走完全程；下方是 6.1.4 的交相利算例，剩余 0.4 平分，x = (0.4, 0.6)。“投票”场景列出二人二值投票的全部 16 条规则：交换选票淘汰 8 条，同时取反淘汰其余 8 条，冲突落在分裂票上。六张实验卡都可以在正文中单独引用。",
+      "summary_en": "With three roles, applying only the two adjacent swaps τ₁₂ and τ₂₃ in turn reaches all 6 permutations of S₃ in six steps. The 3 × 3 grid on the right is an admission rule for actor i toward recipient j: at every permutation the page checks cell by cell whether V(σ·x) equals V(x). The reciprocity rule, which looks only at whether i = j, never breaks, and the 9 role pairs fall into just two orbits, 3 diagonal and 6 off-diagonal cells; a rule that privileges role 1 breaks in 6 cells at the first swap. The Shares scene tests an event in which the three roles take part alike: the biased allocation (1/2, 1/3, 1/6) fails equivariance at the first step and only 1/3 each survives; below it is the mutual-benefit example of 6.1.4, where the surplus 0.4 is split evenly and x = (0.4, 0.6). The Votes scene lists all 16 rules for two voters with two options: swapping the votes removes 8, negating both removes the other 8, and the conflict sits on the split vote. Each of the six experiment cards can be cited from the text on its own.",
+      "path": "role-orbits/",
+      "thumbnail": "role-orbits/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "tags": [
+        "恕",
+        "兼爱",
+        "角色置换",
+        "轨道分解",
+        "对称平局",
+        "第六章"
+      ],
+      "tags_en": [
+        "shu",
+        "jian'ai",
+        "role swap",
+        "orbit factorization",
+        "symmetric tie",
+        "chapter 6"
+      ],
+      "theory": [
+        {
+          "label": "本书第六章 · 恕道、兼爱与角色置换轨道分解",
+          "label_en": "Chapter 6 of this book · Reciprocity, impartial care and role-swap orbit factorization",
+          "href": "../zh/ch06-causal-jet-triad-and-horizon.html",
+          "href_en": "../en/ch06-causal-jet-triad-and-horizon.html"
+        },
+        {
+          "label": "6.1 儒家恕道、墨家兼爱与对称群轨道分解",
+          "label_en": "6.1 Confucian shu, Mohist impartial care and symmetric-group orbit decomposition",
+          "href": "../zh/ch06-s01-confucian-shu-and-mohist-impartial-orbit-averages.html",
+          "href_en": "../en/ch06-s01-confucian-shu-and-mohist-impartial-orbit-averages.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Aggregation/SymmetricGainAllocation.symmetric_gain_allocation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Aggregation/SymmetricTieImpossibility.symmetric_tie_impossibility"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Attribution/SymmetricResponsibilityAllocation.symmetric_responsibility_is_uniform"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeOrbits/FullRoleInvarianceOrbitFactorization.full_role_invariance_iff_orbit_factorization"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeOrbits/RoleSwapOrbitFactorization.role_swap_full_invariance_orbit_factorization"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeStructure/TranspositionOrbitFactorization.transposition_orbit_factorization"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeStructure/UniversalValueRoleInvariance.named_privilege_is_not_universal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeStructure/UniversalValueRoleInvariance.structural_universal_core_is_role_natural"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/PartialIdentification/ComplementSymmetryProjection.symmetricAverage_eq_half"
+        }
+      ]
     }
   ]
 }

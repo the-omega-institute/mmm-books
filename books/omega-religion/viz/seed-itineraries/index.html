@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SEED//ITINERARY 种子行程 · 同一现行，不同未来</title>
-<meta name="description" content="种子行程 · 同一现行，不同未来 · Seed itineraries · one appearance now, different futures">
+<meta name="description" content="表相相同的状态，要往后读才分开：视界越长，观察核越细，并在有限步内稳定；有限系统里只有周期核上的状态有无始的前驱链，同一端点的两段历史只有账本分得开。页面在双比特熏习系统、四维线性四相模型与六态阿赖耶模型上算出每个数，定理已由 Lean 内核验证并冻结。States with the same appearance separate only when read forward: the longer the horizon, the finer the observation kernel, which stabilizes after finitely many steps; in a finite system only the states on the periodic core have a beginningless chain of predecessors, and two histories with the same endpoint are told apart only by their ledgers. The page computes every number on the two-bit perfuming system, the four-dimensional linear model of the four quarters and the six-state storehouse model; the theorems are kernel-verified in Lean and frozen.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="seed-itineraries">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="SEED//ITINERARY">SEED<b>//</b>ITINERARY</h1>
       <div class="tagline">
-        <span class="zh">种子行程 · 同一现行，不同未来 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Seed itineraries · one appearance now, different futures · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">种子行程 · <em>表相相同，要往后读才分开；视界越长，观察核越细，有限步内就稳定；只有周期核上的状态有无始的前驱</em></span>
+        <span class="en">Seed itineraries · <em>the same appearance separates only when read forward; a longer horizon gives a finer kernel, stable after finitely many steps; only states on the periodic core have a beginningless past</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillFocus">t <strong>—</strong></span>
+      <span class="pill" id="pillVerdict"><span class="zh">类</span><span class="en">CLASSES</span> <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +35,58 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="split" aria-pressed="false"><span class="code">SPLIT</span><span class="cn zh">同一表相，下一步就分开</span><span class="cn en">Same appearance, split one step later</span></button>
+        <button class="preset" data-preset="cycle" aria-pressed="false"><span class="code">CYCLE</span><span class="cn zh">熏习环：每个状态都有无始前驱</span><span class="cn en">The perfuming cycle: every state has a beginningless past</span></button>
+        <button class="preset" data-preset="transient" aria-pressed="false"><span class="code">TRANSIENT</span><span class="cn zh">吸收映射：暂态的前驱链会断</span><span class="cn en">The absorbing map: transient chains break off</span></button>
+        <button class="preset" data-preset="horizon" aria-pressed="false"><span class="code">HORIZON</span><span class="cn zh">视界加长，观察核收缩</span><span class="cn en">A longer horizon shrinks the kernel</span></button>
+        <button class="preset" data-preset="turiya" aria-pressed="false"><span class="code">TURIYA</span><span class="cn zh">稳定之后：最粗的商 V/hidden</span><span class="cn en">After stabilization: the coarsest quotient V/hidden</span></button>
+        <button class="preset" data-preset="core" aria-pressed="false"><span class="code">CORE</span><span class="cn zh">迭代像收缩到周期核</span><span class="cn en">Iterated images shrink to the periodic core</span></button>
+        <button class="preset" data-preset="ledger" aria-pressed="false"><span class="code">LEDGER</span><span class="cn zh">同一端点，账本分开</span><span class="cn en">Same endpoint, the ledgers differ</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+
+    <section class="panel sec" data-scenes="bits">
+      <h2><span class="zh">更新映射</span><span class="en">Update map</span><span class="aside">X = 𝔽₂ × 𝔽₂</span></h2>
+      <div class="chips" id="mapChips" role="group" aria-label="更新映射" data-aria-en="Update map">
+        <button class="chip" data-map="perfume" aria-pressed="true"><span class="zh">熏习 F</span><span class="en">Perfuming F</span></button>
+        <button class="chip" data-map="absorb" aria-pressed="false"><span class="zh">吸收 F̃</span><span class="en">Absorbing F̃</span></button>
       </div>
+      <p class="note"><span class="zh">状态 (s, e)：s 是种子，e 是现行，读出 q(s, e) = e。F(s, e) = (s ⊕ e, s)：现行由种子生起，种子由现行熏习。F̃(s, e) = (0, s)：种子被吸收。时间轴是视界 n = 0 … 6。</span><span class="en">A state (s, e): s is the seed, e the manifest appearance, and the readout is q(s, e) = e. F(s, e) = (s ⊕ e, s): the seed gives rise to the appearance, and the appearance perfumes the seed. F̃(s, e) = (0, s): the seed is absorbed. The rail is the horizon n = 0 … 6.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="quarters" hidden>
+      <h2><span class="zh">看全空间还是商</span><span class="en">Full space or quotient</span><span class="aside">V = ℝ⁴</span></h2>
+      <div class="chips" id="viewChips" role="group" aria-label="视图" data-aria-en="View">
+        <button class="chip" data-view="full" aria-pressed="true"><span class="zh">全空间 V</span><span class="en">Full space V</span></button>
+        <button class="chip" data-view="quot" aria-pressed="false"><span class="zh">商 V/hidden</span><span class="en">Quotient V/hidden</span></button>
+      </div>
+      <p class="note"><span class="zh">C x = x₁，T(x₁, x₂, x₃, x₄) = (x₂, x₃, x₂, −x₄)。两个状态 u = (0, 1, 2, 9) 与 v = (0, 1, 5, −4) 当下都静（x₁ = 0）。时间轴是视界 N = 0 … 4。</span><span class="en">C x = x₁ and T(x₁, x₂, x₃, x₄) = (x₂, x₃, x₂, −x₄). Two states u = (0, 1, 2, 9) and v = (0, 1, 5, −4) are both quiet now (x₁ = 0). The rail is the horizon N = 0 … 4.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="alaya" hidden>
+      <h2><span class="zh">看迭代像还是两段历史</span><span class="en">Images or two histories</span><span class="aside">|Y| = 6</span></h2>
+      <div class="chips" id="modeChips" role="group" aria-label="阿赖耶场景的内容" data-aria-en="What the storehouse scene shows">
+        <button class="chip" data-mode="core" aria-pressed="true"><span class="zh">迭代像</span><span class="en">Iterated images</span></button>
+        <button class="chip" data-mode="ledger" aria-pressed="false"><span class="zh">两段历史</span><span class="en">Two histories</span></button>
+      </div>
+      <p class="note"><span class="zh">F：y₁ → y₂ → y₃ → c₀ 是新熏的支流，c₀ → c₁ → c₂ → c₀ 是周期核。迭代像：每个状态放一枚记号，第 t 步它们都在 Fᵗ 的像里。两段历史：都在第 3 步到达 c₀，账本只追加。</span><span class="en">F: y₁ → y₂ → y₃ → c₀ is a newly perfumed tributary, c₀ → c₁ → c₂ → c₀ the periodic core. Iterated images: one token per state, and at step t the tokens sit in the image of Fᵗ. Two histories: both reach c₀ at step 3, and the ledgers are append-only.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：状态沿更新映射前进，往后的读出写成行程；或四维线性模型的寄存器与读出词；或六态系统的迭代像与两段历史的账本" data-aria-en="Stage: states move along the update map and their future readouts are written as itineraries; or the registers and readout words of the four-dimensional linear model; or the iterated images and the ledgers of two histories in the six-state system">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="bits" aria-pressed="true"><span class="zh">双比特</span><span class="en">Two bits</span></button>
+        <button class="chip" data-scene="quarters" aria-pressed="false"><span class="zh">四相</span><span class="en">Four quarters</span></button>
+        <button class="chip" data-scene="alaya" aria-pressed="false"><span class="zh">阿赖耶</span><span class="en">Storehouse</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +95,32 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pTitle"></h2><span id="pMeta"></span></div>
+        <canvas id="plot" aria-label="本场景沿时间轴的小图" data-aria-en="Small plot of the scene along the rail"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
-      <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
-      </dl>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro" id="roList"></dl>
       <p class="note" id="roNote"></p>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean" data-scenes="bits"><span class="ok">LEAN ✓</span><span><span class="zh">一步更新之后的完整行程，等于原来的行程去掉首项（Stream'.tail）；行程在 0 时刻的值就是当前读出 q。已冻结：</span><span class="en">The complete itinerary after one update is the tail of the current one (Stream'.tail); the itinerary at time 0 is the current readout q. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Trajectories/FutureItineraryShift.future_itinerary_shift" href="#" target="_blank" rel="noopener"><code>future_itinerary_shift</code></a> · <a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Trajectories/CurrentReadoutRecovery.recover_current_readout" href="#" target="_blank" rel="noopener"><code>recover_current_readout</code></a></span></div>
+      <div class="lean" data-scenes="bits"><span class="ok">LEAN ✓</span><span><span class="zh">两个状态的完整行程相同，当且仅当对每个 n，(Fⁿx, Fⁿy) 都落在 ker q 里：完备核是全部拉回核之交。已冻结：</span><span class="en">Two states have the same complete itinerary iff (Fⁿx, Fⁿy) lies in ker q for every n: the completion kernel is the intersection of all pulled-back kernels. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection" href="#" target="_blank" rel="noopener"><code>completion_kernel_eq_iterated_pullback_intersection</code></a></span></div>
+      <div class="lean" data-scenes="bits alaya" data-vars="perfume absorb core"><span class="ok">LEAN ✓</span><span><span class="zh">有限集上的自映射 τ：状态 y 有无穷的相容前驱链，当且仅当 y 是 τ 的周期点。已冻结：</span><span class="en">For a self-map τ of a finite set, a state y has an infinite compatible chain of predecessors iff y is a periodic point of τ. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic" href="#" target="_blank" rel="noopener"><code>infinite_backward_chain_iff_periodic</code></a></span></div>
+      <div class="lean" data-scenes="quarters" hidden><span class="ok">LEAN ✓</span><span><span class="zh">两态的 N 步投影相同，当且仅当 k ≤ N 的每一步读出都相同；M 步投影截到前 N + 1 位就是 N 步投影；N ≤ N′ 时，N′ 步读出词相同推出 N 步读出词相同：观察核随视界反单调。已冻结：</span><span class="en">Two states have the same N-step projection iff they agree at every step k ≤ N; truncating the M-step projection to its first N + 1 entries gives the N-step one; for N ≤ N′, equal words at N′ imply equal words at N: the observation kernel is antitone in the horizon. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/TimeProjection/FiniteTimeProjectionRestrictionLaws.finite_time_projection_expansion_and_restriction_laws" href="#" target="_blank" rel="noopener"><code>finite_time_projection_expansion_and_restriction_laws</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/TimeProjection/FiniteTimeProjectionKernelAntitone.finite_time_projection_kernel_antitone" href="#" target="_blank" rel="noopener"><code>finite_time_projection_kernel_antitone</code></a></span></div>
+      <div class="lean" data-scenes="quarters" hidden><span class="ok">LEAN ✓</span><span><span class="zh">N 步窗口精化每一步的读出 q ∘ Fⁱ（i ≤ N）；凡精化其中每一步的读出，都精化整个窗口：窗口是它们最粗的公共精化。已冻结：</span><span class="en">The N-step window refines each single-step readout q ∘ Fⁱ (i ≤ N); any readout that refines every one of them refines the whole window: the window is their coarsest common refinement. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency" href="#" target="_blank" rel="noopener"><code>finite_future_window_minimal_sufficiency</code></a></span></div>
+      <div class="lean" data-scenes="quarters" hidden><span class="ok">LEAN ✓</span><span><span class="zh">第 m 层与第 m + 1 层读出词的核相同时，删去最末一位的映射是双射，第 m 层的预测商与无穷视界的完备商一致，分阶移位成为其上的闭合更新。已冻结：</span><span class="en">When the readout words of depth m and m + 1 have the same kernel, dropping the last entry is a bijection, the depth-m prediction quotient agrees with the infinite-horizon completion, and the graded shift becomes a closed update on it. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Refinement/GradedPredictionShift.graded_prediction_shift" href="#" target="_blank" rel="noopener"><code>graded_prediction_shift</code></a></span></div>
+      <div class="lean" data-scenes="quarters" hidden><span class="ok">LEAN ✓</span><span><span class="zh">有限维内积空间上的线性 T 与 C，令 hidden = ⋂ₖ ker(C Tᵏ)：每个 C Tᵏ 都经 V/hidden 线性分解；对每个“相等即推出全部未来读出相等”的线性概括 s，商映射唯一地经 s 的像分解（V/hidden 最粗）；V/hidden 上有唯一的诱导动力学。已冻结：</span><span class="en">Linear T and C on finite-dimensional inner-product spaces, hidden = ⋂ₖ ker(C Tᵏ): every C Tᵏ factors linearly through V/hidden; for every linear summary s whose equality implies equality of all future readouts, the quotient map factors uniquely through the range of s (V/hidden is the coarsest); V/hidden carries a unique induced dynamics. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Dynamics/FutureReadoutQuotient.future_readout_quotient_is_coarsest_with_unique_dynamics" href="#" target="_blank" rel="noopener"><code>future_readout_quotient_is_coarsest_with_unique_dynamics</code></a></span></div>
+      <div class="lean" data-scenes="alaya" data-vars="core" hidden><span class="ok">LEAN ✓</span><span><span class="zh">有限集 Y 上，t ↦ |range Fᵗ| 反单调，t ≥ |Y| 时 range Fᵗ 就是周期点集；每条无穷后向轨道的每一项都是周期点，每个周期点恰是一条双边周期轨迹的 0 号坐标。已冻结：</span><span class="en">On a finite set Y, t ↦ |range Fᵗ| is antitone and range Fᵗ is the set of periodic points for t ≥ |Y|; every coordinate of every infinite backward orbit is periodic, and each periodic point is coordinate 0 of exactly one bilateral periodic trajectory. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/InverseLimits/StableImagePeriodicCore.iterate_range_card_antitone_and_stable" href="#" target="_blank" rel="noopener"><code>iterate_range_card_antitone_and_stable</code></a> · <a class="leanref" data-lean-gid="D5/S3/ObserverMemory/InverseLimits/FiniteBilateralTrajectory.finite_bilateral_trajectory" href="#" target="_blank" rel="noopener"><code>finite_bilateral_trajectory</code></a></span></div>
+      <div class="lean" data-scenes="alaya" data-vars="ledger" hidden><span class="ok">LEAN ✓</span><span><span class="zh">两段历史端点相同、记录 λ ≠ λ′：任何只读状态的读出都给它们同一个值；记录读出 q₂ 分开它们，当且仅当 q₂(λ) ≠ q₂(λ′)。已冻结：</span><span class="en">Two histories with the same endpoint and records λ ≠ λ′: every readout of the state alone gives them the same value; the record readout q₂ separates them iff q₂(λ) ≠ q₂(λ′). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Trajectories/StateRecordReadoutDistinguishability.state_record_readout_distinguishability" href="#" target="_blank" rel="noopener"><code>state_record_readout_distinguishability</code></a></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把 (s, e) 读成种子与现行，把视界 0、1、2 读成熟睡、梦、醒的分辨力，把 V/hidden 读成第四相，把周期核与追加账本读成阿赖耶识的恒转与熏习，是本书的模型诠释，不是数学定理，也不对吠檀多或唯识教义作数学断言。</span><span class="en">Reading (s, e) as seed and appearance, the horizons 0, 1, 2 as the resolving power of deep sleep, dream and waking, V/hidden as the fourth quarter, and the periodic core and the append-only ledger as the continuous turning and the perfuming of the storehouse consciousness, is this book's model, not a mathematical theorem, and makes no mathematical claim about Vedānta or Yogācāra doctrine.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：行程、前缀类、前驱链、迭代像、核的维数（有理数高斯消元）与 64 个状态读出都由页面算出。有限的检查只覆盖这三个模型，一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: itineraries, prefix classes, predecessor chains, iterated images, kernel dimensions (rational Gaussian elimination) and the 64 state readouts are all computed by the page. A finite check covers only these three models; the general statements come from the Lean theorems.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +135,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：视界或步数" data-aria-en="Rail: the horizon or the step">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
     </div>
   </footer>
 </div>
@@ -127,20 +147,22 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">一个状态当下的读出只是它完整行程的第一项。两个状态此刻看起来一样，只说明它们落在 ker q 里；要知道它们是否真的同一，得把往后的读出一项项读下去。三个场景各看一面：双比特熏习系统里同一表相怎样在下一步分开、哪些状态有无始的前驱；四维线性模型里视界加长时观察核怎样收缩并稳定；六态系统里迭代像怎样收缩到周期核、同一端点的两段历史怎样只由账本分开。本页是数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>双比特。</b>左边是更新映射的状态图，琥珀色记号是四个起点在第 t 步所在的位置；右边每行是一个起点的行程 q(Fᵏx)。同一列里被框在一起的格子，表示到这一列为止两行的前缀还相同。熏习映射 F 下，(0,0) 与 (1,0) 都静、(0,1) 与 (1,1) 都动，下一步就全部分开；四个状态都在环上，前驱链无穷。换成吸收映射 F̃，只有 (0,0) 是周期点，其余状态往回最多走 1 步。</li>
+        <li><b>四相。</b>四个寄存器 x₁ 至 x₄，C 只读 x₁，T 把 x₂ 搬到 x₁、x₃ 搬到 x₂、x₂ 搬回 x₃、x₄ 变号。视界 N 加长，读出词能“看到”的寄存器依次是 x₁、x₂、x₃，ker 的维数 3、2、1、1，在 m = 2 稳定；x₄ 永远看不到，hidden = span{e₄}。u 与 v 在 N = 2 分开。商视图把 x₄ 收掉，剩下 T̃(x₁, x₂, x₃) = (x₂, x₃, x₂)。</li>
+        <li><b>阿赖耶。</b>迭代像：六枚记号每步前进一格，占着的格子就是 range Fᵗ，个数 6、5、4、3、3……，从第 3 步起等于周期核 {c₀, c₁, c₂}。两段历史：y₁ → y₂ → y₃ → c₀ 与 c₀ → c₁ → c₂ → c₀ 都停在 c₀，64 个只读状态的读出没有一个分得开它们；“账本里有没有 y₁”分得开。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch03-brahman-axis-and-orthogonal-dream.html#thm-relig-ch03-itinerary-shift-and-completion-kernel" target="_top">第三章 · 行程移位与完备核</a> · <a href="../../zh/ch03-brahman-axis-and-orthogonal-dream.html#ex-relig-ch03-two-bit-seed-perfuming-and-periodic-cycle" target="_top">双比特熏习算例</a> · <a href="../../zh/ch03-s01-mandukya-four-quarters-and-state-space-projections.html#ex-rel-ch03-s01-four-state-mandukya-projection-filtration" target="_top">3.1 四维投影算例</a> · <a href="../../zh/ch03-s02-yogacara-alaya-vijnana-and-seed-perfuming-cycles.html#ex-rel-ch03-s02-six-state-tributary-and-append-only-ledger" target="_top">3.2 六态支流与账本算例</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">The present readout of a state is only the first entry of its complete itinerary. Two states that look the same now only lie in ker q; whether they are really the same is decided by reading their future readouts one by one. The three scenes show one face each: in the two-bit perfuming system, how one appearance splits at the next step and which states have a beginningless past; in the four-dimensional linear model, how the observation kernel shrinks and stabilizes as the horizon grows; in the six-state system, how the iterated images shrink to the periodic core and how two histories with one endpoint are told apart only by their ledgers. The page is a numerical illustration, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Two bits.</b> On the left, the state graph of the update map; the amber tokens are where the four starting states are at step t. On the right, each row is the itinerary q(Fᵏx) of one starting state. Cells framed together in a column mean the two rows still have the same prefix up to that column. Under the perfuming map F, (0,0) and (1,0) are both quiet and (0,1) and (1,1) both active, and the next step separates all four; every state lies on a cycle, and every predecessor chain is infinite. Under the absorbing map F̃ only (0,0) is periodic, and the other states go back at most 1 step.</li>
+        <li><b>Four quarters.</b> Four registers x₁ to x₄; C reads only x₁, and T moves x₂ to x₁, x₃ to x₂, x₂ back to x₃, and flips the sign of x₄. As the horizon N grows, the readout word comes to see x₁, then x₂, then x₃; the kernel has dimension 3, 2, 1, 1 and stabilizes at m = 2; x₄ is never seen, and hidden = span{e₄}. u and v separate at N = 2. The quotient view removes x₄ and leaves T̃(x₁, x₂, x₃) = (x₂, x₃, x₂).</li>
+        <li><b>Storehouse.</b> Iterated images: six tokens advance one node per step, and the occupied nodes are range Fᵗ, of sizes 6, 5, 4, 3, 3, …, equal to the periodic core {c₀, c₁, c₂} from step 3 on. Two histories: y₁ → y₂ → y₃ → c₀ and c₀ → c₁ → c₂ → c₀ both stop at c₀; none of the 64 readouts of the state alone can tell them apart, while "does the ledger contain y₁" can.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch03-brahman-axis-and-orthogonal-dream.html#thm-relig-ch03-itinerary-shift-and-completion-kernel" target="_top">Chapter 3 · itinerary shift and the completion kernel</a> · <a href="../../en/ch03-brahman-axis-and-orthogonal-dream.html#ex-relig-ch03-two-bit-seed-perfuming-and-periodic-cycle" target="_top">the two-bit perfuming example</a> · <a href="../../en/ch03-s01-mandukya-four-quarters-and-state-space-projections.html#ex-rel-ch03-s01-four-state-mandukya-projection-filtration" target="_top">3.1 the four-dimensional projection example</a> · <a href="../../en/ch03-s02-yogacara-alaya-vijnana-and-seed-perfuming-cycles.html#ex-rel-ch03-s02-six-state-tributary-and-append-only-ledger" target="_top">3.2 the six-state tributary and ledger example</a></p>
     </div>
   </div>
 </div>

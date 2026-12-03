@@ -79,16 +79,60 @@
       "code": "LUOSHU//TORUS",
       "title": "洛书环面 · 九宫十二线与矩形环面的公约数下降",
       "title_en": "Lo Shu torus · twelve lines of the nine palaces and the gcd descent",
-      "summary": "",
-      "summary_en": "",
+      "summary": "把洛书 492 / 357 / 816 铺满平面，3 × 3 窗口就是三阶仿射平面 AG(2, 3)：把每个数写成 3A + B + 1，十二条线上 (A, B) 之和模 3 都是零，84 个三点组里零和的恰好就是这十二条线（三元势求值定理已由 Lean 内核验证并冻结）；整数和则只有过中心的八条是 15，四条环绕线是 24、6、18、12，窗口离开 5 就破坏对角线。穷举 9! 种排列，正规三阶幻方恰有 8 个，正是洛书的四转四翻。最后是矩形环面：水平周期 n、竖直周期 m 的图案若在交换两轴的对称下不变，辗转相除把周期一路压到 gcd(n, m)（已由 Lean 内核验证并冻结）。六张实验卡都可以在正文中单独引用。",
+      "summary_en": "Tile the plane with the Lo Shu 492 / 357 / 816 and a 3 × 3 window becomes the affine plane AG(2, 3): writing each number as 3A + B + 1, the (A, B) along all twelve lines sum to zero mod 3, and among the 84 triples the zero-sum ones are exactly these lines (the ternary potential evaluation theorem is kernel-verified in Lean and frozen). As integers only the eight lines through the centre sum to 15, the four wrap-around lines give 24, 6, 18 and 12, and moving the window off 5 breaks the diagonals. Searching all 9! arrangements finds exactly 8 normal magic squares of order 3, the four turns and four flips of the Lo Shu. Last, the rectangular torus: a pattern with horizontal period n and vertical period m that is invariant under an axis swap is driven by the Euclidean algorithm down to period gcd(n, m) (kernel-verified in Lean and frozen). Each of the six experiment cards can be cited from the text on its own.",
       "path": "luoshu-torus/",
       "thumbnail": "luoshu-torus/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "洛书",
+        "九宫",
+        "三阶幻方",
+        "仿射平面 AG(2,3)",
+        "二面体群 D4",
+        "环面铺砖",
+        "最大公约数",
+        "第五章"
+      ],
+      "tags_en": [
+        "Lo Shu",
+        "nine palaces",
+        "magic square of order 3",
+        "affine plane AG(2,3)",
+        "dihedral group D4",
+        "torus tilings",
+        "greatest common divisor",
+        "chapter 5"
+      ],
+      "theory": [
+        {
+          "label": "本书第五章 · 九宫洛书、环面铺砖与进位亏量",
+          "label_en": "Chapter 5 of this book · Nine palaces, the Lo Shu, torus tilings and the carry deficit",
+          "href": "../zh/ch05-five-phases-golden-deficit-and-luoshu.html",
+          "href_en": "../en/ch05-five-phases-golden-deficit-and-luoshu.html"
+        },
+        {
+          "label": "5.1 洛书三阶幻方、三阶仿射平面与二面体群对称",
+          "label_en": "5.1 The Lo Shu magic square, the affine plane of order three and dihedral symmetries",
+          "href": "../zh/ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.html",
+          "href_en": "../en/ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.html"
+        },
+        {
+          "label": "5.2 矩形环面铺砖的最大公约数下降",
+          "label_en": "5.2 The gcd descent of rectangular torus tilings",
+          "href": "../zh/ch05-s02-torus-tiling-gcd-descent-and-three-valued-carry-deficit.html",
+          "href_en": "../en/ch05-s02-torus-tiling-gcd-descent-and-three-valued-carry-deficit.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Combinatorics/Matroids/RankThreeOmissionPotentialFibers.point_potential_evaluations"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/TorusTilings/KageyKeehnRectangularTorus.rectangular_torus_gcd_descent"
+        }
+      ]
     },
     {
       "id": "fate-window",
@@ -212,6 +256,96 @@
         },
         {
           "gid": "D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent.descended_fixedPointFree_iff"
+        }
+      ]
+    },
+    {
+      "id": "hexagram-cube",
+      "code": "HEXAGRAM//CUBE",
+      "title": "六爻超立方 · 变爻壳层、错综配对与异或三角形",
+      "title_en": "Hexagram cube · line-change shells, paired hexagrams and the XOR triangle",
+      "summary": "六十四卦按与中心卦相差几爻排成七层，1、6、15、20、15、6、1：每卦恰有 6 个邻卦，192 条边都连接相邻两层（正则度数、边数与单爻翻转邻接已由 Lean 内核验证并冻结）。京房乾宫沿边走五步，游魂退一步，归魂一步变下卦三爻；局部开壳层逐条数两步路径的到达次数，模 2 相消后留下 s(6 − s) + (s mod 2) 卦。方图上综卦配 28 对、错卦配 4 对，筹码走两次复原；互卦把 64 卦收到 16 卦再到乾、坤、既济、未济 4 卦，此后既济与未济互换（互卦部分只是页面枚举，没有对应的 Lean 定理）。异或三角形每转 120° 右斜边成为新顶行，泰 → 萃 → 蛊 → 泰，三次复原；n ≤ 64 时 a(n) = 1 恰在 2 的幂。八张实验卡都可以在正文中单独引用。",
+      "summary_en": "The sixty-four hexagrams stand in seven shells by how many lines they differ from a centre, 1, 6, 15, 20, 15, 6, 1: every hexagram has exactly 6 neighbours and all 192 edges join neighbouring shells (regularity, the edge count and one-line adjacency are kernel-verified in Lean and frozen). The Qián palace of Jīng Fáng walks five edges, steps one back, then changes the three lower lines at once; the partial shell counts the arrivals of two-step paths and, after cancelling mod 2, leaves s(6 − s) + (s mod 2) hexagrams. On the square, reversal pairs 28 pairs and complement 4, and two passes restore every token; the nuclear map gathers the 64 onto 16 and then onto Qián, Kūn, Jì Jì and Wèi Jì, after which Jì Jì and Wèi Jì swap (the nuclear map is only enumerated on the page and has no Lean theorem). The XOR triangle turns by 120° so that its right edge becomes the new top row, Tài → Cuì → Gǔ → Tài, back after three turns; for n ≤ 64, a(n) = 1 exactly at the powers of 2. Each of the eight experiment cards can be cited from the text on its own.",
+      "path": "hexagram-cube/",
+      "thumbnail": "hexagram-cube/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "tags": [
+        "六十四卦",
+        "超立方",
+        "变爻",
+        "京房八宫",
+        "错综",
+        "互卦",
+        "异或三角形",
+        "第二章"
+      ],
+      "tags_en": [
+        "sixty-four hexagrams",
+        "hypercube",
+        "changing lines",
+        "Jing Fang palaces",
+        "complement and reversal",
+        "nuclear hexagram",
+        "XOR triangle",
+        "chapter 2"
+      ],
+      "theory": [
+        {
+          "label": "本书第二章 · 四象、八卦与六十四卦：布尔超立方、变爻汉明壳层与异或三角形可逆映射",
+          "label_en": "Chapter 2 of this book · Four images, eight trigrams and sixty-four hexagrams: the Boolean hypercube, line-change Hamming shells and reversible XOR triangle maps",
+          "href": "../zh/ch02-dao-one-two-three-ternions.html",
+          "href_en": "../en/ch02-dao-one-two-three-ternions.html"
+        },
+        {
+          "label": "2.1 先天八卦与六十四卦：六维布尔超立方、变爻汉明壳层与世应距离",
+          "label_en": "2.1 Shao Yong's binary order and sixty-four hexagrams: the six-dimensional hypercube, changing-line Hamming shells and distance",
+          "href": "../zh/ch02-s01-six-dimensional-hypercube-and-hamming-shell-transitions.html",
+          "href_en": "../en/ch02-s01-six-dimensional-hypercube-and-hamming-shell-transitions.html"
+        },
+        {
+          "label": "2.2 错卦、综卦、交互卦与三元异或三角形的三周期可逆演化",
+          "label_en": "2.2 Complement, inversion, nuclear hexagrams and the period-three reversible XOR triangle",
+          "href": "../zh/ch02-s02-cuogua-zonggua-klein-four-group-and-xor-triangles.html",
+          "href_en": "../en/ch02-s02-cuogua-zonggua-klein-four-group-and-xor-triangles.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Combinatorics/Graph/Hypercube.hypercube_regular"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/Hypercube.hypercube_edge_count"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/BalancedCriticalSpectrum.flip_adj"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/CoordinateHalves/BinaryCubeKernelSupport.cubeFinsetEquiv_flip"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/CoordinateHalves/BinaryCubePartialShell.partial_shell_outside_card"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/CoordinateHalves/BinaryCubePartialShell.partial_shell_image_card"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/BalancedCriticalSpectrum.flip_flip"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/BalancedCubeGirth.flip_comm"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/HypercubeCritical/CoordinateHalves/BinaryCubeSwapConjugation.translate_involutive"
+        },
+        {
+          "gid": "D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics.orbit_relation_determines_iff"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/XorTriangle/ReversibleSideMap.rightEdge_cube"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/XorTriangle/ValueOne.result"
         }
       ]
     }

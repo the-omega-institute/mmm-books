@@ -1,3 +1,5 @@
-/* COVENANT//TESTIMONY: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
-   visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+/* COVENANT//TESTIMONY: the shared lab layout (../assets/theme.css); the stage is a table, two lanes, a grid or a graph. */
+#cv { cursor: default; }
+/* The ledger rows, the obligation grid and the witness graph need room even in a short full lab. Cited figures fit their frame. */
+.lab .center > #stage { min-height: 390px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }

@@ -26,6 +26,12 @@ The theorem `finite_classical_four_phase_law` (**`LEAN ✓`**) provides a comple
 
 The theorem `finite_classical_four_phase_law` proves that for every finite fiber $\mathrm{fiber}$ and decidable predicate $P$, **there exists a unique phase (`∃! phase, PhaseHolds fiber P phase`) that holds**. This resolves the long-standing paradox surrounding the *catuṣkoṭi*: the third corner (`undecided`) never asserts $P(x) \land \neg P(x)$ at a single state $x$, but records that the conventional readout fiber straddles the boundary of $P$ ($\exists x, y \in \mathrm{fiber},\ P(x) \land \neg P(y)$); the fourth corner (`impossible`) records that the reified subject fiber is empty ($\mathrm{fiber} = \emptyset$, analogous to asking whether the son of a barren woman is tall or short).
 
+In the five-state example of Section 4.2.3, all four phases occur at once.
+
+::: {.viz src="apophatic-blind-kernel" preset="four" height="500"}
+**Each fiber falls in exactly one phase.** The readout $f$ sends $s_1, s_2, s_3, s_4, s_5$ to $b_1, b_2, b_3, b_3, b_3$, and $b_4$ has no preimage; the truth set of the predicate is $A = \{s_1, s_3\}$. The fiber of $b_1$ lies wholly in $A$ (stably true), that of $b_2$ wholly outside (stably false), that of $b_3$ on both sides (undecided), and the fiber of $b_4$ is empty (impossible).
+:::
+
 Complementing this four-phase partition, `admissible_expressions_are_proper_parts` (**`LEAN ✓`**) proves that whenever every admissible expression $e \in \mathrm{Expression}$ denotes a subset $\operatorname{meaning}(e) \subseteq \mathrm{horizon}$ that leaves a non-empty remainder $(\mathrm{horizon} \setminus \operatorname{meaning}(e)).\mathrm{Nonempty}$, every expression is confined to a **strict proper subset** of the horizon ($\operatorname{meaning}(e) \subset \mathrm{horizon}$). And the saturation theorem `image_complement_iff_saturated` (**`LEAN ✓`**) explains why negating a conventional public label fails to match the projection of the true underlying complement whenever a fiber is split: for a surjective readout $f : X \to B$ and source subset $A \subseteq X$, direct image commutes with complementation **if and only if** $A$ is a saturated union of whole readout fibers:
 
 $$
@@ -33,6 +39,12 @@ f\!\big(A^{\mathrm{c}}\big) = \big(f(A)\big)^{\mathrm{c}} \iff A = f^{-1}\!\big(
 $$
 
 Whenever $A$ splits even a single readout fiber (putting that fiber in the third phase `undecided`), $A \subsetneq f^{-1}(f(A))$, and the public complement $(f(A))^{\mathrm{c}}$ diverges strictly from $f(A^{\mathrm{c}})$.
+
+Adding the missing points of the fiber of $b_3$ to $A$ one at a time shows when the two sides agree again.
+
+::: {.viz src="apophatic-blind-kernel" preset="saturate" height="500"}
+**Complement and image commute once the fiber is filled.** Complements are taken in the image $f(X) = \{b_1, b_2, b_3\}$. For $A = \{s_1, s_3\}$, $f(A^{\mathrm{c}}) = \{b_2, b_3\} \neq \{b_2\} = (f(A))^{\mathrm{c}}$. Adding $s_4$ and then $s_5$ to $A$ makes $A = f^{-1}(f(A))$ saturated, $b_3$ becomes stably true, and both sides equal $\{b_2\}$.
+:::
 
 ---
 
@@ -58,6 +70,12 @@ Why does the negation at Level 2 not collapse back into the affirmation of Level
    $$
    with set-level equality iff $\operatorname{newRegion}(j) = \emptyset$ and readout equality iff $\operatorname{charge}_D(\operatorname{newRegion}(j)) = 0$ (which holds whenever both contexts are `Balanced`).
 3. **Left-Inverse Criterion for Section-Lifted Involution (`sectionLift_involutive_iff_leftInverse`)**: Given a readout $q : X \to Q$, an involutive negation $\neg_Q : Q \to Q$ on the quotient label space, and a right-inverse section $s : Q \to X$ ($q \circ s = \mathrm{id}_Q$), define the lifted negation $\operatorname{sectionLift}(q, \neg_Q, s)(x) = s(\neg_Q(q(x)))$. The theorem proves that this lifted operator is an involution on the total space $X$ **if and only if** $s$ is also a **left inverse** of $q$ ($s \circ q = \mathrm{id}_X$, meaning no hidden fiber multiplicity exists). Whenever $q$ collapses multi-state fibers, double negation on public labels fails to restore the underlying state.
+
+The first of these laws can be followed level by level along the widening chain of Section 4.2.3.
+
+::: {.viz src="apophatic-blind-kernel" preset="jizang" height="500"}
+**Each level admits one new region.** $P_0 = \{s_1\}$, and the universes $U_1 \subsetneq U_2 \subsetneq U_3 \subsetneq U_4$ gain one state per level. At every level the relative negation splits into an old part and a newly admitted part, for example $\operatorname{relativeNegation}(U_4, P_0) = \{s_2, s_3, s_4\} \cup \{s_5\}$. The first level's $\{s_2\} = U_1 \setminus P_0$ and the regions $\{s_3\}, \{s_4\}, \{s_5\}$ admitted afterwards are pairwise disjoint, and no level comes back to $P_0$.
+:::
 
 ---
 

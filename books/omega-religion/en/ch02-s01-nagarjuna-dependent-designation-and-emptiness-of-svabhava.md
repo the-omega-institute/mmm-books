@@ -24,6 +24,12 @@ Moreover, suppose a coarse conventional designation $q_C : X \to C$ groups two s
 2. No single joined context $\mathrm{joinedContext} \in C \times D$ simultaneously witnesses both $\mathrm{support}(x)$ and $\neg\mathrm{support}(y)$;
 3. Over the shared coarse value $c_0 = q_C(x) = q_C(y)$, the opposite support judgments are cleanly partitioned into two distinct second-coordinate contexts $d_+ \neq d_- \in D$!
 
+The chariot of Calculation 1 in Section 2.1.3 puts these three points on two states:
+
+::: {.viz src="two-truths-fibers" preset="chariot" height="500"}
+Nāgasena's chariot. The assembled chariot and the pile of parts both take $c_0$ under the material readout $q_C$, so one dashed magenta fiber both carries a rider and does not; adding the structural readout $q_D$ puts the two states in the joined contexts $(c_0, d_+) \neq (c_0, d_-)$, each a cyan fiber of its own, and no joined context carries both. The readouts also list the partition topology: $2^f$ open sets, two points inseparable exactly when they share a fiber, and no change when every fiber-constant derived readout is added.
+:::
+
 ## 2.1.2 Observation Partition Topology, Semantic-Closure Invariance, and Capacity Conservation Under Duplicate Action Labels
 
 Nāgārjuna's identification of emptiness (*śūnyatā*) with dependent designation (*upādāya prajñapti*) in *MMK* 24.18 raises a profound question about conceptual proliferation (*prapañca*): **When scholastics expand a primary vocabulary of designations $\Gamma$ by defining new composite terms and commentaries, or by introducing synonymous action labels across languages, does this verbal expansion alter the topological or information-theoretic resolution of the system?**
@@ -49,6 +55,10 @@ $$
 Philosophically, purely definitional elaboration that remains constant on the joint fibers of existing observations adds zero discriminative power to the observation topology.
 
 Third, at the level of operational ontology, suppose a finite action-label alphabet $\mathrm{Action}$ is expanded into a larger finite alphabet $\mathrm{ExtendedAction}$ via an embedding $\mathrm{retain} : \mathrm{Action} \to \mathrm{ExtendedAction}$ with a left-inverse retraction $\mathrm{representative} : \mathrm{ExtendedAction} \to \mathrm{Action}$ (`retracts`), such that every extended label duplicates the continuation-outcome profile of its representative ($\forall a,\ \mathrm{extendedProfile}(a) = \mathrm{profile}(\mathrm{representative}(a))$). The frozen theorem `duplicate_action_labels_preserve_effective_space` (**`LEAN ✓`**) proves that the canonical induced map `actionLabelQuotientMap` between the action-profile quotients is a **bijection**, and the base-two logarithmic capacity ($\operatorname{Real.logb}\,2$) of the effective quotient space is conserved identically!
+
+::: {.viz src="two-truths-fibers" preset="labels" height="500"}
+Synonymous action labels. The two basic actions, calm and insight, have different profiles (does the mind settle, does insight arise): $2$ effective classes and a capacity of $\log_2 2 = 1$ bit. Each step of the rail adds a synonym (śamatha, vipaśyanā, zhi, guan) whose profile is that of its representative: the labels grow from $2$ to $6$, the effective classes stay at $2$, the class map induced by keeping the original labels is a bijection, and the capacity stays at $1$ bit.
+:::
 
 ## 2.1.3 Formal Definitions, Theorems, Chariot Calculation, and Madhyamaka Philology
 

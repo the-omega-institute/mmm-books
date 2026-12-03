@@ -37,6 +37,12 @@
 
 更进一步，当修行者或立约者在生命历程中逐条立下誓愿（如从初发心归依、受持五戒十善，到追加受持出家具足戒或阿奎那所论的贞洁、神贫、顺命三绝愿），每一次向规范账本 $L$ 追加一条新誓愿记录 $r$，都会在固定状态 $x$ 处单调收缩其相容行动集 $\mathrm{consistentActions}(L \mathbin{+\!+} [r], x) \subseteq \mathrm{consistentActions}(L, x)$。这种自由选择的行动空间收缩并非自由的毁灭，而是为了确保主体在任意有限步行动序列 $a_1, a_2, \dots, a_k$ 的复合演化下，始终将共同体与自身驻留于盟约保护的安全权利集 $S$ 之内（参见 [@thm-rel-ch05-s01-monotone-refinement-and-vow-ledger]）。
 
+取 5.1.5 算例中的四个行动与三条记录，把记录依次追加进账本：
+
+::: {.viz src="covenant-testimony" preset="vows" height="500"}
+**每立一愿，少一条路。** 处境 $x_0$ 下有四个行动：$a_1$ 损他利己、$a_2$ 中立自保、$a_3$ 随缘施予、$a_4$ 立愿恒常施予。$r_1$ 排除 $a_1$，$r_2$ 排除 $a_2$，$r_3$ 排除 $a_3$。账本从 $L_0 = []$ 追加到 $L_3 = [r_1, r_2, r_3]$，相容行动 $\mathrm{consistentActions}(L_k, x_0)$ 从 $4$ 个收窄到 $1$ 个，每一阶都是上一阶的子集。
+:::
+
 ::: {.theorem #thm-rel-ch05-s01-monotone-refinement-and-vow-ledger title="盟约强弱契约精化、誓愿账本追加单调收缩与有限行动序列权利不变性定理" lean="D5/S3/ConceptDynamics/Contracts/ContractRefinement.strong_contract_refines_weak D5/S3/ConceptDynamics/Agency/SelfConstraintMonotonicity.appended_record_shrinks_consistent_actions D5/S3/ConceptDynamics/Rights/FiniteActionRightsInvariance.finite_action_sequence_preserves_rights"}
 在 [@def-rel-ch05-s01-covenant-ledger-and-normative-join] 的盟约与誓愿账本模型中，以下三条单调精化与不变性定理严格成立：
 
@@ -69,6 +75,12 @@
 
 定理 `commitment_normative_state_join` 与 `history_sensitive_evaluation_not_outcome_reducible` 严格证明：一旦存在这样的同终态异承诺历史对 $(h_1, h_2)$，**规范许可集与盟约履约评价就绝对不可能通过单纯的物理终态因子分解**；任何既要掌握当下物理处境、又要忠实反映盟约义务的规范状态读出 $\mathrm{normativeState}$，都必须精化物理终态与承诺许可集的**概念并** $\mathrm{conceptJoin}(\mathrm{endpoint}, \mathrm{committedPermissions})$（参见 [@thm-rel-ch05-s01-normative-join-and-history-irreducibility]）。
 
+5.1.5 算例里的两条历史正是这样一对：
+
+::: {.viz src="covenant-testimony" preset="endpoint" height="500"}
+**同一终态，两种承诺。** $h_{\mathrm{free}}$ 持账本 $L_2$ 选 $a_3$，$h_{\mathrm{vowed}}$ 持账本 $L_3$ 选 $a_4$，两者都捐出十枚银币，物理终态同为 $e_0$。时间轴依次换三种读出：只读终态时两条历史读数相同而评价不同，页面试遍只读终态的 $\mathrm{statePermissions}$ 的 $16$ 个候选，没有一个成立；读承诺许可 $\{a_3, a_4\}$ 与 $\{a_4\}$ 时两者分开；读二者的概念并时同样分开，评价可以由它读出。
+:::
+
 ::: {.theorem #thm-rel-ch05-s01-normative-join-and-history-irreducibility title="承诺规范状态并泛性质与历史敏感盟约评价对物理终态的不可约定理" lean="D5/S3/ConceptDynamics/NormativeStructure/CommitmentNormativeStateJoin.commitment_normative_state_join D5/S3/ConceptDynamics/NormativeStructure/HistorySensitiveOutcomeReductionObstruction.history_sensitive_evaluation_not_outcome_reducible"}
 在 [@def-rel-ch05-s01-covenant-ledger-and-normative-join] 的历史承诺与路径评价模型中，以下三条不可约性与泛结合性质成立：
 
@@ -98,6 +110,12 @@
 如果盟约规范状态不能脱离历史承诺而化约为瞬时物理结果，那么反过来，**仅靠外在可见的礼仪条文界面或冻结的既往历史档案，能否完全锁定主体的未来神圣义务与当下真实立约同意？**
 
 《耶利米书》31:31–34 对西奈旧约的诊断与阿奎那对“心志之愿高于口唇之愿”（*ST* II-II, q. 88, a. 1）的辨析，在概念动力学中对应于一对相互补充的边界定理：一方面，`nonfaithful_interface_future_incomplete` 证明了只要外在仪文核验界面 $\mathrm{interface} : X \to B$ 不是单射（即存在“外在守礼而内心背约”与“外在守礼且内心诚敬”的碰撞对），就必然存在无法通过该外在界面因子分解的未来布尔义务；要想让一切未来布尔义务无损分解，规范界面**必须是单射**——这正是“将律法写在心上”（直接以完整心志状态 $X$ 为单射基底）的严格数学表述。另一方面，`current_consent_not_history_only` 证明了当主体的当下真实立约同意（$\mathrm{currentConsent}$）未能在粗粒化历史档案（$\mathrm{history}$）上因子分解时，任何仅凭既往档案做机械推演的制度系统都无法精确复现当下鲜活的立约同意（参见 [@thm-rel-ch05-s01-interface-incompleteness-and-consent-limit]）。
+
+在第五章 5.4 节的四个状态上，单射这一半可以直接看到：
+
+::: {.viz src="covenant-testimony" preset="heart" height="500"}
+**写在心上：单射界面。** 心志界面 $q(a, b) = (a, b)$ 把四个状态各放在自己的纤维里，没有碰撞对，$X = \mathrm{Bool} \times \mathrm{Bool}$ 上的 $16$ 个布尔义务全都能写成 $c \circ q$。换回仪文界面 $q(a, b) = a$，只剩 $4$ 个。
+:::
 
 ::: {.theorem #thm-rel-ch05-s01-interface-incompleteness-and-consent-limit title="非忠实仪文界面的未来义务不完备性与当下立约同意对历史档案的不可约定理" lean="D5/S3/ConceptDynamics/Contracts/FutureObligationIncompleteness.nonfaithful_interface_future_incomplete D5/S3/ConceptDynamics/NormativeStructure/CurrentConsentFactorization.current_consent_not_history_only"}
 在 [@def-rel-ch05-s01-covenant-ledger-and-normative-join] 的外在核验界面与历史档案模型中，以下三条边界性质成立：

@@ -13,6 +13,10 @@
 - **迪昂—蒯因非充分决定论见证**：若存在两个完整状态 $x_1 = (h_1, a_1)$ 与 $x_2 = (h_2, a_2)$，它们的核心理论结论相反（$\mathrm{target}(x_1) \neq \mathrm{target}(x_2)$），但由于辅助假说 $a_1$ 与 $a_2$ 的补偿效应，它们在当前所有允许的实验协议下产生完全一致的经验读出（$\forall u \in S,\ \mathrm{experiment}(u, x_1) = \mathrm{experiment}(u, x_2)$），则 $(x_1, x_2)$ 同属同一个**观察等价核（observational equivalence kernel）**纤维，目标性质在商空间上无法良定义下降；
 - **培根关键实验套件的恢复**：反之，科学客观性并不要求实验把每一个无关的辅助坐标 $a \in A$ 都完全测准（即无需 $\mathrm{jointReadout}$ 在 $X$ 上成为绝对单射）！只要联合实验等价核被完全包含于目标等价核之内（$\mathrm{jointKernel}(\mathrm{experiment}) \subseteq \mathrm{targetKernel}(\mathrm{target})$），即任何具有不同目标值 $h_1 \neq h_2$ 的辅助捆绑对 $(x_1, x_2)$ 都被套件中的至少一项实验切开，核心科学目标就是严格可识别的。
 
+::: {.viz src="crucial-pairs" preset="duhem" height="500"}
+**补偿辅设：一对始终分不开。** 四个捆绑 $x_1, \dots, x_4$ 取自本节后面的手算例，目标是核心假说 $h$，底色框表示四者的基线读数相同。$e_1$ 切开 $\{x_1, x_3\}$ 与 $\{x_2, x_3\}$，$e_2$ 再切开 $\{x_2, x_4\}$；采用补偿辅设的微粒说 $x_4$ 与波动说 $x_1$ 的联合读出都是 $(1, 0)$，它们之间的品红虚线始终没有被切开：这就是迪昂—蒯因观察等价碰撞对（定理 [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity] 第 1 项）。
+:::
+
 ::: {.definition #def-wp-ch05-s01-observational-kernel-and-evidence-cover title="观察等价核、基线相对成对覆盖与有限协议输出容量"}
 设 $X$ 为非空候选模型或“理论—辅助假说”捆绑状态空间，$\mathrm{target} : X \to Y$ 为科学目标查询映射。
 
@@ -80,6 +84,10 @@
 第 1 项通过将联合纤维上目标恒定的全称蕴含式关于 $\mathrm{target}(x) = \mathrm{target}(y)$ 取逆否命题，并利用有限集 $\mathrm{selected}$ 上函数相等否定等价于存在某坐标不等直接导出。第 2 项中，联合读出将 $X$ 单射映入各协议已实现像集之笛卡尔积 $\prod_{p \in \mathrm{Protocol}} \mathrm{range}(\mathrm{readout}(p))$，由有限集单射基数不等式得 $|X| \le \prod_p \mathrm{outputCount}(p)$；两边取以 $2$ 或 $b$ 为底的对数并利用 $\mathrm{outputCount}(p) \le b$ 推出 $|X| \le b^{|\mathrm{Protocol}|}$，取上取整即得 $\lceil \log_b |X| \rceil \le |\mathrm{Protocol}|$。完整证明由 Lean 4 内核检验。
 :::
 
+::: {.viz src="crucial-pairs" preset="crucial" height="500"}
+**一项实验切开全部四对。** 同样的四个捆绑，只做相位干涉实验 $e_3 = (1, 1, 0, 0)$：它在波动说的两个捆绑上读 $1$，在微粒说的两个捆绑上读 $0$，四条连线一次全部变青，基线与 $e_3$ 的读出就决定了 $h$。$x_1$ 与 $x_2$ 之间的灰色点线没有被切开，但两者目标相同，不必分开（定理 [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity] 第 1 项）。
+:::
+
 ## 5.1.3 珀尔因果阶梯与跨世界反事实的深层非充分决定性
 
 当非充分决定论从经验观测协议延伸到因果推理时，皮埃尔·迪昂关于“实验读出无法单凭自身锁定深层结构”的洞见在朱迪亚·珀尔（Judea Pearl）的因果阶梯上得到了最严格的印证。在确定性布尔结构因果模型中，存在三个逐层精细的等价核：
@@ -141,6 +149,10 @@
    $$
 
    但个体反事实一致率 $\mathbb{P}(Y_0 = Y_1)$ 在 $M_{\mathrm{id}}$ 中为 $1$，在 $M_{\mathrm{flip}}$ 中却为 $0$，直观展现了定理 [@thm-wp-ch05-s01-causal-ladder-underdetermination-and-counterfactual-nonidentifiability]（第 (3) 款）的结构性不可识别性。
+:::
+
+::: {.viz src="crucial-pairs" preset="fullid" height="500"}
+**认全四个状态：两项实验刚好够。** 目标换成整个捆绑，要分开的对增加到 $6$ 对。$e_2'$（即令 $e_2(x_4) = 1$）切开其中 $4$ 对，$e_3$ 切开其余 $2$ 对；右侧表格的联合读出列依次是 $(0, 1)$、$(1, 1)$、$(0, 0)$、$(1, 0)$，四个输出互不相同，恰好 $2 \times 2 = 4$，协议数达到下界 $\lceil \log_2 4 \rceil = 2$（定理 [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity] 第 2 项）。
 :::
 
 ::: {.remark #rem-wp-ch05-s01-bacon-duhem-quine-historical-scope title="历史文献坐标与形式化方法论边界"}

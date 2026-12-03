@@ -37,6 +37,12 @@ $$
 
 在我们的比较神学模型（**`MODEL`**）中，这一定理为伪狄奥尼修斯与埃克哈特提供了锋利的逻辑辩护：说“终极神性（*Gottheit*）不可被任何受造肯定词库 $\Gamma$ 言说”，绝不是一句含糊的情绪宣泄，而是断言 $\mathrm{target} \notin \operatorname{SemanticClosure}(\Gamma)$，其充要形式证据就是存在一对在全部肯定谓词 $d \in \Gamma$ 下完全不可分辨、却在终极神性倾向上截然相异的共同核见证状态 $(x, y)$！
 
+下面把 4.1.3 节六态算例的剥离滤链逐阶走一遍。
+
+::: {.viz src="apophatic-blind-kernel" preset="peel" height="500"}
+**剥离滤链停在盲残差。** 六个状态，目标只在 $x_5^{+}$ 上为 $1$。依次并入 $D_1, D_2, D_3$，缺陷有序对按 $10 \to 6 \to 6 \to 4$ 只减不增，第二阶一对也没有去掉。剩下的 $\{x_4, x_5^{+}\}$ 与 $\{x_5^{+}, x_5^{-}\}$ 在三个定义下读数全同：它们就是盲残差，每一对都是目标逃出语义闭包的共同核见证。
+:::
+
 ---
 
 ## 4.1.2 读出纤维上的认识论模态对偶、满射目录对角不可充分性与常值静默对比
@@ -50,6 +56,12 @@ $$
 $$
 
 这意味着：只要目标命题 $P$ 的真假在同一根读出纤维 $r^{-1}(\{b\})$ 内发生分裂（即该纤维同时包含 $x \in P$ 与 $y \in P^{\mathrm{c}}$，落入盲残差），那么在该纤维的每一点 $a$ 上，观察者既处于**真之无知**（$a \notin \operatorname{fiberKnowledge}(r, P)$），又处于**否之无知**（$a \notin \operatorname{fiberKnowledge}(r, P^{\mathrm{c}})$）——这正是库萨的尼古拉所谓“有学识的无知（*docta ignorantia*）”与格里高利“神圣幽暗”的严格模态算子刻画。
+
+在同一个算例里取 $P = \{x_5^{+}\}$，就能看到这种双重无知落在哪根纤维上。
+
+::: {.viz src="apophatic-blind-kernel" preset="dark" height="500"}
+**被切开的纤维上两边都不可知。** 三个定义都用上，读出纤维是 $\{x_1\}, \{x_2\}, \{x_3\}, \{x_4, x_5^{+}, x_5^{-}\}$。$P = \{x_5^{+}\}$ 切开了最后一根：$\operatorname{fiberKnowledge}(r, P) = \emptyset$，$\operatorname{possibility}(P)$ 是整根纤维，$\operatorname{fiberKnowledge}(r, P^{\mathrm{c}}) = \{x_1, x_2, x_3\}$。在完整实验里点舞台上的状态可以改动 $P$。
+:::
 
 同时，我们必须借助两条定理厘清否定神学的两个极易混淆的哲学边界：
 

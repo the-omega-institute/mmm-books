@@ -37,6 +37,12 @@ $$
 
 In our comparative-theological model (**`MODEL`**), this equivalence gives rigorous content to Pseudo-Dionysius and Meister Eckhart: asserting that the ultimate ground (*Gottheit*) cannot be captured by any creaturely vocabulary $\Gamma$ means precisely that $\mathrm{target} \notin \operatorname{SemanticClosure}(\Gamma)$, which holds if and only if there exists a common-kernel witness pair $(x, y)$ that agrees on every affirmative attribute $d \in \Gamma$ while diverging on the ultimate distinction.
 
+The peeling filtration of the six-state example in Section 4.1.3 can be stepped through stage by stage.
+
+::: {.viz src="apophatic-blind-kernel" preset="peel" height="500"}
+**The peeling filtration stops at the blind residual.** Six states, with the target equal to $1$ only at $x_5^{+}$. As $D_1, D_2, D_3$ are added in turn, the ordered defect pairs go $10 \to 6 \to 6 \to 4$, never growing, and the second stage removes none. The pairs that remain, $\{x_4, x_5^{+}\}$ and $\{x_5^{+}, x_5^{-}\}$, read alike under all three definitions: they form the blind residual, and each is a joint-kernel witness that the target lies outside the semantic closure.
+:::
+
 ---
 
 ## 4.1.2 Epistemic Modal Duality on Readout Fibers, Diagonal Inadequacy, and the Constant-Silence Contrast
@@ -50,6 +56,12 @@ $$
 $$
 
 Consequently, whenever a target proposition $P$ splits a readout fiber $r^{-1}(\{b\})$—meaning the fiber contains both a positive witness $x \in P$ and a negative witness $y \in P^{\mathrm{c}}$, which thus form a blind-residual pair—every state $a$ in that fiber lies outside both $\operatorname{fiberKnowledge}(r, P)$ and $\operatorname{fiberKnowledge}(r, P^{\mathrm{c}})$. This simultaneous vanishing of positive and negative fiber interior knowledge provides a transparent modal formalization of Gregory of Nyssa's "luminous darkness" and Nicholas of Cusa's "learned ignorance (*docta ignorantia*)."
+
+Taking $P = \{x_5^{+}\}$ in the same example shows on which fiber this double ignorance sits.
+
+::: {.viz src="apophatic-blind-kernel" preset="dark" height="500"}
+**Neither side is knowable on the cut fiber.** With all three definitions in use, the readout fibers are $\{x_1\}, \{x_2\}, \{x_3\}, \{x_4, x_5^{+}, x_5^{-}\}$. The set $P = \{x_5^{+}\}$ cuts the last one: $\operatorname{fiberKnowledge}(r, P) = \emptyset$, $\operatorname{possibility}(P)$ is that whole fiber, and $\operatorname{fiberKnowledge}(r, P^{\mathrm{c}}) = \{x_1, x_2, x_3\}$. In the full lab, click a state on the stage to change $P$.
+:::
 
 At the same time, two companion theorems guard against two opposite misconceptions of apophatic theology:
 

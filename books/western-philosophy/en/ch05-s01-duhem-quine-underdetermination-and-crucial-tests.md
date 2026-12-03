@@ -13,6 +13,10 @@ In our type-theoretic framework, each complete "core hypothesis plus auxiliary b
 - **Duhem-Quine Underdetermination Witness**: Whenever two composite states $x_1 = (h_1, a_1)$ and $x_2 = (h_2, a_2)$ disagree on the scientific target ($\mathrm{target}(x_1) \neq \mathrm{target}(x_2)$), yet compensatory auxiliary assignments $a_1, a_2$ cause them to produce identical outcomes across every admissible protocol ($\forall u \in S,\ \mathrm{experiment}(u, x_1) = \mathrm{experiment}(u, x_2)$), the pair $(x_1, x_2)$ lies in a single fiber of the **observational equivalence kernel**, blocking any well-defined descent of $\mathrm{target}$ to the empirical quotient;
 - **Recovery of Crucial Experimental Suites**: Conversely, empirical science does not need to identify every auxiliary nuance $a \in A$ (the joint readout need not be globally injective on $X$). Provided the joint experimental equivalence kernel is contained in the target equivalence kernel ($\mathrm{jointKernel}(\mathrm{experiment}) \subseteq \mathrm{targetKernel}(\mathrm{target})$)—so that every pair of auxiliary bundles with opposite core targets $h_1 \neq h_2$ is separated by at least one test in the suite—the target property is uniquely and objectively identifiable.
 
+::: {.viz src="crucial-pairs" preset="duhem" height="500"}
+**A compensating auxiliary: one pair never parts.** The four bundles $x_1, \dots, x_4$ come from the worked example later in this section, the target is the core hypothesis $h$, and the shaded frame says that all four share their baseline reading. $e_1$ cuts $\{x_1, x_3\}$ and $\{x_2, x_3\}$, and $e_2$ then cuts $\{x_2, x_4\}$; the particle theory with the compensating auxiliary, $x_4$, and the wave theory $x_1$ both have the joint readout $(1, 0)$, so the dashed magenta line between them is never cut: a Duhem–Quine collision pair (item 1 of Theorem [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity]).
+:::
+
 ::: {.definition #def-wp-ch05-s01-observational-kernel-and-evidence-cover title="Observational Equivalence Kernels, Evidence-Relative Pairwise Covers, and Finite Output Capacity"}
 Let $X$ be a nonempty space of candidate models or theory-auxiliary bundles, and let $\mathrm{target} : X \to Y$ be a scientific target query.
 
@@ -80,6 +84,10 @@ Let $X$ be a state space, $\mathrm{baseline} : X \to B$ a baseline evidence map,
 Item 1 takes the contrapositive of fiber constancy with respect to $\mathrm{target}(x) = \mathrm{target}(y)$ and rewrites disequality of finite tuples over $\mathrm{selected}$ as existence of a separating experiment $e \in \mathrm{selected}$. In Item 2, injectivity of $\mathrm{jointReadout}$ embeds $X$ into the Cartesian product of the realized range subtypes $\prod_{p \in \mathrm{Protocol}} \mathrm{range}(\mathrm{readout}(p))$; taking finite cardinalities gives $|X| \le \prod_p \mathrm{outputCount}(p)$, and taking base-$2$ and base-$b$ logarithms under the uniform cap $\mathrm{outputCount}(p) \le b$ yields $\lceil \log_b |X| \rceil \le |\mathrm{Protocol}|$. The full proof is checked by the Lean 4 kernel.
 :::
 
+::: {.viz src="crucial-pairs" preset="crucial" height="500"}
+**One experiment cuts all four pairs.** The same four bundles with the phase interference experiment $e_3 = (1, 1, 0, 0)$ alone: it reads $1$ on both wave bundles and $0$ on both particle bundles, so all four lines turn cyan at once and the baseline with $e_3$ settles $h$. The dotted grey line between $x_1$ and $x_2$ stays uncut, but the two share their target and need not be parted (item 1 of Theorem [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity]).
+:::
+
 ## 5.1.3 Pearl's Causal Ladder and Deep Counterfactual Underdetermination
 
 When underdetermination is extended from observational protocols to causal inference, Pierre Duhem's insight that empirical readouts cannot by themselves pin down latent structural mechanisms receives its sharpest validation on Judea Pearl's causal hierarchy. Across deterministic Boolean structural causal models, three nested equivalence kernels govern empirical inquiry:
@@ -141,6 +149,10 @@ We verify the criteria of Theorem [@thm-wp-ch05-s01-evidence-relative-crucial-co
    $$
 
    yet the unit-level counterfactual concordance $\mathbb{P}(Y_0 = Y_1)$ is $1$ in $M_{\mathrm{id}}$ and $0$ in $M_{\mathrm{flip}}$, illustrating Theorem [@thm-wp-ch05-s01-causal-ladder-underdetermination-and-counterfactual-nonidentifiability], clause (3).
+:::
+
+::: {.viz src="crucial-pairs" preset="fullid" height="500"}
+**All four states: two experiments, just enough.** With the whole bundle as the target, $6$ pairs must be parted. $e_2'$ (that is, $e_2$ with $e_2(x_4) = 1$) cuts $4$ of them and $e_3$ the other $2$; the joint-readout column of the table reads $(0, 1)$, $(1, 1)$, $(0, 0)$, $(1, 0)$, four distinct outputs, exactly $2 \times 2 = 4$, so the number of protocols meets the bound $\lceil \log_2 4 \rceil = 2$ (item 2 of Theorem [@thm-wp-ch05-s01-evidence-relative-crucial-cover-and-output-capacity]).
 :::
 
 ::: {.remark #rem-wp-ch05-s01-bacon-duhem-quine-historical-scope title="Historical Coordinates and Formal Methodological Boundaries"}

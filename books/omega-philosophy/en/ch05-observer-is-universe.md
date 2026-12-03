@@ -23,6 +23,12 @@ $$
 
 What happens if an observer refuses to retain internal memory and attempts to predict the next macroscopic readout $q(F(x)) \in B$ directly from the current coarse macroscopic readout $q(x) \in B$ alone—that is, attempts to construct a memoryless macroscopic transition law $\bar{F} : B \to B$ satisfying $\bar{F} \circ q = q \circ F$? Theorem [`deterministic_three_state_process_has_no_macro_factorization`](lean:D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization) proves that even in a minimal system of just $3$ underlying states evolving deterministically, two states inside the same current macroscopic fiber can march into distinct future fibers, shattering memoryless macroscopic factorization!
 
+The figure below lays this out on the three-state process of §5.4: one row per state, whose $k$-th cell is its future reading.
+
+::: {.viz src="retention-windows" preset="witness" height="500"}
+The three-state process $0 \mapsto 0$, $1 \mapsto 2$, $2 \mapsto 2$ with the clock at $t = 1$. Each state has one row whose $k$-th cell is the future reading $q(F^k(x))$, and the violet frame is the retention window $W_1 = (q_0, q_1)$. States $0$ and $1$ both read $A$ in cell 0, while in cell 1 one reads $A$ and the other $B$: the amber rings mark the earliest future witness $k^* = 1$. One $A$-fiber goes to two different fibers, so no macro process $\bar{F}$ satisfies $q \circ F = \bar{F} \circ q$.
+:::
+
 ::: {#def-phil-ch05-earliest-future-witness-and-refinement-depth .definition title="Earliest Future Witness, Clock Time, and Observational Refinement Depth"}
 Let $X$ be a state space, $F : X \to X$ a deterministic one-step transition operator, and $q : X \to B$ the active observational readout map.
 
@@ -38,6 +44,12 @@ Let $X$ be a state space, $F : X \to X$ a deterministic one-step transition oper
 In *Time and Free Will* (*Essai sur les donnees immediates de la conscience*, 1889), Henri Bergson argued that the physicist's clock time $t$ merely projects time onto homogeneous spatial ticks, whereas lived **duration** (*duree*) experienced by consciousness consists in qualitative emergence and the substantive deepening of memory layers. Ten seconds ticked off by a metronome during vacuous mechanical repetition may leave zero structural trace in awareness, whereas ten seconds of decisive insight or rapid perceptual discovery can unfold a rich hierarchy of distinctions.
 
 Within formal concept dynamics, this philosophical thesis is certified as an exact mathematical theorem by [`clock_time_does_not_determine_refinement_depth`](lean:D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth): **external clock time $t$ does not uniquely determine an observer's observational refinement depth!** Explicitly, there exist observation processes evaluated at the exact same external clock step $t$—one idling inside an already-stabilized partition fiber, the other splitting new future-witness fibers at each tick—that achieve strictly different refinement depths at time $t$. The external clock counts operator iterations; the depth of experienced time counts how many times earliest future witnesses convert latent intra-fiber residuals into explicit conceptual distinctions.
+
+Running the clock a few more steps on the same three-state process shows how the two come apart.
+
+::: {.viz src="retention-windows" preset="clock" height="500"}
+The clock runs from $t = 0$ to $t = 5$. The window cuts a new block only at step 1 (the violet $+1$ in the header), and once the block count has gone from 2 to 3 it stays there: clock time is 5 and refinement depth is 1. In the pulse scene the same five steps give depth 2.
+:::
 
 ::: {#thm-phil-ch05-memory-witness-and-clock-depth-separation .theorem lean="D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization" title="Memory as Earliest Future Witness, Clock-Time vs. Refinement-Depth Separation, and Three-State Macro-Factorization Failure"}
 In observer memory dynamics and prediction-certificate theory, the following three foundational theorems hold:
@@ -129,6 +141,12 @@ and the binary macroscopic readout $q : X \to \{A, B\}$ defined by $q(0) = q(1) 
    - As the table makes transparent, the $\ln 2$ intra-fiber entropy inside $q^{-1}(A) = \{0, 1\}$ is the exact information required to predict whether the next step remains at $A$ or transitions to $B$; retaining that one bit of memory restores deterministic macro-prediction, whereas forgetting it sheds $H(X \mid Y) = \frac{1}{2}\ln 2$ of global entropy (a full $\ln 2$ drop on fiber $A$) at the price of permanently blocking downstream refinement between $0$ and $1$.
 :::
 
+The entropy ledger of the example's third item can be read straight off the figure.
+
+::: {.viz src="retention-windows" preset="entropy" height="500"}
+The three-state process at $t = 0$: the window holds only the current reading $q$, and $\{0, 1\}$ share a block. On the right are the prior $p = (\tfrac14, \tfrac14, \tfrac12)$ and the entropy forgotten by keeping only the window, $H(X \mid W_0) = \tfrac12 \ln 2$; the discs on the left are the current state law, and the bottom row $H(p_k)$ records its entropy after each step of $F$: the first step sends $1$ to $2$, and the entropy falls from $\tfrac32 \ln 2$ to $2 \ln 2 - \tfrac34 \ln 3$.
+:::
+
 ::: {#rem-phil-ch05-locke-husserl-bergson-and-zuowang .remark title="Historical Coordinates and Evidence Boundaries: Locke, Husserl, Bergson, and Zhuangzi's Sitting in Forgetfulness"}
 The two theorem packages of this chapter unite four classic Eastern and Western accounts of memory, forgetting, and experienced time within a single formal architecture:
 
@@ -138,5 +156,11 @@ The two theorem packages of this chapter unite four classic Eastern and Western 
 :::
 
 In the two specialized sections that follow, we develop both wings of this chapter's argument through complete formal proofs and finite hand calculations: in [5.1 Lockean Personal Identity, Husserlian Retention Chains, and Earliest Future Witnesses](ch05-s01-locke-husserl-memory-chains-and-retention-windows.md), we prove branching memory non-identity and the universal minimal sufficiency of finite retention windows ([@thm-oph-ch05-s01-branching-memory-and-window-sufficiency]), together with the earliest future witness criterion, permanent stability of one-step closed history kernels, and the exact $m + 2$ internal memory-state bound for delayed-pulse prediction ([@thm-oph-ch05-s01-earliest-witness-stability-and-pulse-gap]); in [5.2 Zhuangzi's Zuowang, Irreversible Forgetting Quotients, and Separation of Refinement Depth from Clock Time](ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.md), we establish the later-fiber counterexample criterion for two-time forgetting, certified remember-forget-recall histories, and the decoupling of external clock ticks from refinement completion depth ([@thm-oph-ch05-s02-two-time-forgetting-and-clock-depth-separation]), followed by finite-state stabilization horizons, the zero-conditional-entropy characterization of prediction stability depth, and the conditional Shannon entropy lower bound achieved by the *zuowang* minimal predictive quotient ([@thm-oph-ch05-s02-stable-depth-and-predictive-entropy-bound]).
+
+The full lab below puts the three models of this chapter and its two sections on one clock: switch scenes, scrub the rail, or click two rows on the stage to form a pair.
+
+::: {.viz src="retention-windows" height="620"}
+The retention-window lab: the three-state process, the delayed pulse with $m = 2$ and the four-state zuowang model. The violet frame is the retention window $W_t$, the violet $+1$ in the header counts the refinement depth, and amber marks the earliest future witness of the selected pair; the two curves below compare the refinement depths of the three models and the entropy of the next reading given the window.
+:::
 
 We have now traced the observer's journey from pairwise comparison, Dao-name boundaries, and dialectical self-reference through first-person qualia to diachronic memory, forgetting, and experienced time. In our culminating [Chapter 6](ch06-causal-jet-triad-and-horizon.md), we step from the individual observer into the intersubjective moral and cross-cultural arena: when multiple observers occupying distinct social roles and cultural traditions meet, how do universal ethical reciprocity—from Confucius's *shu* and Mozi's *jian'ai* to Kant's universal law—and cross-tradition hermeneutic objectivity emerge through **role-swap orbit factorization**?

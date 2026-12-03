@@ -36,6 +36,12 @@
 
 第二，为什么《耶利米书》31:31–34 与经院神学都断言“仅靠外在礼仪字句（Letter）不足以完备规定未来神圣义务”？根据 `nonfaithful_interface_future_incomplete` 与 `verification_collision_contract_incomplete`，只要外在仪文界面 $\mathrm{interface} : X \to B$ 不是单射（非忠实界面），就必然存在两个不同状态 $x \neq y$ 具有完全相同的外在礼仪表现 $\mathrm{interface}(x) = \mathrm{interface}(y)$，却在区分义务 $\mathrm{collisionObligation}(x)$ 上截然相反；任何仅依赖外在仪文 $B$ 的制度契约 $\mathrm{contract} : B \to \mathrm{Obligation}$ 都无法精确实现真实义务映射。反之，要想让一切未来布尔义务都能通过界面因子分解，该界面**必须是单射（完全忠实于内在状态）**！
 
+这条界限可以在四个状态 $x = (a, b)$ 上逐个核对：$a$ 是外在合仪，$b$ 是内在诚意，仪文界面只读 $a$。
+
+::: {.viz src="covenant-testimony" preset="letter" height="500"}
+**仪文只承载四个义务。** $X = \mathrm{Bool} \times \mathrm{Bool}$ 上共有 $16$ 个布尔义务。时间轴逐个检查它们能否写成 $c \circ q$，其中 $q(a, b) = a$：只有在两根纤维 $\{(0,0), (0,1)\}$ 与 $\{(1,0), (1,1)\}$ 上各自恒定的 $4$ 个可以。$(1,0)$ 与 $(1,1)$ 读数相同，只在 $(1,1)$ 处为真的碰撞义务 $\mathrm{collisionObligation}(1,1)$（页面记作 $\delta_{11}$）就没有契约能实现。在完整实验里把界面换成 $(a, b)$，$16$ 个全部可分解。
+:::
+
 第三，为什么佛陀在《蛇喻经》与《金刚经》中告诫弟子“知我说法，如筏喻者；法尚应舍，何况非法”？定理 `lookup_copy_zero_loss_and_nonanticipating_failure` 严格证明：把经典文本当作现成答案表进行字面照搬（$\mathrm{tableCopy}$），虽然在已经发生的历史考题上必然取得零回溯损失（$\mathrm{retrospectiveLoss} = 0$），但由于它把全部事后记录预先塞进了依赖集（$\mathrm{IncorporatesTableCopy}$），它在**每一个**境遇点 $z \in Z$ 上都违反了非预见性（$\neg\mathrm{NonAnticipating}$），且零回溯损失绝不蕴涵对一切前瞻评估泛函都能获得正收益。
 
 我们可以将盟约精化、仪文核验阻断与查表非预见性破缺的逻辑结构对照如下：
@@ -133,12 +139,24 @@ $$
 2. **三阶见证链的范围—目标分离**：在见证链 $X \xrightarrow{\mathrm{reportB}} \mathrm{Bool}\times\mathrm{Bool} \xrightarrow{\mathrm{Prod.fst}} \mathrm{Bool}$ 中，一般教门范围 $\mathrm{scope}(a,b) = a$ 精确通过 $\mathrm{reportC}$ 因子分解（$\mathrm{scope} = \mathrm{id} \circ \mathrm{reportC}$），因此外在宗派谱系得以无损传承；但核心解脱目标 $\mathrm{target}(a,b) = b$ 在 $\mathrm{reportC}$ 的纤维 $q^{-1}(1) = \{(1,0), (1,1)\}$ 上不恒定（违反 `InterfacesAlign`），导致 $\neg\mathrm{Refines}(\mathrm{target}, \mathrm{reportC})$——若后世徒众仅凭外在简报 $\mathrm{reportC}$ 作字面查表拷贝（`tableCopy`），虽能维持宗派形式零偏差，却彻底遗失了第二坐标的活句心印。
 :::
 
+算例第 2 条的见证链也可以放到同样的四个状态上看。
+
+::: {.viz src="covenant-testimony" preset="relay" height="500"}
+**见证链保住范围，丢了目标。** $\mathrm{reportB}(a, b) = (a, b)$ 完整记录，$\mathrm{reportC}(a, b) = a$ 只记外在合仪。范围 $\mathrm{scope} = a$ 经 $\mathrm{reportC}$ 分解；目标 $\mathrm{target} = b$ 经 $\mathrm{reportB}$ 分解，却在纤维 $\{(1,0), (1,1)\}$ 上不恒定，所以不经 $\mathrm{reportC}$ 分解。右栏的“见证链”一行给出这三项判定。
+:::
+
 ::: {#rem-relig-ch05-aquinas-covenant-and-raft-parable .remark title="文献考据与模型边界：圣经盟约神学、阿奎那誓愿论与佛教筏喻"}
 本章对盟约、誓愿、经典查表与见证信靠的形式化分析，严格区分了古典宗教文献与概念动力学定理的职责边界：
 
 1. **希伯来盟约与阿奎那誓愿神学**：希伯来圣经中的“盟约（*berīt*）”与《耶利米书》31:31–34 的“新约（New Covenant）”核心在于将外在石版条文转化为内在心志结构（“我要将我的律法放在他们里面，写在他们心上”）；托马斯·阿奎那在《神学大全》（*Summa Theologiae* II-II, q. 88, a. 1–12）中将誓愿（*votum*）界定为向神作出的关乎更善之事的理性承诺，并详细讨论了普遍誓愿与特定处境义务之间的精化与豁免边界。
 2. **大乘菩萨誓愿与佛教“筏喻”**：大乘佛教的菩萨誓愿（*praṇidhāna*）在《华严经·普贤行愿品》与寂天《入菩萨行论》中体现为假设域无限扩张（普覆一切众生界）的契约精化；而巴利三藏《中部》第 22 经《蛇喻经》（*Alagaddūpama Sutta*）与鸠摩罗什译《金刚般若波罗蜜经》（“知我说法，如筏喻者；法尚应舍，何况非法”）则深刻揭示了执着字面教条（`tableCopy`）对当下非预见性般若活句的窒息。
 3. **形式化定理与模型分界**：在 Lean 4 内核中，`strong_contract_refines_weak`、`nonfaithful_interface_future_incomplete`、`verification_collision_contract_incomplete`、`lookup_copy_zero_loss_and_nonanticipating_failure`、`typed_trust_composes_iff_interfaces_align` 与 `reputation_sufficiency_criterion` 是关于集合包含、函数单射因子分解、有限集求和依赖闭集与等价核商映射的普遍数学定理。将它们映射于盟约精化、仪文字句不完备、经典筏喻及师徒见证链，构成了显式声明的比较神学结构模型（**MODEL**）。
+:::
+
+本章与两个分节的四个有限算例放在同一个实验里，可以随时切换对照：
+
+::: {.viz src="covenant-testimony" height="500"}
+**盟约与见证实验。** 四个场景对应四个有限算例：“誓愿”与“终态”是分节 5.1 的三阶誓愿账本与同终态的两条历史，“界面”是 5.4 节 $\mathrm{Bool} \times \mathrm{Bool}$ 上的仪文界面与见证链，“溯源”是分节 5.2 的三路见证图与伪本准入。每张卡把实验放到正文讲到的那一步；右栏的数都由页面在有限模型上逐一算出，绿色框只列本章各节引用的 Lean 定理，神学读法标为模型诠释。
 :::
 
 在接下来的两个分节中，我们将把本章的总纲展开为两项深入的专题形式化研究：在 [5.1 希伯来圣经盟约传统、阿奎那誓愿神学与单调契约精化](ch05-s01-biblical-covenant-refinement-and-vow-binding.md) 中，我们结合希伯来圣经盟约（*berīt*）、阿奎那《神学大全》（II-II, q. 88）的誓愿论（*votum*）与大乘菩萨四弘誓愿（*praṇidhāna*），证明追加式誓愿账本的单调自约束定理（[@thm-rel-ch05-s01-monotone-refinement-and-vow-ledger]）、同物理终态下的承诺规范状态并泛性质与历史敏感评价不可约定理（[@thm-rel-ch05-s01-normative-join-and-history-irreducibility]），以及非忠实仪文界面的未来义务不完备性与当下同意边界（[@thm-rel-ch05-s01-interface-incompleteness-and-consent-limit]）；在 [5.2 见证传承链、信靠认知风险有界性与多源信任复合](ch05-s02-apostolic-testimony-chains-and-fiduciary-trust.md) 中，我们结合奥古斯丁《论信之有益》、纽曼《信仰赞同论》以及使徒传承（*paradosis*）、圣训传述链（*isnād*）与佛典结集传统，证明同内容异溯源准入反例与追加式日志单调性（[@thm-rel-ch05-s02-typed-trust-and-provenance-admission]）、无环溯源图的截断—击中韧性对偶与共同溯源阈值坍缩定理（[@thm-rel-ch05-s02-acyclic-provenance-and-threshold-collapse]），以及传述人声誉充分性与受托违规的审计日志可强制性判据（[@thm-rel-ch05-s02-reputation-and-audit-enforceability]）。

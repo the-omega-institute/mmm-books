@@ -1,3 +1,5 @@
-/* TWO//TRUTHS: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
-   visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+/* TWO//TRUTHS: the shared lab layout (../assets/theme.css) carries the page. Only what belongs to this visualization:
+   room for the tokens of the fiber board in a short full lab, and the toggles of the readouts in use. */
+.lab .center > #stage { min-height: 400px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+#rdChips, #pairChips, #modelChips { flex-wrap: wrap; }

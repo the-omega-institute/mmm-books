@@ -5,7 +5,7 @@
             possibility M of the current readout; clicking a state toggles it in P (the target is the indicator of P)
      four   f : s₁ ↦ b₁, s₂ ↦ b₂, s₃ s₄ s₅ ↦ b₃, an empty fiber over b₄; the four evidence phases of a truth set A, and
             f(Aᶜ) against (f(A))ᶜ on the image; the rail fills A up to its saturation f⁻¹(f(A))
-     chain  P₀ = {s₁}, U₀ = P₀ ⊂ U₁ ⊂ … ⊂ U₄ = X; relative negation splits as (U_(k−1) \ P₀) ∪ (U_k \ U_(k−1))
+     chain  P₀ = {s₁}, U₀ = P₀ ⊂ U₁ ⊂ … ⊂ U₄ = X; relative negation splits as (Uₖ₋₁ \ P₀) ∪ (Uₖ \ Uₖ₋₁)
    Every set on the page is enumerated from these tables. Colours: cyan = target 1 / in P / in A / P₀; magenta = a
    defect pair or the relative negation; violet = τ or possibility; amber = the step just taken. Probe: AB_DEBUG. */
 (() => {
@@ -366,7 +366,7 @@
     if (S.scene === 'twist') return { ys: range(6).map((k) => twDefect(k).length), line: twBlind().length, lab: L('缺陷有序对', 'ordered defects'), lineLab: L('盲残差', 'blind residual') };
     if (S.scene === 'peel') return { ys: range(4).map((k) => peDefect(k).length), line: peBlind().length, lab: L('缺陷有序对', 'ordered defects'), lineLab: L('盲残差', 'blind residual') };
     if (S.scene === 'four') { const m = foA(0).miss.length; return { ys: range(m + 1).map((k) => { const I = foImages(foA(k).cur); return I.imgC.filter((b) => !I.cImg.includes(b)).length + I.cImg.filter((b) => !I.imgC.includes(b)).length; }), line: 0, lab: L('f(Aᶜ) 与 (f(A))ᶜ 相差的标签数', 'labels where f(Aᶜ) and (f(A))ᶜ differ'), lineLab: L('相等', 'equal') }; }
-    return { ys: range(4).map((j) => chLevel(j + 1).neg.length), line: null, lab: L('|relNeg(U_k, P₀)|', '|relNeg(U_k, P₀)|') };
+    return { ys: range(4).map((j) => chLevel(j + 1).neg.length), line: null, lab: L('|relNeg(Uₖ, P₀)|', '|relNeg(Uₖ, P₀)|') };
   }
   function plotCounts(cv) {
     const C = counts(), n = C.ys.length, hi = Math.max(1, ...C.ys) + 1, g = kit.plot(cv, { x: [0, Math.max(1, n - 1)], y: [-0.5, hi], pad: [30, 14, 10, 20] });
@@ -422,7 +422,7 @@
     peel: [['cy', '在 P 中（目标为 1）', 'in P (target 1)'], ['mg', '缺陷对（亮：在盲残差中）', 'defect pair (bright: in the blind residual)'], ['am', '刚并入的定义', 'the definition just added']],
     peelModal: [['cy', 'K(P)：知其在 P', 'K(P): known to be in P'], ['vi', 'M(P)：可能在 P', 'M(P): possibly in P'], ['dm', 'K(Pᶜ)：知其不在 P', 'K(Pᶜ): known not in P'], ['mg', '缺陷对', 'defect pair']],
     four: [['cy', '在 A 中（虚线：饱和还缺的）', 'in A (dashed: still missing for saturation)'], ['mg', '未决 · 两边不同的标签', 'undecided · a label where the two sides differ'], ['vi', '不可得（空纤维）', 'impossible (empty fiber)'], ['am', '刚补进的状态', 'the state just added']],
-    chain: [['cy', 'P₀', 'P₀'], ['mg', 'relNeg(U_k, P₀)', 'relNeg(U_k, P₀)'], ['am', '这一重新准入的状态', 'the state this level admits']]
+    chain: [['cy', 'P₀', 'P₀'], ['mg', 'relNeg(Uₖ, P₀)', 'relNeg(Uₖ, P₀)'], ['am', '这一重新准入的状态', 'the state this level admits']]
   };
   const yn = (b) => (b ? '✓' : '✗');
   function drawText() {

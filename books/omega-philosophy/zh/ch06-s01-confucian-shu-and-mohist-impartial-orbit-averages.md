@@ -62,6 +62,12 @@ $$
 第 (3) 款结合商类型的泛分解性质与有限对称群的对换生成定理：在一般角色类型上，$P(\sigma \cdot x) = P(x)$ 对一切 $\sigma \in \operatorname{Perm}(I)$ 成立，当且仅当 $P$ 在轨道等价类 $x \sim_{\mathrm{orb}} y$ 上取常值，故等价于存在商函数 $\bar{P}$ 使 $P = \bar{P} \circ \pi_{\mathrm{orb}}$（`full_role_invariance_iff_orbit_factorization`）。当角色集有限时，任意置换 $\sigma \in \operatorname{Perm}(I)$ 均可表为有限个成对对换 $\tau_{ij}$ 的复合；沿复合链归纳即得成对对换不变与全排列不变的等价性（`role_swap_full_invariance_orbit_factorization`）。完整证明由 Lean 内核检查。
 :::
 
+具名特权一次对换就会破缺。下图在三个角色上演示，与 6.1.4 第 1 项的 $\operatorname{Fin} 3$ 算例相同。
+
+::: {.viz src="role-orbits" preset="privilege" height="500"}
+页面把 $\operatorname{Fin} 3$ 的角色 $0, 1, 2$ 记作 $1, 2, 3$，所以特权规则 $R(i, j) \iff i = 1$ 就是 `NamedPrivilege 0`，$\tau_{12}$ 就是 $\tau_{01}$。第一次对换把 $(1, 2)$ 送到 $(2, 1)$：$R(1, 2) = \mathtt{T}$，$R(2, 1) = \mathtt{F}$，连同第 1、2 两行共 $6$ 格破缺，这条规则不是普遍规则。
+:::
+
 ---
 
 ## 6.1.3 墨家“交相利”的定量对称律：均匀责任分配、对合互补平均与对称平局不可能性
@@ -93,6 +99,12 @@ $$
 第 (2) 款由实数域上的线性算术给出：$\frac{\theta + (1 - \theta)}{2} = \frac{1}{2}$；对于总额约束 $x_1 + x_2 = 1$ 与等净收益约束 $x_1 - d_1 = x_2 - d_2$，联立唯一解出 $x_1 = d_1 + \frac{1 - d_1 - d_2}{2}$ 与 $x_2 = d_2 + \frac{1 - d_1 - d_2}{2}$，其净收益 $g_1 = g_2 = \frac{1 - d_1 - d_2}{2}$ 由 $d_1 + d_2 \le 1$ 保证非负。
 
 第 (3) 款在分裂选票配置 $(\mathtt{true}, \mathtt{false})$ 上求值：由角色对换不变性有 $f(\mathtt{true}, \mathtt{false}) = f(\mathtt{false}, \mathtt{true})$；但 $(\mathtt{false}, \mathtt{true}) = (\neg\mathtt{true}, \neg\mathtt{false})$，由双输入取反翻转性又有 $f(\mathtt{false}, \mathtt{true}) = \neg f(\mathtt{true}, \mathtt{false})$，联立导致 $f(\mathtt{true}, \mathtt{false}) = \neg f(\mathtt{true}, \mathtt{false})$，在 $\mathrm{Bool}$ 上矛盾。完整证明由 Lean 内核检查。
+:::
+
+第 (1) 款的等变要求可以逐个置换检查。
+
+::: {.viz src="role-orbits" preset="uniform" height="500"}
+三个角色同样参与的事件 $e^*$ 在每个置换下不动，等变性要求 $w(e^*, \sigma(i)) = w(e^*, i)$。实心柱是 $w(i)$，虚框是置换后的份额 $w(\sigma(i))$。偏置分配 $(\tfrac12, \tfrac13, \tfrac16)$ 在第一次对换就有 $2$ 个角色对不上；均匀分配 $\tfrac13$ 走完 $S_3$ 的全部置换都不破缺。偏置分配是页面取的对照例。
 :::
 
 ---
@@ -131,6 +143,18 @@ $$
    | $(\mathtt{F}, \mathtt{F})$（全反对） | $(\mathtt{F}, \mathtt{F})$ | $(\mathtt{T}, \mathtt{T})$ | 无额外跨项约束 | $f(\mathtt{T}, \mathtt{T}) = \neg f(\mathtt{F}, \mathtt{F})$ | 相容 |
    | $(\mathtt{T}, \mathtt{F})$（甲赞乙反） | $(\mathtt{F}, \mathtt{T})$ | $(\mathtt{F}, \mathtt{T})$ | $f(\mathtt{T}, \mathtt{F}) = f(\mathtt{F}, \mathtt{T})$ | $f(\mathtt{F}, \mathtt{T}) = \neg f(\mathtt{T}, \mathtt{F})$ | **矛盾！** $f(\mathtt{T}, \mathtt{F}) = \neg f(\mathtt{T}, \mathtt{F})$ 无布尔解 |
    | $(\mathtt{F}, \mathtt{T})$（甲反乙赞） | $(\mathtt{T}, \mathtt{F})$ | $(\mathtt{T}, \mathtt{F})$ | $f(\mathtt{F}, \mathtt{T}) = f(\mathtt{T}, \mathtt{F})$ | $f(\mathtt{T}, \mathtt{F}) = \neg f(\mathtt{F}, \mathtt{T})$ | **矛盾！** 在全部 $16$ 个布尔函数中存活数为 $0$ |
+:::
+
+第 2 项的剩余平分在下图中按比例画出。
+
+::: {.viz src="role-orbits" preset="surplus" height="500"}
+基准线 $d_1 = 0.2$、$d_2 = 0.4$，合作剩余 $1 - 0.2 - 0.4 = 0.4$。剩余平分后各得净收益 $0.2$，$x = (0.4, 0.6)$；下方的小三角标出 $x_1$ 与 $1 - x_1$ 的平均 $0.5$。
+:::
+
+第 3 项的穷举淘汰也可以逐步观看：交换两张选票先淘汰 $8$ 条规则，两张选票同时取反再淘汰其余 $8$ 条。
+
+::: {.viz src="role-orbits" preset="tie" height="500"}
+二人二值投票的全部 $16$ 条规则。第 1 步施加角色对换（匿名），$f(\mathtt{T}, \mathtt{F}) \ne f(\mathtt{F}, \mathtt{T})$ 的 $8$ 条被淘汰；第 2 步施加双输入取反（中性），剩下 $8$ 条全被淘汰。左侧是选中规则在四种配置上的输出：对分裂票 $(\mathtt{T}, \mathtt{F})$ 与 $(\mathtt{F}, \mathtt{T})$，对换要求两者相同，取反要求两者相反。
 :::
 
 ::: {.remark #rem-oph-ch06-s01-confucius-mozi-kant-rawls-commentary title="思想史坐标与证据边界：孔子恕道、墨子兼爱交相利、罗尔斯无知之幕与纳什谈判解"}

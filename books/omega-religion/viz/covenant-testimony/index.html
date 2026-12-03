@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COVENANT//TESTIMONY 盟约与见证 · 誓愿账本、契约接口与见证链</title>
-<meta name="description" content="盟约与见证 · 誓愿账本、契约接口与见证链 · Covenant and testimony · the vow ledger, the contract interface and the witness chain">
+<meta name="description" content="每追加一条誓愿，可行的行动就少一个；而只看物理终态、只看外在仪文、或几路见证共享同一个母本的读数，会把该分开的状态并在一起，承诺、义务与见证的韧性就从那里漏掉。四个场景：三阶誓愿账本、同终态异承诺的两条历史、Bool × Bool 上的仪文界面与见证链、三路见证图的截断与共同母本。Each vow appended leaves one action fewer; a readout that sees only the physical endpoint, only the outward ritual, or witnesses sharing one source merges states that should stay apart, and commitments, obligations and the resilience of testimony leak out there. Four scenes: the three-stage vow ledger, two histories with one endpoint and different commitments, the ritual interface and the witness chain on Bool × Bool, and cuts and the common source in a three-witness graph.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="covenant-testimony">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="COVENANT//TESTIMONY">COVENANT<b>//</b>TESTIMONY</h1>
       <div class="tagline">
-        <span class="zh">盟约与见证 · 誓愿账本、契约接口与见证链 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Covenant and testimony · the vow ledger, the contract interface and the witness chain · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">盟约与见证 · <em>誓愿一条条收窄可行的行动；只看终态、只看仪文、或共享一个母本，都会把该分开的并在一起</em></span>
+        <span class="en">Covenant and testimony · <em>each vow narrows the actions left; reading only the endpoint, only the ritual, or a shared source merges what should stay apart</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillMain">— <strong>—</strong></span>
+      <span class="pill" id="pillSub">— <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +35,62 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="vows" aria-pressed="false"><span class="code">VOW-LEDGER</span><span class="cn zh">三条誓愿：可行行动 4 → 3 → 2 → 1</span><span class="cn en">Three vows: actions left 4 → 3 → 2 → 1</span></button>
+        <button class="preset" data-preset="endpoint" aria-pressed="false"><span class="code">SAME-ENDPOINT</span><span class="cn zh">同一终态，不同承诺</span><span class="cn en">One endpoint, two commitments</span></button>
+        <button class="preset" data-preset="letter" aria-pressed="false"><span class="code">LETTER</span><span class="cn zh">仪文界面只承载 4 / 16 个义务</span><span class="cn en">The ritual interface carries 4 of 16 obligations</span></button>
+        <button class="preset" data-preset="heart" aria-pressed="false"><span class="code">HEART</span><span class="cn zh">写在心上：单射界面 16 / 16</span><span class="cn en">Written on the heart: an injective interface, 16 of 16</span></button>
+        <button class="preset" data-preset="relay" aria-pressed="false"><span class="code">RELAY</span><span class="cn zh">见证链保住范围，丢了目标</span><span class="cn en">The witness chain keeps the scope, loses the target</span></button>
+        <button class="preset" data-preset="independent" aria-pressed="false"><span class="code">THREE-SOURCES</span><span class="cn zh">三路独立：要断三处才失效</span><span class="cn en">Three independent sources: three cuts to fail</span></button>
+        <button class="preset" data-preset="shared" aria-pressed="false"><span class="code">COMMON-SOURCE</span><span class="cn zh">共同母本：一处断，三路全失</span><span class="cn en">A common source: one cut, all three lost</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+    <section class="panel sec" data-scenes="ledger">
+      <h2><span class="zh">誓愿账本</span><span class="en">The vow ledger</span><span class="aside">L ++ [r]</span></h2>
+      <p class="note"><span class="zh">处境 x₀ 下有四个行动：a₁ 损他利己、a₂ 中立自保、a₃ 随缘施予、a₄ 立愿恒常施予。r₁（不损他）排除 a₁，r₂（积极行善）排除 a₂，r₃（立誓不退）排除 a₃。时间轴把它们依次追加进账本。</span><span class="en">In the situation x₀ there are four actions: a₁ predatory self-enrichment, a₂ neutral self-preservation, a₃ discretionary almsgiving, a₄ vow-bound perpetual almsgiving. r₁ (do no harm) rules out a₁, r₂ (do good actively) rules out a₂, r₃ (a vow never to fall back) rules out a₃. The rail appends them to the ledger in turn.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="endpoint" hidden>
+      <h2><span class="zh">两条历史</span><span class="en">Two histories</span><span class="aside">h_free · h_vowed</span></h2>
+      <p class="note"><span class="zh">h_free 持账本 L₂ 并选 a₃，h_vowed 持账本 L₃ 并选 a₄，两者当下都捐出十枚银币。时间轴依次换三种读出：物理终态、承诺许可、二者的概念并。</span><span class="en">h_free holds the ledger L₂ and chooses a₃; h_vowed holds L₃ and chooses a₄; both give ten silver coins now. The rail switches through three readouts: the physical endpoint, the committed permissions, and their concept join.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="interface" hidden>
+      <h2><span class="zh">外在界面</span><span class="en">The outward interface</span><span class="aside">q : X → B</span></h2>
+      <div class="chips" id="ifaceChips" role="group" aria-label="界面" data-aria-en="Interface">
+        <button class="chip" data-iface="const" aria-pressed="false"><span class="zh">常值</span><span class="en">constant</span></button>
+        <button class="chip" data-iface="a" aria-pressed="true"><span class="zh">仪文 a</span><span class="en">ritual a</span></button>
+        <button class="chip" data-iface="ab" aria-pressed="false"><span class="zh">心志 (a, b)</span><span class="en">heart (a, b)</span></button>
       </div>
+      <div class="chips" id="focusChips" role="group" aria-label="义务" data-aria-en="Obligation">
+        <button class="chip" data-focus="8" aria-pressed="true"><span class="zh">碰撞义务 δ₁₁</span><span class="en">collision δ₁₁</span></button>
+        <button class="chip" data-focus="10" aria-pressed="false"><span class="zh">目标 b</span><span class="en">target b</span></button>
+        <button class="chip" data-focus="12" aria-pressed="false"><span class="zh">范围 a</span><span class="en">scope a</span></button>
+      </div>
+      <p class="note"><span class="zh">x = (a, b)：a 是外在可见的合仪，b 是内在诚意。时间轴逐个检查 X 上全部 16 个布尔义务能否经界面分解；点舞台下方的一个义务，把它放到上面的状态上看。</span><span class="en">x = (a, b): a is the visible conformity to the rite, b the inner sincerity. The rail checks, one by one, whether each of the 16 Boolean obligations on X factors through the interface; click an obligation at the bottom of the stage to lay it on the states above.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="sources" hidden>
+      <h2><span class="zh">见证图</span><span class="en">The witness graph</span><span class="aside">s → R → c</span></h2>
+      <div class="chips" id="archChips" role="group" aria-label="溯源架构" data-aria-en="Provenance architecture">
+        <button class="chip" data-arch="ind" aria-pressed="true"><span class="zh">三源独立</span><span class="en">independent</span></button>
+        <button class="chip" data-arch="shared" aria-pressed="false"><span class="zh">共同母本</span><span class="en">common source</span></button>
+      </div>
+      <p class="note"><span class="zh">结论 c 只要有一路见证 Rᵢ 成立即可确认。时间轴依次移除源；点舞台上的一个源，把它移除或放回。R₄ 与 R₁ 内容相同，但溯源签名未通过。</span><span class="en">The conclusion c holds as soon as one witness Rᵢ holds. The rail removes the sources in turn; click a source on the stage to remove it or put it back. R₄ has the same content as R₁, but its provenance signature fails.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：誓愿账本的行动表、两条历史的读出、状态与义务表、见证图" data-aria-en="Stage: the action table of the vow ledger, the readouts of two histories, the states and the table of obligations, the witness graph">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="ledger" aria-pressed="true"><span class="zh">誓愿</span><span class="en">Vows</span></button>
+        <button class="chip" data-scene="endpoint" aria-pressed="false"><span class="zh">终态</span><span class="en">Endpoint</span></button>
+        <button class="chip" data-scene="interface" aria-pressed="false"><span class="zh">界面</span><span class="en">Interface</span></button>
+        <button class="chip" data-scene="sources" aria-pressed="false"><span class="zh">溯源</span><span class="en">Sources</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +99,54 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pATitle"></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="本场景的主要计数随时间轴的变化" data-aria-en="The main count of the scene along the rail"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2 id="pBTitle"></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="本场景的读数表" data-aria-en="The table of readings of the scene"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">x₀ · h · X · S</span></h2>
       <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
+        <div class="key" data-scenes="ledger"><dt><span class="zh">与账本相容的行动 consistentActions(L, x₀)</span><span class="en">Actions consistent with the ledger, consistentActions(L, x₀)</span></dt><dd><b id="roLgSet">—</b><span id="roLgSetSub"></span></dd></div>
+        <div class="wide" data-scenes="ledger"><dt><span class="zh">各阶的行动数 L₀ → L₁ → L₂ → L₃</span><span class="en">Actions left at L₀ → L₁ → L₂ → L₃</span></dt><dd id="roLgChain">—</dd></div>
+        <div class="wide" data-scenes="ledger"><dt><span class="zh">刚追加的记录排除了</span><span class="en">The record just appended rules out</span></dt><dd id="roLgNew">—</dd></div>
+        <div class="key" data-scenes="endpoint" hidden><dt><span class="zh">当前读出下两条历史的读数</span><span class="en">The two histories under the current readout</span></dt><dd><b id="roEpRead">—</b><span id="roEpReadSub"></span></dd></div>
+        <div class="wide" data-scenes="endpoint" hidden><dt><span class="zh">物理终态 endpoint · 承诺许可 committedPermissions</span><span class="en">Physical endpoint · committed permissions</span></dt><dd id="roEpParts">—</dd></div>
+        <div class="wide" data-scenes="endpoint" hidden><dt><span class="zh">只读终态的 statePermissions：逐个试遍候选</span><span class="en">A statePermissions that reads only the endpoint: every candidate tried</span></dt><dd id="roEpCand">—</dd></div>
+        <div class="wide" data-scenes="endpoint" hidden><dt><span class="zh">评价能否只由终态给出</span><span class="en">Can the evaluation be read off the endpoint</span></dt><dd id="roEpEval">—</dd></div>
+        <div class="key" data-scenes="interface" hidden><dt><span class="zh">经界面可分解的布尔义务（已检查的）</span><span class="en">Boolean obligations that factor through the interface (of those checked)</span></dt><dd><b id="roIfCount">—</b><span id="roIfCountSub"></span></dd></div>
+        <div class="wide" data-scenes="interface" hidden><dt><span class="zh">界面单射？碰撞对</span><span class="en">Is the interface injective? Colliding pairs</span></dt><dd id="roIfInj">—</dd></div>
+        <div class="wide" data-scenes="interface" hidden><dt><span class="zh">当前义务：有契约 c 使义务 = c ∘ q？纤维上恒定？</span><span class="en">This obligation: is there a contract c with obligation = c ∘ q? Constant on fibers?</span></dt><dd id="roIfFocus">—</dd></div>
+        <div class="wide" data-scenes="interface" hidden><dt><span class="zh">见证链 reportB = (a, b)，reportC = a</span><span class="en">Witness chain reportB = (a, b), reportC = a</span></dt><dd id="roIfRelay">—</dd></div>
+        <div class="key" data-scenes="sources" hidden><dt><span class="zh">c 可证？溯源公式 · 有效证明</span><span class="en">Is c provable? Source formula · valid proof</span></dt><dd><b id="roSrProv">—</b><span id="roSrProvSub"></span></dd></div>
+        <div class="wide" data-scenes="sources" hidden><dt><span class="zh">极小证明支撑</span><span class="en">Minimal proof supports</span></dt><dd id="roSrMin">—</dd></div>
+        <div class="wide" data-scenes="sources" hidden><dt><span class="zh">移除集 K：是截断？与每个极小支撑相交？</span><span class="en">Removed set K: a cut? Meets every minimal support?</span></dt><dd id="roSrCut">—</dd></div>
+        <div class="wide" data-scenes="sources" hidden><dt><span class="zh">最小截断 · 最小击中集 · 捕获数</span><span class="en">Least cut · least hitting set · capture number</span></dt><dd id="roSrRes">—</dd></div>
+        <div class="wide" data-scenes="sources" hidden><dt><span class="zh">内容相同的 R₁ 与 R₄：准入</span><span class="en">R₁ and R₄ with equal content: admission</span></dt><dd id="roSrForged">—</dd></div>
       </dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="ledger"><span class="ok">LEAN ✓</span><span><span class="zh">对任意状态、账本 L 与新记录 r：与 L ++ [r] 中每条记录都相容的行动，都与 L 中每条记录相容。已冻结：</span><span class="en">For any state, ledger L and new record r: every action consistent with all records of L ++ [r] is consistent with all records of L. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Agency/SelfConstraintMonotonicity.appended_record_shrinks_consistent_actions" href="#" target="_blank" rel="noopener"><code>appended_record_shrinks_consistent_actions</code></a></span></div>
+      <div class="lean" data-scenes="endpoint" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若两条历史物理终态相同、承诺许可不同，则不存在 statePermissions 使 committedPermissions = statePermissions ∘ endpoint；并且 endpoint 与 committedPermissions 都经其分解的规范状态读出，二者的概念并也经其分解。已冻结：</span><span class="en">If two histories share a physical endpoint but differ in committed permissions, no statePermissions makes committedPermissions = statePermissions ∘ endpoint; and any normative-state readout through which both endpoint and committedPermissions factor also carries their concept join. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/NormativeStructure/CommitmentNormativeStateJoin.commitment_normative_state_join" href="#" target="_blank" rel="noopener"><code>commitment_normative_state_join</code></a></span></div>
+      <div class="lean" data-scenes="endpoint" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若两条路径终点相同而评价不同，则不存在 outcomeEvaluation 使 evaluation = outcomeEvaluation ∘ endpoint。已冻结：</span><span class="en">If two paths have the same endpoint and different evaluations, no outcomeEvaluation makes evaluation = outcomeEvaluation ∘ endpoint. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/NormativeStructure/HistorySensitiveOutcomeReductionObstruction.history_sensitive_evaluation_not_outcome_reducible" href="#" target="_blank" rel="noopener"><code>history_sensitive_evaluation_not_outcome_reducible</code></a></span></div>
+      <div class="lean" data-scenes="interface" hidden><span class="ok">LEAN ✓</span><span><span class="zh">界面不是单射时，有 x ≠ y 读数相同，且 x 的碰撞义务（在 x 处为真、别处为假）不经界面分解；反之，若每个布尔义务都经界面分解，界面就是单射。已冻结：</span><span class="en">If the interface is not injective, some x ≠ y read alike and the collision obligation of x (true at x, false elsewhere) does not factor through it; conversely, if every Boolean obligation factors through the interface, the interface is injective. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Contracts/FutureObligationIncompleteness.nonfaithful_interface_future_incomplete" href="#" target="_blank" rel="noopener"><code>nonfaithful_interface_future_incomplete</code></a></span></div>
+      <div class="lean" data-scenes="interface" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若 verification(x) = verification(y) 而 obligation(x) ≠ obligation(y)，则不存在 contract 使 obligation = contract ∘ verification。已冻结：</span><span class="en">If verification(x) = verification(y) while obligation(x) ≠ obligation(y), no contract makes obligation = contract ∘ verification. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Contracts/VerificationCollisionContractIncompleteness.verification_collision_contract_incomplete" href="#" target="_blank" rel="noopener"><code>verification_collision_contract_incomplete</code></a></span></div>
+      <div class="lean" data-scenes="interface" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若 reportB 经 reportC 分解、target 经 reportB 分解，则 target 经 reportC 分解；目标类型非空时，target 经 report 分解当且仅当 report 的每根纤维上 target 恒定；在 Bool × Bool 上存在 reportB、reportC、scope、target，使 target 经 reportB 分解、scope 经 reportC 分解，而 target 不经 reportC 分解。已冻结：</span><span class="en">If reportB factors through reportC and target through reportB, then target factors through reportC; for a nonempty target type, target factors through report exactly when target is constant on every fiber of report; and on Bool × Bool there are reportB, reportC, scope and target with target factoring through reportB and scope through reportC, but target not through reportC. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Trust/TypedTrustComposition.typed_trust_composes_iff_interfaces_align" href="#" target="_blank" rel="noopener"><code>typed_trust_composes_iff_interfaces_align</code></a></span></div>
+      <div class="lean" data-scenes="sources" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在有限无环规则图上，对任意可用源集与结论节点，递归溯源公式成立当且仅当存在只用这些源的有效证明。已冻结：</span><span class="en">On a finite acyclic rule graph, for any set of available sources and any conclusion node, the recursive source formula holds exactly when there is a valid proof using only those sources. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Provenance/AcyclicSourceFormulaCorrectness.source_formula_iff_valid_source_proof" href="#" target="_blank" rel="noopener"><code>source_formula_iff_valid_source_proof</code></a></span></div>
+      <div class="lean" data-scenes="sources" hidden><span class="ok">LEAN ✓</span><span><span class="zh">可证性对源集单调时，移除 K 后不再可证当且仅当 K 与每个极小证明支撑相交；最小截断的大小等于最小击中集的大小。已冻结：</span><span class="en">When provability is monotone in the source set, removing K leaves the conclusion unprovable exactly when K meets every minimal proof support; the least cut has the size of the least hitting set. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality" href="#" target="_blank" rel="noopener"><code>source_cutset_hitting_duality</code></a></span></div>
+      <div class="lean" data-scenes="sources" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对每个 n &gt; 0：n 个角色读同一个布尔值时，捕获数为 1；每个角色只读自己标签下的布尔值时，捕获数为 n。已冻结：</span><span class="en">For every n &gt; 0: when all n roles read the same Boolean, the capture number is 1; when each role reads only the Boolean under its own label, it is n. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InstitutionalCapture/ThresholdCollapseByCommonProvenance.threshold_collapse_by_common_provenance" href="#" target="_blank" rel="noopener"><code>threshold_collapse_by_common_provenance</code></a></span></div>
+      <div class="lean" data-scenes="sources" hidden><span class="ok">LEAN ✓</span><span><span class="zh">存在两份报告，内容相同、溯源不同，一份被准入、一份不被准入。已冻结：</span><span class="en">There are two reports with equal content and different provenance, one admitted and one not. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ProvenanceAdmissionCountermodel.equal_content_does_not_determine_admission" href="#" target="_blank" rel="noopener"><code>equal_content_does_not_determine_admission</code></a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：相容行动、两条历史的读数、候选的 statePermissions、16 个义务的分解、极小支撑、截断、击中集与捕获数，都在页面给出的有限模型上逐个枚举算出。一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: consistent actions, the readings of the two histories, the candidate statePermissions, the factorization of the 16 obligations, minimal supports, cuts, hitting sets and capture numbers are all enumerated on the finite models the page shows. The general statements come from the Lean theorems.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把账本读成阿奎那的誓愿与菩萨戒、把两条历史读成“有愿之施”与“无愿之施”、把 a 与 b 读成仪文与心志、把见证图读成使徒传承、传述链与结集，是本书的比较宗教学模型，不是定理。</span><span class="en">Reading the ledger as Aquinas's vows and the bodhisattva precepts, the two histories as giving with and without a vow, a and b as the letter and the heart, and the witness graph as apostolic succession, the isnād and the councils is this book's comparative model, not a theorem.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +161,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：追加的誓愿、换用的读出、检查过的义务或移除的源" data-aria-en="Rail: vows appended, readout in use, obligations checked, or sources removed">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>4</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>I</kbd> <span class="zh">换界面</span><span class="en">next interface</span>
     </div>
   </footer>
 </div>
@@ -127,20 +173,24 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">四个场景都问同一件事：一个读出把哪些东西并在了一起，于是什么从它那里漏掉。本页是有限模型上的数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>誓愿。</b>处境 x₀ 下有四个行动 a₁ … a₄，三条记录 r₁、r₂、r₃ 各排除一个。账本 L₀ = [] ⊂ L₁ ⊂ L₂ ⊂ L₃ 逐条追加，与账本相容的行动从 {a₁, a₂, a₃, a₄} 收窄到 {a₄}，每一步都是上一步的子集。</li>
+        <li><b>终态。</b>h_free 持 L₂ 选 a₃，h_vowed 持 L₃ 选 a₄，两者的物理终态都是 e₀（已捐十枚银币），承诺许可却是 {a₃, a₄} 与 {a₄}。只读终态时两条历史落在同一根纤维里而评价不同；页面把只读终态的 statePermissions 的 16 个候选逐个试过，没有一个成立。换成 endpoint 与 committedPermissions 的概念并后，两条历史分开。</li>
+        <li><b>界面。</b>X = Bool × Bool，x = (a, b)。常值界面、仪文界面 q(a, b) = a 与心志界面 (a, b) 下，X 上的 16 个布尔义务分别有 2、4、16 个能写成 c ∘ q。仪文界面让 (1, 0) 与 (1, 1) 碰撞，在 (1, 1) 处为真的碰撞义务 δ₁₁ 就不能分解。见证链 reportB = (a, b)、reportC = a 保住范围 a，丢掉目标 b。</li>
+        <li><b>溯源。</b>三个见证 R₁、R₂、R₃ 任一成立即可确认结论 c。三源独立时溯源公式是 s₁ ∨ s₂ ∨ s₃，极小支撑是三个单点，要移除全部三个源才截断；三路共享母本 s₀ 时公式坍缩为 s₀，移除一个源就够。R₄ 与 R₁ 内容相同而签名未通过，不被准入。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch05-divine-lila-and-awakening-props.html#ex-relig-ch05-letter-vs-spirit-and-testimony-chain" target="_top">第五章 · 仪文碰撞与三阶见证链算例</a> · <a href="../../zh/ch05-s01-biblical-covenant-refinement-and-vow-binding.html#ex-rel-ch05-s01-three-stage-vow-ledger-and-endpoint-collision" target="_top">5.1 三阶誓愿账本与同终态算例</a> · <a href="../../zh/ch05-s01-biblical-covenant-refinement-and-vow-binding.html#thm-rel-ch05-s01-interface-incompleteness-and-consent-limit" target="_top">5.1 非忠实界面不完备定理</a> · <a href="../../zh/ch05-s02-apostolic-testimony-chains-and-fiduciary-trust.html#ex-rel-ch05-s02-four-witness-dag-and-common-source-collapse" target="_top">5.2 三路见证图算例</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">All four scenes ask one question: what does a readout merge, and so what leaks out through it? The page is a numerical illustration on finite models, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Vows.</b> In the situation x₀ there are four actions a₁ … a₄, and three records r₁, r₂, r₃ each rule one out. As the ledger grows, L₀ = [] ⊂ L₁ ⊂ L₂ ⊂ L₃, the actions consistent with it narrow from {a₁, a₂, a₃, a₄} to {a₄}, each step a subset of the one before.</li>
+        <li><b>Endpoint.</b> h_free holds L₂ and chooses a₃, h_vowed holds L₃ and chooses a₄. Both end in the physical state e₀ (ten silver coins given), but their committed permissions are {a₃, a₄} and {a₄}. Read by the endpoint alone, the two histories share one fiber and differ in evaluation; the page tries all 16 candidates for a statePermissions that reads only the endpoint, and none works. Under the concept join of endpoint and committedPermissions the two histories come apart.</li>
+        <li><b>Interface.</b> X = Bool × Bool with x = (a, b). Under the constant interface, the ritual interface q(a, b) = a and the heart interface (a, b), the 16 Boolean obligations on X include 2, 4 and 16 that can be written c ∘ q. The ritual interface makes (1, 0) and (1, 1) collide, so the collision obligation δ₁₁, true exactly at (1, 1), does not factor. The witness chain reportB = (a, b), reportC = a keeps the scope a and loses the target b.</li>
+        <li><b>Sources.</b> The conclusion c holds as soon as one of the witnesses R₁, R₂, R₃ does. With three independent sources the source formula is s₁ ∨ s₂ ∨ s₃, the minimal supports are three singletons, and only removing all three sources cuts c; when the three share the source s₀ the formula collapses to s₀ and one removal suffices. R₄ has the content of R₁ but fails the signature check, and is not admitted.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch05-divine-lila-and-awakening-props.html#ex-relig-ch05-letter-vs-spirit-and-testimony-chain" target="_top">Chapter 5 · the ritual collision and the three-stage witness chain</a> · <a href="../../en/ch05-s01-biblical-covenant-refinement-and-vow-binding.html#ex-rel-ch05-s01-three-stage-vow-ledger-and-endpoint-collision" target="_top">5.1 the three-stage vow ledger and the shared endpoint</a> · <a href="../../en/ch05-s01-biblical-covenant-refinement-and-vow-binding.html#thm-rel-ch05-s01-interface-incompleteness-and-consent-limit" target="_top">5.1 incompleteness of a nonfaithful interface</a> · <a href="../../en/ch05-s02-apostolic-testimony-chains-and-fiduciary-trust.html#ex-rel-ch05-s02-four-witness-dag-and-common-source-collapse" target="_top">5.2 the three-witness graph</a></p>
     </div>
   </div>
 </div>

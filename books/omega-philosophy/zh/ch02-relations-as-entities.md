@@ -134,6 +134,18 @@ $$f(s_1) = b_{\mathrm{this}}, \qquad f(s_2) = f(s_3) = b_{\mathrm{mix}}, \qquad 
 只有当观察者将读出从 $f$ 精化为能够拆开 $\{s_2, s_3\}$ 的细读出 $r$（使得 $\operatorname{Setoid.ker} r \le \operatorname{Setoid.ker} f$），根据 `observable_event_algebra_duality`，$A_{\mathrm{mix}}$ 才会进入扩张后的可观测事件布尔代数 $\operatorname{observableEventAlgebra}(r)$，从而恢复无交叠的布尔补运算。
 :::
 
+下面两张图把这个算例的两部分画出来。先看第一部分的旧视域：
+
+::: {.viz src="dao-name-horizon" preset="name" height="500"}
+旧视域 $U_{\mathrm{old}} = \{s_1, s_2, s_3\}$ 中的名 $P = \{s_1\}$。实线框是视域 $U$，青色框是 $P$，品红框是相对余量 $U \setminus P = \{s_2, s_3\}$；余量非空，所以 $P$ 是 $U$ 的真部分，它的相对否定就是这块余量。拖动时间轴可把视域从 $\{s_1\}$ 推到 $X$：在 $U = \{s_1\} = P$ 处余量为空，名占满了视域。
+:::
+
+第二部分的混合纤维可以直接在读出上点选：
+
+::: {.viz src="dao-name-horizon" preset="mixed" height="500"}
+读出 $f$ 把 $s_2$ 与 $s_3$ 送到同一个标签 $b_{\mathrm{mix}}$（灰框是 $f$ 的三根纤维）。实心青色点是 $A_{\mathrm{mix}} = \{s_1, s_2\}$，品红空心点是 $A_{\mathrm{mix}}^c = \{s_3, s_4\}$；下排标签上的青色环标出 $f(A_{\mathrm{mix}})$，品红环标出 $f(A_{\mathrm{mix}}^c)$，两者在 mix 上相撞，$f(A_{\mathrm{mix}}^c) \ne (f(A_{\mathrm{mix}}))^c$。在舞台上点 $s_3$ 把它加入 $A$，就得到饱和集 $A_{\mathrm{sat}} = \{s_1, s_2, s_3\}$，补的像重新等于像的补；时间轴走遍 $X$ 的 16 个子集，恰有 $8 = 2^3$ 个饱和。
+:::
+
 ---
 
 ## 2.5 比较哲学视野：老子“有名无名”、庄子“齐物”与康德“界限概念”
@@ -151,4 +163,10 @@ $$f(s_1) = b_{\mathrm{this}}, \qquad f(s_2) = f(s_3) = b_{\mathrm{mix}}, \qquad 
 - 在 [2.2 庄子齐物论、彼是方生对偶与跨视角换位不变性](ch02-s02-zhuangzi-qiwulun-and-perspectival-commutation.md)中，我们将证明视域扩张下相对否定的精确边疆增量、概念相对同一性的严格粗化律与多元同一性理论分歧（[@thm-oph-ch02-s02-relative-negation-increment-and-plural-identity]），建立商空间唯一满射下降与无需全局双射同构的“道枢”跨视角双解释可回答性传输定理（[@thm-oph-ch02-s02-quotient-refinement-and-target-biinterpretation]），并划定描述性宣告交换律、互不干扰观察次序无关性、忠实观测交换判据同三状态冲突信念修正非交换定理之间的精确边界（[@thm-oph-ch02-s02-perspectival-commutation-and-revision-noncommutation]）。
 
 在此基础之上，**当一个概念或观察者把命名的矛头转向自身（自指），或者当现有概念切分 $q$ 在现实过程 $F$ 的流转中遭遇了“同纤维却导致不同后果”的内在矛盾时，概念体系如何突破旧边界、完成自我修复与辩证跃迁？** 这将我们直接引向第二卷[第三章](ch03-substrate-free-self-reference.md)：自指、不动点与辩证最小修复。
+:::
+
+下面是本章的完整实验。三个场景共用一条时间轴：视域扩张下的相对否定、读出下的补与像、定义库的盲核余量。
+
+::: {.viz src="dao-name-horizon" height="620"}
+道名视界实验。“视域”场景让名 $P = \{s_1\}$ 的视域逐格扩张，相对否定每次恰好多出新纳入的状态；“读出”场景让时间轴走遍 16 个子集，比较 $f(A^c)$ 与 $(f(A))^c$，两者相等的恰是 8 个纤维饱和子集；“定义”场景逐条并入 $d_1$、$d_2$，用品红弧标出同类而目标不同的状态对。左侧的实验卡给出本章与两个小节引用的各个画面。
 :::

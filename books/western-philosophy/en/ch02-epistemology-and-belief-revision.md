@@ -66,6 +66,10 @@ Clause 1 unfolds `gettier` definitionally; Clause 2 verifies $P(0)$, $\mathrm{ju
 
 Clause 5 provides a sharp mathematical diagnosis of why contemporary epistemologists such as Timothy Williamson accept S4-like principles while rejecting Axiom $5$ ($\neg K P \to K \neg K P$): **positive introspection ($K K P = K P$) requires only the idempotence of topological interior ($\mathrm{interior}(\mathrm{interior}(P)) = \mathrm{interior}(P)$), which holds in every topological space, whereas negative introspection requires that the complement of an open knowledge set also be open**. Whenever evidence is asymmetric or semi-decidable—modeled topologically by the Sierpinski space where truth $\{\mathrm{True}\}$ is open/verifiable but falsehood $\{\mathrm{False}\}$ is not open—an agent at $\mathrm{False}$ fails to know $\{\mathrm{True}\}$ without being able to verify that they do not know it.
 
+::: {.viz src="fiber-knowledge" preset="partition" height="500"}
+**When the evidence cuts fibers, not knowing is itself known.** Six worlds are cut by the evidence into three fibers, and $P$ fails only at $w_4$. The rail computes row by row $K(P) = \{w_0, w_1, w_5\}$, its complement, $K$ of the complement and second-order ignorance: the worlds that do not know $P$ form exactly the fiber $\{w_2, w_3, w_4\}$, $K$ leaves it unchanged, and second-order ignorance is empty. This is the negative introspection of Clause 4 of [@thm-wphil-ch02-gettier-and-modal-knowledge-laws]; switch the lab to the Sierpiński frame to see the other side of Clause 5.
+:::
+
 ## 3. Bounded Rationality, Public Announcements, and Belief Revision Non-Commutativity
 
 We now turn to resource-bounded solutions to logical omniscience, common knowledge after public announcements, order sensitivity in AGM belief revision, and the four-phase law of evidence (`LEAN ✓`).
@@ -122,6 +126,16 @@ Let the prior belief set be $A = \{0\}$, let $P = \{1, 2\}$ be a conflicting evi
 Thus $\{1\} \neq \{1, 2\}$: receiving a piece of compatible auxiliary evidence $Q$ *before* a paradigm-shifting refutation $P$ can allow $Q$'s discriminative power to be wiped out by the subsequent reset, whereas receiving $Q$ *after* $P$ refines the post-reset belief set to $\{1\}$.
 :::
 
+::: {.viz src="fiber-knowledge" preset="gettier" height="500"}
+**The Gettier state of Calculation 1, recomputed world by world.** The evidence is always $7$, so the states $0, 1, 2, 3$ share one evidence fiber; the violet ring marks the only admissible state $1$, and the dashed magenta ring marks it as the witness: it has the same evidence as the anchor $0$, and $P(1)$ is false. The two rows below compute $K(P) = \emptyset$: at the anchor $0$, $P$ is true, believed and justified, yet not known. Change the belief to "$n = 1$", or let the evidence set $0$ apart, and the Gettier state disappears.
+:::
+
+The Order scene of the same lab sets the two paths of Calculation 2 side by side: the prior beliefs $A$ and the two pieces of evidence on top, and below them the two paths updating step by step.
+
+::: {.viz src="fiber-knowledge" preset="agm" height="500"}
+**The two revision paths of Calculation 2.** The path that receives $P$ first meets a conflict at step 1 (the magenta arrow), resets to $\{1, 2\}$, and then intersects with $Q$ to reach $\{1\}$; the path that receives $Q$ first keeps $\{0\}$ at step 1, meets a conflict at step 2 and resets to $\{1, 2\}$. The end points $\{1\} \neq \{1, 2\}$ agree with Clause 6 of [@thm-wphil-ch02-bounded-knowledge-announcement-and-revision].
+:::
+
 ## 5. Historical and Epistemological Literature Coordinates
 
 ::: {#rem-wphil-ch02-plato-gettier-hintikka-agm-literature .remark title="From Plato and Evidentialism to Dynamic Epistemic Logic and Formal Boundaries"}
@@ -138,3 +152,9 @@ To deepen the modal-epistemic and dynamic-revision foundations established above
 
 1. **[2.1 Kripke Epistemic Frames, Positive Introspection, and Higher-Order Ignorance](ch02-s01-kripke-frames-and-kk-failure.md)**: Investigates Kripke accessibility frames, McKinsey–Tarski topological interior semantics, and anti-skeptical local epistemic closure. Theorem [@thm-wp-ch02-s01-topological-s4-and-sierpinski-ignorance] establishes the universal $\mathrm{S4}$ laws of topological knowledge $K_{\mathcal{T}} = \mathrm{interior}$ (including positive introspection idempotence $K_{\mathcal{T}}(K_{\mathcal{T}}(P)) = K_{\mathcal{T}}(P)$), the pointwise equivalence of partition interior and readout fiber knowledge, and the failure of negative introspection on the Sierpiński space yielding non-empty second-order ignorance $\mathrm{Ign}^2_K(P) \neq \emptyset$ (contrasted with the failure of $K P \to K K P$ on non-transitive margin-of-error frames); Theorem [@thm-wp-ch02-s01-vacuous-omniscience-factivity-and-fiber-closure] proves vacuous omniscience on unpopulated evidence fibers, anchor factivity of `robustKnowledge`, and epistemic closure of `robustKnowledge` under local fiber implication (`fiberImplication`) without global logical validity.
 2. **[2.2 AGM Belief Contraction, Bounded Evidence Kernels, and Dynamic Public Announcements](ch02-s02-agm-belief-contraction-and-dynamic-updates.md)**: Analyzes AGM belief contraction, Belnap–Dunn bilateral four-valued evidence kernels, and the informational ceiling of multi-agent deliberation. Theorem [@thm-wp-ch02-s02-trichotomy-commutation-and-pullback] proves the trichotomy of epistemic conclusion change at a fixed world (forcing a change in the admitted horizon, the evidence readout, or the inference rule), the commutativity of pure descriptive conditioning, and the evolution–evidence pullback identity $f(A \cap f^{-1}(E_{\mathrm{fut}})) = f(A) \cap E_{\mathrm{fut}}$; Theorem [@thm-wp-ch02-s02-conflicting-evidence-and-nonexplosion] proves the monotone transition from pure positive support to overdetermined bilateral conflict $\mathrm{bothSupported} = (\mathrm{true}, \mathrm{true})$ and the non-explosion of positive support ($\varphi, \neg\varphi \not\models_+ \psi$); and Theorem [@thm-wp-ch02-s02-announcement-reachability-and-blind-spot] establishes common-knowledge reachability on the original state carrier after a truthful public announcement alongside the impossibility of removing a joint evidential blind spot via bounded internal discussion.
+
+The three figures above and those of Sections 2.1 and 2.2 come from one full lab. In it you can rewrite the proposition, switch to the margin-of-error or Sierpiński frame, rewrite the two pieces of evidence, or turn round 3 of the discussion into an experiment.
+
+::: {.viz src="fiber-knowledge" height="620"}
+**The lab of knowledge on evidence fibers.** Three scenes: what cannot be told apart and the knowledge computed layer by layer, two orders of two pieces of evidence, and the joint readout after a discussion; the eight experiment cards follow the worked examples of this chapter and of Sections 2.1 and 2.2.
+:::

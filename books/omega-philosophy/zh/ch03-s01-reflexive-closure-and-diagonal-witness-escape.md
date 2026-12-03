@@ -138,6 +138,12 @@ $$f_{00} = (\mathtt{0} \mapsto \mathtt{0}, \mathtt{1} \mapsto \mathtt{0}), \quad
 
 :::
 
+第一部分的目录可以在下图中逐步构造：
+
+::: {.viz src="diagonal-repair" preset="endomap" height="500"}
+以 $\operatorname{Bool}$ 自身为索引的目录只有两行，这里取 $f_{00}$ 与 $f_{01}$（青色）。紫色框出主对角线 $(0, 1)$，用 $\neg$ 取反得到品红的 $q_{\mathrm{diag}} = (1, 0) = f_{10}$：它与第 $\mathtt{0}$ 行在坐标 $\mathtt{0}$ 处不同，与第 $\mathtt{1}$ 行在坐标 $\mathtt{1}$ 处不同。图中另列出的 $\operatorname{Bool} \to \operatorname{Bool}$ 全部 4 个函数里，两行只占两个，$q_{\mathrm{diag}}$ 落在目录之外。
+:::
+
 ---
 
 ## 3.1.5 比较哲学评注：费希特事行、西田几多郎“自觉”与有限语言表达边界

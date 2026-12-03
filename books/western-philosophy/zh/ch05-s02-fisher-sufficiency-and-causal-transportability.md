@@ -71,6 +71,10 @@
 第 1 项通过在值域子类型 $\mathrm{range}(\mathrm{evidence})$ 上构造商提升映射证明：核包含 $\mathrm{ker}(\mathrm{evidence}) \le \mathrm{ker}(\mathrm{target})$ 与缺陷关系为空互为逆否，且满射因子 $\mathrm{rangeFactorization}(\mathrm{evidence})$ 保证了提升映射 $\mathrm{compute}$ 的唯一性。第 2 项对任意（含空）模型类直接展开纤维恒定条件与残差对集合为空的逻辑否定等价性。第 3 项中，若 $q \circ do_X = \widetilde{do}_M \circ q$，则 $q(x_1) = q(x_2)$ 蕴含 $q(do_X(x_1)) = \widetilde{do}_M(q(x_1)) = \widetilde{do}_M(q(x_2)) = q(do_X(x_2))$；反向在 $\mathrm{range}(q)$ 上由无碰撞条件给出唯一商下降。完整证明由 Lean 4 内核检验。
 :::
 
+::: {.viz src="crucial-pairs" preset="transport" height="500"}
+**只凭标志物迁移不了疗效。** 四个临床状态按 $(b, u)$ 排成两行，底色框是宏观摘要 $q = b$ 的两个纤维。目标取外部疗效 $T_{\mathrm{eff}} = b \oplus u$：每个框里两个状态的疗效相反，两条品红虚线就是缺陷关系的 $2$ 个无序对（$4$ 个有序对）；补测隐性修饰因子 $u$ 之后两条线都变青，缺陷关系为空，目标才能由证据算出（定理 [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability] 第 1 项）。
+:::
+
 ## 5.2.3 多仪器序贯测量扰动与顺序无关性的代数判据
 
 在实验设计与跨总体数据采集中，研究者往往需要对同一受试系统依次运行多台测量仪器 $I_1$ 与 $I_2$（例如先做问卷基线测评再做生理压力测试，或先做非破坏性光谱扫描再做化学探针检测）。如果仪器的测量过程对系统状态施加了扰动更新 $\mathrm{update}_k : X \to X$，那么“先测 $I_1$ 后测 $I_2$”与“先测 $I_2$ 后测 $I_1$”是否会给出相互矛盾的联合数据摘要？
@@ -136,6 +140,10 @@
    $$
 
    由定理 [@thm-wp-ch05-s02-measurement-nondisturbance-and-order-independence]（第 (2) 款）的逆否命题，该顺序差异直接演绎证实了 $\mathrm{update}_2 \neq \mathrm{id}_X$ 的物理扰动。
+:::
+
+::: {.viz src="crucial-pairs" preset="carry" height="500"}
+**同一宏观读数，干预后分家。** 紫色箭头是微观干预 $do_X(b, u) = (b \lor u, u)$，它只把 $s_2$ 送到 $s_4$。目标取干预后的宏观读数 $q(do_X(s))$：$s_1$ 与 $s_2$ 在同一个 $q = 0$ 框里，干预后却读出 $0$ 与 $1$，它们之间的品红虚线就是进位缺陷对，所以 $do_X$ 不能在 $q$ 上闭合为宏观干预（定理 [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability] 第 3 项）。
 :::
 
 ::: {.remark #rem-wp-ch05-s02-fisher-neyman-cartwright-pearl-scope title="费希尔、卡特赖特与珀尔的方法论汇流"}

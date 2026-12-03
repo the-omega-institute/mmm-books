@@ -128,6 +128,18 @@ Constructing the diagonal target $T_{\mathrm{diag}}(d) = 1 - d(L(d))$ according 
 As the final column shows, $T_{\mathrm{diag}}$ disagrees with every candidate decoder $g_{ab} \circ L$ at the diagonal witness $d = g_{ab}$ (and indeed $L(g_{10}) = L(g_{11}) = 1$ while $T_{\mathrm{diag}}(g_{10}) = 1 \ne 0 = T_{\mathrm{diag}}(g_{11})$, splitting the fiber of $L$)! This finite table directly confirms `no_fixed_latent_is_universally_adequate`.
 :::
 
+The blind-kernel audit of the first part can be followed by joining the definitions one at a time. First the visible target:
+
+::: {.viz src="dao-name-horizon" preset="recover" height="500"}
+The four states on top are grouped into the classes of the extended readout (cyan frames). The table below lists $q$, $d_1$, $d_2$ and the target $T_{\mathrm{vis}} = (0, 1, 1, 2)$, with the definitions joined so far in cyan. With $q$ alone, $s_1$ shares a class with $s_2$ and $s_3$ but not their target, and magenta arcs mark these residual pairs. Once $d_1$ is joined every class holds a single target value, the residual is empty, and $(q, d_1)$ recovers $T_{\mathrm{vis}}$.
+:::
+
+With the escaping target the same package is no longer enough:
+
+::: {.viz src="dao-name-horizon" preset="escape" height="500"}
+The escaping target $T_{\mathrm{esc}} = (0, 1, 2, 3)$. $d_1$ splits off $s_1$ and $d_2$ splits no further pair: $s_2$ and $s_3$ both read $(0, 1, 0)$, yet their targets are $1$ and $2$. The residual $\{(s_2, s_3), (s_3, s_2)\}$, marked by the magenta arc, survives after every definition is joined, so no finite selection from $\Gamma$ recovers $T_{\mathrm{esc}}$.
+:::
+
 ---
 
 ## 2.1.6 Comparative Philosophical Remark: Wang Bi's *Laozi Zhilüe* ("Every Name Necessarily Divides") and Apophatic Limits

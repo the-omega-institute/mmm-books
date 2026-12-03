@@ -66,6 +66,10 @@
 
 第 5 项对比具有极高的哲学价值：在当代知识论争论中，威廉姆森（Timothy Williamson）等哲学家强烈质疑负内省公理（$5$: $\neg K P \to K \neg K P$），指出主体在边界情形下未必知道自己不知道。我们的形式定理精确指出了原因：**公理 $4$（正内省）只需要拓扑内部算子的幂等性（这对任意拓扑空间皆成立，对应 S4 模态逻辑），而公理 $5$（负内省）则要求开集的补集仍为开集（即既开又闭的等价划分拓扑，对应 S5 模态逻辑）**。一旦证据具有类似 Sierpiński 空间的非对称半可判定性（真时可确证为开集 $\{\mathrm{True}\}$、假时无法与未决分离），负内省便立即失效。
 
+::: {.viz src="fiber-knowledge" preset="partition" height="500"}
+**证据切成纤维时，不知道也被知道。** 六个世界被证据切成三条纤维，$P$ 只在 $w_4$ 处为假。时间轴逐行算出 $K(P) = \{w_0, w_1, w_5\}$、它的补集、补集上的 $K$ 与二阶无知：不知道 $P$ 的恰好是整条纤维 $\{w_2, w_3, w_4\}$，$K$ 作用在它上面不变，二阶无知为空。这是 [@thm-wphil-ch02-gettier-and-modal-knowledge-laws] 第 4 项的负内省；在实验室里换到 Sierpiński 框架，就能看到第 5 项的另一面。
+:::
+
 ## 三、 资源有界知识、公共宣告共同知识与 AGM 信念修正非交换律
 
 接下来，我们解决逻辑全知难题，并转向多主体公共宣告、信念修正与证据提炼的动态定律（`LEAN ✓`）。
@@ -122,6 +126,16 @@
 由此可见 $\{1\} \neq \{1, 2\}$：在信念修正中，“在旧理论被推翻之前收到一条原本相容的辅助证据 $Q$”，与“在旧理论被 $P$ 推翻重建之后再收到同一条证据 $Q$”，会产生截然不同的认识论后果。
 :::
 
+::: {.viz src="fiber-knowledge" preset="gettier" height="500"}
+**算例一的盖梯尔状态，逐个世界复算。** 证据恒为 $7$，状态 $0, 1, 2, 3$ 同在一条证据纤维里；紫环标出唯一的容许状态 $1$，品红虚环标出它就是见证：与锚点 $0$ 证据相同，而 $P(1)$ 为假。下方两行算出 $K(P) = \emptyset$：锚点 $0$ 处 $P$ 真、被相信、有辩护，却不是知识。把信念换成“$n = 1$”，或让证据把 $0$ 单独分开，盖梯尔状态随之消失。
+:::
+
+同一个实验室的“次序”场景把算例二的两条路径并排放置：上方是初始信念 $A$ 与两份证据，下方两条路径逐步更新。
+
+::: {.viz src="fiber-knowledge" preset="agm" height="500"}
+**算例二的两条修正路径。** 先收到 $P$ 的路径在第 1 步遇到冲突（品红箭头），重置为 $\{1, 2\}$，再用 $Q$ 取交得 $\{1\}$；先收到 $Q$ 的路径第 1 步保持 $\{0\}$，第 2 步遇到冲突，重置为 $\{1, 2\}$。两个终点 $\{1\} \neq \{1, 2\}$，与 [@thm-wphil-ch02-bounded-knowledge-announcement-and-revision] 第 6 项一致。
+:::
+
 ## 五、 哲学史与认识论文献坐标评注
 
 ::: {#rem-wphil-ch02-plato-gettier-hintikka-agm-literature .remark title="从柏拉图与克利福德证据主义到动态认知逻辑的形式边界"}
@@ -138,3 +152,9 @@
 
 1. **[2.1 克里普克认知框架、正内省公理与高阶无知边界](ch02-s01-kripke-frames-and-kk-failure.md)**：系统剖析克里普克关系框架、麦金西—塔斯基拓扑内部语义与反怀疑论局部闭合定律。定理 [@thm-wp-ch02-s01-topological-s4-and-sierpinski-ignorance] 证明了一般拓扑知识算子 $K_{\mathcal{T}} = \mathrm{interior}$ 的四条 S4 基本定律（含正内省幂等律 $K_{\mathcal{T}}(K_{\mathcal{T}}(P)) = K_{\mathcal{T}}(P)$）、划分拓扑内部与读出纤维知识的逐点等价性，以及 Sierpiński 拓扑空间上负内省的失效与二阶无知集 $\mathrm{Ign}^2_K(P)$ 的非空见证（并与非传递误差阈值框架下 $K P \to K K P$ 的失效作精确对比）；定理 [@thm-wp-ch02-s01-vacuous-omniscience-factivity-and-fiber-closure] 则证明了空证据纤维上的空洞全知退化、稳健知识（`robustKnowledge`）的锚点真理性，以及局部证据纤维蕴涵（`fiberImplication`）在不具备全局逻辑蕴涵时依然保持稳健知识闭合的反怀疑论定理。
 2. **[2.2 AGM 信念收缩、有界证据核与动态公共宣告](ch02-s02-agm-belief-contraction-and-dynamic-updates.md)**：深入刻画 AGM 信念变化、贝尔纳普—邓恩双边四值证据核以及群体讨论的盲区上界。定理 [@thm-wp-ch02-s02-trichotomy-commutation-and-pullback] 证明了客观世界不变时认知结论变化的归因三分律（容许域、证据读出或推理映射必有一变）、纯描述性条件更新的顺序交换律以及确定性状态演化与未来证据逆像拉回的恒等式 $f(A \cap f^{-1}(E_{\mathrm{fut}})) = f(A) \cap E_{\mathrm{fut}}$；定理 [@thm-wp-ch02-s02-conflicting-evidence-and-nonexplosion] 证明了双边四值证据格 $\mathrm{Bool} \times \mathrm{Bool}$ 中反面证据驱动纯正支持向过决定冲突态 $\mathrm{bothSupported} = (\mathrm{true}, \mathrm{true})$ 的单调跃迁以及双边正支持蕴涵的非爆炸性（$\varphi, \neg\varphi \not\models_+ \psi$）；定理 [@thm-wp-ch02-s02-announcement-reachability-and-blind-spot] 则证明了原状态载体上的公共宣告共同知识可达性，以及纯粹基于既有联合证据读出的有界讨论永远无法消除群体联合盲区的不可能性定理。
+
+上面三张图与 2.1、2.2 节的图都取自同一个完整实验室。实验室里还可以改写命题、换成误差裕度或 Sierpiński 框架、改写两份证据，或把讨论的第 3 轮换成一次实验。
+
+::: {.viz src="fiber-knowledge" height="620"}
+**证据纤维上的知识实验室。** 三个场景：分辨不出的范围与逐层算出的知识、两份证据的两种次序、两人讨论后的联合读出；八张实验卡分别对应本章与 2.1、2.2 节的算例。
+:::

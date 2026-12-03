@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FATE//WINDOW 命理窗口 · 同一份预测，两种最优行动</title>
-<meta name="description" content="命理窗口 · 同一份预测，两种最优行动 · Fate window · one prediction, two optimal actions">
+<meta name="description" content="四象循环 老阴 → 少阳 → 老阳 → 少阴 上的吉凶读出：只看当下，老阴与少阴分不开，下一拍却一吉一平；看两拍窗口 W₁，四个状态各有各的词，第三拍由它唯一决定（有限窗口最小充分性与等价核对偶，Lean 内核已验证并冻结）。同一份预测（险境概率 p）下，两套损失表的唯一最优行动在 0.2 &lt; p &lt; 0.8 时相反；Lean 证明的是：对任意预测，都有两个与结果无关的损失给出相反的唯一最优。最后是孟子的四历史表：世俗禄命评价有道德运气见证对，不能穿过操行分解；君子立命评价在每个操行纤维上为常值，恰好下降到控制边界。Four symbols in a cycle with a fortune readout: the present reading alone confuses old yin with young yin, though their next beats differ; the two-beat window W₁ gives every state its own word and decides the third beat (minimal sufficiency of finite windows and the kernel duality, kernel-verified in Lean and frozen). Under one prediction (the chance p of hardship) two loss tables have opposite unique optimal actions for 0.2 &lt; p &lt; 0.8; what Lean proves is that for any prediction two outcome-independent losses give opposite unique optima. Last, Mencius' table of four histories: the worldly evaluation has a moral-luck witness and does not factor through conduct, while the evaluation by righteousness is constant on each fibre of conduct and descends to the control boundary.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="fate-window">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="FATE//WINDOW">FATE<b>//</b>WINDOW</h1>
       <div class="tagline">
-        <span class="zh">命理窗口 · 同一份预测，两种最优行动 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Fate window · one prediction, two optimal actions · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">命理窗口 · <em>窗口决定下一拍，预测不决定行动，只有同操行同评价才下降到控制边界</em></span>
+        <span class="en">Fate window · <em>a window decides the next beat, a prediction does not decide the act</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillA">— <strong>—</strong></span>
+      <span class="pill" id="pillB">— <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,35 +35,53 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="now" aria-pressed="false"><span class="code">NOW-ONLY</span><span class="cn zh">只看当下：老阴与少阴分不开</span><span class="cn en">The present only: two states confused</span></button>
+        <button class="preset" data-preset="window" aria-pressed="false"><span class="code">TWO-BEATS</span><span class="cn zh">两拍窗口：四态各有一词</span><span class="cn en">A two-beat window: four words</span></button>
+        <button class="preset" data-preset="opposite" aria-pressed="false"><span class="code">SAME-OMEN</span><span class="cn zh">同一预测 p = 1/3，最优相反</span><span class="cn en">One prediction p = 1/3, opposite optima</span></button>
+        <button class="preset" data-preset="agree" aria-pressed="false"><span class="code">HARD-YEAR</span><span class="cn zh">p = 0.9：两人都敛藏</span><span class="cn en">p = 0.9: both hold back</span></button>
+        <button class="preset" data-preset="any" aria-pressed="false"><span class="code">ANY-OMEN</span><span class="cn zh">Lean 的 0–1 损失：处处相反</span><span class="cn en">Lean's 0–1 losses: opposite for every p</span></button>
+        <button class="preset" data-preset="luck" aria-pressed="false"><span class="code">MORAL-LUCK</span><span class="cn zh">世俗禄命：同操行不同结果</span><span class="cn en">Worldly outcome: same conduct, other result</span></button>
+        <button class="preset" data-preset="yi" aria-pressed="false"><span class="code">RIGHTEOUS</span><span class="cn zh">君子立命：下降到操行</span><span class="cn en">Righteousness: descends to conduct</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+
+    <section class="panel sec" data-scenes="window">
+      <h2><span class="zh">四象与读出</span><span class="en">Four symbols, one readout</span><span class="aside">q : X → {0, 1}</span></h2>
+      <div class="chips"><button class="chip" id="qReset"><span class="zh">读出复原为 0 1 1 0</span><span class="en">Reset the readout to 0 1 1 0</span></button></div>
+      <p class="note"><span class="zh">演化 F 是循环 老阴 → 少阳 → 老阳 → 少阴 → 老阴。点表里任意一格，就把那一格所在状态的读出在 0（平）与 1（吉）之间翻转。</span><span class="en">The step F is the cycle old yin → young yang → old yang → young yin → old yin. Click any cell of the table to flip the reading of the state it shows between 0 (plain) and 1 (fortunate).</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="decide" hidden>
+      <h2><span class="zh">损失表</span><span class="en">Loss tables</span><span class="aside">L(a, ω)</span></h2>
+      <div class="chips" id="lossChips" role="group" aria-label="损失表" data-aria-en="Loss tables">
+        <button class="chip" data-loss="book" aria-pressed="true"><span class="zh">书中的两张表</span><span class="en">The book's two tables</span></button><button class="chip" data-loss="lean" aria-pressed="false"><span class="zh">Lean 的 0–1 损失</span><span class="en">Lean's 0–1 losses</span></button>
       </div>
+      <p class="note"><span class="zh">点损失表里的数可以加一，按住 Shift 点是减一（0 到 9）。时间轴是险境的概率 p。</span><span class="en">Click a number of a loss table to add one, Shift-click to take one away (0 to 9). The rail is the chance p of hardship.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="control" hidden>
+      <h2><span class="zh">评价</span><span class="en">Evaluation</span><span class="aside">e : H → V</span></h2>
+      <div class="chips" id="evChips" role="group" aria-label="评价" data-aria-en="Evaluation">
+        <button class="chip" data-ev="lu" aria-pressed="true"><span class="zh">世俗禄命 e禄</span><span class="en">Worldly outcome</span></button><button class="chip" data-ev="yi" aria-pressed="false"><span class="zh">君子立命 e义</span><span class="en">Righteousness</span></button>
+      </div>
+      <p class="note"><span class="zh">点四格中的一格把它的评价加一，按住 Shift 点是减一。时间轴逐对检查六对历史。</span><span class="en">Click one of the four cells to add one to its value, Shift-click to take one away. The rail checks the six pairs of histories one by one.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="四象的未来窗口表；同一预测下两位决策者的期望损失；或孟子的四历史评价表" data-aria-en="The table of future windows of the four symbols; the expected losses of two deciders under one prediction; or Mencius' table of four histories">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="window" aria-pressed="false"><span class="zh">窗口</span><span class="en">Window</span></button>
+        <button class="chip" data-scene="decide" aria-pressed="true"><span class="zh">决断</span><span class="en">Decide</span></button>
+        <button class="chip" data-scene="control" aria-pressed="false"><span class="zh">立命</span><span class="en">Control</span></button>
       </div>
+      <div class="hud-bl" id="legend"></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
     <div class="tour" id="tour">
@@ -76,31 +91,28 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pTitle"></h2><span id="pMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图：各窗口长度的纤维数、两人随 p 的最优行动或六对历史的检查结果" data-aria-en="The small plot of the scene: the fibres for each window length, the optimal acts of both deciders against p, or the check of the six pairs of histories"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
-      <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
-      </dl>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">ker · E[L] · e = ē ∘ c</span></h2>
+      <dl class="ro" id="ro"></dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="window"><span class="ok">LEAN ✓</span><span><span class="zh">有限未来窗口最小充分性：对任意读出 q、演化 F 与 n，每一拍 q ∘ Fⁱ（i ≤ n）都穿过窗口 W_n 分解；反之，若每一拍都穿过某个读出 r 分解，则整个窗口 W_n 也穿过 r 分解（都在实现像上）。已冻结：</span><span class="en">Minimal sufficiency of a finite future window: for any readout q, step F and n, every beat q ∘ Fⁱ (i ≤ n) factors through the window W_n; conversely, if every beat factors through a readout r, the whole window W_n factors through r (all on realized images). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/FutureWindows/FiniteWindowMinimalSufficiency.finite_future_window_minimal_sufficiency" href="#" target="_blank" rel="noopener"><code>finite_future_window_minimal_sufficiency</code></a></span></div>
+      <div class="lean" data-scenes="window"><span class="ok">LEAN ✓</span><span><span class="zh">细化与等价核逆序：对满射读出 C、D，C 穿过 D 分解当且仅当 ker D ⊆ ker C，即 D 相同的两个状态 C 也相同。已冻结：</span><span class="en">Refinement is reverse kernel inclusion: for surjective readouts C and D, C factors through D exactly when ker D ⊆ ker C, that is, two states with the same D also have the same C. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality.effective_refines_iff_reverse_kernel" href="#" target="_blank" rel="noopener"><code>effective_refines_iff_reverse_kernel</code></a></span></div>
+      <div class="lean" data-scenes="decide" hidden><span class="ok">LEAN ✓</span><span><span class="zh">同一预测、相反唯一最优：存在一个预测 Bool → PMF Unit 和两个损失，使每个状态上期望损失的最优集合分别恰为 {false} 与 {true}。已冻结：</span><span class="en">One prediction, opposite unique optima: there are a prediction Bool → PMF Unit and two losses whose sets of expected-loss minimizers are exactly {false} and {true} at every state. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Decision/SamePredictionOppositeOptima.same_prediction_opposite_unique_optima" href="#" target="_blank" rel="noopener"><code>same_prediction_opposite_unique_optima</code></a></span></div>
+      <div class="lean" data-scenes="decide" hidden><span class="ok">LEAN ✓</span><span><span class="zh">任意预测下的相反唯一最优：对任意预测 X → PMF Outcome（单点可测），与结果无关的损失 lossFalse(a) = [a = true] 与 lossTrue(a) = [a = false] 在每个状态上的最优集合分别恰为 {false} 与 {true}。已冻结：</span><span class="en">Opposite unique optima under any prediction: for any prediction X → PMF Outcome (singletons measurable), the outcome-independent losses lossFalse(a) = [a = true] and lossTrue(a) = [a = false] have minimizer sets exactly {false} and {true} at every state. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Decision/ArbitraryPredictionOppositeOptima.arbitrary_prediction_opposite_unique_optima" href="#" target="_blank" rel="noopener"><code>arbitrary_prediction_opposite_unique_optima</code></a></span></div>
+      <div class="lean" data-scenes="control" hidden><span class="ok">LEAN ✓</span><span><span class="zh">道德运气下降：状态、控制与评价类型有限且状态非空时，评价 e 穿过控制 c 分解（存在 ē 使 e = ē ∘ c）当且仅当没有道德运气见证：不存在 c x = c y 而 e x ≠ e y 的一对。已冻结：</span><span class="en">Moral-luck descent: with finite types of states, controls and values and at least one state, the evaluation e factors through the control c (e = ē ∘ c for some ē) exactly when there is no moral-luck witness, no pair with c x = c y but e x ≠ e y. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff" href="#" target="_blank" rel="noopener"><code>moral_luck_descent_iff</code></a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：四象循环与吉凶读出、顺险两境与两张损失表（审慎者 L_A、冒险者 L_B）、禄命与立命两种评价的数值，都是本书算例的建模选择。Lean 的同预测定理用的是它自己构造的损失；任意预测定理的两个损失与结果无关，页面上随 p 变化的损失表只是书中的示例。</span><span class="en">Model: the cycle of four symbols and its fortune readout, the two conditions and the two loss tables (the cautious L_A, the venturer L_B), and the numbers of the worldly and the righteous evaluations are the modelling choices of the book's worked example. Lean's same-prediction theorem uses losses it constructs itself, and the two losses of the any-prediction theorem do not depend on the outcome; the loss tables that change with p on the page are only the book's example.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：窗口的纤维与解码表、期望损失与切换点、六对历史的检查和分解 ē 都是页面实时算出的。</span><span class="en">A numerical illustration on the page, not a proof: the fibres and decoding tables of the windows, the expected losses and switching points, the check of the six pairs and the factor ē are computed live.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +127,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0.33" aria-label="时间轴：窗口长度 n、险境概率 p 或已检查的历史对" data-aria-en="Rail: the window length n, the chance of hardship p or the pairs of histories checked">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
     </div>
   </footer>
 </div>
@@ -127,20 +139,22 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">三个场景对应“知命”的三个问题：多长的未来窗口才够预测下一拍；同一份预测能否决定行动；什么样的评价不受外在运气左右。本页是数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>窗口。</b>四个状态按 老阴 → 少阳 → 老阳 → 少阴 循环，读出 q 给出 0（平）或 1（吉）。W_n 把从当下起的 n + 1 拍读出排成一个词；词相同的状态落在同一纤维里。页面检查下一拍 q ∘ F^(n+1) 在每个纤维上是否为常值：是，就列出解码表；否，就标出分歧的纤维。</li>
+        <li><b>决断。</b>顺境概率 1 − p、险境概率 p。两张损失表给出两条期望损失直线，较低的一条就是唯一最优；两张表的最优在两个切换点之间相反，在区间之外相同。换成 Lean 定理里的 0–1 损失，两条直线是水平的，对每个 p 都相反。</li>
+        <li><b>立命。</b>四段历史由操行 c（守义或舍义）与时运 ω（亨通或困顿）张成。页面逐对检查六对历史：操行相同而评价不同的一对就是道德运气见证；同时尝试按操行建立 ē。两者总是一个成立、另一个不成立。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch06-zhuangzi-red-chamber-and-unity.html#thm-xuan-ch06-future-window-and-same-prediction-opposite-optima" target="_top">第六章 · 窗口最小充分性与同预测异最优</a> · <a href="../../zh/ch06-zhuangzi-red-chamber-and-unity.html#ex-xuan-ch06-mencius-yi-ming-and-opposite-optima" target="_top">第六章 · 同占异断与四历史表</a> · <a href="../../zh/ch06-s01-finite-horizon-sufficiency-and-omen-equivalence.html#thm-xuan-ch06-s01-universal-sufficiency-and-omen-kernel-duality" target="_top">6.1 · 等价核逆序</a> · <a href="../../zh/ch06-s02-mencius-zhengming-control-principle-and-action-divergence.html#thm-xuan-ch06-s02-moral-luck-descent-and-maximal-control-quotient" target="_top">6.2 · 道德运气下降</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">The three scenes ask the three questions of knowing one's lot: how long a window of the future is needed to predict the next beat; whether one prediction decides what to do; and which evaluation is free of outside luck. The page is a numerical illustration, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Window.</b> Four states cycle old yin → young yang → old yang → young yin, and the readout q gives 0 (plain) or 1 (fortunate). W_n lines up the n + 1 readings from now into a word; states with the same word lie in one fibre. The page checks whether the next beat q ∘ F^(n+1) is constant on every fibre: if so it lists the decoding table, if not it marks the fibre that splits.</li>
+        <li><b>Decide.</b> Fair conditions come with chance 1 − p, hardship with chance p. Each loss table gives two straight lines of expected loss, and the lower line is the unique optimum; the optima of the two tables are opposite between two switching points and agree outside them. With the 0–1 losses of the Lean theorem the lines are flat and the optima are opposite for every p.</li>
+        <li><b>Control.</b> Four histories are spanned by conduct c (keeping to duty or abandoning it) and fortune ω (favour or adversity). The page checks the six pairs of histories one by one: a pair with the same conduct and different values is a moral-luck witness; at the same time it tries to build ē from conduct alone. Always exactly one of the two succeeds.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch06-zhuangzi-red-chamber-and-unity.html#thm-xuan-ch06-future-window-and-same-prediction-opposite-optima" target="_top">Chapter 6 · Minimal windows and opposite optima</a> · <a href="../../en/ch06-zhuangzi-red-chamber-and-unity.html#ex-xuan-ch06-mencius-yi-ming-and-opposite-optima" target="_top">Chapter 6 · One omen, two decisions, four histories</a> · <a href="../../en/ch06-s01-finite-horizon-sufficiency-and-omen-equivalence.html#thm-xuan-ch06-s01-universal-sufficiency-and-omen-kernel-duality" target="_top">6.1 · Reverse kernel order</a> · <a href="../../en/ch06-s02-mencius-zhengming-control-principle-and-action-divergence.html#thm-xuan-ch06-s02-moral-luck-descent-and-maximal-control-quotient" target="_top">6.2 · Moral-luck descent</a></p>
     </div>
   </div>
 </div>

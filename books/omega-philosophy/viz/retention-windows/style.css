@@ -1,3 +1,7 @@
 /* RETENTION//WINDOW: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
    visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+#cv { cursor: pointer; }
+.lab .center > #stage { min-height: 400px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.sheet .evh { margin: 16px 0 6px; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+.lean a.leanref { overflow-wrap: anywhere; }

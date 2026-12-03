@@ -136,6 +136,12 @@ Let the binary address space be $A = \{a_0, a_1\}$, the latent space be the sing
 
 :::
 
+The catalog of part one can be built step by step in the figure below:
+
+::: {.viz src="diagonal-repair" preset="endomap" height="500"}
+A catalog indexed by $\operatorname{Bool}$ itself has two rows, here $f_{00}$ and $f_{01}$ (cyan). The violet frames mark the main diagonal $(0, 1)$, and negating it gives the magenta $q_{\mathrm{diag}} = (1, 0) = f_{10}$: it differs from row $\mathtt{0}$ at coordinate $\mathtt{0}$ and from row $\mathtt{1}$ at coordinate $\mathtt{1}$. Of the 4 functions $\operatorname{Bool} \to \operatorname{Bool}$ that the figure also lists, the two rows cover only two, and $q_{\mathrm{diag}}$ lies outside the catalog.
+:::
+
 ---
 
 ## 3.1.5 Comparative Philosophical Commentary: Fichte's *Tathandlung*, Nishida Kitarō's *Jikaku*, and Expressive Boundaries

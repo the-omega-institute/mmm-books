@@ -1,3 +1,6 @@
 /* LUOSHU//TORUS: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
    visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+#cv { cursor: pointer; }
+.lab .center > #stage { min-height: 420px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+#actChips { margin-top: 10px; }

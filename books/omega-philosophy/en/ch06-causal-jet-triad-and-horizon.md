@@ -26,6 +26,12 @@ $$
 \end{aligned}
 $$
 
+The figure below walks through this generation step by step on three roles.
+
+::: {.viz src="role-orbits" preset="generate" height="500"}
+Three roles $I = \{1, 2, 3\}$. Applying only the two adjacent swaps $\tau_{12}$ and $\tau_{23}$ in turn, six steps go once around the hexagon on the left, reach all $6$ permutations of $S_3$ and return to the identity. The $3 \times 3$ grid on the right is the rule $V(i, j)$ for actor $i$ and recipient $j$: the reciprocity rule, which looks only at whether $i = j$, breaks in $0$ cells at every step, so it is invariant under the whole of $\operatorname{Perm}(I)$.
+:::
+
 Furthermore, when we test whether a proposed dyadic action rule satisfies actor-recipient mirrored reciprocity, Theorem [`observer_action_rule_decidability`](lean:D5/S3/ConceptDynamics/NormativeStructure/ObserverActionRuleDecidability.observer_action_rule_decidability) guarantees that over any finite role and action carrier with decidable predicates, universal mirrored admissibility is constructively **decidable**.
 
 ::: {#def-phil-ch06-role-swap-and-orbit-quotient .definition title="Pairwise Role-Swap Invariance, Full Permutation Invariance, and Role-Orbit Quotient Factorization"}
@@ -131,6 +137,12 @@ Let the finite role set be $I = \{1, 2, 3\}$ (representing, for instance, "Self 
    - When a Confucian context $C_{\mathrm{Conf}}$ and a Mohist context $C_{\mathrm{Moh}}$ evaluate an extended configuration space carrying kinship graph distances, their distinct background assumptions and evaluative goals legitimately select distinct local fixed points $m_{\mathrm{Conf}} \ne m_{\mathrm{Moh}}$ (Part 1 of [@thm-phil-ch06-cross-tradition-interpretation-and-common-factor]); yet under the factor projection $\operatorname{factor}$ restricting to peer role-swap symmetry on $I \times I$, both project onto the exact same invariant common factor $\operatorname{factor}(m_{\mathrm{Conf}}) = \operatorname{factor}(m_{\mathrm{Moh}}) = c_*$ (Part 2).
 :::
 
+The two-orbit decomposition of item 2 can be seen by following a single cell.
+
+::: {.viz src="role-orbits" preset="orbits" height="500"}
+Follow cell $(1, 2)$ through six steps: the amber dashed trail passes through the $6$ off-diagonal cells, while a diagonal cell moves only among $(1,1)$, $(2,2)$ and $(3,3)$. The $9$ role pairs fall into two orbits, $\mathcal{O}_{\mathrm{self}}$ and $\mathcal{O}_{\mathrm{other}}$, with $3 + 6 = 9$; the reciprocity rule is constant on each orbit, which makes it exactly a function $\bar{V}$ on the orbit quotient.
+:::
+
 ::: {#rem-phil-ch06-confucius-mozi-kant-and-comparative-philosophy .remark title="Historical Coordinates and Evidence Boundaries: Confucius, Mozi, Kant, Hare, and Comparative Metaphilosophy"}
 The two theorem packages of this chapter clarify both the unity and the precise structural differences among classical Eastern and Western ethical systems:
 
@@ -139,5 +151,9 @@ The two theorem packages of this chapter clarify both the unity and the precise 
 :::
 
 In the two specialized sections that follow, we extend role-orbit factorization to quantitative cooperative allocation and cross-tradition comparative metaphilosophy: in [6.1 Confucian Reciprocity (Shu), Mohist Impartial Care, and Symmetric Group Orbit Decomposition](ch06-s01-confucian-shu-and-mohist-impartial-orbit-averages.md), we prove the role-naturality of the fourfold structural universal core, the non-universality of fixed named privilege, and the equivalence of pairwise role swaps with full orbit quotient factorization ([@thm-oph-ch06-s01-universal-core-and-orbit-factorization]), followed by uniform $1/n$ responsibility allocation on symmetric events, the involutive complement average, unique equal-surplus cooperative gain splitting, and two-voter symmetric tie impossibility ([@thm-oph-ch06-s01-symmetric-responsibility-gain-and-tie-impossibility]); in [6.2 Cross-Tradition Conceptual Incommensurability, Structural Homomorphisms, and Meta-Philosophical Invariants](ch06-s02-cross-tradition-translation-and-meta-philosophical-invariants.md), we establish translation-loss monotonicity, language postprocessing obstructions, and the joint lossless communication and meet-quotient descent criterion ([@thm-oph-ch06-s02-translation-loss-and-joint-lossless-criterion]), together with descriptive-normative separation, full-information normative divergence, cross-doctrine cardinal scale choice reversal, incomparable repair costs, and non-uniqueness of locally stable coordination equilibria ([@thm-oph-ch06-s02-descriptive-normative-and-scale-incomparability]).
+
+::: {.viz src="role-orbits" height="620"}
+The role-orbit lab: the role grid, the shares of responsibility and the two-voter rules share one rail of symmetry operations. Switch rules, click a cell or a voting rule, and check step by step where each permutation breaks something; the shares and votes scenes belong to the quantitative results of Section 6.1.
+:::
 
 With role-swap orbit factorization and the invariant common-factor criterion for cross-tradition interpretation in place, the six-chapter formal argument of this monograph is complete. In the [Coda](coda.md) that follows, we synthesize all six chapters into a panoramic map of observers, perspectives, and comparative East-West philosophy, and formulate the open problem of the cross-tradition commensurability horizon.

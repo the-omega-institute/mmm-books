@@ -73,6 +73,10 @@ Clause 1 follows directly from the fundamental laws of topological interior: `in
 
 Theorem [@thm-wp-ch02-s01-topological-s4-and-sierpinski-ignorance] pinpoints the exact structural dividing line for introspection: positive introspection ($K P \to K K P$) holds whenever the set of knowing states $K(P)$ is guaranteed to be an open (self-evident) neighborhood, which is true for every topological interior (and every reflexive-transitive S4 preorder frame), but fails as soon as non-transitive perceptual margins of error prevent $K_R(P)$ from being open.
 
+::: {.viz src="fiber-knowledge" preset="sorites" height="500"}
+**The slide along a chain of margins.** Six worlds form a chain of margins, and neighbours cannot be told apart; $P = \{w_0, w_1, w_2, w_3\}$. With each layer of $K_R$ the world at the edge is lost because it cannot tell apart a neighbour that was just lost (dashed magenta), and the rows from $P$ to $K_R^5(P)$ hold $4, 3, 2, 1, 0, 0$ worlds. The relation is reflexive and symmetric but not transitive, so $K_R$ is not idempotent and hence not the interior of any topology.
+:::
+
 ## 3. Vacuous Omniscience, Robust Factivity, and Local Fiber Epistemic Closure
 
 We now examine how the admissibility predicate $\mathrm{Adm}$ interacts with the evidence map $e : X \to B$, proving vacuous omniscience on unpopulated fibers, anchor factivity of robust knowledge, and epistemic closure under local fiber implication without global entailment.
@@ -138,6 +142,16 @@ On $X = \{\mathrm{false}, \mathrm{true}\}$, take $\mathrm{Adm}(x) := (x = \mathr
 | $\mathrm{false}$ (Skeptical World) | $\mathrm{F}$ | $()$ | $\mathrm{T}$ | $\mathrm{F}$ | **$\mathrm{F}$** | **$\mathrm{T}$** (since $\mathrm{Adm}(\mathrm{false}) = \mathrm{F}$) |
 
 The final two columns show that although the unconditional implication $P(x) \to Q(x)$ fails at the skeptical world $\mathrm{false}$, the admissibility-guarded fiber implication holds everywhere, preserving `robustKnowledge` of $Q$ at the anchor $\mathrm{true}$.
+:::
+
+::: {.viz src="fiber-knowledge" preset="margin" height="500"}
+**The three-world margin table of Calculation 1.** The amber world is the one being checked, with the neighbours it cannot tell apart framed beside it. The row $K_R(P)$ keeps only $w_0$; the row $K_R(K_R(P))$ fails at $w_0$ because $w_1$, which $w_0$ cannot tell apart, is not in $K_R(P)$ (magenta), so it is empty. $w_0$ knows $P$ without knowing that it knows.
+:::
+
+Switching the same lab to the Sierpiński frame and asking whether not knowing is known gives Calculation 2.
+
+::: {.viz src="fiber-knowledge" preset="sierpinski" height="500"}
+**The Sierpiński second-order ignorance of Calculation 2.** $\mathrm{F}$ cannot tell $\mathrm{T}$ apart, while $\mathrm{T}$ can tell $\mathrm{F}$ apart. Applying $K$ again to $K(P) = \{\mathrm{T}\}$ changes nothing, so positive introspection holds; but $K$ of the complement $\{\mathrm{F}\}$ is empty, so $\mathrm{Ign}^2_K(P) = \{\mathrm{F}\}$: an agent at $\mathrm{F}$ does not know $P$ and does not know that it does not know.
 :::
 
 ## 5. Historical and Epistemological Literature Coordinates

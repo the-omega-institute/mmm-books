@@ -108,8 +108,8 @@ On $X = \{\mathrm{false}, \mathrm{true}\}$, consider three two-stage compatible 
 
 | Atlas Model | Codomain $C_n$ | Readout Map $q_n(x)$ | Compatible Threads $\mathrm{Threads}$ | Uniqueness ($\Phi$ Injective) | Existence ($\Phi$ Surjective) | Russellian Diagnosis |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Atlas A (Coarse Tower)** | $\mathrm{Unit} = \{()\}$ | $q_n(\mathrm{false}) = ()$，$q_n(\mathrm{true}) = ()$ | $\{(( ), ( ), \dots)\}$ ($1$ thread) | **Fails** ($\mathrm{false}$ and $\mathrm{true}$ share one thread) | **Holds** (the unique thread is realized) | Under-specifying description ("exists but not unique") |
-| **Atlas B (Padded Tower)** | $\mathrm{Fin}\,3 = \{0,1,2\}$ | $q_n(\mathrm{false}) = 0$，$q_n(\mathrm{true}) = 1$ | $\{(0,0,\dots), (1,1,\dots), (2,2,\dots)\}$ ($3$ threads) | **Holds** (distinct states have distinct threads) | **Fails** (thread $(2,2,\dots)$ is unrealized) | Empty description at $t=2$ ("unique where defined, but non-referring thread exists") |
+| **Atlas A (Coarse Tower)** | $\mathrm{Unit} = \{()\}$ | $q_n(\mathrm{false}) = ()$, $q_n(\mathrm{true}) = ()$ | $\{(( ), ( ), \dots)\}$ ($1$ thread) | **Fails** ($\mathrm{false}$ and $\mathrm{true}$ share one thread) | **Holds** (the unique thread is realized) | Under-specifying description ("exists but not unique") |
+| **Atlas B (Padded Tower)** | $\mathrm{Fin}\,3 = \{0,1,2\}$ | $q_n(\mathrm{false}) = 0$, $q_n(\mathrm{true}) = 1$ | $\{(0,0,\dots), (1,1,\dots), (2,2,\dots)\}$ ($3$ threads) | **Holds** (distinct states have distinct threads) | **Fails** (thread $(2,2,\dots)$ is unrealized) | Empty description at $t=2$ ("unique where defined, but non-referring thread exists") |
 | **Atlas C (Exact Tower)** | $\mathrm{Bool} = \{0,1\}$ | $q_n(x) = x$ | $\{(0,0,\dots), (1,1,\dots)\}$ ($2$ threads) | **Holds** | **Holds** | Exact naming atlas ($\Phi$ is bijective) |
 
 **Calculation 2: Causal-historical path lifting versus static snapshot selection on the double cover $p(z) = z^2$ (`circle_double_cover_history_lift`).**

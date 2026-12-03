@@ -278,7 +278,15 @@
     });
     const lay = (R) => {
       const pearls = U.map(([ux, uy]) => ({ x: ux * R, y: uy * R, lx: ux, ly: uy }));
-      const bxs = boxes.map((b, k) => { const { m, u } = dirs[k], ext = Math.abs(u[0]) * b.w / 2 + Math.abs(u[1]) * b.h / 2; return { ...b, cx: m[0] * R + u[0] * (ext + 16), cy: m[1] * R + u[1] * (ext + 16) }; });
+      // a jewel sits just outside the middle of its pearls; if that covers a pearl (a small ring), it moves further out
+      const near = (px, py, x, y, b, r) => Math.hypot(Math.max(Math.abs(px - x) - b.w / 2, 0), Math.max(Math.abs(py - y) - b.h / 2, 0)) < r;
+      const hits = (x, y, b) => pearls.some((p) => near(p.x, p.y, x, y, b, pr + 6) || (words && near(p.x + p.lx * (pr + 13), p.y + p.ly * (pr + 11), x, y, b, 8)));
+      const bxs = boxes.map((b, k) => {
+        const { m, u } = dirs[k], ext = Math.abs(u[0]) * b.w / 2 + Math.abs(u[1]) * b.h / 2;
+        let d = ext + 16;
+        while (d < ext + 16 + 2 * R + 40 && hits(m[0] * R + u[0] * d, m[1] * R + u[1] * d, b)) d += 2;
+        return { ...b, cx: m[0] * R + u[0] * d, cy: m[1] * R + u[1] * d };
+      });
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for (const p of pearls) { const e = pr + (words ? 22 : 4); x0 = Math.min(x0, p.x - e); x1 = Math.max(x1, p.x + e); y0 = Math.min(y0, p.y - e); y1 = Math.max(y1, p.y + e); }
       for (const b of bxs) { x0 = Math.min(x0, b.cx - b.w / 2); x1 = Math.max(x1, b.cx + b.w / 2); y0 = Math.min(y0, b.cy - b.h / 2); y1 = Math.max(y1, b.cy + b.h / 2); }
@@ -382,7 +390,7 @@
       $('pTitle').textContent = L('32 个断除集按大小排开：两行处处一致', 'The 32 removal sets by size: the two rows agree everywhere'); $('pMeta').textContent = `|R| · ${AGREE}/32`;
     } else {
       const Mo = M(), E = Mo.scopes.length, gcur = curG(), g = kit.plot(cv, { x: [0, Mo.size], y: [0, E], pad: [30, 10, 10, 22] });
-      g.axes({ yTicks: Array.from({ length: E + 1 }, (_, k) => k), xTicks: Mo.size <= 8 ? Array.from({ length: Mo.size }, (_, k) => [k + 0.5, String(k)]) : [[0.5, '0'], [Mo.size - 0.5, String(Mo.size - 1)]], xLabel: 'g' });
+      g.axes({ yTicks: Array.from({ length: E + 1 }, (_, k) => k), xTicks: Mo.size <= 8 ? Array.from({ length: Mo.size }, (_, k) => [k + 0.5, String(k)]) : [[0.5, '0'], [Mo.size - 0.5, String(Mo.size - 1)]], xLabel: Mo.size <= 8 ? 'g' : '' });
       Mo.tally.forEach((s, k) => { const c = s.filter(Boolean).length; g.rect(k + 0.1, 0, k + 0.9, c, c === E ? P.cyan : P.dim, { alpha: c === E ? 0.9 : 0.6 }); });
       g.hline(E, P.cyan, { dash: [4, 3], alpha: 0.7 });
       g.rect(gcur, 0, gcur + 1, E, P.amber, { fill: false, stroke: P.amber, width: 2 });

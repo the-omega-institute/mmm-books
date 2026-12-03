@@ -18,6 +18,10 @@ $$
 
 在二谛论的哲学模型中，这一充要定理正是**“不坏假名”的数学基石**：胜义审察 $r$ 虽然把世俗读出 $q$ 的粗大纤维进一步细分（$\operatorname{ker}(r) \le \operatorname{ker}(q)$），但它绝不会使世俗层面的合法判断陷入混乱；恰恰相反，核包含关系保证在真实出现的经验现象域（实现像）上，存在**唯一确定**的投影法则 $\mathrm{factor}$ 将细层审察结果准确无误地映射回世俗名言！
 
+::: {.viz src="two-truths-fibers" preset="factor" height="500"}
+实现像上的唯一因子，以第二章的绳蛇模型为例。左列是细读出 $r = (a_0, a_1)$ 实际取到的 $4$ 个值，右列是粗读出 $q = a_0$ 的 $2$ 个值；每个左框只连向一个右框，$\ker r \le \ker q$，页面在实现像之间的 $16$ 个映射中数出恰有 $1$ 个交换。$r$ 的值域里还有 $2$ 个未实现的组合（虚线框），它们可以随意指派，把它们算上，交换的映射就有 $4$ 个。时间轴上的 $a_0 \to a_1$ 与 $a_1 \to a_0$ 两对出现分叉，没有任何映射交换。
+:::
+
 ## 2.2.2 解脱目标族的极小充分商与“任务同一 vs. 全局同一”判准
 
 佛教说法常强调“法尚应舍，何况非法”（《金刚经》筏喻）：修行者之所以建立名言分别，并非为了穷尽宇宙间一切与解脱无关的琐碎差异（如数清沙粒或考证箭羽材质，见《中部·箭喻经》*Cūḷamālunkya-sutta*, MN 63），而是为了准确回答一族关乎苦乐因果与解脱导向的**目标问题族（Target Family）** $\mathrm{targets} : \Pi i : I,\ X \to Y(i)$。
@@ -41,9 +45,19 @@ $$
 1. **目标族唯一商下沉与极小充分性（`target_family_minimal_quotient`）**：每一个目标问题 $\mathrm{targets}(i)$ 都通过规范商投影 $\mathrm{projection}$ **唯一地**下沉分解（$\exists! \mathrm{descend}_i,\ \mathrm{targets}(i) = \mathrm{descend}_i \circ \mathrm{projection}$）；而且，对于任何足以回答全部目标问题的候选世俗读出 $\mathrm{readout} : X \to O$，其等价核必定比目标商投影更细（$\operatorname{Setoid.ker}(\mathrm{readout}) \le \operatorname{Setoid.ker}(\mathrm{projection})$）。换言之，$X / \operatorname{ker}(\mathrm{profile})$ 是能够完整回答全部解脱目标且**不含任何多余名相区分的最简商空间**！
 2. **任务同一性与全局底层同一性的充要边界（`task_identity_global_identity_criterion`）**：两个状态在任务商投影下同一（$\mathrm{taskIdentity}(x) = \mathrm{taskIdentity}(y)$），当且仅当所有目标问题在它们之上给出完全相同的答案；任务商投影与全局底层相等完全重合（$\operatorname{Injective}(\mathrm{taskIdentity})$），当且仅当目标族联合忠实（$\operatorname{Setoid.ker}(\mathrm{profile}) = \bot$）；而在非忠实的常值目标族下，两个底层严格不等的状态（$x \neq y$）具有完全相同的任务同一性。这就为佛教“置答十四无记（不作无益于解脱的形上戏论区分）”提供了坚实的泛代数依据。
 
+2.2.4 节算例一的箭喻在纤维板上是这样：
+
+::: {.viz src="two-truths-fibers" preset="arrow" height="500"}
+毒箭之喻。四个状态是苦或灭与竹箭或木箭的组合。只读苦灭 $r_1$ 时，四态折成两类，箭杆材质被并掉，解脱目标在每类上仍是常值；只读箭杆 $r_2$ 则不够。$X$ 的 $15$ 个划分中，目标在块上为常值的有 $4$ 个，都比这两类更细，所以这两类就是唯一最粗的充分商；目标剖面不是单射，任务同一严格粗于全局同一。
+:::
+
 ## 2.2.3 主动控制商对被动读出的严格精化与动态闭包泛极小性
 
 最后，当我们将静态读出扩展为包含践行与试炼的**动态动作系统**时，形式化定理 `control_identity_refines_passive` 与 `reverse_control_refinement_can_fail`（**`LEAN ✓`**）证明：若被动观察动作集是完整控制动作集的子集（$\mathrm{passive} \subseteq \mathrm{control}$），则全控制动作诱导的同一性读出必然精化被动同一性读出；反之，在布尔二状态模型中，若被动动作 $a = \mathrm{false}$ 将一切状态重置为 $\mathrm{false}$（如顺境安逸下烦恼潜伏不现），而主动控制动作 $a = \mathrm{true}$ 保持原状态（如逆境试炼下激发潜藏习气），则被动读出将 $\mathrm{false}$ 与 $\mathrm{true}$ 彻底混同，**反向精化严格失败**！
+
+::: {.viz src="two-truths-fibers" preset="retreat" height="500"}
+顺境与逆境。$x_0$ 是已断嗔根的阿罗汉，$x_1$ 是嗔种潜伏的凡夫。顺境动作 $p$（$a = \mathrm{false}$）把一切状态重置为 $\mathrm{false}$，两者都平静，落在同一条纤维；逆境动作 $t$（$a = \mathrm{true}$）保持原状，$x_1$ 动怒。时间轴走过 $\Sigma = \emptyset, \{p\}, \{t\}, \{p, t\}$：控制集 $\{p, t\}$ 下分不开的对含于被动集 $\{p\}$ 下的，而从被动读出到控制读出的 $2$ 个候选映射没有一个交换，反向精化失败。
+:::
 
 进而，当动作集构成作用在状态空间 $X$ 上的幺半群（`[Monoid M] [MulAction M X]`，代表任意有限步相继施行的修证动作复合）时，形式化定理 `control_quotient_universal_minimality`（**`LEAN ✓`**）证明：按全控制剖面 $\operatorname{controlProfile}(\mathrm{readout})(x)(m) = \mathrm{readout}(m \cdot x)$ 相等所作的商空间 $\operatorname{ControlQuotient}(\mathrm{readout})$，不仅能无损恢复当前读出、在商空间上良定义地承载幺半群状态转移作用、并决定任意动作后的公共结果，而且它是所有具备这三项闭环性质的候选概念读出在实现像上的**唯一泛极小商（最粗完备商）**，其等价核与任意有限干预词动态闭包 $\operatorname{DynClosure}$ 的等价核严格相等！
 

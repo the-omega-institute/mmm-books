@@ -71,6 +71,10 @@ For cross-population causal transport, off-policy evaluation, and macro-interven
 Item 1 constructs the unique descent map on the realized subtype $\mathrm{range}(\mathrm{evidence})$ using surjectivity of $\mathrm{rangeFactorization}(\mathrm{evidence})$ and equates fiber constancy with emptiness of $\mathrm{defectRelation}$ and kernel inclusion $\mathrm{ker}(\mathrm{evidence}) \le \mathrm{ker}(\mathrm{target})$. Item 2 unfolds the contrapositive equivalence between universal fiber constancy and emptiness of the set of disagreeing pairs $\mathrm{offPolicyResidual}$. In Item 3, $q \circ do_X = \widetilde{do}_M \circ q$ and $q(x_1) = q(x_2)$ immediately imply $q(do_X(x_1)) = \widetilde{do}_M(q(x_1)) = \widetilde{do}_M(q(x_2)) = q(do_X(x_2))$; conversely, absence of carry defect pairs defines a unique function on $\mathrm{range}(q)$. The full proof is checked by the Lean 4 kernel.
 :::
 
+::: {.viz src="crucial-pairs" preset="transport" height="500"}
+**The marker alone cannot carry the effect over.** The four clinical states sit in two rows by $(b, u)$, and the shaded frames are the two fibres of the macro summary $q = b$. With the external effect $T_{\mathrm{eff}} = b \oplus u$ as the target, the two states in each frame have opposite effects, and the two dashed magenta lines are the $2$ unordered pairs ($4$ ordered ones) of the defect relation; once the hidden modifier $u$ is also measured both lines turn cyan, the defect relation is empty, and only then can the target be computed from the evidence (item 1 of Theorem [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability]).
+:::
+
 ## 5.2.3 Sequential Measurement Disturbance and Algebraic Criteria for Order Independence
 
 In experimental protocols and multi-instrument data collection, researchers frequently apply two measurement instruments $I_1$ and $I_2$ sequentially to the same system (for example, administering a baseline cognitive assessment followed by a physiological stress test, or a spectroscopic scan followed by a chemical probe). If executing an instrument induces a post-measurement state transition $\mathrm{update}_k : X \to X$, when will measuring $I_1$ before $I_2$ produce the exact same joint data summary as measuring $I_2$ before $I_1$?
@@ -136,6 +140,10 @@ We check our four formal criteria by hand:
    $$
 
    which by the contrapositive of Theorem [@thm-wp-ch05-s02-measurement-nondisturbance-and-order-independence], clause (2) deductively certifies that $\mathrm{update}_2 \neq \mathrm{id}_X$.
+:::
+
+::: {.viz src="crucial-pairs" preset="carry" height="500"}
+**Same macro reading, split by the intervention.** The violet arrow is the micro intervention $do_X(b, u) = (b \lor u, u)$, which sends only $s_2$ to $s_4$. With the macro reading after the intervention, $q(do_X(s))$, as the target, $s_1$ and $s_2$ share the frame $q = 0$ yet read $0$ and $1$ afterwards: the dashed magenta line between them is a carry pair, so $do_X$ does not close into a macro intervention on $q$ (item 3 of Theorem [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability]).
 :::
 
 ::: {.remark #rem-wp-ch05-s02-fisher-neyman-cartwright-pearl-scope title="Methodological Synthesis of Fisher, Cartwright, and Pearl"}

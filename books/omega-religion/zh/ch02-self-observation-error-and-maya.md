@@ -23,6 +23,10 @@ $$
 
 在比较宗教学模型（**`MODEL`**）中，这一严格粗化性（$\operatorname{Id}_X \subsetneq \operatorname{ker}(q)$）同时照亮了中观与吠檀多的核心洞见：对中观而言，既然任何世俗名言 $q$ 都只是对缘起状态空间的一种商集折叠，把商集等价类当成具有独立自性（*svabhāva*）的实体便是“增益执（*samāropa*）”；对商羯罗的不二论而言，把在粗读出 $q$ 下偶然落入同一表观纤维的两种不同存在（如昏暗视觉下的“绳”与“蛇”，或经验自我与无属性梵）混同叠加，正是“阿底亚萨（*adhyāsa*，于非彼处见彼相）”的形式定义。
 
+::: {.viz src="two-truths-fibers" preset="dusk" height="500"}
+暮色中只能远观的绳蛇模型（$\Sigma = \{a_0\}$）。四个候选状态按远观轮廓 $q_J$ 折成两条纤维：麻绳、毒蛇、水迹都读作“盘曲”，落在同一条品红虚线纤维里，枯枝单独一条。$6$ 对状态中有 $3$ 对分不开；$q_J$ 不是单射，没有左逆，而真正的危险（只有毒蛇致命）在盘曲纤维上不是常值，所以这一读出回答不了“有没有危险”。
+:::
+
 ## 2.2 审察动作集扩张与操作不可分辨性收缩定律
 
 既然单一静态读出 $\mathrm{observe} : \mathrm{State} \to \mathrm{Output}$ 会把不同的底层状态折叠进同一条纤维，认识主体究竟如何检验并破除世俗错觉？不论是佛教的“毗婆舍那（*vipaśyanā*，内观审察）”还是吠檀多的“辨别智（*viveka*）”，在认识论上都不是凭空跳出一切观察接口的神秘直觉，而是**通过扩展允许施行的审察动作集（Investigative Action Set）来精化操作不可分辨关系**。
@@ -43,6 +47,10 @@ $$
 3. **反向包含失败的有限严格见证**：在 $\mathrm{Action} = \mathrm{Unit}$、$\mathrm{State} = \mathrm{Output} = \mathrm{Bool}$、$\mathrm{act}((), b) = b$、$\mathrm{observe} = \mathrm{id}$ 的显式有限模型中，取空动作集 $\Sigma_{\mathrm{orig}} = \emptyset \subsetneq \{()\} = \Sigma_{\mathrm{exp}}$，则状态对 $(\mathrm{false}, \mathrm{true})$ 在 $\Sigma_{\mathrm{orig}}$ 下完全不可分辨（空全称量词恒真），但在引入单步观察动作 $()$ 后的 $\Sigma_{\mathrm{exp}}$ 下立即被分离。
 
 这一形式化定律将宗教认识论中的“破迷开悟”去神秘化了：所谓错觉（如视绳为蛇），并非感官读出无中生有地创造了幽灵，而是因为主体局限于过窄的动作集 $\Sigma_{\mathrm{orig}}$，导致不同状态落入同一不可分辨等价类；而所谓觉察，则是引入分离动作 $a \in \Sigma_{\mathrm{exp}} \setminus \Sigma_{\mathrm{orig}}$ 从而将粗糙的世俗等价类切割精化。
+
+::: {.viz src="two-truths-fibers" preset="lamp" height="500"}
+持灯近前。时间轴依次走过 $\Sigma = \emptyset, \{a_0\}, \{a_1\}, \{a_0, a_1\}$，分不开的状态对从 $6$ 降到 $3$、$1$、$0$；页面逐一检查 $9$ 组包含关系 $\Sigma \subseteq \Sigma'$，每一组里 $\Sigma'$ 分不开的对都在 $\Sigma$ 中。单看持灯质地 $q_K$ 仍把麻绳与枯枝并在一起，两者联合后四个状态各成一条纤维：$\ker(q_J, q_K) = \ker q_J \cap \ker q_K = \operatorname{Id}_X$。
+:::
 
 ## 2.3 双层读出架构：非单射层不可逆性与最小公共精化
 
@@ -165,5 +173,11 @@ $$
 
 - **[2.1 龙树中论众因缘生法、无自性空与语境相对同一性](ch02-s01-nagarjuna-dependent-designation-and-emptiness-of-svabhava.md)**：围绕《中论》第 15 品、第 24 品、《回诤论》与《那先比丘经》车喻，证明多元同一性概念可在同一状态对上给出相反判断而无逻辑矛盾、且联合读出能将同一粗语境下的正反支持冲突彻底分离（[@thm-rel-ch02-s01-plural-identity-disagreement-and-context-separation]），阐明观察划分拓扑的不可分核与语义定义闭包的拓扑不变性（[@thm-rel-ch02-s01-partition-topology-and-semantic-closure-invariance]），并证明同义重复动作标签的扩张保持有效动作商空间与对数信息容量严格守恒（[@thm-rel-ch02-s01-duplicate-action-labels-preserve-effective-space]）。
 - **[2.2 世俗谛与胜义谛双层读出商、操作不可分辨性与不坏假名](ch02-s02-two-truths-quotient-and-soteriological-indistinguishability.md)**：结合月称《显句论》《入中论》与僧肇《不真空论》“不动真际为诸法立处”，证明细读出对粗读出的等价核包含关系充要地给出有效实现像上的唯一交换因子映射（[@thm-rel-ch02-s02-refinement-factorization-and-realized-image-kernel]），构造针对解脱目标族的极小充分商空间并界定任务同一与全局同一的重合准则（[@thm-rel-ch02-s02-target-family-minimal-quotient-and-global-criterion]），最终证明主动控制动作对被动静观的严格精化以及幺半群全控制商作为最粗动态完备本体商的泛极小性（[@thm-rel-ch02-s02-control-refines-passive-and-universal-minimality]）。
+
+上面的绳蛇模型，连同两个分节里的车喻、同义名相、箭喻与顺逆境算例，都放在同一块纤维板上：
+
+::: {.viz src="two-truths-fibers" height="620"}
+二谛纤维板。纤维场景有绳蛇、车喻、毒箭、顺逆境四个有限模型，因子场景检查细读出在实现像上唯一地回到粗读出，标签场景给同一动作加同义名。每个数都由页面穷举算出；七张实验卡可以逐一点开。
+:::
 
 至此，第一卷已经从静态与操作维度厘清了条件依赖拓扑（[第一章](ch01-single-field-and-indra-net.md)）与世俗读出纤维（本章）。然而，心识与宗教经验不仅在单次审察动作下展开，更在**时间轨迹与潜藏记忆**中延续：为什么两个在当前时刻呈现出完全相同表层体验（$q(x) = q(y)$）的心识状态，会在未来的生命历程中分化出截然不同的善恶果报与觉迷走向？《蛙氏奥义书》的醒、梦、熟睡四相与大乘唯识宗的“阿赖耶识种子熏习”如何在动力系统轨迹上得到精确刻画？让我们步入第二卷——**[第三章：醒梦四相与唯识种子熏习](ch03-brahman-axis-and-orthogonal-dream.md)**。

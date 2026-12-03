@@ -50,6 +50,12 @@ Clause (2) constructs an explicit three-stage trajectory $\sigma_0 (\mathtt{Reme
 Clause (3) evaluates the partition stabilization depth on the singleton carrier `Unit` (where the partition is already stable at depth $0$ regardless of how many clock iterations occur) and on the four-state shift carrier `{zero, one, two, three}` (where advancing `.zero` to `.one` in $1$ tick still requires at least $2$ readout-horizon steps to separate the delayed states). The full proof is checked by the Lean kernel.
 :::
 
+The four-state system of §5.2.4 gives the most direct picture of item (1).
+
+::: {.viz src="retention-windows" preset="merge" height="500"}
+The four-state zuowang model with the clock at $t = 1$. The arrows on the left are $F$: both $x_0$ and $x_1$ point to $x_0$, and the discs show that after one step the mass of both sits on $x_0$ ($\tfrac12$ in all). Two worlds that could be told apart at $t = 0$ are one state at $t = 1$, so the event "the start was $x_1$" is forgotten between the two times; the bottom row $H(p_k)$ falls from $2 \ln 2$ to $\ln 2$.
+:::
+
 ---
 
 ## 5.2.3 The Zero-Conditional-Entropy Criterion for Prediction Stability Depth and the Predictive Memory Entropy Lower Bound
@@ -145,6 +151,12 @@ Here states $x_0$ and $x_1$ both output $A$ now and both transition to $x_0$ (re
 3. **Direct Verification of the Two-Time Fiber Counterexample (Verifying [@thm-oph-ch05-s02-two-time-forgetting-and-clock-depth-separation], clause (1))**:
 
    - Consider the historical-origin event $E(x) \iff (x = x_1)$. Under fine observation at $t_0 = 0$, $E$ is constant on every singleton $t_0$-fiber; after one update to $t_1 = 1$, because $F(x_0) = F(x_1) = x_0$, the two worlds $w_1 = x_0$ and $w_2 = x_1$ collapse into the exact same $t_1$-state fiber while $E(x_0) = \mathtt{false} \ne \mathtt{true} = E(x_1)$, providing the explicit later-fiber counterexample pair $(x_0, x_1)$ of `forgot_iff_later_fiber_counterexample`.
+:::
+
+All three groups of numbers in this ledger appear in the figure below.
+
+::: {.viz src="retention-windows" preset="zuowang" height="500"}
+The four-state zuowang model with the clock at $t = 5$. The rows of $x_0$ and $x_1$ are identical, so no window separates them. The bottom row "H(next)" is $H(q_{k+1} \mid W_k)$: it is $\tfrac34 \ln 3 - \tfrac12 \ln 2$ at $k = 0$ and zero from $k = 1$ on, so the stable depth is 1. On the right, $H(X \mid W)$ stays at $\tfrac12 \ln 2$, exactly the extra entropy the full memory of the attached mind carries beyond the minimal predictive projection.
 :::
 
 ::: {.remark #rem-oph-ch05-s02-zhuangzi-xinzhai-zuowang-and-information-bottleneck title="Historical Coordinates and Epistemic Boundaries: Zhuangzi's Xinzhai and Zuowang, Guo Xiang, and Minimal Predictive Sufficiency"}

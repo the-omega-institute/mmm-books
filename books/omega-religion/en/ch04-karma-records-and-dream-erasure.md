@@ -135,6 +135,18 @@ We verify the two main structural properties by hand:
 2. **Structured Negation Escape Chain**: Now adjoin a candidate apophatic predicate satisfying $\mathrm{candidate}(\tau(x)) = \neg\mathrm{candidate}(x)$ (for instance, $\mathrm{candidate}(a,b) = a \oplus b$ or $\neg b$). By `structured_negation_escape_chain`, $\mathrm{candidate}$ takes opposite truth values on the blind pair $(s_0^+, s_0^-)$, achieving **productive separation** of the blind residual and demonstrating **primitive escape** outside the semantic closure of the affirmative vocabulary ($\mathrm{candidate} \notin \mathrm{SemanticClosure}(\Gamma)$).
 :::
 
+The same calculation can be run on the stage: add $d_0, d_1, d_2, d_3$ one at a time and watch where the ordered defect pairs drop and where they stop.
+
+::: {.viz src="apophatic-blind-kernel" preset="twist" height="500"}
+**Every name used, and the blind pairs remain.** Four states $(a, b)$, with target $b$. The lexicon $\Gamma = \{0, 1, a, \neg a\}$ sees only $a$ and is unchanged by $\tau(a, b) = (a, \neg b)$; as its four names are added in turn, the ordered defect pairs fall from $8$ to $4$ and stop there. The four that remain are joined in pairs by $\tau$: they are the residual $\mathrm{blindResidual}(\Gamma, q, \mathrm{target})$ computed above.
+:::
+
+Only a candidate predicate that $\tau$ flips separates these blind pairs.
+
+::: {.viz src="apophatic-blind-kernel" preset="escape" height="500"}
+**A flipped candidate splits the blind pairs.** Once $a \oplus b$ is added, it takes different values on $(s_0^+, s_0^-)$ and on $(s_1^+, s_1^-)$, and the defect falls from $4$ to $0$. In the full lab, switch the candidate to $a$: $\tau$ leaves it unchanged, and the defect stays at $4$.
+:::
+
 ::: {#rem-relig-ch04-dionysius-cusa-and-catuskoti-literature .remark title="Textual Provenance and Model Boundaries: Pseudo-Dionysius, Nicholas of Cusa, and Nagarjuna's Catuskoti"}
 In aligning Eastern and Western apophatic traditions with the theorems of definition escape and structured negation, we maintain a strict separation between primary textual provenance and formal model scope:
 
@@ -151,5 +163,11 @@ The two subchapters that follow develop our formal theory of definition escape, 
 
 - **[4.1 Pseudo-Dionysian Via Negativa, Meister Eckhart's Detachment Filtrations, and the Apophatic Blind Kernel](ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.md)**: Examines Gregory of Nyssa's *Life of Moses*, Pseudo-Dionysius's *Mystical Theology*, and Meister Eckhart's *Abgeschiedenheit* (detachment), proving the antitone contraction of defect relations along expanding definition filtrations, the exact identity between the full-language defect and the blind residual, and the common-kernel witness criterion for escaping the semantic closure $\operatorname{SemanticClosure}(\Gamma)$ ([@thm-rel-ch04-s01-escape-antitone-and-galois-blind-residual]), alongside the topological interior-closure duality of readout-fiber knowledge and possibility operators, surjective-catalog diagonal inadequacy, and the contrast with coarse constant silence ([@thm-rel-ch04-s01-epistemic-fiber-modality-and-diagonal-inadequacy]);
 - **[4.2 The Buddhist Tetralemma (Catuskoti), Transcendental Predicate Escape, and Non-Collapsible Negation Chains](ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.md)**: Examines Nāgārjuna's *Mūlamadhyamakakārikā* on the fourfold negation (*catuṣkoṭi*) and Jizang's *Dasheng Xuanlun* on the Four Levels of Two Truths (*sichong erdi*), establishing the finite classical four-phase law (`stableTrue`, `stableFalse`, `undecided`, `impossible`) on evidence fibers, the proper-part boundary for remainder-leaving expressions, and the fiber-saturation criterion for direct-image complementation ([@thm-rel-ch04-s02-four-phase-law-and-proper-part-boundary]), together with relative complement expansion under universe enlargement, the left-inverse criterion for involutive section-lifted negation, and the context-extension complement charge specification ([@thm-rel-ch04-s02-relative-complement-expansion-and-section-lift]).
+
+The four-state example of this chapter and the examples of the two subchapters share one lab, so they can be compared side by side.
+
+::: {.viz src="apophatic-blind-kernel" height="500"}
+**The apophatic blind-kernel lab.** Its four scenes are four finite examples: Twist is the four-state blind pair and escaping candidate of Section 4.4, Peel is the six-state peeling filtration and fiber modality of Subchapter 4.1, and Phases and Levels are the four-phase partition, image saturation and Jizang's widening negation of Subchapter 4.2. Each card sets the lab to the step the text discusses. The page computes every number in the side panel over the finite states; the green boxes list only Lean theorems cited in this chapter, and the theological readings are marked as models.
+:::
 
 If every static vocabulary of affirmative predicates confronts definition escape and blind-kernel limits, how do religious communities and contemplative lineages sustain binding commitments, vows, and scriptural transmission across historical time? When an external ritual or literal text interface cannot anticipate every future obligation, under what exact conditions do chains of testimony and faith compose? These questions lead directly to Chapter 5 on covenant, vows, and testimonial trust.

@@ -84,6 +84,12 @@ Clause (2) inducts on the additional horizon $r \in \mathbb{N}$: the base case $
 Clause (3) combines a pigeonhole argument with an explicit countdown automaton: because $\varepsilon < 1/2$ forces the predictor to separate the $m$ pre-pulse countdown steps $\{0, \dots, m-1\}$, the pulse step $m$, and the post-pulse quiescent regime $t > m$, any autonomous update machine with fewer than $m + 2$ states must repeat a state across $\{0, 1, \dots, m+1\}$, creating either a premature periodic pulse or a missed pulse; conversely, the $(m+2)$-state chain $0 \to 1 \to \dots \to m \to (m+1)\circlearrowleft$ attains the bound exactly. The full proof is checked by the Lean kernel.
 :::
 
+Arranging the four states of the delayed pulse as four rows by their complete itineraries puts the counts of items (2) and (3) on one table.
+
+::: {.viz src="retention-windows" preset="pulse" height="500"}
+The delayed pulse $s_0 \to s_1 \to s_2 \to s_3 \circlearrowleft$, where only $s_2$ reads $1$, with the clock at $t = 5$. The window has $2 \to 3 \to 4$ blocks; step 3 cuts no new block, and no later step does: refinement depth 2, that is, $\ker W_2 = \ker W_{2+r}$. The block count at each step is exactly $\min(t, 2) + 2$. Amber marks the hardest pair, $s_0$ and $s_3$, which wait until cell 2 ($k^* = 2$).
+:::
+
 ---
 
 ## 5.1.4 Worked Audit of a Four-State Delayed-Pulse Retention Window and Branching Memory Inheritance
@@ -124,6 +130,12 @@ Here $s_0$ represents "2 ticks before the pulse", $s_1$ represents "1 tick befor
    - Suppose an observer retains only the span-$1$ window $W_1$ and defines a memory-inheritance relation $M(u, v) \iff W_1(u) = W_1(v)$.
    - Then from the predecessor $x = s_3$, both $y_1 = s_0$ and $y_2 = s_3$ inherit the exact same span-$1$ memory trace $W_1(s_0) = W_1(s_3) = (0, 0)$, so $M(s_3, s_0)$ and $M(s_3, s_3)$ both hold.
    - Because $s_0 \ne s_3$ (they diverge at step $k = 2$ with $q_2(s_0) = 1 \ne 0 = q_2(s_3)$), the branching witness $(x, y_1, y_2) = (s_3, s_0, s_3)$ immediately certifies that $M$ cannot coincide with numerical equality $\mathrm{Eq}$.
+:::
+
+The branching of item 3 can be seen by stopping at the one-step window.
+
+::: {.viz src="retention-windows" preset="branch" height="500"}
+Keep only the one-step window $W_1$: $s_3$ and $s_0$ both have the window $(0, 0)$ and share one violet bracket (marked $M$). Reading "same window" as memory inheritance $M$, both $M(s_3, s_0)$ and $M(s_3, s_3)$ hold while $s_0 \ne s_3$; the amber dashed rings in cell 2 mark the earliest future witness that separates them, which the window has not yet reached.
 :::
 
 ::: {.remark #rem-oph-ch05-s01-locke-reid-parfit-husserl-commentary title="Historical Coordinates and Epistemic Boundaries: Locke, Reid, Parfit, and Husserl's Phenomenology of Internal Time"}
