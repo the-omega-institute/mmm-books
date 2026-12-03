@@ -78,6 +78,10 @@ Clause (1) uses the fact that singletons in a discrete space are clopen: if $f$ 
 
 Theorem [@thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity], clauses (2) and (3) give an exact geometric realization of Kripke's anti-descriptivist argument. In the double cover $p(z) = z^2$, a point $w \in S^1$ in the base space represents the complete **unlabeled qualitative snapshot** of a symmetric two-object configuration, while the two points in the fiber $p^{-1}(w) = \{+z, -z\}$ are the two numerically distinct individuals sharing that qualitative profile (analogous to Kripke's qualitative twins or Putnam's Twin Earth counterparts). Because no continuous global section $s : S^1 \to S^1$ exists, any purely qualitative description cluster fails globally. By contrast, once an initial baptism fixes the referent $z_0 = +1$ at $t = 0$, the unique lifted path $\tilde{\gamma}$ tracks that exact individual rigidly along its continuous history—even after a full half-rotation of the pair returns the base qualitative snapshot to $w(1) = w(0) = 1$ while swapping the actual individuals ($+1 \mapsto -1$)!
 
+::: {.viz src="naming-loop" preset="monodromy" height="500"}
+**The appearance goes once round, and the two names swap sides.** A point $z$ of the covering circle goes by $z \mapsto z^2$ to the appearance $w(t) = e^{2\pi i t}$ on the base circle; at $t = 0$ the individual at $+1$ is named Alpha and the one at $-1$ Beta. At each small step the page takes, of the two square roots of $w$, the one nearer the last point, so Alpha's history makes only half a turn: at $t = 1$ the appearance is back at $1$, yet Alpha is at $-1$ and Beta at $+1$. This is the monodromy of clause (2) of Theorem [@thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity].
+:::
+
 ## 3.1.4 Monotone Translation Drift and Target-Relative Bi-Interpretation
 
 When names and observational reports are translated across communities or conceptual schemes, deterministic coarse-graining monotonically increases conditional uncertainty, yet designated target questions can remain losslessly translatable without requiring a global bijection.
@@ -143,6 +147,16 @@ We check the global versus target-relative behavior of $(f, g)$ across all four 
   $$
 
 Consequently, even though the two schemes are not globally isomorphic, every question factoring through $\pi_1$ is transported losslessly across the translation boundary via the explicit decoder $d_T = \pi_1 \circ g$.
+:::
+
+::: {.viz src="naming-loop" preset="snapshot" height="500"}
+**The snapshot rule of Calculation 2 picks the wrong individual at $t = 1$.** The rule takes, of the two square roots of $w$, the one whose angle lies in $[0^\circ, 180^\circ)$ and calls it Alpha. For $t < 1$ it happens to follow Alpha's history; at $t = 1$ the appearance is as at $t = 0$, so it still points at $+1$, but Beta is there now. The band outside the covering circle shows the name the rule gives each point, and the ticks on the band mark where it jumps.
+:::
+
+These jumps do not come from a badly placed cut. Clause (1) of Theorem [@thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity] says that a continuous map from the connected circle into a discrete set of names is constant, so every snapshot rule that uses both names must jump somewhere. Moving the cut to $180^\circ$ moves the jumps but does not remove them.
+
+::: {.viz src="naming-loop" preset="namecut" height="500"}
+**The cut at $180^\circ$: two names, two jumps.** The rule calls the points on the right half of the covering circle Alpha and those on the left half Beta, and it jumps at $90^\circ$ and $270^\circ$. When Alpha, followed through its history, crosses $90^\circ$, the rule starts calling Beta Alpha. This is clause (1) of Theorem [@thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity] on the covering circle: a naming that uses both names cannot be continuous everywhere.
 :::
 
 ## 3.1.6 Philosophical History Coordinates and Formal Evidence Boundaries

@@ -144,18 +144,18 @@
     const th = words ? (side ? box.h : Math.min(170, box.h * 0.42)) : 0;
     const pb = side || !words ? { x: box.x, y: box.y, w: box.w - (words ? tw + 18 : 0), h: box.h } : { x: box.x, y: box.y, w: box.w, h: box.h - th - 12 };
     const top = Math.max(1, ...['A', 'B'].flatMap((a) => T[a].flat())), ymax = top * 1.12, ymin = -top * 0.06;
-    const g = { pl: pb.x + (words ? 38 : 8), pr: pb.x + pb.w - 8, pt: pb.y + 8, pb: pb.y + pb.h - (words ? 40 : 8) };
+    const g = { pl: pb.x + (words ? 38 : 8), pr: pb.x + pb.w - 8, pt: pb.y + (words ? 24 : 8), pb: pb.y + pb.h - (words ? 40 : 8) };
     const X = (x) => g.pl + x * (g.pr - g.pl), Y = (y) => g.pb - ((y - ymin) / (ymax - ymin)) * (g.pb - g.pt);
     geo = { kind: 'decide', X, Y, g, tables: null };
     const named = words && g.pr - g.pl >= 360;   // on a narrow plot the legend alone names the lines
     // where the optima are opposite
-    for (const [lo, hi] of oppositeIntervals()) { ctx.fillStyle = TRV.alpha(P.ink, 0.07); ctx.fillRect(X(lo), g.pt, X(hi) - X(lo), g.pb - g.pt); if (words) text(ctx, L('最优相反', 'opposite optima'), (X(lo) + X(hi)) / 2, g.pt + 12, P.dim, { size: 11, face: 'body' }); }
+    for (const [lo, hi] of oppositeIntervals()) { ctx.fillStyle = TRV.alpha(P.ink, 0.07); ctx.fillRect(X(lo), g.pt, X(hi) - X(lo), g.pb - g.pt); if (words) text(ctx, L('最优相反', 'opposite optima'), (X(lo) + X(hi)) / 2, pb.y + 9, P.dim, { size: 11, face: 'body' }); }
     ctx.strokeStyle = TRV.alpha(P.lineHot, 0.9); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(g.pl, g.pt); ctx.lineTo(g.pl, g.pb); ctx.lineTo(g.pr, g.pb); ctx.stroke();
     if (words) {
       for (const v of [0, 0.2, 0.4, 0.6, 0.8, 1]) text(ctx, fmt(v, 1), X(v), g.pb + 12, P.dim, { size: 10 });
       for (let v = 0; v <= top; v += top > 6 ? 2 : 1) text(ctx, String(v), g.pl - 6, Y(v), P.dim, { size: 10, align: 'right' });
       text(ctx, L('险境概率 p →', 'chance of hardship p →'), g.pr, g.pb + 29, P.dim, { size: 10.5, align: 'right', face: 'body' });
-      text(ctx, L('期望损失', 'expected loss'), g.pl + 6, g.pt + 4, P.dim, { size: 10.5, align: 'left', base: 'top', face: 'body' });
+      text(ctx, L('期望损失', 'expected loss'), g.pl - 30, pb.y + 2, P.dim, { size: 10.5, align: 'left', base: 'top', face: 'body' });
     }
     // the four lines: solid = hold back (false), dashed = expand (true)
     for (const a of [0, 1]) for (const [who, col] of [['A', P.cyan], ['B', P.magenta]]) {   // dashed on top, so equal lines still show both
@@ -163,6 +163,8 @@
       const lp = a ? 0.98 : 0.02;   // a false line is named at its left end, a true line at its right end
       if (named) text(ctx, `${who} ${a ? 'true' : 'false'}`, X(lp), Y(E(T[who], a, lp)) - 10, col, { size: 10.5, weight: 600, align: a ? 'right' : 'left' });
     }
+    // the current prediction, under the switching-point labels
+    ctx.save(); ctx.strokeStyle = P.amber; ctx.lineWidth = 2; ctx.shadowColor = P.amber; ctx.shadowBlur = 8; ctx.beginPath(); ctx.moveTo(X(p), g.pt); ctx.lineTo(X(p), g.pb); ctx.stroke(); ctx.restore();
     for (const who of ['A', 'B']) {   // a switching point: the dot where the two lines cross, dropped to the axis and named there
       const sp = switchPoint(T[who]); if (sp == null) continue;
       const col = who === 'A' ? P.cyan : P.magenta, y = Y(E(T[who], 0, sp));
@@ -174,8 +176,7 @@
         text(ctx, lab, X(sp) + 5, g.pb - 9, col, { size: 10, align: 'left' });
       }
     }
-    // the current prediction
-    ctx.save(); ctx.strokeStyle = P.amber; ctx.lineWidth = 2; ctx.shadowColor = P.amber; ctx.shadowBlur = 8; ctx.beginPath(); ctx.moveTo(X(p), g.pt); ctx.lineTo(X(p), g.pb); ctx.stroke(); ctx.restore();
+    // the optima at the current prediction
     for (const [who, col] of [['A', P.cyan], ['B', P.magenta]]) for (const a of optimal(T[who], p)) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(p), Y(E(T[who], a, p)), 6, 0, Math.PI * 2); ctx.fill(); }
     if (!words) return;
     // the two loss tables

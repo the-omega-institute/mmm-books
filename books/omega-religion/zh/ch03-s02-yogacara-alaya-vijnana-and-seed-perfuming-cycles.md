@@ -25,6 +25,12 @@ $$
 
 定理 `iterate_range_card_antitone_and_stable`（**`LEAN ✓`**）证明：映射 $t \mapsto \operatorname{ncard}(\operatorname{range}(F^{[t]}))$ 是严格反单调（`Antitone`）的，且对一切 $t \ge \operatorname{Fintype.card}(Y)$，第 $t$ 步可达像集精确等于 $F$ 的周期点集合 $\operatorname{Function.periodicPts}(F)$！紧接着，定理 `finite_bilateral_trajectory`（**`LEAN ✓`**）进一步指出：在有限载体 $Y$ 上，任何无穷逆向轨道 $\mathrm{orbit} \in \operatorname{BackwardOrbit}(F)$ 的每一个时间坐标 $n \in \mathbb{N}$ 都必然属于周期核 $\operatorname{periodicPts}(F)$；反之，周期核中的每一点 $y \in \operatorname{periodicPts}(F)$ 都作为第 $0$ 坐标**唯一确定**一条双边周期轨迹 $\operatorname{BilateralPeriodicTrajectory}(F)$（其过去半轨由逆向相容条件 $\forall n,\ F(\mathrm{orbit}(n+1)) = \mathrm{orbit}(n)$ 唯一决定，未来半轨由前向更新 $F^{[n]}(y)$ 唯一决定）。
 
+在 3.2.3 节的六状态算例里，支流 $y_1 \to y_2 \to y_3$ 汇入三元环 $c_0 \to c_1 \to c_2 \to c_0$：
+
+::: {.viz src="seed-itineraries" preset="core" height="500"}
+六状态系统，$t = 6$。像的大小依次是 $6, 5, 4, 3, 3, 3, 3$；从 $t = 3$ 起像就是周期核 $\{c_0, c_1, c_2\}$，六枚记号都在核上循环。向后搜索给出 $y_1, y_2, y_3$ 的前驱链长 $0, 1, 2$，三个核上状态的前驱链无穷。
+:::
+
 ---
 
 ## 3.2.2 阿赖耶识追加式记录分辨律、遗忘追忆证书与单叶预测更新
@@ -43,6 +49,12 @@ $$
    \mu_{\operatorname{extendHistory}(h, a)} = \big(\mu_h(\{u \mid u(0) = a\})\big)^{-1} \cdot \operatorname{Measure.map}\big(u \mapsto (k \mapsto u(k+1))\big)\big(\mu_h\big|_{\{u \mid u(0) = a\}}\big),
    $$
    则在按“无穷未来概率法则相等”所取的预测状态商空间 $\operatorname{Quotient}(\operatorname{Setoid.ker}(\mathrm{futureLaw}))$ 上，存在确定的单叶状态更新映射 $\mathrm{update}$，在一切正概率符号上（从而在下一符号边缘分布下几乎处处 `∀ᵐ`）精确计算扩展后的预测商类。
+
+3.2.3 节算例中的两段历史都停在 $c_0$：
+
+::: {.viz src="seed-itineraries" preset="ledger" height="500"}
+两段三步历史，$t = 3$：$y_1 \to y_2 \to y_3 \to c_0$ 与 $c_0 \to c_1 \to c_2 \to c_0$。两者都停在 $c_0$，端点的 $64$ 个读出 $Y \to \mathrm{Bool}$ 没有一个分得开；只追加账本 $\lambda = [y_1, y_2, y_3]$ 与 $\lambda' = [c_0, c_1, c_2]$ 不同，记录读出“账本含 $y_1$”分别回答是与否。
+:::
 
 ---
 

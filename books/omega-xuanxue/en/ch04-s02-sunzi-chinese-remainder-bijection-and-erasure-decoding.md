@@ -167,7 +167,7 @@ We now apply these theorems to the coprime factorization $\mathbb{Z}/60\mathbb{Z
 :::
 
 ::: {.viz src="ganzhi-residues" preset="seven" height="500"}
-**With mod 7 added, erasing mod 5 still leaves only *Yǐmǎo*.** With the four channels $(3, 4, 5, 7)$ the true day is *Yǐmǎo*, $t = 51$ (amber frame), with code word $(0, 3, 1, 2)$; erasing mod 5 leaves $(0, 3, ?, 2)$. Mod 3 and mod 4 narrow the candidates to the *Mǎo* column, $t = 3, 15, 27, 39, 51$, whose residues mod 7 are $3, 1, 6, 4, 2$; only $51$ agrees with $2$, and the kept product is $3 \cdot 4 \cdot 7 = 84 \ge 60$. In the table $(3, 4, 5, 7)$ has minimum distance $d = 2$, so by [@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding] any single erased channel can be recovered; the figure shows the erasure of mod 5.
+**With mod 7 added, erasing mod 5 still leaves only *Yǐmǎo*.** With the four channels $(3, 4, 5, 7)$ the true day is *Yǐmǎo*, $t = 51$ (amber frame), with code word $(0, 3, 1, 2)$; erasing mod 5 leaves $(0, 3, ?, 2)$. Mod 3 and mod 4 narrow the candidates to the *Mǎo* column, $t = 3, 15, 27, 39, 51$, whose residues mod 7 (the small corner digits) are $3, 1, 6, 4, 2$; only $51$ agrees with $2$, and the kept product is $3 \cdot 4 \cdot 7 = 84 \ge 60$. In the table $(3, 4, 5, 7)$ has minimum distance $d = 2$, so by [@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding] any single erased channel can be recovered; the figure shows the erasure of mod 5.
 :::
 
 ::: {.remark #rem-xuan-ch04-s02-sunzi-qin-jiushao-dayan-history title="Historical Notes: From the Orthogonal Idempotents of Sunzi Suanjing to Qin Jiushao's Coprime Reduction Rule"}

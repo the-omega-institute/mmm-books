@@ -117,6 +117,10 @@ $$\mathrm{abc} = [0, 1, 2], \quad \mathrm{acb} = [0, 2, 1], \quad \mathrm{bac} =
 | **4. 既不诚实也不充分** | $\mathrm{Bool}$ | $\lambda \_.\, \mathrm{false}$ | $\lambda \_.\, \mathrm{true}$ | $\lambda m.\, m$ | **违反**（常值 $\mathrm{true} \neq \mathrm{false}$） | **违反**（常值机制抹除状态区分） |
 :::
 
+::: {.viz src="naming-loop" preset="tolerance" height="500"}
+**算例一的两步改写，逐句重算。** 六边形的六个顶点是三个词的六种语序，意义只在 $\mathrm{cab}$ 处为 $1$。在基句 $\mathrm{abc}$ 上，$p_1 = (1\; 2)$ 得 $\mathrm{acb}$，$p_2 = (0\; 1)$ 得 $\mathrm{bac}$（虚线箭头），意义差都是 $0$，两者都在零容差集中；可先做 $p_1$ 到 $\mathrm{acb}$，再在 $\mathrm{acb}$ 上做 $p_2$，就落到 $\mathrm{cab}$，意义差为 $1$，超出阈值 $\varepsilon = 0$。这正是 [@thm-wphil-ch03-naming-translation-and-hermeneutic-fixed-points] 第 4 款的反例：容差集含恒等变换，却对复合不封闭。
+:::
+
 ## 五、 哲学史与语言哲学文献坐标评注
 
 ::: {#rem-wphil-ch03-frege-kripke-quine-gadamer-literature .remark title="从弗雷格、克里普克与蒯因到维特根斯坦与拉卡托斯的形式坐标"}
@@ -132,3 +136,9 @@ $$\mathrm{abc} = [0, 1, 2], \quad \mathrm{acb} = [0, 2, 1], \quad \mathrm{bac} =
 
 - 在 **[3.1 弗雷格涵义与指称、克里普克严格指示词与跨世界追踪](ch03-s01-frege-sense-reference-and-rigid-designators.md)** 中，我们从多元涵义读出在相异个体上的同一性判断分歧、纯语言后处理阻碍与罗素式相容命名图册的双条件精确性定理（定理 [@thm-wp-ch03-s01-sense-identity-and-atlas-exactness]）出发，进一步证明连通变形空间上离散命名的突变律、圆周双覆叠上的唯一因果—历史路径提升与单值性翻转定理（定理 [@thm-wp-ch03-s01-rigid-lifting-and-naming-discontinuity]），刻画克里普克严格指示词如何凭借初始洗礼锚点与连续历史轨迹超越静态定性摹状词选择器，并建立翻译后处理条件熵单调递增律与非双射框架间的目标相对双解释定理（定理 [@thm-wp-ch03-s01-translation-drift-and-biinterpretation]）。
 - 在 **[3.2 伽达默尔诠释学循环、语义不动点与问答逻辑语用学](ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.md)** 中，我们将施莱尔马赫、海德格尔与伽达默尔的诠释学循环形式化为不动点收敛、前理解视域参数分岔与单独可实现性无法保证“视域融合”（相互承认）的严格定理（定理 [@thm-wp-ch03-s02-hermeneutic-fixed-points-and-horizon-fusion]），进而证明柯林武德—伽达默尔问答逻辑与贝尔纳普—辛提卡问题代数之间的有效精化对偶定理及语义闭包逃逸判据（定理 [@thm-wp-ch03-s02-erotetic-duality-and-semantic-novelty]），最后给出跨段落全局叙事标架存在的群值上边缘充要条件与多通道联合无损通信准则（定理 [@thm-wp-ch03-s02-narrative-coherence-coboundary-and-joint-communication]）。
+
+上面的图与 3.1、3.2 节中的图取自同一个完整实验室。在里面可以让外貌绕两圈、反向绕或沿原路退回，移动快照规则的切口，改写六句话的意义、阈值与两步改写，或者翻转三章之间的转换系数。
+
+::: {.viz src="naming-loop" height="620"}
+**名字沿路走的实验室。** 三个场景：覆叠圆周上沿历史追踪的名字与只看快照的名字，三词语序上的局部容差，三章叙事的转换系数能否拼成一部书；六张实验卡依次对应 3.1 节的双覆叠算例、本章算例一与 3.2 节的叙事上边缘算例。
+:::

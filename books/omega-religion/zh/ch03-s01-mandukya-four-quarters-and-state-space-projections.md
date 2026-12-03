@@ -31,6 +31,12 @@ $$
 
 此外，最小充分性定理 `finite_future_window_minimal_sufficiency` 保证了：长度为 $N+1$ 的有限未来窗口 $\operatorname{finiteWindow}(q, F, N)$ 不仅是精化所有单步轨道目标 $\operatorname{orbitTarget}(q, F, i)$（$0 \le i \le N$）的联合读出，而且在一切能够同时恢复这 $N+1$ 个时刻读出的候选概念 $r : X \to C$ 中，它是**最粗（最小充分）**的规范表示。
 
+在 3.1.3 节的四维算例里，核的维数依次是 $3, 2, 1, 1$：
+
+::: {.viz src="seed-itineraries" preset="horizon" height="500"}
+$\mathbb{R}^4$ 上 $T x = (x_2, x_3, x_2, -x_4)$、$C x = x_1$，视界 $N = 2$。窗口已经看见 $x_1$、$x_2$、$x_3$，只剩 $x_4$ 看不见，$\ker_2 = \{x_1 = x_2 = x_3 = 0\}$ 的维数是 $1$。状态 $u = (0, 1, 2, 9)$ 与 $v = (0, 1, 5, -4)$ 到 $N = 1$ 为止都读作 $(0, 1)$，在 $N = 2$ 读出 $2$ 与 $5$ 而分开。
+:::
+
 ---
 
 ## 3.1.2 分阶预测商移位与第四相（Turīya）最粗线性商不变量
@@ -51,6 +57,12 @@ $$
 $$
 
 定理 `future_readout_quotient_is_coarsest_with_unique_dynamics` 证明：商空间 $V / \mathcal{H}$ 具有三项泛性质：（1）一切未来时刻 $k \in \mathbb{N}$ 的读出 $C \circ T^k$ 均精确通过商投影 $\pi_{\mathcal{H}} : V \to V / \mathcal{H}$ 因子分解；（2）对于任何足以决定全部未来读出的线性摘要 $\operatorname{summary} : V \to_{\mathbb{K}} Q$，商投影 $\pi_{\mathcal{H}}$ **唯一地**通过 $\operatorname{range}(\operatorname{summary})$ 因子分解，即 $V / \mathcal{H}$ 是保持全体未来显现的**最粗（极小）线性商**；（3）原始演化 $T$ 在 $V / \mathcal{H}$ 上诱导**唯一**的相容线性动力学 $\widetilde{T} : V / \mathcal{H} \to_{\mathbb{K}} V / \mathcal{H}$。在比较宗教学模型（**`MODEL`**）中，$V / \mathcal{H}$ 剥离了一切永不显现的冗余虚妄坐标，又完整保留了醒、梦、熟睡三态在全部时间步上的可观察定律，构成了第四相 *Turīya* 作为“三相不二基底”的精确代数实现。
+
+同一算例里，核在 $m = 2$ 之后不再收缩，商掉 $\mathrm{hidden} = \operatorname{span}\{e_4\}$ 不丢任何读出：
+
+::: {.viz src="seed-itineraries" preset="turiya" height="500"}
+商视图，$N = 3$。因为 $\ker_2 = \ker_3 = \operatorname{span}\{e_4\}$，噪声坐标 $x_4$ 被商掉，$V/\mathrm{hidden} \cong \mathbb{R}^3$ 上的诱导映射是 $\tilde T(x_1, x_2, x_3) = (x_2, x_3, x_2)$。类 $[u]$ 与 $[v]$ 读出 $0, 1, 2, 1$ 与 $0, 1, 5, 1$，与 $u$、$v$ 的读出词相同。
+:::
 
 ---
 

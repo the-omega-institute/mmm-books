@@ -167,7 +167,7 @@ $$
 :::
 
 ::: {.viz src="ganzhi-residues" preset="seven" height="500"}
-**加上 mod 7，抹去 mod 5 仍只剩乙卯。** 换用 $(3, 4, 5, 7)$ 四个通道，真实的日子是乙卯 $t = 51$（琥珀色框），码字 $(0, 3, 1, 2)$；抹去 mod 5 后只剩 $(0, 3, ?, 2)$。mod 3 与 mod 4 把候选缩到卯这一列的 $t = 3, 15, 27, 39, 51$，它们的 mod 7 余数依次为 $3, 1, 6, 4, 2$，只有 $51$ 与 $2$ 一致，保留积 $3 \cdot 4 \cdot 7 = 84 \ge 60$。表中 $(3, 4, 5, 7)$ 的最小距离为 $d = 2$，按 [@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding] 任意单个通道被抹除都能恢复，图中是抹去 mod 5 的一例。
+**加上 mod 7，抹去 mod 5 仍只剩乙卯。** 换用 $(3, 4, 5, 7)$ 四个通道，真实的日子是乙卯 $t = 51$（琥珀色框），码字 $(0, 3, 1, 2)$；抹去 mod 5 后只剩 $(0, 3, ?, 2)$。mod 3 与 mod 4 把候选缩到卯这一列的 $t = 3, 15, 27, 39, 51$，它们的 mod 7 余数（格角小字）依次为 $3, 1, 6, 4, 2$，只有 $51$ 与 $2$ 一致，保留积 $3 \cdot 4 \cdot 7 = 84 \ge 60$。表中 $(3, 4, 5, 7)$ 的最小距离为 $d = 2$，按 [@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding] 任意单个通道被抹除都能恢复，图中是抹去 mod 5 的一例。
 :::
 
 ::: {.remark #rem-xuan-ch04-s02-sunzi-qin-jiushao-dayan-history title="文献考据：从《孙子算经》三模幂等元到秦九韶《数书九章》大衍总术的约奇弗约偶"}

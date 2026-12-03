@@ -31,6 +31,12 @@ $$
 
 Furthermore, `finite_future_window_minimal_sufficiency` establishes that the finite future window $\operatorname{finiteWindow}(q, F, N)$ is the **minimal sufficient (coarsest)** representation refining all individual orbit targets $\operatorname{orbitTarget}(q, F, i)$ for $0 \le i \le N$: any candidate concept $r : X \to C$ whose canonical target readout refines every individual step $0 \le i \le N$ necessarily refines the entire finite window.
 
+In the four-dimensional calculation of Section 3.1.3 the kernel dimensions run $3, 2, 1, 1$:
+
+::: {.viz src="seed-itineraries" preset="horizon" height="500"}
+$T x = (x_2, x_3, x_2, -x_4)$ and $C x = x_1$ on $\mathbb{R}^4$ at horizon $N = 2$. The window has seen $x_1$, $x_2$ and $x_3$; only $x_4$ remains unseen, and $\ker_2 = \{x_1 = x_2 = x_3 = 0\}$ has dimension $1$. The states $u = (0, 1, 2, 9)$ and $v = (0, 1, 5, -4)$ both read $(0, 1)$ up to $N = 1$ and separate at $N = 2$, where they read $2$ and $5$.
+:::
+
 ---
 
 ## 3.1.2 Graded Prediction-Quotient Shifts and the Coarsest Linear Quotient of Turīya
@@ -51,6 +57,12 @@ $$
 $$
 
 The theorem `future_readout_quotient_is_coarsest_with_unique_dynamics` proves three universal properties of the quotient space $V / \mathcal{H}$: (1) every time-indexed future readout $C \circ T^k$ factors linearly through the quotient projection $\pi_{\mathcal{H}} : V \to V / \mathcal{H}$; (2) for any linear summary $\operatorname{summary} : V \to_{\mathbb{K}} Q$ whose equality implies equality of all future readouts, $\pi_{\mathcal{H}}$ factors **uniquely** through $\operatorname{range}(\operatorname{summary})$, making $V / \mathcal{H}$ the **coarsest sufficient linear quotient**; and (3) the evolution $T$ descends to a **unique** compatible linear operator $\widetilde{T} : V / \mathcal{H} \to_{\mathbb{K}} V / \mathcal{H}$. In our comparative model (**`MODEL`**), $V / \mathcal{H}$ quotients out every unmanifested illusory coordinate while preserving the exact dynamical law governing waking, dreaming, and deep sleep across all time steps—providing a precise algebraic realization of *Turīya* as the non-dual invariant substrate.
+
+In the same calculation the kernels stop shrinking at $m = 2$, and the quotient by $\mathrm{hidden} = \operatorname{span}\{e_4\}$ loses no reading:
+
+::: {.viz src="seed-itineraries" preset="turiya" height="500"}
+The quotient view at $N = 3$. Since $\ker_2 = \ker_3 = \operatorname{span}\{e_4\}$, the noise coordinate $x_4$ is quotiented out, and $V/\mathrm{hidden} \cong \mathbb{R}^3$ carries the induced map $\tilde T(x_1, x_2, x_3) = (x_2, x_3, x_2)$. The classes $[u]$ and $[v]$ read $0, 1, 2, 1$ and $0, 1, 5, 1$, the same words as $u$ and $v$.
+:::
 
 ---
 

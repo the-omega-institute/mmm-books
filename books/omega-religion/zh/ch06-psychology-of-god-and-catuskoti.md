@@ -157,7 +157,7 @@
 本章与两个分节的四组有限模型放在同一个实验里，可以随时切换对照：
 
 ::: {.viz src="restoration-asymmetry" height="500"}
-**复原与补偿实验。** 四个场景对应四组有限模型：“补偿”是 6.2 节与 6.4 节 $\mathrm{Bool}$ 上的创伤与两种修复，“回滚”是分节 6.1 约伯四个状态上的粗略账本与纪念册，“标度”是分节 6.1 两个等权教义维度从 $(2, 1)$ 到 $(1, 2)$ 的标度，“不动点”是 6.3 节与 6.4 节幂集上的四个算子与实在性鸿沟。每张卡把实验放到正文讲到的那一步；右栏的数都由页面在有限模型上逐一算出，绿色框只列本章各节引用的 Lean 定理，神学读法标为模型诠释。
+**复原与补偿实验。** 四个场景对应四组有限模型：“修复”是 6.2 节与 6.4 节 $\mathrm{Bool}$ 上的创伤与两种修复，“回滚”是分节 6.1 约伯四个状态上的粗略账本与纪念册，“标度”是分节 6.1 两个等权教义维度从 $(2, 1)$ 到 $(1, 2)$ 的标度，“不动点”是 6.3 节与 6.4 节幂集上的四个算子与实在性鸿沟。每张卡把实验放到正文讲到的那一步；右栏的数都由页面在有限模型上逐一算出，绿色框只列本章各节引用的 Lean 定理，神学读法标为模型诠释。
 :::
 
 在本章下属的两个专题分节中，我们将上述复原与诠释架构推进至完整的神学与经典诠释学纵深：在 [6.1 奥古斯丁与爱任纽神义论、功能效用补偿与不可抹除创伤残差](ch06-s01-augustinian-irenaean-theodicy-and-compensation-limits.md) 中，我们系统对照《约伯记》、奥古斯丁善之匮乏与自由意志论、爱任纽与约翰·希克的灵魂塑造（Soul-Making）神义论以及莱布尼茨《神义论》，证明传记同一性复原与功能补偿的不对称性及创伤更新—记忆日志联合回滚的单射充要律（[@thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity]）、有限缺陷单调修复的有限步终止律与不变概念下的内在救济阻断定理（[@thm-rel-ch06-s01-defect-termination-and-remedy-obstruction]），以及反报应主义的道德运气控制下降判据与多维效用标度逆转全局最优定理（[@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness]）；在 [6.2 末世个体同一性复原、终极善目标闭包与圣典四重诠释多义性](ch06-s02-eschatological-identity-restoration-and-canonical-polysemy.md) 中，我们探讨末世复原（*apokatastasis*）、阿奎那复活数值同一性与至善（*summum bonum*）目标闭包，证明多指标目标恢复充分性、分叉记忆非同一性与目标闭包等价判据（[@thm-rel-ch06-s02-indexed-identity-and-memory-branching]），并结合俄利根、阿奎那与但丁的四重释经法（*Quadriga*）及天台四悉檀，证明语境参数选择互异不动点、客观诠释的公共不变量因子要求（[@thm-rel-ch06-s02-quadriga-polysemy-and-invariant-factor]）以及灵意扩展对字面基础的定义保守性与观测拓扑不变性（[@thm-rel-ch06-s02-literal-foundation-conservativity]）。

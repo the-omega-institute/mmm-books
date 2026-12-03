@@ -45,6 +45,12 @@ Three Lean 4 kernel-verified theorems (**`LEAN ✓`**) govern the exact relation
 
 In our comparative model (**`MODEL`**), this third theorem provides a transparent formal account of latent seeds (*bīja*) in both deep sleep (*Suṣupti*) and meditative equipoise: two states $x = (s_1, e_0)$ and $y = (s_2, e_0)$ share the same immediate quiescent readout $q(x) = e_0 = q(y)$ at $n = 0$, so they collide in the zero-step kernel $\operatorname{ker}(q)$. Yet because their latent seeds $s_1 \neq s_2$ enter into the coupled transition $F(s, e)$, they are separated at a future step $n \ge 1$ where $q(F^{[n]}(x)) \neq q(F^{[n]}(y))$. Mathematically, latent seeds are the internal coordinates that make the behavioral completion kernel $\operatorname{ker}(\operatorname{completeItinerary}(F, q))$ strictly finer than the instantaneous surface kernel $\operatorname{ker}(q)$.
 
+The two-bit calculation of Section 3.3 shows this on four states:
+
+::: {.viz src="seed-itineraries" preset="split" height="500"}
+The two-bit seed system $F(s, e) = (s \oplus e, s)$ with readout $q(s, e) = e$, read up to horizon $n = 1$. At $n = 0$ the four states fall into two classes, $\{(0,0), (1,0)\}$ and $\{(0,1), (1,1)\}$; one step later the prefixes of $(0,0)$, $(0,1)$, $(1,0)$ and $(1,1)$ are $00$, $10$, $01$ and $11$, all different, so each pair that shares an appearance now is separated by its seed.
+:::
+
 ## 3.2 Periodicity Criterion for Infinite Predecessor Chains and Coherent Record Recovery
 
 Two further structural questions stand at the center of Yogācāra psychology and comparative soteriology. First, when Buddhist scriptures speak of "beginningless cyclic conditioning (*anādi-kāla-prapañca-vāsanā*)," what is the exact dynamical criterion for a state in a finite deterministic system to possess an infinite backward chain of compatible predecessors? Second, when interactions are recorded across a finite family of memory or environment copies, under what exact conditions can a recorded matrix entry be restored by conjugate reversal, and when is restoration mathematically blocked?
@@ -59,6 +65,18 @@ That is, **in any finite deterministic state space, a state admits an infinite b
 
 - **Recurrent Cyclic States on Periodic Attractors ($y \in \operatorname{periodicPts}(\tau)$)**: Any state residing on a periodic cycle not only repeats indefinitely into the future (modeling cyclic rebirth and habitual recurrence, *saṃsāra*), but also admits an infinite compatible predecessor chain extending backward without a first beginning;
 - **Transient Pre-Cyclic States ($y \notin \operatorname{periodicPts}(\tau)$)**: Any state lying on a transient tributary leading into a cycle can be traced backward only finitely many steps before reaching a predecessor-free boundary state.
+
+In the two-bit system of Section 3.3 every state is periodic, so every state has a beginningless chain of predecessors:
+
+::: {.viz src="seed-itineraries" preset="cycle" height="500"}
+The perfuming map $F$ at $n = 3$. $(0,0)$ is a fixed point and $(0,1) \to (1,0) \to (1,1) \to (0,1)$ is a 3-cycle, so all four states are periodic. After three steps every token is back where it started, and the backward search finds an infinite chain ($\leftarrow\infty$) above every state.
+:::
+
+Under the absorbing map $\tilde F(s, e) = (0, s)$ on the same four states, only the fixed point $(0,0)$ stays on a cycle, and the chains of predecessors of the other three break off after finitely many steps:
+
+::: {.viz src="seed-itineraries" preset="transient" height="500"}
+The absorbing map $\tilde F(s, e) = (0, s)$ at $n = 6$. $(1,0)$ and $(1,1)$ have no predecessor ($\leftarrow 0$), $(0,1)$ can be traced back one step ($\leftarrow 1$), and only the fixed point $(0,0)$ has an infinite chain ($\leftarrow\infty$). All four tokens have drained into $(0,0)$, while the itineraries $0000000$, $1000000$, $0100000$ and $1100000$ of $(0,0)$, $(0,1)$, $(1,0)$ and $(1,1)$ still tell the starting states apart.
+:::
 
 To answer the second question, we include a strictly bounded mathematical comparison from finite-dimensional record theory. Let $\mathrm{Copy}$ be a finite decidable type of record copies, let $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$ be an environment record family, let $\rho \in \mathrm{QubitMatrix}$ be a two-level state matrix, and fix entry indices $(i, j) \in \mathrm{Fin}\,2 \times \mathrm{Fin}\,2$. The frozen theorem `phase_record_recovery_criterion` (**`LEAN ✓`**) proves a sharp **trichotomy for phase-record recovery** under `multiRecordChannel`:
 
@@ -166,5 +184,11 @@ The two subchapters that follow deepen the formal model of the four quarters of 
 
 - **[3.1 Mandukya Upanishad Four Quarters, Orthogonal State Projections, and the Turiyan Invariant](ch03-s01-mandukya-four-quarters-and-state-space-projections.md)**: Develops the time-horizon projection model of the *Māṇḍūkya Upaniṣad* and Gauḍapāda's *Kārikā*, proving the finite time-projection expansion and restriction laws, the antitone contraction of observational equality kernels, and the minimal sufficiency of finite future windows ([@thm-rel-ch03-s01-time-projection-restriction-and-kernel-antitone]), followed by the graded prediction-shift stabilization theorem and the universal coarsest linear quotient $V / \mathrm{hidden}$ modulo the all-future hidden kernel $\mathcal{H} = \bigcap_{k\ge 0}\ker(C T^k)$ with unique induced dynamics modeling the invariant substrate of *Turīya* ([@thm-rel-ch03-s01-graded-prediction-shift-and-linear-quotient]);
 - **[3.2 Yogacara Alaya-Vijnana, Seed-Manifestation Perfuming Trajectories, and Predecessor Cycle Recovery](ch03-s02-yogacara-alaya-vijnana-and-seed-perfuming-cycles.md)**: Examines Asaṅga's *Mahāyānasaṃgraha*, Vasubandhu's *Triṃśikā*, and Xuanzang's *Cheng Weishi Lun* on the six seed criteria and innate versus newly perfumed seeds, establishing antitone iterated-image contraction to the periodic core and unique zero-coordinate anchoring of bilateral periodic trajectories ([@thm-rel-ch03-s02-periodic-core-and-bilateral-trajectories]), together with endpoint-only readout blindness versus append-only record-ledger distinguishability, the coherent remember-forget-recall finite-history certificate, and the unifilar predictive-state update on future-law quotients ([@thm-rel-ch03-s02-record-distinguishability-and-forgetting-certificate]).
+
+The full lab below gathers the calculations of this chapter and its two subchapters: the two-bit seed system, the four quarters read as a time horizon, and the storehouse with its periodic core and ledgers. The numbers on the screen are computed by the page on these finite models and are an aid to understanding; the general statements rest on the Lean theorems.
+
+::: {.viz src="seed-itineraries" height="620"}
+The full lab: the scene buttons switch between the two bits, the four quarters and the storehouse; the variant buttons change the map, the view or the mode; the rail steps the horizon or the time; the seven experiment cards can be opened one by one.
+:::
 
 Having traced how consciousness and latent dispositions evolve across time under a given vocabulary of readouts, we now encounter the boundary that confronts both Eastern and Western contemplative traditions when they turn toward the ultimate: in verse 7 of the *Māṇḍūkya Upaniṣad*, *Turīya* is characterized purely through a cascade of negations ("neither inward-knowing, nor outward-knowing, nor both, nor a mass of cognition, unseen, beyond empirical dealings, ungraspable, without distinguishing marks, unthinkable, unnameable"), a move echoed by Nāgārjuna's fourfold negation (*catuṣkoṭi*) and Christian apophatic theology in Pseudo-Dionysius's *Mystical Theology*. **Why does every finite conceptual vocabulary possess an inescapable blind kernel when confronting a transcendent target distinction, and how does structured apophatic negation differ from ordinary complementation within a fixed domain?** We turn to these questions in **[Chapter 4: Apophatic Theology and Ineffability](ch04-karma-records-and-dream-erasure.md)**.

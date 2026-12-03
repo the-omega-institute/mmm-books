@@ -136,6 +136,16 @@ Consider a philosophical dialogue with three pairwise overlapping chapters $I = 
 2. **Frustrated non-coboundary narrative**: If every pairwise overlap demands an ironic inversion ($t_{12} = t_{23} = t_{13} = -1$), the holonomy product around the triangle is $t_{12} t_{23} t_{31} = (-1)^3 = -1 \neq +1$. Because any coboundary satisfies $(u_1^{-1} u_2)(u_2^{-1} u_3)(u_3^{-1} u_1) = +1$, no global interpretive frame $(g_1, g_2, g_3) \in \mathbb{Z}_2^3$ exists.
 :::
 
+::: {.viz src="naming-loop" preset="coboundary" height="500"}
+**Case 1 of Calculation 3: the three chapters make one book.** The three vertices of the triangle are the three chapters, and the edges carry the transitions $t_{12} = -1$, $t_{23} = -1$, $t_{13} = +1$. The arrows start from the reading $+1$ of chapter 1, pass $-1$ to chapter 2 and $+1$ to chapter 3, and back at chapter 1 they require $+1$, as at the start. Checking the eight readings one by one, exactly two, $u = (+1, -1, +1)$ and $(-1, +1, -1)$, satisfy $t_{ij} = u_i^{-1} u_j$. This is the side of Theorem [@thm-wp-ch03-s02-narrative-coherence-coboundary-and-joint-communication] where the transitions are a coboundary and a global frame exists.
+:::
+
+Make the third transition an ironic flip as well, and the product round the loop turns from $+1$ to $-1$: the three chapters no longer fit together.
+
+::: {.viz src="naming-loop" preset="frustrated" height="500"}
+**Case 2 of Calculation 3: three ironic flips, and the loop contradicts itself.** Starting from $+1$ at chapter 1, chapter 2 gets $-1$ and chapter 3 gets $+1$, and back at chapter 1 the loop requires $-1$. The product round the loop is $t_{12} t_{23} t_{31} = (-1)^3 = -1$, while every coboundary gives $+1$; none of the eight readings fits, and no global frame exists.
+:::
+
 ## 3.2.6 Philosophical History Coordinates and Formal Evidence Boundaries
 
 ::: {.remark #rem-wp-ch03-s02-schleiermacher-gadamer-hintikka-boundaries title="Bridging Continental Hermeneutics and Analytic Erotetic Logic"}

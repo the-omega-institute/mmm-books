@@ -66,7 +66,7 @@
   const collisions = (log, k) => defect(range(k), (i) => rec(i, log), (i) => i);
 
   /* ---------- the two-doctrine scale ---------- */
-  const scaleAt = (k) => ({ a10: 20 - k, b10: 10 + k });           // α = a10 / 10, β = b10 / 10
+  const scaleAt = (k) => ({ a10: 20 - k, b10: 11 + k });           // α = a10 / 10, β = b10 / 10
   const util10 = (s, d, a) => (d && a ? s.a10 : !d && !a ? s.b10 : 0);
   const E20 = (s, a) => util10(s, true, a) + util10(s, false, a);    // E(a) = (½ u(true, a) + ½ u(false, a)), in twentieths
   const prefers = (s, d) => [true, false].filter((a) => [true, false].every((b) => b === a || util10(s, d, a) > util10(s, d, b)));
@@ -151,7 +151,7 @@
     const narrow = bx.w < 600, heads = narrow ? ['x', 'harm(x)', 'repair(·)'] : ['x', 'harm(x) = ¬x', `repair(harm(x)), repair = ${REPAIR[rep].code}`];
     if (words) heads.forEach((h, j) => { const s = fit(ctx, h, 12, colW - 8); text(ctx, h, cx(j), Math.max(bx.y + 10, ys[0] - r - 40), j === k ? P.amber : P.dim, { align: 'center', size: s }); });
     // the column in view
-    frame(ctx, cx(k) - colW / 2 + 8, ys[0] - r - (words ? 24 : 12), colW - 16, ys[1] - ys[0] + 2 * r + (words ? 52 : 24), { stroke: P.amber, fill: P.amber, fillAlpha: 0.04, lw: 1.4 });
+    if (!TRV.thumbMode) frame(ctx, cx(k) - colW / 2 + 8, ys[0] - r - (words ? 24 : 12), colW - 16, ys[1] - ys[0] + 2 * r + (words ? 52 : 24), { stroke: P.amber, fill: P.amber, fillAlpha: 0.04, lw: 1.4 });
     range(2).forEach((x) => {
       const y = ys[x], tr = traj(x, rep);
       if (words) text(ctx, `x = ${BN[x]}`, bx.x + labW - 12, y, P.ink, { align: 'right', size: fit(ctx, `x = ${BN[x]}`, 12.5, labW - 14), weight: 600 });
@@ -210,7 +210,7 @@
     { const [a1, b1] = toward(jp[1][0], jp[1][1], jp[2][0], jp[2][1], r + 5), [a2, b2] = toward(jp[2][0], jp[2][1], jp[1][0], jp[1][1], r + 8); arrow(ctx, a1, b1, a2, b2, P.violet, { width: 1.6 }); }
     RX.forEach((_, i) => {
       const scanned = i < k, coll = scanned && members(recName(rec(i, lg)), k).length > 1, just = i === k - 1;
-      token(ctx, pos[i][0], pos[i][1], r, { fill: scanned ? (coll ? P.magenta : P.cyan) : null, stroke: scanned ? null : TRV.alpha(P.ink, 0.55), ring: just ? P.amber : null });
+      token(ctx, pos[i][0], pos[i][1], r, { fill: scanned ? (coll ? P.magenta : P.cyan) : null, stroke: scanned ? null : TRV.alpha(P.ink, 0.55), ring: just && !TRV.thumbMode ? P.amber : null });
       if (words) text(ctx, RN[i], pos[i][0], pos[i][1] + r + 12, P.ink, { align: 'center', size: clamp(r * 0.5, 10, 12.5) });
     });
     if (words) {
@@ -236,7 +236,7 @@
     // the two doctrines: bars for a = true and a = false, scale 0 … 2
     [true, false].forEach((d, q) => {
       const r = R[q], g = geo(r), bw = Math.min(r.w * 0.3, 70), xs = [r.x + r.w * 0.3, r.x + r.w * 0.7];
-      if (narrow) frame(ctx, r.x, r.y, r.w, r.h, { fillAlpha: 0.03 }); else frame(ctx, r.x, g.top - 8, r.w, g.base - g.top + (words ? 40 : 16), { fillAlpha: 0.03 });
+      if (narrow) frame(ctx, r.x, r.y, r.w, r.h, { fillAlpha: 0.03 }); else frame(ctx, r.x, g.top - 8, r.w, g.base - g.top + (words ? 52 : 16), { fillAlpha: 0.03 });
       if (words) text(ctx, `d = ${d}  ·  p = 1/2`, r.x + r.w / 2, g.title, P.ink, { align: 'center', size: fit(ctx, `d = false  ·  p = 1/2`, 12.5, r.w - 12, null, 9), weight: 600 });
       [true, false].forEach((a, j) => {
         const v = util10(s, d, a), y = g.base - g.hMax * v / 20, pref = prefers(sk, d).includes(a);
@@ -291,7 +291,7 @@
       if (inAct) { ctx.strokeStyle = TRV.alpha(P.ink, 0.85); ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(pos[Sx][0], pos[Sx][1], r + 11, 0, kit.TAU); ctx.stroke(); ctx.setLineDash([]); }
       if (words) {
         const nm = subName(op, Sx);
-        text(ctx, nm, pos[Sx][0], pos[Sx][1] + r + (inAct ? 24 : 15), checked ? P.ink : P.dim, { align: 'center', size: clamp(r * 0.5, 11, 14) });
+        text(ctx, nm, pos[Sx][0], pos[Sx][1] + r + (inAct ? 29 : 15), checked ? P.ink : P.dim, { align: 'center', size: clamp(r * 0.5, 11, 14) });
         if (inAct) text(ctx, 'actual', pos[Sx][0] + r + 16, pos[Sx][1] - r - 4, P.ink, { size: 11 });
       }
     });
@@ -413,7 +413,7 @@
     let big, hud, note, pm, ps;
     if (S.scene === 'harm') {
       const vb = valueBack(S.repair), ib = idBack(S.repair), H = HM(), done = k === 2, nv = vb.filter(Boolean).length, ni = ib.filter(Boolean).length;
-      big = L(`补偿 · repair = ${REPAIR[S.repair].code}`, `Repair · repair = ${REPAIR[S.repair].code}`);
+      big = L(`修复 · repair = ${REPAIR[S.repair].code}`, `Repair · repair = ${REPAIR[S.repair].code}`);
       hud = k === 0 ? L('两个个体 false 与 true', 'two individuals, false and true') : k === 1 ? L('harm = ¬：两者对调', 'harm = ¬: the two are swapped')
         : L(`效用补回 ${nv}/2 · 身份复原 ${ni}/2`, `value paid back ${nv}/2 · identity restored ${ni}/2`);
       note = k < 2 ? L('创伤 harm = ¬ 把两个个体对调；value 把两者读成同一个 ()，所以看不出变化。', 'The harm ¬ swaps the two individuals; value reads both as the same (), so it sees no change.')

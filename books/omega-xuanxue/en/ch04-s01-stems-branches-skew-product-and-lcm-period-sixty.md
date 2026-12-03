@@ -142,7 +142,7 @@ We summarize the six *Jiǎ* decade heads, timestamp intervals, modular shift for
 This table displays the exact fibration of $\mathcal{G}_{60} \cong \mathbb{Z}/60\mathbb{Z}$ over the base cycle $\mathbb{Z}/10\mathbb{Z}$ and the decade quotient $\mathbb{Z}/6\mathbb{Z}$: both the six decade heads and the six void-branch pairs trace order-$6$ orbits in $\mathbb{Z}/12\mathbb{Z}$ with stride $-2 \equiv 10 \pmod{12}$.
 
 ::: {.viz src="ganzhi-residues" preset="xun" height="500"}
-**Two void branches per decade, every branch void once in six decades.** Each ten days (one *xún*) the stems go round once while the branches pass through ten places only: cyan marks the ten days of the current decade, the two magenta columns its void branches, and the numbers above the columns count how often each branch has been void. The six decades void *Xū, Hài*; *Shēn, Yǒu*; *Wǔ, Wèi*; *Chén, Sì*; *Yín, Mǎo*; *Zǐ, Chǒu* in turn, and after $60$ steps each branch has been void exactly once, row by row as $\operatorname{Xunkong}(u)$ in the table above.
+**Two void branches per decade, every branch void once in six decades.** Each ten days (one *xún*) the stems go round once while the branches pass through ten places only: cyan marks the ten days of the current decade, the two magenta columns its void branches, and the number above each column is the decade that voided that branch. The figure stops in the sixth decade (head *Jiǎyín*, void *Zǐ, Chǒu*): *Xū, Hài* carry $1$, *Shēn, Yǒu* $2$, *Wǔ, Wèi* $3$, *Chén, Sì* $4$, *Yín, Mǎo* $5$ and *Zǐ, Chǒu* $6$, so each branch is void exactly once, row by row as $\operatorname{Xunkong}(u)$ in the table above (decade number $u + 1$).
 :::
 
 ---
