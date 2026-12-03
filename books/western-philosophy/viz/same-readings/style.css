@@ -13,3 +13,7 @@
   .hud-tl .sub { font-size: 11px; }
   .hud-bl { font-size: 10.5px; }
 }
+/* amber marks only the current step or pick: the title, the tagline emphasis and the drawer's bold words take other tokens */
+.hud-tl .big { color: var(--sigma); }
+.tagline em { color: var(--cyan); }
+.sheet li b { color: var(--cyan); }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-title-en="RETENTION//WINDOW · Retention windows">
+<html lang="zh-CN" data-title-en="RETENTION//WINDOW · Retention windows: the earliest future witness, stable depth and forgetting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RETENTION//WINDOW 滞留窗口</title>
-<meta name="description" content="滞留窗口 · Retention windows">
+<title>RETENTION//WINDOW 滞留窗口：最早未来见证、稳定深度与遗忘</title>
+<meta name="description" content="确定性演化 F 下，每个状态留下一行未来读数 q(x), q(F(x)), q(F²(x)), …。滞留窗口 W_t 只看前 t + 1 格：两个当下读数相同的状态，要等窗口伸到它们第一次分岔的那一格（最早未来见证）才分得开；窗口切分停止变细的那一步就是稳定深度，钟表再走也不会加深。三个模型：第五章三态过程、5.1 延迟脉冲、5.2 四态坐忘。">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,20 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="retention-windows">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="RETENTION//WINDOW">RETENTION<b>//</b>WINDOW</h1>
       <div class="tagline">
-        <span class="zh">滞留窗口 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Retention windows · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">滞留窗口 · <em>当下读数相同的两个状态，要看到它们第一次分岔的那一步才分得开；切分不再变细时，多记的只是熵</em></span>
+        <span class="en">Retention windows · <em>two states that read alike now are told apart only once the window reaches their first split; after the cuts stop, extra memory is only entropy</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill" id="pillClock"><span class="zh">钟表</span><span class="en">CLOCK</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillBlocks"><span class="zh">块数</span><span class="en">BLOCKS</span> <strong>—</strong></span>
+      <span class="pill" id="pillDepth"><span class="zh">精化深度</span><span class="en">DEPTH</span> <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +36,37 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="witness" aria-pressed="false"><span class="code">WITNESS</span><span class="cn zh">三态：0 与 1 在 k* = 1 分岔</span><span class="cn en">Three states: 0 and 1 split at k* = 1</span></button>
+        <button class="preset" data-preset="clock" aria-pressed="false"><span class="code">CLOCK</span><span class="cn zh">钟表走 5 步，深度只有 1</span><span class="cn en">Five clock steps, depth only 1</span></button>
+        <button class="preset" data-preset="entropy" aria-pressed="false"><span class="code">ENTROPY</span><span class="cn zh">合并 {0, 1}：熵降 ½ ln 2</span><span class="cn en">Merging {0, 1}: entropy drops by ½ ln 2</span></button>
+        <button class="preset" data-preset="pulse" aria-pressed="false"><span class="code">PULSE</span><span class="cn zh">延迟脉冲：深度 2 后永久稳定</span><span class="cn en">Delayed pulse: stable for good after depth 2</span></button>
+        <button class="preset" data-preset="branch" aria-pressed="false"><span class="code">BRANCH</span><span class="cn zh">一步窗口：s₃ 的记忆分岔</span><span class="cn en">One-step window: the memory of s₃ branches</span></button>
+        <button class="preset" data-preset="merge" aria-pressed="false"><span class="code">MERGE</span><span class="cn zh">两个时刻：x₀ 与 x₁ 并到一处</span><span class="cn en">Two times: x₀ and x₁ merge</span></button>
+        <button class="preset" data-preset="zuowang" aria-pressed="false"><span class="code">ZUOWANG</span><span class="cn zh">坐忘：多记的 ½ ln 2 无用</span><span class="cn en">Sitting in forgetfulness: the extra ½ ln 2 is idle</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
+
     <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
-      </div>
+      <h2><span class="zh">选一对状态</span><span class="en">Pick a pair</span><span class="aside">k*</span></h2>
+      <p class="note"><span class="zh">点舞台上的一行，它与上一次点中的状态组成一对；琥珀色标出这一对第一次分岔的那一格。</span><span class="en">Click a row on the stage: it pairs with the state clicked before, and amber marks the first cell where the two differ.</span></p>
+      <p class="note" id="pairNote"></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：每个状态一行，左边是演化 F 的箭头，中间是未来读数，滞留窗口覆盖前 t + 1 格，右边是先验质量" data-aria-en="Stage: one row per state, the arrows of the evolution F on the left, the future readings in the middle with the retention window over the first t + 1 cells, the prior mass on the right">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="three" aria-pressed="true"><span class="zh">三态</span><span class="en">Three states</span></button>
+        <button class="chip" data-scene="pulse" aria-pressed="false"><span class="zh">脉冲</span><span class="en">Pulse</span></button>
+        <button class="chip" data-scene="zuowang" aria-pressed="false"><span class="zh">坐忘</span><span class="en">Zuowang</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +75,43 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2><span class="zh">钟表时间与精化深度</span><span class="en">Clock time and refinement depth</span></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="三个模型的精化深度随钟表步数的变化" data-aria-en="Refinement depth of the three models against clock steps"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2><span class="zh">下一步读数的条件熵 H(q_{t+1} | W_t)</span><span class="en">Entropy of the next reading H(q_{t+1} | W_t)</span></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="给定窗口时下一步读数的条件熵" data-aria-en="Conditional entropy of the next reading given the window"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">ker W_t</span></h2>
       <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
+        <div class="key"><dt><span class="zh">滞留窗口 W_t 分出的块</span><span class="en">Blocks of the retention window W_t</span></dt><dd><b id="roBlocks">—</b><span id="roBlocksSub"></span></dd></div>
+        <div class="c"><dt><span class="zh">这一对的最早未来见证 k*</span><span class="en">Earliest future witness k* of the pair</span></dt><dd id="roWitness">—</dd></div>
+        <div class="m"><dt><span class="zh">钟表 t 与精化深度</span><span class="en">Clock t and refinement depth</span></dt><dd id="roDepth">—</dd></div>
+        <div class="wide"><dt><span class="zh">只留窗口时忘掉的熵 H(X | W_t)（nats）</span><span class="en">Entropy forgotten by keeping only the window, H(X | W_t) (nats)</span></dt><dd id="roForget">—</dd></div>
+        <div class="wide"><dt><span class="zh">下一步读数的条件熵 H(q_{t+1} | W_t)</span><span class="en">Entropy of the next reading, H(q_{t+1} | W_t)</span></dt><dd id="roNext">—</dd></div>
+        <div class="wide"><dt><span class="zh">F 走一步的熵降 H(pₜ) − H(pₜ₊₁)</span><span class="en">Entropy drop of one step of F, H(pₜ) − H(pₜ₊₁)</span></dt><dd id="roStep">—</dd></div>
       </dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="three"><span class="ok">LEAN ✓</span><span><span class="zh">当下读数相同的两个状态，最早未来见证距离为 d，当且仅当 d > 0、两条完整轨迹在第 d 步不同、且在 d 之前每一步都相同。已冻结：</span><span class="en">For two states with equal current readings, the earliest future witness distance is d if and only if d > 0, the two complete itineraries differ at step d and agree at every step before d. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness" href="#" target="_blank" rel="noopener">memory_is_earliest_future_witness</a></span></div>
+      <div class="lean" data-scenes="three"><span class="ok">LEAN ✓</span><span><span class="zh">三态过程 0 ↦ 0、1 ↦ 2、2 ↦ 2，读数 q(0) = q(1) = A、q(2) = B，不存在宏观过程 F̄ 使 q ∘ F = F̄ ∘ q；存在钟表走多少步精化深度都为 0 的系统，也存在精化深度至少为 2 的系统。已冻结：</span><span class="en">For the three-state process 0 ↦ 0, 1 ↦ 2, 2 ↦ 2 with readings q(0) = q(1) = A, q(2) = B, there is no macro process F̄ with q ∘ F = F̄ ∘ q; there is a system whose refinement depth is 0 however far the clock runs, and one whose depth is at least 2. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization" href="#" target="_blank" rel="noopener">deterministic_three_state_process_has_no_macro_factorization</a> · <a class="leanref" data-lean-gid="D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth" href="#" target="_blank" rel="noopener">clock_time_does_not_determine_refinement_depth</a></span></div>
+      <div class="lean" data-scenes="three"><span class="ok">LEAN ✓</span><span><span class="zh">确定性演化走一步，状态分布的香农熵下降量等于转移联合分布的条件熵，非负；下降为 0 当且仅当演化在当前支撑上是单射。已冻结：</span><span class="en">One step of a deterministic update lowers the Shannon entropy of the state law by exactly the conditional entropy of the transition joint law, which is nonnegative; the drop is 0 if and only if the update is injective on the current support. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Entropy/Forgetting/DeterministicEntropyStep.deterministic_entropy_step" href="#" target="_blank" rel="noopener">deterministic_entropy_step</a></span></div>
+      <div class="lean" data-scenes="pulse" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若 ker W_m = ker W_{m+1}，则对一切 r 都有 ker W_m = ker W_{m+r}：窗口切分一旦停一步，就永远停下。已冻结：</span><span class="en">If ker W_m = ker W_{m+1}, then ker W_m = ker W_{m+r} for every r: once the window stops cutting for one step, it stops for good. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/PredictionCertificates/FiniteHistoryPermanentStability.finite_history_relation_stable_forever" href="#" target="_blank" rel="noopener">finite_history_relation_stable_forever</a></span></div>
+      <div class="lean" data-scenes="pulse" hidden><span class="ok">LEAN ✓</span><span><span class="zh">延迟 m 步的脉冲：视界 H 的静态预测最少要 min(H, m) + 2 个标签，自治更新的预测机最少要 m + 2 个状态。已冻结：</span><span class="en">A pulse delayed by m steps: static prediction to horizon H needs at least min(H, m) + 2 labels, and a self-updating predictor needs at least m + 2 states. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Prediction/DelayedPulseMemoryGap.delayed_pulse_memory_gap" href="#" target="_blank" rel="noopener">delayed_pulse_memory_gap</a></span></div>
+      <div class="lean" data-scenes="pulse" hidden><span class="ok">LEAN ✓</span><span><span class="zh">允许分岔的记忆继承关系 M（某个前驱同时继承到两个不同后继）不可能与相等关系一致。已冻结：</span><span class="en">A memory-inheritance relation M that allows branching (one predecessor inherited by two different successors) cannot coincide with equality. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_memory_is_not_equality" href="#" target="_blank" rel="noopener">branching_memory_is_not_equality</a></span></div>
+      <div class="lean" data-scenes="zuowang" hidden><span class="ok">LEAN ✓</span><span><span class="zh">有限状态系统必有稳定深度 m：ker W_m 等于完整轨迹的相等核；在处处为正的先验下，预测稳定深度等于使 H(q_{m+1} | W_m) = 0 的最小 m。已冻结：</span><span class="en">A finite-state system has a stable depth m at which ker W_m equals the kernel of the complete itinerary; under a prior that is positive everywhere, the prediction stability depth is the least m with H(q_{m+1} | W_m) = 0. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/PredictionCertificates/FiniteStableDepth.finite_state_has_stable_depth" href="#" target="_blank" rel="noopener">finite_state_has_stable_depth</a> · <a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Prediction/ConditionalEntropyStability.prediction_stability_depth_eq_conditional_entropy_zero" href="#" target="_blank" rel="noopener">prediction_stability_depth_eq_conditional_entropy_zero</a></span></div>
+      <div class="lean" data-scenes="zuowang" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对任一精确预测记忆 r（q 经由 r 分解，r ∘ F 也经由 r 分解），典范预测投影在给定 q 时的条件熵不超过 r 的条件熵。已冻结：</span><span class="en">For every exact predictive memory r (q factors through r, and so does r ∘ F), the conditional entropy of the canonical predictive projection given q is at most that of r. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Prediction/PredictiveMemoryEntropyLowerBound.predictive_memory_entropy_lower_bound" href="#" target="_blank" rel="noopener">predictive_memory_entropy_lower_bound</a></span></div>
+      <div class="lean" data-scenes="zuowang" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在 t₀ < t₁ 之间遗忘事件 E，当且仅当 E 在册、在 t₀ 的每根读出纤维上取常值，而在 t₁ 有读出相同、E 不同的两个世界。已冻结：</span><span class="en">An event E is forgotten between t₀ < t₁ if and only if E stays on the ledger, is constant on every readout fiber at t₀, and at t₁ two worlds with equal readouts differ on E. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/TwoTimeKnowledge.forgot_iff_later_fiber_counterexample" href="#" target="_blank" rel="noopener">forgot_iff_later_fiber_counterexample</a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：把窗口读成胡塞尔的滞留与前摄、把精化深度读成柏格森的绵延、把合并无用区分读成庄子的坐忘、把共享窗口读成洛克式的记忆继承，是本书的哲学诠释，不是 Lean 定理的内容。</span><span class="en">Model reading: taking the window as Husserl's retention and protention, refinement depth as Bergson's duration, merging idle distinctions as Zhuangzi's sitting in forgetfulness, and a shared window as Lockean memory inheritance, is the book's philosophical interpretation, not part of the Lean theorems.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：轨迹、块、最早见证与精化深度在有限状态上逐个算出（向前看 24 步），熵用双精度、以 nats 计。三个模型的深度并排比较只是这三个例子的数值。</span><span class="en">A numerical illustration on the page, not a proof: itineraries, blocks, earliest witnesses and refinement depths are computed state by state (24 steps ahead), entropies in double precision and in nats. Comparing the depths of the three models is a fact about these three examples only.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +126,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="5" step="any" value="0" aria-label="时间轴：钟表步数，也是滞留窗口的深度" data-aria-en="Rail: clock steps, which is also the depth of the retention window">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">one step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
     </div>
   </footer>
 </div>
@@ -127,21 +138,29 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">舞台上每个状态占一行：左边的箭头是确定性演化 F，中间第 k 格是 q(F^k(x))，右边是先验质量 p(x)。钟表走到 t，滞留窗口 W_t = (q₀, …, q_t) 就覆盖前 t + 1 格；窗口完全相同的行归为一块（右侧紫色括号）。行按完整轨迹的字典序排列，所以每一步的块都是相邻的行。本页是数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>最早未来见证。</b>选一对当下读数相同的状态，琥珀色圈出它们第一次不同的那一格 k*。窗口要伸到 k* 才分得开它们；短于 k* 的窗口把它们当作同一段记忆。</li>
+        <li><b>精化深度不是钟表时间。</b>表头的紫色 +1 标出窗口真正切出新块的那几步。三态过程只切一次，延迟脉冲切两次，此后钟表再走，块数不变。</li>
+        <li><b>稳定深度与熵。</b>窗口不再变细的那一步，下一步读数的条件熵 H(q_{t+1} | W_t) 也恰好归零。只留窗口时忘掉的熵 H(X | W_t) 若停在正值（坐忘模型中的 ½ ln 2），那就是对预测毫无用处的区分。</li>
+        <li><b>分岔记忆。</b>把“窗口相同”当作记忆继承关系 M：一步窗口下 s₃ 同时继承到 s₀ 与 s₃，而 s₀ ≠ s₃，所以 M 不是数值同一。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch05-observer-is-universe.html#thm-phil-ch05-memory-witness-and-clock-depth-separation" target="_top">第五章 · 记忆即最早未来见证</a> · <a href="../../zh/ch05-observer-is-universe.html#ex-phil-ch05-three-state-memory-and-forgetting-entropy" target="_top">三态算例</a> · <a href="../../zh/ch05-s01-locke-husserl-memory-chains-and-retention-windows.html#ex-oph-ch05-s01-delayed-pulse-and-branching-fission-audit" target="_top">5.1 延迟脉冲与分岔记忆</a> · <a href="../../zh/ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.html#ex-oph-ch05-s02-four-state-zuowang-and-predictive-entropy-audit" target="_top">5.2 四态坐忘</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">Each state has one row on the stage: the arrows on the left are the deterministic evolution F, the k-th cell in the middle is q(F^k(x)), and on the right is the prior mass p(x). When the clock reaches t, the retention window W_t = (q₀, …, q_t) covers the first t + 1 cells; rows with identical windows form one block (the violet brackets on the right). Rows are sorted by their complete itineraries, so the blocks of every step are runs of adjacent rows. The page is a numerical illustration, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>The earliest future witness.</b> Pick two states that read alike now; amber circles the first cell k* where they differ. The window must reach k* to tell them apart; a window shorter than k* treats them as one strand of memory.</li>
+        <li><b>Refinement depth is not clock time.</b> The violet +1 in the header marks the steps at which the window really cuts a new block. The three-state process cuts once, the delayed pulse twice; after that the clock runs on and the blocks stay the same.</li>
+        <li><b>Stable depth and entropy.</b> At the step where the window stops refining, the entropy of the next reading H(q_{t+1} | W_t) drops to zero as well. If the entropy forgotten by keeping only the window, H(X | W_t), stays positive (½ ln 2 in the zuowang model), that is a distinction of no use for prediction.</li>
+        <li><b>Branching memory.</b> Read "same window" as a memory-inheritance relation M: with a one-step window s₃ inherits both s₀ and s₃, yet s₀ ≠ s₃, so M is not numerical identity.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch05-observer-is-universe.html#thm-phil-ch05-memory-witness-and-clock-depth-separation" target="_top">Chapter 5 · Memory as the earliest future witness</a> · <a href="../../en/ch05-observer-is-universe.html#ex-phil-ch05-three-state-memory-and-forgetting-entropy" target="_top">The three-state example</a> · <a href="../../en/ch05-s01-locke-husserl-memory-chains-and-retention-windows.html#ex-oph-ch05-s01-delayed-pulse-and-branching-fission-audit" target="_top">5.1 The delayed pulse and branching memory</a> · <a href="../../en/ch05-s02-zhuangzi-zuowang-forgetting-entropy-and-refinement-depth.html#ex-oph-ch05-s02-four-state-zuowang-and-predictive-entropy-audit" target="_top">5.2 The four-state zuowang model</a></p>
     </div>
+    <h3 class="evh"><span class="zh">全部依据</span><span class="en">All evidence</span></h3>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">完备化条件熵的单调性：若 completion = factor ∘ otherCompletion（factor 满射），则给定观测时 completion 的条件熵不超过 otherCompletion 的条件熵。已冻结：</span><span class="en">Monotonicity of completion entropy: if completion = factor ∘ otherCompletion with factor surjective, the conditional entropy of completion given the observation is at most that of otherCompletion. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Entropy/Forgetting/CompletionEntropyMinimality.completion_conditional_entropy_le_of_factorization" href="#" target="_blank" rel="noopener">completion_conditional_entropy_le_of_factorization</a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">被遗忘的区分阻断精化：若 past x ≠ past y 而 future x = future y，则 past 不经由 future 分解。已冻结：</span><span class="en">A forgotten distinction blocks refinement: if past x ≠ past y while future x = future y, then past does not factor through future. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Discussion/ForgottenDistinctionPrecludesRefinement.forgotten_distinction_precludes_refinement" href="#" target="_blank" rel="noopener">forgotten_distinction_precludes_refinement</a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">有限窗口的极小充分性：W_n 决定 q₀, …, q_n 中的每一个，且任何决定这 n + 1 个读数的读出都经由 W_n 之上；对每个 n，W_n 对它自己是充分的，却不足以决定全部未来。已冻结：</span><span class="en">Minimal sufficiency of a finite window: W_n determines each of q₀, …, q_n, and every readout that determines these n + 1 readings refines W_n; for every n, W_n is sufficient for itself but not for the whole future. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Sufficiency/FiniteWindowMinimalSufficiency.finite_window_minimal_sufficiency" href="#" target="_blank" rel="noopener">finite_window_minimal_sufficiency</a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Sufficiency/SufficiencyIsTargetRelative.finite_window_sufficient_but_all_future_not" href="#" target="_blank" rel="noopener">finite_window_sufficient_but_all_future_not</a></span></div>
   </div>
 </div>
 <script src="main.js"></script>

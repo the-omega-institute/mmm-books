@@ -45,7 +45,7 @@
     const: { name: ['常值', 'const'], form: 'Y ≡ F', t: [[false, false], [false, false]] },
     treat: { name: ['随处方', 'treat'], form: 'Y = x', t: [[false, true], [false, true]] },
     no: { name: ['无效应', 'no effect'], form: 'Y = u', t: [[false, false], [true, true]] },
-    flip: { name: ['翻转', 'flip'], form: 'Y = x ? ¬u : u', t: [[false, true], [true, false]] }
+    flip: { name: ['翻转', 'flip'], form: 'Y = u ⊕ x', t: [[false, true], [true, false]] }
   };
   const copyT = (t) => t.map((r) => r.slice());
   const RUNGS = ['Obs', 'Int', 'CF'];
@@ -136,6 +136,16 @@
     }
     if (o.halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = P.stage; ctx.strokeText(str, x, y); }
     ctx.fillStyle = color; ctx.fillText(str, x, y); ctx.globalAlpha = 1;
+  }
+  /** Canvas text with subscripts written as _{…} (set smaller and lowered); centred or left-aligned at (x, y). */
+  function textS(ctx, str, x, y, color, o) {
+    o = o || {};
+    const size = o.size || 11, runs = str.split(/(_\{[^}]*\})/).filter(Boolean).map((t) => (t.startsWith('_{') ? { t: t.slice(2, -1), sub: true } : { t, sub: false }));
+    const font = (r) => `${r.sub ? Math.round(size * 0.72) : size}px ${face(o.face)}`;
+    let w = 0; for (const r of runs) { ctx.font = font(r); r.w = ctx.measureText(r.t).width; w += r.w; }
+    let px = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+    ctx.textAlign = 'left'; ctx.textBaseline = o.base || 'middle'; ctx.fillStyle = color;
+    for (const r of runs) { ctx.font = font(r); ctx.fillText(r.t, px, y + (r.sub ? size * 0.3 : 0)); px += r.w; }
   }
   function rrect(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
@@ -271,7 +281,7 @@
 
   /* ---------- scene: ladder ---------- */
   function drawTable(ctx, m, box, which, words, focus) {
-    const { x, y, w, h } = box, hd = words ? 34 : 4, cw = w / 2, ch = Math.min((h - hd - (words ? 38 : 4)) / 2, cw * 0.9), r = clamp(Math.min(cw, ch) * 0.26, 6, 20), gy = y + hd;
+    const { x, y, w, h } = box, hd = words ? 34 : 4, cw = w / 2, ch = Math.min((h - hd - (words ? 38 : 4)) / 2, cw * 1.05), r = clamp(Math.min(cw, ch) * 0.26, 6, 20), gy = y + hd;
     geo.tables[which] = { x, y: gy, cw, ch };
     if (words) {
       text(ctx, `${which} · ${modelName(m)}`, x + w / 2, y + 2, P.sigma, { align: 'center', base: 'top', size: 12.5, weight: 600, face: 'display' });
@@ -299,7 +309,7 @@
     }
     if (words) {
       for (let xx = 0; xx < 2; xx++) text(ctx, `x=${TF(xx)}`, x + cw * xx + cw / 2, gy + 2 * ch + 4, P.dim, { align: 'center', base: 'top', size: 10.5 });
-      text(ctx, `P(Y_F = Y_T) = ${fmtP(agree(m.t))}`, x + w / 2, gy + 2 * ch + 19, P.ink, { align: 'center', base: 'top', size: 11 });
+      textS(ctx, `P(Y_{F} = Y_{T}) = ${fmtP(agree(m.t))}`, x + w / 2, gy + 2 * ch + 19, P.ink, { align: 'center', base: 'top', size: 11.5 });
     }
   }
   const fmtP = (p) => (p === 0 ? '0' : p === 1 ? '1' : '1/2');
@@ -314,7 +324,7 @@
     const focusRung = !done ? (k < 3 ? k : null) : fd != null ? fd : null, focusCol = !done ? P.amber : P.magenta;
     const focus = focusRung == null ? null : { rung: focusRung, color: focusCol };
     geo.tables = {};
-    const th = Math.min(bx.h, tw * 1.45 + 60);
+    const th = Math.min(bx.h, tw * 2.1 + 72);
     drawTable(ctx, S.M, { x: lx, y: bx.y + (bx.h - th) / 2, w: tw, h: th }, 'M', words, focus);
     drawTable(ctx, S.N, { x: lx + tw + mid + gapR, y: bx.y + (bx.h - th) / 2, w: tw, h: th }, 'N', words, focus);
     // the ladder: rungs Obs (bottom), Int, CF (top)
@@ -457,7 +467,7 @@
     identity: [['联合核中读数相同却不相同的对', 'Pairs in the joint kernel that are not the same'], ['类数 |X/∼| · 容量 log₂ |X/∼|', 'Classes |X/∼| · capacity log₂ |X/∼|'], ['联合读出是单射吗', 'Is the joint readout injective'], ['已施加的读出', 'Readouts applied'], ['点中的一对', 'The pair you picked']],
     gluing: [['通过三条边的全局状态', 'Global states that pass all three edges'], ['已检查的候选', 'Candidates checked'], ['“≠” 边的条数', 'Number of “≠” edges'], ['每个顶点上两条边的投影', 'The two projections at each vertex'], ['当前候选 (a, b, c)', 'Current candidate (a, b, c)']],
     gluingS: [['通过三条边的全局状态', 'Global states that pass all three edges'], ['已检查的候选', 'Candidates checked'], ['三个重叠上截面一致吗', 'Do the sections agree on the three overlaps'], ['粘合出的全局截面', 'The glued global section'], ['当前候选 (a, b, c)', 'Current candidate (a, b, c)']],
-    ladder: [['第一处分开 M 与 N 的层', 'First rung that parts M and N'], ['Obs：x = F 时 Y = T 的个数（M · N）', 'Obs: number of Y = T under x = F (M · N)'], ['Int：x = F、x = T 时 Y = T 的个数', 'Int: number of Y = T under x = F, x = T'], ['CF：两张表逐格相同吗', 'CF: are the tables equal cell by cell'], ['P(Y_F = Y_T)（M · N）', 'P(Y_F = Y_T) (M · N)']]
+    ladder: [['第一处分开 M 与 N 的层', 'First rung that parts M and N'], ['Obs：x = F 时 Y = T 的个数（M · N）', 'Obs: number of Y = T under x = F (M · N)'], ['Int：x = F、x = T 时 Y = T 的个数', 'Int: number of Y = T under x = F, x = T'], ['CF：两张表逐格相同吗', 'CF: are the tables equal cell by cell'], ['P(Y<sub>F</sub> = Y<sub>T</sub>)（M · N）', 'P(Y<sub>F</sub> = Y<sub>T</sub>) (M · N)']]
   };
   const yes = (b) => (b ? L('是', 'yes') : L('否', 'no'));
   const eqMark = (b) => `<span class="nummark">${b ? '= ✓' : '≠'}</span>`;

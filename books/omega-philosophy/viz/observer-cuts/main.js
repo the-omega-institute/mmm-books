@@ -287,11 +287,18 @@
         if (e === 2) geo.edge13 = { x: lx, y: ly, r: 30 };
       }
     });
-    // the walked part of the loop
+    // the walked part of the loop, set inside the triangle so that the edges keep their colours
+    const G = [(V[1][0] + V[2][0] + V[3][0]) / 3, (V[1][1] + V[2][1] + V[3][1]) / 3], tr = rd * 0.55;
+    const leg = (i, j) => {
+      const [x0, y0] = V[i], [x1, y1] = V[j], L0 = Math.hypot(x1 - x0, y1 - y0), ex = (x1 - x0) / L0, ey = (y1 - y0) / L0;
+      let nx = -ey, ny = ex; if ((G[0] - (x0 + x1) / 2) * nx + (G[1] - (y0 + y1) / 2) * ny < 0) { nx = -nx; ny = -ny; }
+      const off = clamp(rd * 0.6, 8, 16), d0 = rd + tr + 4;
+      return [[x0 + ex * d0 + nx * off, y0 + ey * d0 + ny * off], [x1 - ex * d0 + nx * off, y1 - ey * d0 + ny * off]];
+    };
     for (let s = 0; s < 3; s++) {
       const q = s < k ? 1 : s === k ? p : 0; if (q <= 0) continue;
-      const [i, j] = walk[s], [x0, y0] = V[i], [x1, y1] = V[j];
-      seg(ctx, x0, y0, x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, P.amber, lw + 1.2, { alpha: 0.55, glow: 8 });
+      const [a, b] = leg(walk[s][0], walk[s][1]);
+      seg(ctx, a[0], a[1], a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, P.amber, lw, { alpha: 0.7, dash: [5, 4] });
     }
     // the stations: a ℤ/4 dial each, with the frame u from the tree path 1 → 2 → 3 (and the direct value at 3)
     const tree = [0, T12, mod4(T12 + T23)];
@@ -308,11 +315,12 @@
       if (i === 3 && !coherent) needle(x, y, rd, S.t13, P.magenta, lw + 1);
       if (!thumb) text(ctx, L(`站 ${i}`, `station ${i}`), x, y + rd + (rd >= 16 ? 22 : 12), P.ink, { align: 'center', size: fs, face: 'body' });
     });
-    // the carried value: a small amber dial travelling along the loop
-    const [i, j] = walk[Math.min(k, 2)], [x0, y0] = V[i], [x1, y1] = V[j], q = k >= 3 ? 1 : p;
-    const tx = x0 + (x1 - x0) * q, ty = y0 + (y1 - y0) * q, tr = rd * 0.55, val = F.carried[k >= 3 ? 3 : k];
+    // the carried value: a small amber dial travelling along the loop, with its value beside it
+    const [ta, tb] = leg(walk[Math.min(k, 2)][0], walk[Math.min(k, 2)][1]), q = k >= 3 ? 1 : p;
+    const tx = ta[0] + (tb[0] - ta[0]) * q, ty = ta[1] + (tb[1] - ta[1]) * q, val = F.carried[k >= 3 ? 3 : k];
     disc(ctx, tx, ty, tr, P.stage, P.amber, { width: lw + 0.6, glow: 12 });
     needle(tx, ty, tr, val, P.amber, lw + 0.8);
+    if (!thumb) text(ctx, String(val), tx + (tx < G[0] ? -1 : 1) * (tr + 9), ty, P.amber, { align: 'center', size: fs + 2, weight: 700, halo: true });
     geo.frames = { V, rd };
   }
 
@@ -381,7 +389,7 @@
     origin: [['cy', 'x', 'x'], ['mg', 'y', 'y'], ['dm', '平移轨道上的其他对', 'other pairs on the orbit'], ['am', '当前读出', 'the current readout']],
     bits: [['cy box', '同一纤维（核内）', 'same fiber (in the kernel)'], ['mg', '正在下的刀', 'the knife being applied'], ['am', '选中的一对', 'the picked pair']],
     coarsen: [['cy box', 'ker q₁', 'ker q₁'], ['mg box', 'ker q₂', 'ker q₂'], ['vi box', '传递性补上的', 'added by transitivity'], ['am', '选中的一对', 'the picked pair']],
-    roles: [['cy box', 'CUT', 'CUT'], ['mg box', 'FLOW', 'FLOW'], ['vi box', 'ADMIT', 'ADMIT'], ['ik box', 'ANCHOR', 'ANCHOR'], ['am', '选中的一对', 'the picked pair']],
+    roles: [['cy box', 'CUT', 'CUT'], ['mg box', 'FLOW', 'FLOW'], ['vi box', 'ADMIT', 'ADMIT'], ['ik box', 'ANCHOR', 'ANCHOR'], ['dm box', 'k*：首次切开的层级', 'k*: the level of the first cut'], ['am', '选中的一对', 'the picked pair']],
     frames: [['cy', '沿树路径的标架 u', 'the frame u along the tree path'], ['mg', '直接比对的 T(1, 3)', 'the direct T(1, 3)'], ['am', '携带的值', 'the carried value']]
   };
   const SCENE_NAME = { origin: ['原点', 'ORIGIN'], cuts: ['切分', 'CUTS'], frames: ['标架', 'FRAMES'] };

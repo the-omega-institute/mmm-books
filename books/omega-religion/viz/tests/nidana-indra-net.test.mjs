@@ -74,7 +74,7 @@ check('for every node x: upset, downset, the open sets containing x, their inter
 const anti = [...Array(N).keys()].every((a) => [...Array(N).keys()].every((b) => a === b || !(R[a][b] && R[b][a])));
 check('reachability is a partial order (reflexive, transitive, antisymmetric) on the page and here', info.order.refl && info.order.trans && info.order.anti && anti);
 check('craving v₈: upset {v₈ … v₁₂}, downset {v₁ … v₈} as in the worked example of 1.1', same(info.topo[7].up, [7, 8, 9, 10, 11]) && same(info.topo[7].down, [0, 1, 2, 3, 4, 5, 6, 7]));
-await D(() => window.NI_DEBUG.pick(BY)); st = await state();
+await D((b) => window.NI_DEBUG.pick(b), BY); st = await state();
 check('picking v₈′ (aversive habit): its cone skips craving, its closure skips craving too', same(st.up, [BY, 8, 9, 10, 11]) && same(st.down, [0, 1, 2, 3, 4, 5, 6, BY]) && st.meetIsUp && st.closureIsDown, JSON.stringify(st));
 await D(() => window.NI_DEBUG.pick(7));
 let at = await D(() => window.NI_DEBUG.node(2));
