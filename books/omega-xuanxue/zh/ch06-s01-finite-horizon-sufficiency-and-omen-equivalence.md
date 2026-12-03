@@ -47,6 +47,10 @@
 第 1 项（`finite_future_window_minimal_sufficiency`）与第 2 项（`finite_window_minimal_sufficiency`）利用积类型的泛性质：在正向，第 $i$ 个坐标投影 $\pi_i$ 直接从联合窗口元组中提取第 $i$ 拍轨道读出 $q(F^i x)$；在反向，若对每个 $i \in \mathrm{Fin}(n+1)$ 均存在因子映射 $g_i$ 从候选接口 $r$ 的像集（或非空状态空间延拓后的完整坐标类型）恢复 $q(F^i x) = g_i(r(x))$，则将各分量因子拼装为映射 $G(z)(i) := g_i(z)$，即得 $G(r(x)) = W_n(x)$，证明联合窗口穿过 $r$ 分解。第 3 项（`multi_target_minimal_sufficiency`）将上述有限时间窗口 $\{0, \dots, n\}$ 推广至任意指标集 $I$ 上的依值乘积 $\prod_{i \in I} Y_i$，证明逐分量可分解性与乘积元组可分解性完全等价。完整证明由 Lean 内核检查。
 :::
 
+::: {.viz src="fate-window" preset="window" height="500"}
+**两拍窗口给四象四个词。** 四行是四象，按 [@ex-xuan-ch06-s01-yijing-horizon-window-and-kernel-refinement-audit] 的循环 $s_{00} \to s_{01} \to s_{11} \to s_{10} \to s_{00}$ 演化，格中是吉凶读出 $q$（$1$ 为吉，青色），第 $t$ 列是 $t$ 拍之后的读出。琥珀色框是两拍窗口 $W_1 = (q, q \circ F)$，虚线框是要预测的下一拍。框内的两拍都从 $W_1$ 读出，即第 1 项的正向；四个状态得到四个不同的词 $(0, 0), (0, 1), (1, 0), (1, 1)$，右侧每个纤维只有一个状态，下一拍 $q \circ F^2$ 由解码 $f(a, b) = 1 - a$ 读出，与算例中 $W_1$ 决定 $W_2$ 一致。
+:::
+
 ---
 
 ## 6.1.2 普遍充分性分解与征兆观察等价核的逆序对偶
@@ -73,6 +77,10 @@
 
 ::: {.proof}
 第 1 项（`universal_sufficiency_factorization`）与第 2 项（`effective_refines_iff_reverse_kernel`）揭示了商映射泛性质的精确对偶：若存在因子 $f$ 满足 $C = f \circ D$，则当 $D(x_1) = D(x_2)$ 时必有 $C(x_1) = f(D(x_1)) = f(D(x_2)) = C(x_2)$，故目标在 $D$-纤维上恒为常数；反之，若 $\ker(D) \subseteq \ker(C)$，则在 $D$ 的实现像集 $\mathrm{Im}(D)$ 上，对每个实现值 $y = D(x)$ 指派 $f(y) := C(x)$ 是与代表元 $x$ 选取无关的良定义映射（在有效满射情形下 $\mathrm{Im}(D) = Y_D$ 已覆盖全坐标域；在一般非空状态空间情形下，对 $Y_D \setminus \mathrm{Im}(D)$ 上的未实现坐标指派由非空状态见证生成的默认目标像元），即得全域因子分解 $C = f \circ D$。完整证明由 Lean 内核检查。
+:::
+
+::: {.viz src="fate-window" preset="now" height="500"}
+**只看当下，老阴与少阴分不开。** 同一张四象表，琥珀色框缩成只看当下的一拍 $D_0 = q$。老阴与少阴都读 $0$，少阳与老阳都读 $1$，右侧只有两个纤维；可虚线框里的下一拍，老阴是 $1$、少阴是 $0$，少阳是 $1$、老阳是 $0$，两个纤维内下一拍都分歧（品红）。$\ker(D_0) \not\subseteq \ker(q \circ F)$，按第 2 项，下一拍不能穿过当下读数分解。
 :::
 
 为了直观展现各常见占测体系的观察等价核容量，我们将《周易》与传统干支术数的符号空间基数、等价核划分粒度及适用视界对比如下：

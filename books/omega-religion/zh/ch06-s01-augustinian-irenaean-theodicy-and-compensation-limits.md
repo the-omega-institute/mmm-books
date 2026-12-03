@@ -32,6 +32,12 @@
 
 其次，在什么条件下，经历深重历史创伤后的个体或共同体能够被**精确无损地回滚恢复（Exact Rollback）**到其原始真实身份 $x \in X$？定理 `exact_rollback_iff_joint_record_injective` 与 `target_recovery_criterion` 给出了充要判据：存在从创伤后状态 $U(x)$ 与记忆日志 $L(x)$ 恢复原始状态 $x$ 的总回滚映射 $R : Y \times M \to X$，**当且仅当联合记录映射 $\mathrm{conceptJoin}(U, L) : X \to Y \times M$ 是单射**（等价于联合记录关于恒等目标的缺陷关系 $\mathrm{defectRelation}$ 为空集）。换言之，一旦创伤既摧毁了当下外在状态 $U$ 的区分，又抹除了传记记忆日志 $L$ 中的差异，使得两个不同的生命历史在 $(U, L)$ 下发生碰撞，任何仅靠世俗余留痕迹与残缺记忆的内在修复都不可能找回原有的独特生命——除非有超越性的神圣记忆（如《玛拉基书》3:16 的“纪念册”或阿赖耶识不失不坏的种子记录）将联合记录补足为单射（参见 [@thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity]）。
 
+以 6.1.5 算例中约伯的四个状态为例，看粗略账本怎样让回滚落空：
+
+::: {.viz src="restoration-asymmetry" preset="job" height="500"}
+**粗略账本：两对状态，各写成一条记录。** 状态 $(w, c)$ 记财富 $w$ 与儿女 $c$。约伯从 $(1, A)$ 经创伤到 $(0, A)$，再被补偿到 $(1, B)$：财富补回了，儿女换了一代。粗略账本 $L = 0$ 只留下 $U(w, c) = w$，于是 $(0, A)$ 与 $(0, B)$、$(1, A)$ 与 $(1, B)$ 各写成同一条联合记录，共 $4$ 个有序碰撞对；$16$ 个候选映射 $R : Y \times M \to X$ 没有一个能把四个状态都找回。
+:::
+
 ::: {.theorem #thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity title="同一性复原与功能补偿严格不对称、联合记忆回滚单射判据与目标缺陷清零定理" lean="D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion"}
 在 [@def-rel-ch06-s01-theodicy-compensation-rollback-and-scale] 的创伤修复与回滚模型中，以下三条严格定理成立：
 
@@ -92,6 +98,12 @@
 
 更进一步，当莱布尼茨式的理性神义论试图把两个不可通约的神学价值维度（例如教义维度 $\mathrm{doctrine} = \mathrm{true}$ 代表“彰显公义与自由意志秩序”，$\mathrm{doctrine} = \mathrm{false}$ 代表“免除受造物剧烈苦痛”）按等权重聚合为单一标量期望效用时，`normative_scale_choice_nonuniqueness` 证明了一个深刻的标度非唯一性定理：**在完全保持每一个单一教义维度内部严格偏好序不变的前提下，仅仅改变两个正实数效用标度因子 $(\alpha, \beta)$，就能使全局期望效用对两个候选创世或治理行动（$\mathrm{action} = \mathrm{true}$ vs $\mathrm{action} = \mathrm{false}$）的最优排序发生彻底翻转**（参见 [@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness]）。
 
+把 6.1.5 算例第二部分的两组标度连成一条路径，看总评在哪里翻转：
+
+::: {.viz src="restoration-asymmetry" preset="scale" height="500"}
+**偏好不变，标度一换，最优翻转。** 两个教义维度各占权重 $1/2$：$d = \mathrm{true}$ 给 $a = \mathrm{true}$ 效用 $\alpha$，$d = \mathrm{false}$ 给 $a = \mathrm{false}$ 效用 $\beta$，其余为 $0$。$(\alpha, \beta)$ 从 $(2, 1)$ 每步 $0.1$ 移到 $(1, 2)$，每个维度内部的严格偏好在这 $11$ 组标度下都不变；期望效用 $E(\mathrm{true}) = \alpha/2$ 与 $E(\mathrm{false}) = \beta/2$ 在 $(1.5, 1.5)$ 处持平，最优行动从 $\mathrm{true}$ 翻成 $\mathrm{false}$。
+:::
+
 ::: {.theorem #thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness title="道德运气控制下降充要判据与多教义效用标度选择的全局最优逆转定理" lean="D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff D5/S3/ConceptDynamics/DecisionValueScale/NormativeScaleChoiceNonuniqueness.normative_scale_choice_nonuniqueness"}
 在 [@def-rel-ch06-s01-theodicy-compensation-rollback-and-scale] 的责任控制与多维效用聚合模型中，以下三条严格性质成立：
 
@@ -142,6 +154,12 @@ $$
 \end{aligned}
 $$
 按 [@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness]（第 (2)–(3) 款），在未预先固定跨维度不可通约单位的汇率 $(\alpha/\beta)$ 之前，“哪一个可能世界在总体效用上最优”根本没有独立于标度选择的唯一答案。
+:::
+
+换成第二种日志，同样四个状态就能全部找回：
+
+::: {.viz src="restoration-asymmetry" preset="memorial" height="500"}
+**纪念册：四个状态，四条记录。** 神圣纪念册 $L_{\mathrm{sacred}}(w, c) = c$ 记下儿女是哪一代，四个状态写成四条互不相同的联合记录 $(w, c)$：联合记录是单射，缺陷关系为空。$4^4 = 256$ 个候选回滚映射里恰有一个成立，就是 $R(w, c) = (w, c)$。
 :::
 
 ::: {.remark #rem-rel-ch06-s01-augustine-irenaeus-hick-leibniz-boundaries title="文献考据与模型边界：《约伯记》、奥古斯丁、爱任纽—希克灵魂塑造与莱布尼茨《神义论》"}

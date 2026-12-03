@@ -320,32 +320,139 @@
       "code": "LUCK//AGENDA",
       "title": "运气与议程 · 道德运气商、标度翻转与多数循环",
       "title_en": "Luck and agenda · the moral-luck quotient, scale reversal and majority cycles",
-      "summary": "",
-      "summary_en": "",
+      "summary": "同一份由主体掌握的输入，可以因主体之外的因素得到不同的结论。道德运气场景把内格尔的司机与高更的四条路径排进（读出，评价）的格子：同列异行的一对就是见证，页面穷举全部 g 核对“评价能否写成 g ∘ 控制”，再逐对粘合同控制或同评价的状态，得到只看控制的最细公正评价；把列换成艺术终局，同一终局两种评价，只看结果的评价不存在。标度场景把两学说的标度 (3, 1) 换成 (1, 3)：学说内排序一项不变，期望效用的选择却翻转。投票场景逐对计票拉丁方选票，多数成环，13 种排序无一能表示它，六个议程里最后进场的总是赢。六张实验卡都可以在正文中单独引用。",
+      "summary_en": "The same input that the agent holds can lead to different verdicts because of something outside the agent. The moral-luck scene places Nagel's drivers and Gauguin's four paths in a grid of (readout, evaluation): two states in one column and different rows form a witness pair, the page tries every map g to check whether the evaluation is g ∘ control, and then glues, pair by pair, the states with the same control or the same evaluation, leaving the finest fair evaluation that looks only at control; with the artistic outcome as the readout, one outcome carries two evaluations and no evaluation by outcomes exists. The scales scene swaps the scales of two doctrines from (3, 1) to (1, 3): not one ranking inside the doctrines changes, yet the expected-utility choice flips. The voting scene counts the Latin-square ballots pair by pair: the majority is a cycle that none of the 13 orderings represents, and in all six agendas the last entrant wins. Each of the six experiment cards can be cited from the text on its own.",
       "path": "luck-and-agenda/",
       "thumbnail": "luck-and-agenda/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "道德运气",
+        "控制原则",
+        "历史敏感评价",
+        "规范不确定性",
+        "孔多塞循环",
+        "议程操纵",
+        "第六章"
+      ],
+      "tags_en": [
+        "moral luck",
+        "control principle",
+        "history-sensitive evaluation",
+        "normative uncertainty",
+        "Condorcet cycle",
+        "agenda setting",
+        "chapter 6"
+      ],
+      "theory": [
+        {
+          "label": "本书第六章 · 伦理学、行动与政治哲学",
+          "label_en": "Chapter 6 of this book · Ethics, agency and political philosophy",
+          "href": "../zh/ch06-ethics-agency-and-political-philosophy.html",
+          "href_en": "../en/ch06-ethics-agency-and-political-philosophy.html"
+        },
+        {
+          "label": "6.1 亚里士多德实践三段论、康德应当蕴含能够与威廉姆斯道德运气",
+          "label_en": "6.1 Aristotelian practical syllogism, Kantian ought-implies-can, and Williams on moral luck",
+          "href": "../zh/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html",
+          "href_en": "../en/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html"
+        },
+        {
+          "label": "6.2 霍菲尔德权利对偶、罗尔斯无知之幕置换不变性与佩蒂特共和可争辩性",
+          "label_en": "6.2 Hohfeldian rights duality, Rawlsian veil-of-ignorance symmetry, and Pettit's republican contestability",
+          "href": "../zh/ch06-s02-hohfeldian-rights-and-rawlsian-veil-of-ignorance.html",
+          "href_en": "../en/ch06-s02-hohfeldian-rights-and-rawlsian-veil-of-ignorance.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/MoralLuck/MaximalControlCompatibleEvaluation.maximal_control_compatible_evaluation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/NormativeStructure/HistorySensitiveOutcomeReductionObstruction.history_sensitive_evaluation_not_outcome_reducible"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DecisionValueScale/NormativeScaleChoiceNonuniqueness.normative_scale_choice_nonuniqueness"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Aggregation/IndividualRationalityMajorityCycle.individual_rationality_majority_cycle"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Aggregation/MajorityCycleNotScalarOrder.majority_cycle_not_scalar_order"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Aggregation/AgendaPower.agenda_power"
+        }
+      ]
     },
     {
       "id": "naming-loop",
       "code": "NAMING//LOOP",
       "title": "名字沿路走 · 每一段都说得通，绕一圈回来却对不上",
       "title_en": "Names along a path · every step makes sense, yet the loop does not close",
-      "summary": "",
-      "summary_en": "",
+      "summary": "名字靠走过的路锁定。三个场景是同一个形状：每一步局部都说得通，绕一圈回来却对不上。圆周双覆叠 z ↦ z² 上，页面一步一步延续两条提升：外貌快照绕一圈回到 1，沿历史追踪的甲却到了 −1；只看快照的命名规则必有跳变，于是在 t = 1 把乙认成甲。S₃ 重排三词句，(1 2) 与 (0 1) 在 abc 处各自零误差，合起来得到意义不同的 cab，页面枚举容差集里所有出界的对。三章两两重叠的叙事里，转换绕环乘积为 +1 时有全局读法，为 −1 时八种读法无一相容（定理均已由 Lean 内核验证并冻结）。六张实验卡都可以在正文中单独引用。",
+      "summary_en": "A name is fixed by the path it travelled. The three scenes share one shape: every local step makes sense, yet the loop does not close. On the double cover z ↦ z² of the circle the page continues the two lifts step by step: the snapshot goes once round back to 1, while Alpha, followed through its history, ends at −1; any naming rule that looks only at the snapshot must jump, and so at t = 1 it takes Beta for Alpha. In S₃, reordering a three-word sentence, (1 2) and (0 1) each have zero error at abc, yet together they reach cab, whose meaning differs, and the page enumerates every escaping pair in the tolerance set. For three chapters overlapping in pairs, a product of transitions +1 round the loop gives a global reading, while −1 leaves none of the eight readings consistent (the theorems are kernel-verified in Lean and frozen). Each of the six experiment cards can be cited from the text on its own.",
       "path": "naming-loop/",
       "thumbnail": "naming-loop/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "指称",
+        "严格指示词",
+        "覆叠",
+        "单值性",
+        "翻译容差",
+        "诠释学",
+        "上边缘",
+        "第三章"
+      ],
+      "tags_en": [
+        "reference",
+        "rigid designators",
+        "covering spaces",
+        "monodromy",
+        "translation tolerance",
+        "hermeneutics",
+        "coboundary",
+        "chapter 3"
+      ],
+      "theory": [
+        {
+          "label": "第三章 · 语言、指称与解释：命名图谱、诠释循环与容差非群性",
+          "label_en": "Chapter 3 · Language, reference and interpretation: naming graphs, the hermeneutic circle and non-group tolerance",
+          "href": "../zh/ch03-language-reference-and-interpretation.html",
+          "href_en": "../en/ch03-language-reference-and-interpretation.html"
+        },
+        {
+          "label": "3.1 弗雷格涵义与指称、克里普克严格指示词与跨世界追踪",
+          "label_en": "3.1 Frege's sense and reference, Kripke's rigid designators and cross-world tracking",
+          "href": "../zh/ch03-s01-frege-sense-reference-and-rigid-designators.html",
+          "href_en": "../en/ch03-s01-frege-sense-reference-and-rigid-designators.html"
+        },
+        {
+          "label": "3.2 伽达默尔诠释学循环、语义不动点与问答逻辑语用学",
+          "label_en": "3.2 Gadamer's hermeneutic circle, semantic fixed points and erotetic pragmatics",
+          "href": "../zh/ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.html",
+          "href_en": "../en/ch03-s02-gadamer-hermeneutic-circle-and-erotetic-pragmatics.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/ConnectedDiscreteNamingDiscontinuity.connected_discrete_naming_discontinuity"
+        },
+        {
+          "gid": "D5/S0/Naming/ToleranceNonGroup.tolerance_non_group"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary"
+        }
+      ]
     }
   ]
 }

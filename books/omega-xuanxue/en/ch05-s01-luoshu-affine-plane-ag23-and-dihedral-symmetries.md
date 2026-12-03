@@ -44,6 +44,10 @@ Given a finite point set and injectively listed triples with at most one triple 
 Each listed triple imposes a zero-sum linear relation over $\mathrm{ZMod}(3)$; taking the quotient by the subspace of triple relations yields the $d$-dimensional anchored ternary potential space. Evaluating points against a basis of this potential space defines an affine map onto $(\mathrm{ZMod}(3))^d$ whose fibers are translates of the kernel, proving surjectivity and equal fiber cardinalities. When the point set has cardinality $3^d = |(\mathrm{ZMod}(3))^d|$, an equinumerous surjection between finite sets of equal size is necessarily injective (with singleton fibers); for any distinct pair of points with evaluations $u \neq v \in (\mathrm{ZMod}(3))^d$, the unique third point of a listed triple through them is characterized by the zero-sum condition $w = -(u + v)$ in $(\mathrm{ZMod}(3))^d$. The full proof is checked by the Lean kernel.
 :::
 
+::: {.viz src="luoshu-torus" preset="twelve" height="500"}
+**Four wrap-around lines join in: 24, 6, 18, 12.** The window is still centred on $5$. Read as $\operatorname{AG}(2, 3)$ it has four more lines that wrap around: in the plane they leave the window by one cell (the dashed square is the cell that wraps back), they are drawn in magenta, and they sum to $24, 6, 18, 12$, not $15$; yet their $(\Sigma A, \Sigma B)$ on the right are still $\equiv (0, 0) \pmod 3$. Checking all $84$ triples of the window one by one, the zero-sum ones are exactly these twelve lines, which is the theorem above in the case of the nine-cell grid ($3^d = 9$), the third point being fixed by the zero-sum relation with the first two, checked case by case.
+:::
+
 ---
 
 ## 5.1.2 Cyclic Fiber Lifts of Affine Lines and Integral Lifting-Obstruction Factors
@@ -140,6 +144,10 @@ In the worked example below, we audit all $12$ affine lines of $\operatorname{AG
    - $sr^3$ (Anti-diagonal transpose): `672 / 159 / 834`.
 
    Direct inspection confirms that any $3 \times 3$ arrangement of $\{1, \dots, 9\}$ whose eight row, column, and main-diagonal sums equal $15$ belongs to this single $8$-element $D_4$ orbit.
+:::
+
+::: {.viz src="luoshu-torus" preset="eight" height="500"}
+**All 9! arrangements: exactly 8 magic squares.** All $9! = 362880$ arrangements of $1$ to $9$ are tried, and exactly $8$ have their three rows, three columns and two diagonals equal to $15$. The figure adds in turn the eight squares obtained from the Lo Shu itself, its three turns and its four flips, the amber frame marking the one just added; they are distinct and are exactly these $8$, the centre always $5$, the odd numbers in cyan always on the cross and the even ones always in the corners.
 :::
 
 ::: {.remark #rem-xuan-ch05-s01-mingtang-zhengxuan-and-affine-matroids title="Historical Notes: The Da Dai Liji '2-9-4' Orientation, Cardinal-Corner Partition, and Affine Matroids"}

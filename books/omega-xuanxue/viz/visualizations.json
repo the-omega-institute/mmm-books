@@ -403,6 +403,22 @@
           "gid": "D5/S3/Combinatorics/XorTriangle/ValueOne.result"
         }
       ]
+    },
+    {
+      "id": "wuxing-cycle",
+      "code": "WUXING//CYCLE",
+      "title": "五行循环 · 生克两圈、自同构共轭与素因子剥离",
+      "title_en": "Five Phases cycle · generation and overcoming, conjugation by automorphisms, and prime-factor stripping",
+      "summary": "",
+      "summary_en": "",
+      "path": "wuxing-cycle/",
+      "thumbnail": "wuxing-cycle/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
     }
   ]
 }

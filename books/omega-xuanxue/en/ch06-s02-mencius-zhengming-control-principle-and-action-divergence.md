@@ -45,6 +45,10 @@ Together, these four clauses dismantle the fatalistic fallacy from both directio
 - **Why exact prediction never locks in action (clauses (1) and (2))**: Even when a prognostic or statistical model supplies a completely specified predictive law $P(x)$, two agents holding distinct normative loss scales arrive at opposite unique optimal actions at every state.
 - **Why upright agency does not require omniscient prediction (clauses (3) and (4))**: Whenever a principled action (such as Mencius's "dwelling in benevolence and following righteousness" or Xunzi's "strengthening the root and moderating expenditure") dominates across states whose external payoff numbers fluctuate, the optimal action set $\mathrm{optimalActions}$ already factors through the constant readout without needing to predict the full payoff profile $\mathrm{fullPayoffProfile}$.
 
+::: {.viz src="fate-window" preset="any" height="500"}
+**Losses that ignore the outcome: opposite under every prediction.** Switch to the two $0$–$1$ losses of clause (2): $A$ punishes expanding only and $B$ holding back only, whatever the year brings. The amber line sweeps the chance $p$ of hardship from $0$ to $1$, and the two expected losses stay the flat lines $0$ and $1$ (solid for holding back, $\mathrm{false}$; dashed for expanding, $\mathrm{true}$); the unique optimum of $A$ is always $\mathrm{false}$ and that of $B$ always $\mathrm{true}$, and the light band covers $0 \le p \le 1$. The figure sweeps only one family of two-outcome predictions, while clause (2) holds for every predictive PMF interface.
+:::
+
 ---
 
 ## 6.2.2 Mencius's Control Principle (*Zhèngmìng*), the Maximal Control-Compatible Quotient, and Reflective Autonomy
@@ -72,6 +76,10 @@ These three results resolve two classical philosophical objections to rational a
 
 - **How to distill "proper fate" (*zhèngmìng*) from luck-contaminated outcomes (clauses (1) and (2))**: When a raw worldly evaluation $E$ separates virtuous agents who meet opposite external fortunes, the kernel join $\ker(E) \vee \ker(C)$ welds all states linked by identical control fibers into a single control-compatible equivalence class, yielding the finest evaluation that honors the Control Principle.
 - **Why external predictability never negates reflective autonomy (clause (3))**: That an observer can predict a principled agent's response from external cues $\mathrm{external}$ does not bypass the agent's agency; rather, the prediction factors through the agent's own internal reasons $\mathrm{reason} = \mathrm{factor} \circ \mathrm{external}$ and remains invariant and self-approved under reflection $\mathrm{reflect}$.
+
+::: {.viz src="fate-window" preset="luck" height="500"}
+**Worldly outcome: same conduct, different results.** The four cells are Mencius' four histories: conduct keeps to duty ($c = 1$) or abandons it ($c = 0$), and fortune brings favour ($\omega = 1$) or adversity ($\omega = 0$); each cell holds the worldly evaluation $+10, -5, +8, -10$. The rail checks the six pairs of histories one by one, the amber frames marking the pair being checked; magenta links mark the two witnesses $(h_{11}, h_{10})$ and $(h_{01}, h_{00})$, same conduct but different values, the difference due to fortune alone. The right side tries to write $\bar{e}$ by conduct and finds two values on each fibre of conduct, so no $\bar{e}$ exists, as the criterion of clause (1) says.
+:::
 
 ---
 

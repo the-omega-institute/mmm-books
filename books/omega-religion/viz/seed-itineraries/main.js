@@ -249,10 +249,12 @@
       const [px, py] = G.pos[x], c = periodic[x] ? P.cyan : P.magenta, a = o.occupied && !o.occupied.has(x) ? 0.38 : 1;
       ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(px, py, G.nr, 0, kit.TAU); ctx.fillStyle = P.stage; ctx.fill();
       ctx.fillStyle = TRV.alpha(c, 0.1); ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = lw + 0.2; ctx.setLineDash(periodic[x] ? [] : [4 * lw / 1.6, 3 * lw / 1.6]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      if (o.labels) { const s = fit(ctx, o.labels[x], G.nr * 2 - 6, [17, 16, 15, 14, 13, 12, 11, 10, 9].filter((v) => v <= 13 * z + 0.5), 'data', 600); if (s) text(ctx, o.labels[x], px, py + 0.5, P.ink, { size: s, weight: 600, align: 'center', alpha: a }); }
+      if (o.labels) { const s = fit(ctx, o.labels[x], G.nr * 2 - 4, [17, 16, 15, 14, 13, 12, 11, 10, 9].filter((v) => v <= 13 * z + 0.5), 'data', 600); if (s) text(ctx, o.labels[x], px, py + 0.5, P.ink, { size: s, weight: 600, align: 'center', alpha: a }); }
       if (o.depth) {
-        const right = G.side && G.side[x] === 'right', str = `←${depthStr(o.depth[x])}`;
-        text(ctx, str, right ? px + G.nr + 12 * z : px, right ? py : py + G.nr + 11 * z, c, { size: Math.round(12 * z), align: right ? 'left' : 'center', weight: 600, alpha: Math.max(a, 0.75) });
+        const side = G.side && G.side[x], str = `←${depthStr(o.depth[x])}`, size = Math.round(12 * z), al = { size, weight: 600, alpha: Math.max(a, 0.75) };
+        if (side === 'right') text(ctx, str, px + G.nr + 12 * z, py, c, { ...al, align: 'left' });
+        else if (side === 'left') text(ctx, str, px - G.nr - 6 * z, py, c, { ...al, align: 'right' });
+        else text(ctx, str, px, py + G.nr + 11 * z, c, { ...al, align: 'center' });
       }
     });
   }
@@ -267,10 +269,11 @@
     ctx.save(); ctx.shadowColor = P.amber; ctx.shadowBlur = 10; ctx.fillStyle = P.amber;
     ctx.beginPath(); ctx.arc(p[0], p[1], r || 4.5, 0, kit.TAU); ctx.fill(); ctx.restore();
   }
-  /** A tape: rows of cells. spec: rows [{label, cells: [{v, kind}]}] with kind one/zero/num/name/none; cur (column);
-      joins [{col, r0, r1}]; split [{col, row}] (cyan: separated in this column); head (column labels); gapAt (extra space). */
+  /** A tape: rows of cells. spec: rows [{label, cells: [{v, kind, color, fill, stroke, dash}]}] with kind one/zero/num/name/none;
+      cur (column); joins [{col, r0, r1}]; split [{col, row}] (cyan: separated in this column); head (column labels), headH and
+      headColor (column → colour); gap (between cells); gapAt (extra space before that column). */
   function drawTape(ctx, A, spec) {
-    const cols = spec.rows[0].cells.length, rowsN = spec.rows.length, headH = spec.head ? 22 : 0, gap = 6, gapX = spec.gapAt != null ? 14 : 0;
+    const cols = spec.rows[0].cells.length, rowsN = spec.rows.length, headH = spec.head ? spec.headH || 22 : 0, gap = spec.gap || 6, gapX = spec.gapAt != null ? 14 : 0;
     ctx.font = `600 12px ${face('data')}`;
     const lw = Math.max(...spec.rows.map((r) => ctx.measureText(r.label).width)) + 12;
     const cw = Math.max(12, Math.min(spec.maxW || 46, (A.w - lw - gapX - (cols - 1) * gap) / cols));
@@ -278,15 +281,15 @@
     const used = lw + gapX + cols * cw + (cols - 1) * gap, x0 = A.x + Math.max(0, (A.w - used) / 2), y0 = A.y + headH + Math.max(0, (A.h - headH - rowsN * ch - (rowsN - 1) * gap) / 2);
     const cx = (c) => x0 + lw + c * (cw + gap) + (spec.gapAt != null && c >= spec.gapAt ? gapX : 0), ry = (r) => y0 + r * (ch + gap);
     const size = Math.max(9, Math.min(spec.font || 14, ch * 0.42, cw * 0.4));
-    if (spec.head) spec.head.forEach((h, c) => { if (h) { const s = fit(ctx, h, cw + gap, [10, 9, 8], 'data') || 8; text(ctx, h, cx(c) + cw / 2, y0 - 15, P.dim, { size: s, align: 'center' }); } });
+    if (spec.head) spec.head.forEach((h, c) => { if (h) { const s = fit(ctx, h, cw + gap, [10, 9, 8], 'data') || 8; text(ctx, h, cx(c) + cw / 2, y0 - headH * 0.68, (spec.headColor && spec.headColor(c)) || P.dim, { size: s, align: 'center' }); } });
     spec.rows.forEach((row, r) => {
       text(ctx, row.label, x0 + lw - 10, ry(r) + ch / 2, row.color || P.ink, { size: Math.min(12, size), weight: 600, align: 'right' });
       row.cells.forEach((cell, c) => {
         const x = cx(c), y = ry(r);
         rrect(ctx, x, y, cw, ch, 4);
-        if (cell.kind === 'none') { ctx.strokeStyle = P.faint; ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); return; }
+        if (cell.kind === 'none') { ctx.strokeStyle = cell.stroke || P.faint; ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); return; }
         if (cell.kind === 'one') { ctx.fillStyle = TRV.alpha(P.sigma, 0.85); ctx.fill(); text(ctx, cell.v, x + cw / 2, y + ch / 2 + 0.5, P.stage, { size, weight: 700, align: 'center' }); return; }
-        ctx.fillStyle = TRV.alpha(P.lineHot, 0.25); ctx.fill(); ctx.strokeStyle = P.lineHot; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = cell.fill || TRV.alpha(P.lineHot, 0.25); ctx.fill(); ctx.strokeStyle = cell.stroke || P.lineHot; ctx.lineWidth = cell.stroke ? 1.4 : 1; ctx.setLineDash(cell.dash ? [4, 3] : []); ctx.stroke(); ctx.setLineDash([]);
         const s = fit(ctx, cell.v, cw - 4, [size, size - 1, size - 2, 9, 8], 'data', 600);
         if (s) text(ctx, cell.v, x + cw / 2, y + ch / 2 + 0.5, cell.color || P.ink, { size: s, weight: 600, align: 'center' });
       });
@@ -329,9 +332,19 @@
     }
     return { nr, pos: { 2: [g.x + Math.max(nr + 6, g.w * 0.12), y0 + h * 0.26], 3: [g.x + Math.max(nr + 6, g.w * 0.12), y0 + h * 0.84], 1: [g.x + g.w * 0.5, y0 + h * 0.56], 0: [g.x + g.w - Math.max(nr + 8, g.w * 0.13), y0 + h * 0.56] } };
   }
+  /** A narrow stage: the graph lies flat in a band about 74 px high, the depth badges beside the nodes where below has no room. */
+  function bitsGraphNarrow(map, g) {
+    const nr = 17, cy = g.y + g.h / 2, d = Math.max(nr + 4, g.h / 2 - nr - 2), x = (f) => g.x + g.w * f;
+    if (map === 'perfume') return { nr, side: { 1: 'left', 2: 'right', 3: 'right' }, pos: { 0: [g.x + nr + 6, cy], 1: [x(0.42), cy - d], 2: [x(0.86), cy - d], 3: [x(0.64), cy + d] } };
+    return { nr, side: { 2: 'left', 3: 'left' }, pos: { 2: [g.x + nr + 26, cy - d], 3: [g.x + nr + 26, cy + d], 1: [x(0.5), cy], 0: [x(0.84), cy] } };
+  }
   function drawBits(ctx, area, words, t) {
     const Mo = MAPS[S.map], A = Mo.A, k = clamp(Math.floor(t + 1e-9), 0, KB);
-    const z = zoomOf(area), [gA, tA] = splitArea(area, 0.4, 26, 12), G = bitsGraph(S.map, gA, z);
+    const z = zoomOf(area), wide = wideLayout(area);
+    // narrow: the tape takes what the graph band leaves, and drops its column heads when four rows would not fit under them
+    const th = clamp(area.h - 80, 60, 108), heads = wide || th >= 16 + 4 * 12 + 12;
+    const [gA, tA] = wide ? splitArea(area, 0.4, 26, 12) : [{ x: area.x, y: area.y, w: area.w, h: area.h - th - 6 }, { x: area.x, y: area.y + area.h - th, w: area.w, h: th }];
+    const G = wide ? bitsGraph(S.map, gA, z) : bitsGraphNarrow(S.map, gA);
     drawGraph(ctx, G, Mo.f, A.period.map((p) => p > 0), { labels: BNAME, depth: words ? A.depth : null, z, width: 1.6 * Math.sqrt(z) });
     const toks = range(A.n).map((x) => tokenAt(G, Mo.f, x, t, A.n));
     toks.forEach((p) => drawToken(ctx, p, 4.5 * Math.sqrt(z)));
@@ -339,17 +352,51 @@
     const head = range(KB + 1).map((c) => `k=${c}`);
     const tape = drawTape(ctx, tA, {
       rows: ROWS.map((x) => ({ label: BNAME[x], cells: range(KB + 1).map((c) => (c > k ? { kind: 'none' } : { v: String(A.itin[x][c]), kind: A.itin[x][c] ? 'one' : 'zero' })) })),
-      cur: k, joins, split, head: words ? head : null, maxW: 40 * z, maxH: 36 * z, font: 14 * z
+      cur: k, joins, split, head: words && heads ? head : null, headH: wide ? 22 : 16, gap: wide ? 6 : 4, maxW: 40 * z, maxH: wide ? 36 * z : 20, font: 14 * z
     });
     return { G, toks, tape: { x0: tape.x0, y0: tape.y0, cw: tape.cw, ch: tape.ch }, k };
   }
 
   /* ---------- scene 2: drawing ---------- */
+  /** The kernel of the window and its dimension history, under the tape, as far as the area has room. */
+  function kernelLines(ctx, A, N, y, maxY, z) {
+    const dims = QA.dims.slice(0, N + 1).map((d, i) => (i ? (d < QA.dims[i - 1] ? ' ⊋ ' : ' = ') : '') + d).join('');
+    const l1 = `ker${['₀', '₁', '₂', '₃', '₄'][N]} = {${QA.kerDesc[N]}} · dim ${QA.dims[N]}`, l2 = L(`维数 ${dims}`, `dim ${dims}`);
+    const s1 = fit(ctx, l1, A.w - 4, [14, 13, 12, 11, 10, 9].filter((v) => v <= 12 * z), 'data'), s2 = fit(ctx, l2, A.w - 4, [13, 12, 11, 10, 9].filter((v) => v <= 11 * z), 'data');
+    if (s1 && y + 20 + s1 / 2 <= maxY) text(ctx, l1, A.x + A.w / 2, y + 20, P.magenta, { size: s1, align: 'center' });
+    if (s1 && s2 && y + 39 + s2 / 2 <= maxY) text(ctx, l2, A.x + A.w / 2, y + 39, P.dim, { size: s2, align: 'center' });
+  }
+  /** A narrow stage: one table. The registers x₁ … x₄ of u and v (cyan: seen by the window, dashed magenta: not yet seen),
+      then, after a gap, the readout words C Tᵏ of u and v. The formula of T above it carries the wiring. */
+  function drawQuartersNarrow(ctx, area, N, quot) {
+    const seen = QA.seen[N], off = 4, maxY = area.y + area.h + 8;
+    let y = area.y + Math.max(0, (area.h - 160) * 0.4);   // a tall narrow stage (a phone) keeps the table near the middle
+    const f = quot ? 'V/hidden ≅ ℝ³ · T̃(x₁, x₂, x₃) = (x₂, x₃, x₂)' : 'T x = (x₂, x₃, x₂, −x₄) · C x = x₁', s = fit(ctx, f, area.w - 4, [12, 11, 10, 9], 'data');
+    if (s) { text(ctx, f, area.x + 2, y + 7, P.sigma, { size: s }); y += 18; }
+    const labs = range(KQ + 1).map((c) => classes([QA.wordU.slice(0, c + 1).join(), QA.wordV.slice(0, c + 1).join()]));
+    const { joins, split } = joinsOf(labs.slice(0, N + 1), [0, 1]), shift = (o) => ({ ...o, col: o.col + off });
+    const reg = (x, i) => {
+      const c = seen[i] ? P.cyan : P.magenta, differ = U[i] !== V[i];
+      if (quot && i === 3) return { kind: 'none', stroke: P.magenta };
+      return { v: String(x[i]), kind: 'num', color: differ ? c : null, fill: differ ? TRV.alpha(c, 0.18) : null, stroke: c, dash: !seen[i] };
+    };
+    const rows = [[quot ? '[u]' : 'u', U, QA.wordU], [quot ? '[v]' : 'v', V, QA.wordV]].map(([label, x, w]) => ({
+      label, cells: [...range(4).map((i) => reg(x, i)), ...range(KQ + 1).map((c) => (c > N ? { kind: 'none' } : { v: String(w[c]), kind: 'num' }))]
+    }));
+    const head = [...range(4).map((i) => (quot && i === 3 ? 'e₄' : `x${SUB[i]}`)), 'C', 'CT', 'CT²', 'CT³', 'CT⁴'];
+    const tape = drawTape(ctx, { x: area.x, y, w: area.w, h: clamp(area.y + area.h - y - 40, 60, 88) }, {
+      rows, head, headColor: (c) => (c < off ? (seen[c] ? P.cyan : P.magenta) : null), gapAt: off,
+      cur: N + off, joins: joins.map(shift), split: split.map(shift), maxW: 34, maxH: 30, font: 13
+    });
+    kernelLines(ctx, area, N, tape.bottom, maxY, 1);
+    return { N, tape: { x0: tape.x0, y0: tape.y0, cw: tape.cw, ch: tape.ch } };
+  }
   function drawQuarters(ctx, area, words, t) {
-    const N = clamp(Math.floor(t + 1e-9), 0, KQ), quot = S.view === 'quot', wide = wideLayout(area);
+    const N = clamp(Math.floor(t + 1e-9), 0, KQ), quot = S.view === 'quot';
+    if (!wideLayout(area)) return drawQuartersNarrow(ctx, area, N, quot);
     const [rA, tA] = splitArea(area, 0.5, 28, 14);
-    const z = zoomOf(area), nReg = quot ? 3 : 4, headH = words ? 40 : 0, arrowM = wide ? 44 : 30;
-    const rh = Math.min(48 * z, (rA.h - headH - (nReg - 1) * 8 - (quot ? 30 : 0)) / nReg), bx = rA.x + arrowM, bw = Math.min(rA.w - arrowM - (wide ? 40 : 6), 300 * z);
+    const z = zoomOf(area), nReg = quot ? 3 : 4, headH = words ? 40 : 0, arrowM = 44;
+    const rh = Math.min(48 * z, (rA.h - headH - (nReg - 1) * 8 - (quot ? 30 : 0)) / nReg), bx = rA.x + arrowM, bw = Math.min(rA.w - arrowM - 40, 300 * z);
     const by = (i) => rA.y + headH + i * (rh + 8);
     if (words) {
       const f = quot ? 'V/hidden ≅ ℝ³ · T̃(x₁, x₂, x₃) = (x₂, x₃, x₂)' : 'T x = (x₂, x₃, x₂, −x₄) · C x = x₁';
@@ -387,22 +434,16 @@
       rrect(ctx, bx, y, bw, 24, 6); ctx.strokeStyle = P.magenta; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
       text(ctx, s, bx + bw / 2, y + 12.5, P.magenta, { size: 11, align: 'center', weight: 600 });
     }
-    if (wide && words) { const y = by(0) + rh / 2; arrow(ctx, bx + bw + 6, y, tA.x - 8, y, P.dim, { width: 1.3 }); text(ctx, 'C', (bx + bw + tA.x) / 2, y - 9, P.dim, { size: 11, align: 'center', weight: 600 }); }
+    if (words) { const y = by(0) + rh / 2; arrow(ctx, bx + bw + 6, y, tA.x - 8, y, P.dim, { width: 1.3 }); text(ctx, 'C', (bx + bw + tA.x) / 2, y - 9, P.dim, { size: 11, align: 'center', weight: 600 }); }
     // the readout words of u and v
     const labs = range(KQ + 1).map((c) => classes([QA.wordU.slice(0, c + 1).join(), QA.wordV.slice(0, c + 1).join()]));
     const { joins, split } = joinsOf(labs.slice(0, N + 1), [0, 1]);
-    const textH = words ? 50 : 0, tapeA = { x: tA.x, y: wide ? Math.max(tA.y, by(0) + rh / 2 - 50 * z) : tA.y, w: tA.w, h: Math.min(tA.h - textH, 120 * z) };
+    const textH = words ? 50 : 0, tapeA = { x: tA.x, y: Math.max(tA.y, by(0) + rh / 2 - 50 * z), w: tA.w, h: Math.min(tA.h - textH, 120 * z) };
     const tape = drawTape(ctx, tapeA, {
       rows: [[quot ? '[u]' : 'u', QA.wordU], [quot ? '[v]' : 'v', QA.wordV]].map(([label, w]) => ({ label, cells: range(KQ + 1).map((c) => (c > N ? { kind: 'none' } : { v: String(w[c]), kind: 'num' })) })),
       cur: N, joins, split, head: words ? ['C', 'CT', 'CT²', 'CT³', 'CT⁴'] : null, maxW: 44 * z, maxH: 36 * z, font: 14 * z
     });
-    if (words) {
-      const dims = QA.dims.slice(0, N + 1).map((d, i) => (i ? (d < QA.dims[i - 1] ? ' ⊋ ' : ' = ') : '') + d).join('');
-      const l1 = `ker${['₀', '₁', '₂', '₃', '₄'][N]} = {${QA.kerDesc[N]}} · dim ${QA.dims[N]}`, l2 = L(`维数 ${dims}`, `dim ${dims}`);
-      const s1 = fit(ctx, l1, tA.w - 4, [14, 13, 12, 11, 10, 9].filter((v) => v <= 12 * z), 'data'), s2 = fit(ctx, l2, tA.w - 4, [13, 12, 11, 10, 9].filter((v) => v <= 11 * z), 'data');
-      if (s1) text(ctx, l1, tA.x + tA.w / 2, tape.bottom + 22, P.magenta, { size: s1, align: 'center' });
-      if (s2) text(ctx, l2, tA.x + tA.w / 2, tape.bottom + 42, P.dim, { size: s2, align: 'center' });
-    }
+    if (words) kernelLines(ctx, tA, N, tape.bottom, area.y + area.h + 8, z);
     return { N, tape: { x0: tape.x0, y0: tape.y0, cw: tape.cw, ch: tape.ch } };
   }
 

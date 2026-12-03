@@ -47,6 +47,10 @@ In the future-window and multi-target sufficiency modules, the following three m
 Parts 1 (`finite_future_window_minimal_sufficiency`) and 2 (`finite_window_minimal_sufficiency`) follow from the universal property of product types: in the forward direction, the $i$-th coordinate projection $\pi_i$ recovers the $i$-th orbit observation $q(F^i x)$ directly from the window tuple; in the converse direction, if each $i \in \mathrm{Fin}(n + 1)$ admits a decoding factor $g_i$ from the realized image (or raw coordinate type on a nonempty state space) of $r$ such that $q(F^i x) = g_i(r(x))$, assembling the product map $G(z)(i) := g_i(z)$ yields $G(r(x)) = W_n(x)$, factoring the joint window through $r$. Part 3 (`multi_target_minimal_sufficiency`) generalizes the finite horizon index set $\mathrm{Fin}(n + 1)$ to an arbitrary dependent product $\prod_{i \in I} Y_i$, proving that component-wise factorability is equivalent to joint tuple factorability. The full proof is checked by the Lean kernel.
 :::
 
+::: {.viz src="fate-window" preset="window" height="500"}
+**A two-beat window gives the four symbols four words.** The four rows are the four symbols, evolving round the cycle $s_{00} \to s_{01} \to s_{11} \to s_{10} \to s_{00}$ of [@ex-xuan-ch06-s01-yijing-horizon-window-and-kernel-refinement-audit], and each cell holds the fortune reading $q$ ($1$ is fortunate, cyan); column $t$ is the reading $t$ beats later. The amber frame is the two-beat window $W_1 = (q, q \circ F)$ and the dashed frame the next beat to predict. Both beats inside the frame are read off $W_1$, the forward half of part 1; the four states get four different words $(0, 0), (0, 1), (1, 0), (1, 1)$, so every fibre on the right is a single state, and the next beat $q \circ F^2$ is read off by the decoder $f(a, b) = 1 - a$, in line with the example, where $W_1$ determines $W_2$.
+:::
+
 ---
 
 ## 6.1.2 Universal Sufficiency Factorization and Omen Equivalence-Kernel Duality
@@ -73,6 +77,10 @@ In the universal sufficiency and concept-kernel duality modules, the following t
 
 ::: {.proof}
 In both part 1 (`universal_sufficiency_factorization`) and part 2 (`effective_refines_iff_reverse_kernel`), if $C = f \circ D$ for some decoding map $f$, then $D(x_1) = D(x_2)$ immediately implies $C(x_1) = f(D(x_1)) = f(D(x_2)) = C(x_2)$, establishing fiber constancy $\ker(D) \subseteq \ker(C)$. Conversely, if $C$ is constant on the fibers of $D$, then on the realized image $\mathrm{Im}(D)$ the assignment $f(D(x)) := C(x)$ is well-defined independent of the fiber representative $x$; for surjective readouts $\mathrm{Im}(D) = Y_D$ already covers the full coordinate domain, while for general readouts on a nonempty state space $X$, extending $f$ to unrealized coordinates in $Y_D \setminus \mathrm{Im}(D)$ via the default realized target value of an arbitrary inhabited witness $x_0 \in X$ yields a total factor $C = f \circ D$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.viz src="fate-window" preset="now" height="500"}
+**From the present alone, old yin and young yin cannot be told apart.** The same table of the four symbols, with the amber frame shrunk to the present beat $D_0 = q$. Old yin and young yin both read $0$, and young yang and old yang both read $1$, so there are only two fibres on the right; yet in the dashed frame the next beat is $1$ for old yin and $0$ for young yin, $1$ for young yang and $0$ for old yang, and it splits inside both fibres (magenta). Since $\ker(D_0) \not\subseteq \ker(q \circ F)$, by part 2 the next beat does not factor through the present reading.
 :::
 
 To make the resolution boundary of observational equivalence kernels concrete, the table below compares the symbolic image cardinalities, equivalence-kernel granularities, and aliasing limits across major classical Chinese prognostic interfaces:

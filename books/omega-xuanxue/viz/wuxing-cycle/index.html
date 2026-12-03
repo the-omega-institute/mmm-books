@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="WUXING//CYCLE · Five Phases cycle · generation and overcoming, conjugation by automorphisms, and prime-factor stripping">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WUXING//CYCLE 五行循环 · 生克两圈、自同构共轭与素因子剥离</title>
+<meta name="description" content="五行循环：木火土金水是 Z₅ 的五个元素，相生是 +1、相克是 +2，四个非零步长各走 5 步回到起点；倍乘 A_v(x) = v·x 把相生圈重标号成步长 v 的圈，除 0 外不固定任何一相；在 Z₆₀ 里沿素因子 [2, 3, 5] 剥离周期 60，至多 8 次幂测试找到真实的阶；在 Z₄ × Z₆ 这样的直积里，半周期同时落到 ε 的元素至多占一半。三个场景：五行圈、剥离、同步。Five Phases cycle: Wood, Fire, Earth, Metal and Water are the five elements of Z₅, generation is +1 and overcoming +2, and each nonzero step returns after 5 steps; multiplying by v relabels the generation cycle as the cycle of step v and fixes no phase but 0; in Z₆₀ the period 60 is stripped along the primes [2, 3, 5], finding the true order in at most 8 power tests; in a product such as Z₄ × Z₆ the elements whose half period lands on ε in every factor are at most half of all. Three scenes: the wheel, stripping, synchronization.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="wuxing-cycle">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="WUXING//CYCLE">WUXING<b>//</b>CYCLE</h1>
+      <div class="tagline">
+        <span class="zh">五行循环 · <em>相生 +1、相克 +2，四个步长都走 5 步回到起点；倍乘重标号把生圈变成克圈；素因子剥离几次测试就找到真实周期；多通道半周期同时翻转的状态至多一半</em></span>
+        <span class="en">Five Phases cycle · <em>generation is +1 and overcoming +2, and every step returns after 5; multiplying relabels the generation cycle as the overcoming cycle; stripping prime factors finds the true period in a few tests; at most half of all states flip every channel at the half period</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="pillSize"><span class="zh">对象</span><span class="en">OBJECT</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillVerdict"><span class="zh">读数</span><span class="en">READING</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="sheng" aria-pressed="false"><span class="code">SHENG</span><span class="cn zh">相生 +1：五步一圈</span><span class="cn en">Generation +1: five steps round</span></button>
+        <button class="preset" data-preset="ke" aria-pressed="false"><span class="code">KE</span><span class="cn zh">相克 +2：五角星也是一圈</span><span class="cn en">Overcoming +2: the star is one cycle too</span></button>
+        <button class="preset" data-preset="conj" aria-pressed="false"><span class="code">CONJ</span><span class="cn zh">A₂ 把生圈重标号成克圈</span><span class="cn en">A₂ relabels generation as overcoming</span></button>
+        <button class="preset" data-preset="peel" aria-pressed="false"><span class="code">PEEL</span><span class="cn zh">x = 12：4 次测试，阶为 5</span><span class="cn en">x = 12: 4 tests, order 5</span></button>
+        <button class="preset" data-preset="half" aria-pressed="false"><span class="code">HALF</span><span class="cn zh">x = 6：折半停在 30</span><span class="cn en">x = 6: halving stops at 30</span></button>
+        <button class="preset" data-preset="sync" aria-pressed="false"><span class="code">SYNC</span><span class="cn zh">Z₄ × Z₆：12 ≤ 24</span><span class="cn en">Z₄ × Z₆: 12 ≤ 24</span></button>
+        <button class="preset" data-preset="drift" aria-pressed="false"><span class="code">DRIFT</span><span class="cn zh">(1, 1)：半周期落不到 ε</span><span class="cn en">(1, 1): the half period misses ε</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" data-scenes="wheel">
+      <h2><span class="zh">五行圈</span><span class="en">The wheel</span><span class="aside">Z₅</span></h2>
+      <div class="chips" id="modeChips" role="group" aria-label="视图" data-aria-en="View">
+        <button class="chip" data-mode="cycle" aria-pressed="true"><span class="zh">四个步长</span><span class="en">Four steps</span></button><button class="chip" data-mode="conj" aria-pressed="false"><span class="zh">倍乘重标号</span><span class="en">Relabel by v</span></button>
+      </div>
+      <h2 class="sub2" data-modes="cycle"><span class="zh">步长 u</span><span class="en">Step u</span><span class="aside">g<sub>u</sub>(x) = x + u</span></h2>
+      <div class="chips" id="stepChips" role="group" aria-label="步长" data-aria-en="Step" data-modes="cycle">
+        <button class="chip" data-step="1" aria-pressed="true"><span class="zh">+1 我生</span><span class="en">+1 generates</span></button><button class="chip" data-step="2" aria-pressed="false"><span class="zh">+2 我克</span><span class="en">+2 overcomes</span></button><button class="chip" data-step="3" aria-pressed="false"><span class="zh">+3 克我</span><span class="en">+3 overcome by</span></button><button class="chip" data-step="4" aria-pressed="false"><span class="zh">+4 生我</span><span class="en">+4 generated by</span></button>
+      </div>
+      <h2 class="sub2" data-modes="conj" hidden><span class="zh">倍数 v</span><span class="en">Multiplier v</span><span class="aside">A<sub>v</sub>(x) = v · x</span></h2>
+      <div class="chips" id="multChips" role="group" aria-label="倍数" data-aria-en="Multiplier" data-modes="conj" hidden>
+        <button class="chip" data-mult="1" aria-pressed="false">A₁</button><button class="chip" data-mult="2" aria-pressed="true">A₂</button><button class="chip" data-mult="3" aria-pressed="false">A₃</button><button class="chip" data-mult="4" aria-pressed="false">A₄</button>
+      </div>
+      <p class="note" data-modes="cycle"><span class="zh">时间轴一步走一次 g<sub>u</sub>。点一相，从它出发。</span><span class="en">Each step of the rail applies g<sub>u</sub> once. Click a phase to start from it.</span></p>
+      <p class="note" data-modes="conj" hidden><span class="zh">时间轴把每一相 x 移到 v · x 的位置，相生的箭头跟着走。走完时，它们正好落在步长 v 的圈上。</span><span class="en">The rail moves each phase x to the place of v · x, and the generation arrows travel with it. At the end they lie exactly on the cycle of step v.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="peel" hidden>
+      <h2><span class="zh">剥离</span><span class="en">Stripping</span><span class="aside">m = 60 · P = [2, 3, 5]</span></h2>
+      <div class="chips" id="elemChips" role="group" aria-label="元素" data-aria-en="Element">
+        <button class="chip" data-elem="12" aria-pressed="true">x = 12</button><button class="chip" data-elem="6" aria-pressed="false">x = 6</button><button class="chip" data-elem="5" aria-pressed="false">x = 5</button><button class="chip" data-elem="1" aria-pressed="false">x = 1</button>
+      </div>
+      <p class="note"><span class="zh">加法记号：幂 x<sup>e</sup> 就是 e · x mod 60，单位元是 0。时间轴一步做一次幂测试；点圆环上的数换 x。</span><span class="en">Additive notation: the power x<sup>e</sup> is e · x mod 60 and the identity is 0. Each step of the rail is one power test; click a number on the ring to change x.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="sync" hidden>
+      <h2><span class="zh">直积</span><span class="en">Product</span><span class="aside">Z<sub>a</sub> × Z<sub>b</sub></span></h2>
+      <div class="chips" id="groupChips" role="group" aria-label="直积" data-aria-en="Product">
+        <button class="chip" data-group="4x6" aria-pressed="true">Z₄ × Z₆</button><button class="chip" data-group="4x12" aria-pressed="false">Z₄ × Z₁₂</button><button class="chip" data-group="6x10" aria-pressed="false">Z₆ × Z₁₀</button>
+      </div>
+      <p class="note"><span class="zh">行是第一个分量，列是第二个。ε 是两个分量各自的二阶元。点一格，时间轴让它走 t · x，在 t = ord/2 处检查。</span><span class="en">Rows are the first component, columns the second. ε pairs the elements of order 2 of the two factors. Click a cell; the rail walks t · x and checks at t = ord/2.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb aria-label="舞台：五行在五边形上的生克四圈与倍乘重标号；六十个余数的圆环与素因子剥离的测试；或直积群的格子与半周期检查" data-aria-en="Stage: the four cycles of the Five Phases on a pentagon and the relabelling by a multiplier; the ring of sixty residues and the tests of prime-factor stripping; or the grid of a product group and the half-period check">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="wheel" aria-pressed="true"><span class="zh">五行圈</span><span class="en">Wheel</span></button>
+        <button class="chip" data-scene="peel" aria-pressed="false"><span class="zh">剥离</span><span class="en">Stripping</span></button>
+        <button class="chip" data-scene="sync" aria-pressed="false"><span class="zh">同步</span><span class="en">Sync</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="stripTitle"></h2><span id="stripMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图" data-aria-en="Small plot of the scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="roKeyT"></dt><dd><b id="roKey">—</b><span id="roKeySub"></span></dd></div>
+        <div><dt id="roAT"></dt><dd id="roA">—</dd></div>
+        <div><dt id="roBT"></dt><dd id="roB">—</dd></div>
+        <div><dt id="roCT"></dt><dd id="roC">—</dd></div>
+        <div><dt id="roDT"></dt><dd id="roD">—</dd></div>
+        <div class="wide"><dt id="roET"></dt><dd id="roE">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean" data-scenes="wheel"><span class="ok">LEAN ✓</span><span><span class="zh">循环群 Cyclic(m) = Multiplicative(ZMod m)：每个元素都是 generator(m) = ofAdd 1 的整数幂，generator(m) 的阶是 m；m ≠ 0 时 Cyclic(m) 恰有 m 个元素。已冻结：</span><span class="en">The cyclic group Cyclic(m) = Multiplicative(ZMod m): every element is an integer power of generator(m) = ofAdd 1, the order of generator(m) is m, and for m ≠ 0 Cyclic(m) has exactly m elements. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_generates" href="#" target="_blank" rel="noopener"><code>generator_generates</code></a> · <a class="leanref" data-lean-gid="D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_order" href="#" target="_blank" rel="noopener"><code>generator_order</code></a> · <a class="leanref" data-lean-gid="D5/S3/FiniteGroups/CyclicPrimePowerAction.cyclic_card" href="#" target="_blank" rel="noopener"><code>cyclic_card</code></a></span></div>
+      <div class="lean" data-scenes="wheel"><span class="ok">LEAN ✓</span><span><span class="zh">群的元素个数是素数时，任何不等于恒等的自同构除单位元（加法记号下的 0）外不固定任何元素。已冻结：</span><span class="en">When the number of elements of a group is prime, every automorphism other than the identity fixes no element except the identity (0 in additive notation). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/FiniteGroups/CyclicPrimePowerAction.prime_automorphism_fixedPointFree" href="#" target="_blank" rel="noopener"><code>prime_automorphism_fixedPointFree</code></a></span></div>
+      <div class="lean" data-scenes="peel" hidden><span class="ok">LEAN ✓</span><span><span class="zh">每个 n &gt; 1 都是一列素数之积。可判定相等的幺半群中，若 m &gt; 0、x<sup>m</sup> = 1，且 P 含 m 的全部素因子，则 stripFactors x P m 等于 orderOf x；带计数的 stripFactorsCost 给出同一结果，所做的幂测试不超过 |P| + ⌊log₂ m⌋ 次。已冻结：</span><span class="en">Every n &gt; 1 is a product of a list of primes. In a monoid with decidable equality, if m &gt; 0, x<sup>m</sup> = 1 and P contains every prime factor of m, then stripFactors x P m equals orderOf x; the counting version stripFactorsCost gives the same result and makes at most |P| + ⌊log₂ m⌋ power tests. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Arith/PrimeFactorization.exists_prime_factorization" href="#" target="_blank" rel="noopener"><code>exists_prime_factorization</code></a> · <a class="leanref" data-lean-gid="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct" href="#" target="_blank" rel="noopener"><code>stripFactors_correct</code></a> · <a class="leanref" data-lean-gid="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStrippingCost.stripFactorsCost_spec" href="#" target="_blank" rel="noopener"><code>stripFactorsCost_spec</code></a></span></div>
+      <div class="lean" data-scenes="peel" hidden><span class="ok">LEAN ✓</span><span><span class="zh">折半 stripTwos x m（m 为偶数且 x<sup>m/2</sup> = 1 时换成 m/2）的输出 M 满足：m = 2<sup>k</sup> M，M / orderOf x 是奇数；orderOf x 为偶数时 M 也是偶数，且 x<sup>M/2</sup> = x<sup>orderOf x / 2</sup>；orderOf x 为奇数时 M 是奇数。已冻结：</span><span class="en">The output M of halving, stripTwos x m (replace m by m/2 while m is even and x<sup>m/2</sup> = 1), satisfies m = 2<sup>k</sup> M with M / orderOf x odd; when orderOf x is even, M is even and x<sup>M/2</sup> = x<sup>orderOf x / 2</sup>; when orderOf x is odd, M is odd. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/FiniteGroups/Cyclic/VerifiedMultipleHalving.stripTwos_correct" href="#" target="_blank" rel="noopener"><code>stripTwos_correct</code></a></span></div>
+      <div class="lean" data-scenes="sync" hidden><span class="ok">LEAN ✓</span><span><span class="zh">I 非空有限，每个 G<sub>i</sub> 是有限循环群，ε<sub>i</sub> 的阶为 2。不发生“阶为偶数而 x<sup>ord/2</sup> ≠ ε”的元素组成集合 B，则 |B| · 2<sup>|I| − 1</sup> ≤ |∏ G<sub>i</sub>|。已冻结：</span><span class="en">I is finite and nonempty, each G<sub>i</sub> is a finite cyclic group and ε<sub>i</sub> has order 2. Let B be the set of elements for which it is not the case that the order is even and x<sup>ord/2</sup> ≠ ε; then |B| · 2<sup>|I| − 1</sup> ≤ |∏ G<sub>i</sub>|. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.failure_count_le" href="#" target="_blank" rel="noopener"><code>failure_count_le</code></a></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是逐个枚举算出的：五相上的四个圈与它们的阶、A<sub>v</sub> g₁ A<sub>v</sub>⁻¹ = g<sub>v</sub> 的逐相核对与不动点、Z₆₀ 中 60 个元素的剥离过程与测试次数、直积中每个元素的阶、半周期与 |B|。这是数值演示，不是证明；一般结论来自上面的 Lean 定理。步长 2、3、4 的阶为 5 与共轭恒等式在本页只是枚举。</span><span class="en">Every number on the page is computed by enumeration: the four cycles on the five phases and their orders, the phase-by-phase check of A<sub>v</sub> g₁ A<sub>v</sub>⁻¹ = g<sub>v</sub> and the fixed points, the stripping of all 60 elements of Z₆₀ and their test counts, the order and half period of every element of the products, and |B|. A numerical illustration, not a proof; the general statements come from the Lean theorems above. The order 5 of the steps 2, 3, 4 and the conjugation identity are only enumerated here.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">示意：五相的排法、移动的筹码、圆环与格子只为让读者看清结构。木火土金水对应 0 至 4、相生相克、“我生、我克、克我、生我”与六亲的对应是本书的诠释。</span><span class="en">Picture: the placement of the phases, the moving tokens, the ring and the grid only make the structure visible. Wood, Fire, Earth, Metal and Water as 0 to 4, generation and overcoming, and the four relations with their family names are this book's reading.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="5" step="any" value="0" aria-label="时间轴：走的步数、重标号的进度、幂测试的次数或 t" data-aria-en="Rail: the steps taken, the progress of the relabelling, the number of power tests, or t">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">第三章把五行编码成 Z₅ = {0 木, 1 火, 2 土, 3 金, 4 水}，再把周期问题推广到一般的有限循环群。本页把每个数都逐个枚举出来，是数值演示，不是证明。</p>
+      <ol>
+        <li><b>五行圈。</b>g<sub>u</sub>(x) = x + u。u = 1 是相生（外五边形），u = 2 是相克（内五角星），u = 3、4 是它们的反向。K₅ 的 10 条边恰好分成五边形与五角星各 5 条。四个步长都要走 5 步才回到起点：5 是素数，非零步长都生成整个 Z₅。</li>
+        <li><b>倍乘重标号。</b>A<sub>v</sub>(x) = v · x。把每一相 x 移到 v · x，相生的箭头 x → x + 1 就变成 v · x → v · x + v，正是步长 v 的圈：A<sub>v</sub> g₁ A<sub>v</sub>⁻¹ = g<sub>v</sub>。v ≠ 1 时只有 0（木）不动，这是素数阶群的非恒等自同构没有其他不动点的例子。</li>
+        <li><b>素因子剥离。</b>在 Z₆₀ 里已知 60 · x = 0。沿 P = [2, 3, 5] 依次试：p 整除当前的 m 时，测 (m/p) · x 是否为 0；是就把 m 换成 m/p 并再试同一个 p，不是就换下一个 p；p 不整除 m 时不测。最后的 m 就是 x 的阶。x = 12 时：60 → 30 → 15（两次），15 → 5（一次），5 处的测试失败（一次），共 4 次，阶 5；对 60 个元素，测试次数都不超过 3 + ⌊log₂ 60⌋ = 8。只做 p = 2 的那一段就是折半 stripTwos：x = 6 停在 30，30 / 10 = 3 是奇数，15 · 6 与 5 · 6 都是 30。</li>
+        <li><b>同步。</b>在 Z<sub>a</sub> × Z<sub>b</sub> 中，ε 由两个分量各自的二阶元组成。元素 x 的阶是两个分量阶的最小公倍数。半周期 (ord/2) · x 恰为 ε，当且仅当两个分量的阶含 2 的次数相同；阶为奇数的元素也算在 B 里。Z₄ × Z₆ 中 B 有 6 个元素，6 · 2 = 12 ≤ 24；Z₆ × Z₁₀ 中 30 · 2 = 60，上界正好取到。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch03-eight-trigrams-and-sixty-four-hexagrams.html#thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization" target="_top">第三章 · 素因子剥离与半阶同步</a> · <a href="../../zh/ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.html#thm-xuan-ch03-s01-cyclic-generator-order-and-card" target="_top">3.1 循环群的生成元</a> · <a href="../../zh/ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.html#thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy" target="_top">3.1 素数阶自同构</a> · <a href="../../zh/ch03-s02-prime-factor-peeling-and-power-map-separation.html#thm-xuan-ch03-s02-prime-factor-peeling-and-logarithmic-cost" target="_top">3.2 剥离与测试次数</a> · <a href="../../zh/ch03-s02-prime-factor-peeling-and-power-map-separation.html#thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation" target="_top">3.2 二进折半</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">Chapter 3 encodes the Five Phases as Z₅ = {0 Wood, 1 Fire, 2 Earth, 3 Metal, 4 Water} and then carries the question of periods over to finite cyclic groups in general. The page enumerates every number one by one: a numerical illustration, not a proof.</p>
+      <ol>
+        <li><b>Wheel.</b> g<sub>u</sub>(x) = x + u. u = 1 is generation (the outer pentagon), u = 2 is overcoming (the inner pentagram), and u = 3, 4 run them backwards. The 10 edges of K₅ split into the 5 of the pentagon and the 5 of the pentagram. Every step takes 5 moves to return: 5 is prime, so every nonzero step generates all of Z₅.</li>
+        <li><b>Relabelling.</b> A<sub>v</sub>(x) = v · x. Moving each phase x to v · x turns the generation arrow x → x + 1 into v · x → v · x + v, which is exactly the cycle of step v: A<sub>v</sub> g₁ A<sub>v</sub>⁻¹ = g<sub>v</sub>. For v ≠ 1 only 0 (Wood) stays, an instance of the fact that an automorphism of a group of prime order other than the identity has no other fixed point.</li>
+        <li><b>Stripping.</b> In Z₆₀ we know 60 · x = 0. Try P = [2, 3, 5] in turn: when p divides the current m, test whether (m/p) · x is 0; if it is, replace m by m/p and try the same p again, if not, move to the next p; when p does not divide m, make no test. The final m is the order of x. For x = 12: 60 → 30 → 15 (two tests), 15 → 5 (one), and the test at 5 fails (one), 4 in all, order 5; for all 60 elements the number of tests is at most 3 + ⌊log₂ 60⌋ = 8. The part with p = 2 alone is halving, stripTwos: x = 6 stops at 30, 30 / 10 = 3 is odd, and 15 · 6 and 5 · 6 are both 30.</li>
+        <li><b>Synchronization.</b> In Z<sub>a</sub> × Z<sub>b</sub>, ε pairs the elements of order 2 of the two factors. The order of x is the least common multiple of the orders of its components. The half period (ord/2) · x is ε exactly when the orders of the two components contain the same power of 2; elements of odd order belong to B as well. In Z₄ × Z₆, B has 6 elements and 6 · 2 = 12 ≤ 24; in Z₆ × Z₁₀, 30 · 2 = 60 and the bound is attained.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch03-eight-trigrams-and-sixty-four-hexagrams.html#thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization" target="_top">Chapter 3 · Stripping and half-order synchronization</a> · <a href="../../en/ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.html#thm-xuan-ch03-s01-cyclic-generator-order-and-card" target="_top">3.1 Generators of cyclic groups</a> · <a href="../../en/ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.html#thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy" target="_top">3.1 Automorphisms of prime order groups</a> · <a href="../../en/ch03-s02-prime-factor-peeling-and-power-map-separation.html#thm-xuan-ch03-s02-prime-factor-peeling-and-logarithmic-cost" target="_top">3.2 Stripping and its tests</a> · <a href="../../en/ch03-s02-prime-factor-peeling-and-power-map-separation.html#thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation" target="_top">3.2 Halving</a></p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

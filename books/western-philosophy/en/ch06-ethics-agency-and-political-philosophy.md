@@ -40,6 +40,10 @@ $$
 \mathrm{fairKernel}(\mathrm{evaluation}, \mathrm{control}) = \mathrm{EqvGen}\big(\{(x,y) \in X^2 \mid \mathrm{evaluation}(x) = \mathrm{evaluation}(y) \lor \mathrm{control}(x) = \mathrm{control}(y)\}\big).
 $$
 
+::: {.viz src="luck-and-agenda" preset="nagel" height="500"}
+**Equally reckless, judged by whether someone was hit.** The three driving situations sit in a grid of (control readout, evaluation): $x_{\mathrm{safe}}$ and $x_{\mathrm{hit}}$ share the column $\mathtt{Reckless}$, yet they are judged $\mathtt{MinorFault}$ and $\mathtt{SevereGuilt}$. The magenta line joining them is a moral-luck witness, and none of the $9$ maps $g : B \to L$ that the page tries gives $\mathrm{evaluation} = g \circ \mathrm{control}$. After gluing pair by pair by equal evaluation or equal control, the cyan frames show two fair classes, $\{x_{\mathrm{safe}}, x_{\mathrm{hit}}\}$ and $\{x_{\mathrm{careful}}\}$ (item 5 of Theorem [@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry]).
+:::
+
 At the interpersonal level, the Golden Rule, Kant's Formula of Universal Law, R. M. Hare's universal prescriptivism, and Rawls's veil of ignorance all require normative rules to respect **role symmetry (impartiality)** under permutation of agent identities. Our orbit factorization theorems (`full_role_invariance_iff_orbit_factorization`, `role_swap_full_invariance_orbit_factorization`) prove that a two-place normative admission rule $\mathrm{admission} : X \to U \to I \to I \to \mathrm{Prop}$ is invariant under the full permutation group $\mathrm{Equiv.Perm}(I)$ acting simultaneously on actor and recipient if and only if it factors through the canonical role-orbit projection $\mathrm{roleOrbitProjection}$; and on any finite role carrier $I$, **invariance under pairwise role swaps (transpositions) is necessary and sufficient for full permutation invariance**:
 
 $$
@@ -152,4 +156,10 @@ This chapter anchors canonical arguments from Aristotle's *Nicomachean Ethics*, 
 
 - First, six theorems—`external_prediction_compatible_with_reflective_autonomy`, `appended_record_shrinks_consistent_actions`, `finite_action_sequence_preserves_rights`, `strong_contract_refines_weak`, `verification_collision_contract_incomplete`, and `correct_challenge_blind_review_exists_iff_coverage`—carry an **empty axiom closure (`axioms = []`)**;
 - Second, the role-orbit factorization theorems capture formal impartiality under identity relabeling, leaving substantive debates over which maxims can be willed without contradiction or how Rawls's difference principle weights worst-off positions to the specification of the admission predicate and guarantee set $G$. In the [Coda](coda.md), we synthesize all six chapters and examine the ultimate limits of self-referential governance, constitutional deadlock, and institutional capture.
+:::
+
+The moral luck, the scale reversal and the majority cycles of this chapter share one interactive lab: move states, switch the readout, pick a start on the plane of scales or change a ballot, and watch how the verdict moves.
+
+::: {.viz src="luck-and-agenda" height="620"}
+**Luck and agenda: the full lab.** The moral-luck scene places the states in a grid of (readout, evaluation) and glues them pair by pair into the fair evaluation; the scales scene follows the expected-utility choice along $(\alpha, \beta) \to (\beta, \alpha)$; the voting scene counts the pairs and runs the six agendas of pairwise elimination (Theorems [@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry], [@thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient] and [@thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits]).
 :::

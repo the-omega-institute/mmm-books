@@ -32,6 +32,12 @@ First, `identity_restoration_implies_compensation_with_converse_countermodel` pr
 
 Second, under what exact condition can an original pre-trauma life state $x \in X$ be recovered without residual loss? Theorems `exact_rollback_iff_joint_record_injective` and `target_recovery_criterion` prove that a total rollback map $R : Y \times M \to X$ recovering every original state $x$ from the updated state $U(x)$ and memory log $L(x)$ exists **if and only if the joint record $\mathrm{conceptJoin}(U, L) : X \to Y \times M$ is injective** (equivalently, when the target defect relation $\mathrm{defectRelation}$ vanishes). If historical trauma simultaneously collapses the external state $U$ and erases the distinguishing biographical trace from the earthly log $L$, no immanent procedure operating on $(U, L)$ can recover the lost person unless a faithful memory witness (such as the biblical "book of remembrance" in Malachi 3:16) restores injectivity to the joint record (see [@thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity]).
 
+Take Job's four states from the example in 6.1.5 and see how a coarse ledger defeats rollback.
+
+::: {.viz src="restoration-asymmetry" preset="job" height="500"}
+**A coarse ledger: two pairs of states, one record each.** A state $(w, c)$ records the wealth $w$ and the children $c$. Job goes from $(1, A)$ through the harm to $(0, A)$ and is compensated to $(1, B)$: the wealth is back, and the children are a new generation. The coarse ledger $L = 0$ keeps only $U(w, c) = w$, so $(0, A)$ and $(0, B)$, and likewise $(1, A)$ and $(1, B)$, share one joint record, $4$ ordered colliding pairs in all; none of the $16$ candidate maps $R : Y \times M \to X$ brings all four states back.
+:::
+
 ::: {.theorem #thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity title="Strict Asymmetry of Identity Restoration and Functional Compensation, Joint-Record Rollback Injectivity, and Target Defect Emptiness" lean="D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion"}
 Within the trauma repair and rollback framework of [@def-rel-ch06-s01-theodicy-compensation-rollback-and-scale], the following three theorems hold:
 
@@ -92,6 +98,12 @@ In the dialogues of Job 4–31, Job's friends insist that outward suffering or b
 
 Moreover, when a Leibnizian theodicy attempts to trade off two distinct theological goods—for instance, doctrine $d = \mathrm{true}$ valuing the structural dignity of free agency and doctrine $d = \mathrm{false}$ valuing the prevention of creaturely anguish—by summing them into a single expected utility score, `normative_scale_choice_nonuniqueness` proves a sharp impossibility of scale-free optimization: **two positive scale choices $(\alpha_1, \beta_1)$ and $(\alpha_2, \beta_2)$ can preserve every strict within-doctrine preference ranking while completely reversing which action maximizes global expected utility** (see [@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness]).
 
+Join the two scales of Part 2 of the example in 6.1.5 by a path and watch where the verdict turns.
+
+::: {.viz src="restoration-asymmetry" preset="scale" height="500"}
+**Same preferences, another scale, the opposite optimum.** Two doctrines each carry weight $1/2$: $d = \mathrm{true}$ gives utility $\alpha$ to $a = \mathrm{true}$, $d = \mathrm{false}$ gives utility $\beta$ to $a = \mathrm{false}$, and every other utility is $0$. As $(\alpha, \beta)$ moves from $(2, 1)$ to $(1, 2)$ in steps of $0.1$, every strict preference within a doctrine stays the same at all $11$ scales, while the expected utilities $E(\mathrm{true}) = \alpha/2$ and $E(\mathrm{false}) = \beta/2$ tie at $(1.5, 1.5)$ and the optimal action turns from $\mathrm{true}$ to $\mathrm{false}$.
+:::
+
 ::: {.theorem #thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness title="Moral-Luck Control Descent Criterion and Reversal of Global Expected-Utility Optima under Positive Scale Choices" lean="D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff D5/S3/ConceptDynamics/DecisionValueScale/NormativeScaleChoiceNonuniqueness.normative_scale_choice_nonuniqueness"}
 Within the control evaluation and multi-doctrine utility model of [@def-rel-ch06-s01-theodicy-compensation-rollback-and-scale], the following three properties hold:
 
@@ -142,6 +154,12 @@ $$
 \end{aligned}
 $$
 By [@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness], clauses (2)–(3), without an externally stipulated exchange rate $(\alpha/\beta)$ between incommensurable goods, "maximizing global expected utility" does not select a unique optimal action.
+:::
+
+With the second log, the same four states can all be recovered.
+
+::: {.viz src="restoration-asymmetry" preset="memorial" height="500"}
+**The book of remembrance: four states, four records.** The remembrance log $L_{\mathrm{sacred}}(w, c) = c$ keeps which generation the children are, so the four states give four different joint records $(w, c)$: the joint record is injective and the defect relation is empty. Exactly one of the $4^4 = 256$ candidate rollback maps works, namely $R(w, c) = (w, c)$.
 :::
 
 ::: {.remark #rem-rel-ch06-s01-augustine-irenaeus-hick-leibniz-boundaries title="Textual Provenance and Model Boundaries: The Book of Job, Augustine, Irenaean-Hickian Soul-Making, and Leibniz's Theodicy"}

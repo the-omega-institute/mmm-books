@@ -42,6 +42,12 @@
 
 首先，`identity_restoration_implies_compensation_with_converse_countermodel` 证明了单向蕴涵与逆向反例：只要功能价值通过身份读出因子分解，恢复具体身份必然同时恢复其全部功能价值；但在布尔空间 $\mathrm{Bool}$ 上，若创伤 $\mathrm{harm} = \mathrm{Bool.not}$ 将状态翻转，修复 $\mathrm{repair} = \mathrm{id}$ 未能逆转翻转，粗粒化的常值效用读出 $\mathrm{value} : \mathrm{Bool} \to \mathrm{Unit}$ 依然处处满足功能补偿等式，而个体的真实身份 $\mathrm{identity} = \mathrm{id}$ 却遭受了永久篡改！
 
+把这个反例逐点走一遍：两个个体先被创伤对调，再经过一次什么也不做的修复。
+
+::: {.viz src="restoration-asymmetry" preset="compensate" height="500"}
+**效用补回了，人却换了。** $X = \mathrm{Bool}$ 上 $\mathrm{harm} = \neg$ 把 $\mathrm{false}$ 与 $\mathrm{true}$ 对调，$\mathrm{repair} = \mathrm{id}$ 不做任何事。常值读出 $\mathrm{value} : \mathrm{Bool} \to \mathrm{Unit}$ 在两点都读回 $()$，补偿成立；$\mathrm{identity} = \mathrm{id}$ 在两点都停在另一个值上，复原不成立。缺陷关系 $\mathrm{defectRelation}(\mathrm{value}, \mathrm{identity})$ 含 $2$ 个有序对，从 $\mathrm{Unit}$ 到 $\mathrm{Bool}$ 的 $2$ 个恢复映射没有一个能找回身份。
+:::
+
 其次，`target_recovery_criterion` 给出了经历历史过程 $\mathrm{process}$ 后目标 $\mathrm{target}$ 可恢复的四重等价判据：存在恢复映射 $\mathrm{target} = \mathrm{recover} \circ \mathrm{process}$ $\iff$ 目标在过程纤维上恒定 $\iff$ 目标缺陷集为空集 $\mathrm{defectRelation}(\mathrm{process}, \mathrm{target}) = \emptyset$；而不可恢复则精确等价于缺陷集非空。
 
 第三，当基线概念 $q_C$ 存在非空缺陷时，`target_closure_reflection_universal` 证明了目标闭包 $\mathrm{targetClosure}(q_C, T)$ 构成了赋予目标可恢复性的**最小完备化反射（Universal Reflection）**：任何已经具备目标充分性的概念 $q_D$，它精化目标闭包当且仅当它精化基线概念 $q_C$（参见 [@thm-relig-ch06-restoration-compensation-asymmetry-and-recovery]）。
@@ -134,12 +140,24 @@
    该诠释算子拥有两个互异的自洽不动点 $S_1 = \emptyset$（彻底虚无主义空集）与 $S_2 = \{\mathrm{false}\}$（纯粹否定神学守持）；而若真实末世实在集为包含充盈显现的 $\mathrm{actual} = \{\{\mathrm{false}, \mathrm{true}\}\}$，则仅靠 $\Phi$ 内部的不动点稳定性既无法在 $S_1$ 与 $S_2$ 之间作出唯一裁决，也无法自动触及 $\mathrm{actual}$——神学诠释的自洽性必须由外在于形式闭合算子的实在见证（Actuality Witness）来锚定。
 :::
 
+把例中的四次求值放进实验，逐个子集检查哪些不动：
+
+::: {.viz src="restoration-asymmetry" preset="twofixed" height="500"}
+**自洽不止一种，也都不是实在。** $\mathcal{P}(\mathrm{Bool})$ 上 $\Phi(S) = S \cap \{\mathrm{false}\}$ 依次作用于 $\emptyset$、$\{\mathrm{false}\}$、$\{\mathrm{true}\}$、$\{\mathrm{false}, \mathrm{true}\}$：前两个不动，后两个分别被送到 $\emptyset$ 与 $\{\mathrm{false}\}$。两个不动点互异，所以不动点不唯一；本例取 $\mathrm{actual} = \{\{\mathrm{false}, \mathrm{true}\}\}$（模型诠释），两个不动点都不在其中。
+:::
+
 ::: {#rem-relig-ch06-job-leibniz-eschatology-literature .remark title="文献考据与模型边界：《约伯记》、莱布尼茨《神义论》、末世复原与佛教苦灭谛"}
 本章对神义论、功能补偿与末世复原的形式化重构，严格划定了古典文献与数学定理之间的边界：
 
 1. **《约伯记》、奥古斯丁与莱布尼茨《神义论》**：《约伯记》拒绝了约伯三友将苦难简单折算为道德功利报应账本的封闭解释；奥古斯丁在《上帝之城》（*De Civitate Dei* XI–XII）与莱布尼茨在 1710 年《神义论》（*Essais de Théodicée*）中探讨了全局秩序与局部苦难的相容性。现代宗教哲学（如 Marilyn McCord Adams 与 Eleonore Stump）进一步指出，真正的神义论若要对受苦个体负责，不能止步于宏观效用补偿（Compensation），而必须指向具体人格与关系的成全与复原（Restoration）。
 2. **基督教末世复原（*Apokatastasis*）与佛教苦灭谛（*Nirodha*）**：《哥林多前书》第 15 章关于身体复活的连续性与转化，以及《使徒行传》3:21 与《启示录》21:1–5 关于“万物复原（*apokatastasis pantōn*）”与“将一切更新”的末世盼望，强调的正是特定受造物身份在目标闭包下的救赎；佛教四圣谛中的苦灭谛（*duḥkha-nirodha*）与唯识转依则从缘起条件截断（第一章 `source_cutset_hitting_duality`）与目标恢复（`target_recovery_criterion`）角度给出了止息轮回苦迫的解脱路径。
 3. **形式化定理与模型分界**：在 Lean 4 内核中，`identity_restoration_implies_compensation_with_converse_countermodel`、`target_recovery_criterion`、`target_closure_reflection_universal`、`conceptual_equivalence_and_stability_reach_fixed_point` 与 `fixed_point_multiplicity_and_actuality_gap` 是关于函数精化、纤维等价核、概念并泛性质与幂集不动点的严格数学定理。将它们用于辨析神义论中的补偿与复原、目标闭包完备化以及教义诠释的多重性边界，属于跨学科形式神学模型（**MODEL**），并且绝不替代现实中的医学临床关怀、心理创伤救治与社会正义实践。
+:::
+
+本章与两个分节的四组有限模型放在同一个实验里，可以随时切换对照：
+
+::: {.viz src="restoration-asymmetry" height="500"}
+**复原与补偿实验。** 四个场景对应四组有限模型：“补偿”是 6.2 节与 6.4 节 $\mathrm{Bool}$ 上的创伤与两种修复，“回滚”是分节 6.1 约伯四个状态上的粗略账本与纪念册，“标度”是分节 6.1 两个等权教义维度从 $(2, 1)$ 到 $(1, 2)$ 的标度，“不动点”是 6.3 节与 6.4 节幂集上的四个算子与实在性鸿沟。每张卡把实验放到正文讲到的那一步；右栏的数都由页面在有限模型上逐一算出，绿色框只列本章各节引用的 Lean 定理，神学读法标为模型诠释。
 :::
 
 在本章下属的两个专题分节中，我们将上述复原与诠释架构推进至完整的神学与经典诠释学纵深：在 [6.1 奥古斯丁与爱任纽神义论、功能效用补偿与不可抹除创伤残差](ch06-s01-augustinian-irenaean-theodicy-and-compensation-limits.md) 中，我们系统对照《约伯记》、奥古斯丁善之匮乏与自由意志论、爱任纽与约翰·希克的灵魂塑造（Soul-Making）神义论以及莱布尼茨《神义论》，证明传记同一性复原与功能补偿的不对称性及创伤更新—记忆日志联合回滚的单射充要律（[@thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity]）、有限缺陷单调修复的有限步终止律与不变概念下的内在救济阻断定理（[@thm-rel-ch06-s01-defect-termination-and-remedy-obstruction]），以及反报应主义的道德运气控制下降判据与多维效用标度逆转全局最优定理（[@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness]）；在 [6.2 末世个体同一性复原、终极善目标闭包与圣典四重诠释多义性](ch06-s02-eschatological-identity-restoration-and-canonical-polysemy.md) 中，我们探讨末世复原（*apokatastasis*）、阿奎那复活数值同一性与至善（*summum bonum*）目标闭包，证明多指标目标恢复充分性、分叉记忆非同一性与目标闭包等价判据（[@thm-rel-ch06-s02-indexed-identity-and-memory-branching]），并结合俄利根、阿奎那与但丁的四重释经法（*Quadriga*）及天台四悉檀，证明语境参数选择互异不动点、客观诠释的公共不变量因子要求（[@thm-rel-ch06-s02-quadriga-polysemy-and-invariant-factor]）以及灵意扩展对字面基础的定义保守性与观测拓扑不变性（[@thm-rel-ch06-s02-literal-foundation-conservativity]）。

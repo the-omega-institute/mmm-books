@@ -34,6 +34,12 @@ When both cycles advance synchronously by $+1$ per unit time, their shared great
 4. **Periodic Return Point Predicate (`IsPeriodicPt`)**: For a step map $F : X \to X$, an initial state $x_0 \in X$, and a step count $k \in \mathbb{N}$, $x_0$ has periodic return time $k$ ($\operatorname{Function.IsPeriodicPt}\,F\,k\,x_0$) if $F^{[k]}(x_0) = x_0$.
 :::
 
+The coset splitting of item 2 of the definition can be walked out directly: start once from *Jiǎzǐ* and once from *Jiǎchǒu*, and step both for sixty days.
+
+::: {.viz src="ganzhi-residues" preset="cosets" height="500"}
+**Two orbits of sixty cells each.** Besides the orbit from *Jiǎzǐ* (cyan), a second walk starts from *Jiǎchǒu* $(0, 1)$: the magenta orbit also closes after $60$ steps and visits exactly the other $60$ cells, those whose stem and branch differ in parity. The two orbits share no cell and together cover all $120$, which is the splitting of item 2 of the definition into $\mathcal{G}_{60}$ and its nontrivial coset $\mathcal{G}_{60}^{\mathrm{odd}}$.
+:::
+
 ---
 
 ## 4.1.2 Cyclic Step Orders, Torsion-Free Homomorphism Rigidity, and Periodic Return Equivalence
@@ -134,6 +140,10 @@ We summarize the six *Jiǎ* decade heads, timestamp intervals, modular shift for
 | **$u = 5$** | ***Jiǎyín*** $(0, 2)$ | $50 \le t \le 59$ | *Guǐhài* $(9, 11)$ | ***Zǐ, Chǒu*** $\{0, 1\}$ | *Jiǎyín Guǐ* |
 
 This table displays the exact fibration of $\mathcal{G}_{60} \cong \mathbb{Z}/60\mathbb{Z}$ over the base cycle $\mathbb{Z}/10\mathbb{Z}$ and the decade quotient $\mathbb{Z}/6\mathbb{Z}$: both the six decade heads and the six void-branch pairs trace order-$6$ orbits in $\mathbb{Z}/12\mathbb{Z}$ with stride $-2 \equiv 10 \pmod{12}$.
+
+::: {.viz src="ganzhi-residues" preset="xun" height="500"}
+**Two void branches per decade, every branch void once in six decades.** Each ten days (one *xún*) the stems go round once while the branches pass through ten places only: cyan marks the ten days of the current decade, the two magenta columns its void branches, and the numbers above the columns count how often each branch has been void. The six decades void *Xū, Hài*; *Shēn, Yǒu*; *Wǔ, Wèi*; *Chén, Sì*; *Yín, Mǎo*; *Zǐ, Chǒu* in turn, and after $60$ steps each branch has been void exactly once, row by row as $\operatorname{Xunkong}(u)$ in the table above.
+:::
 
 ---
 

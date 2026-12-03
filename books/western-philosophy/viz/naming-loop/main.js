@@ -174,8 +174,8 @@
 
   /* ---------- scene drawing: lifting ---------- */
   function liftLayout(bx) {
-    const rw = Math.min(bx.h / 2 - 30, bx.w * 0.19), rs = Math.min(bx.w / 2 - 44, bx.h / 4 - 26);
-    if (rw >= rs) { const cy = bx.y + bx.h / 2 + 6; return { wide: true, R: Math.max(16, rw), c1: [bx.x + bx.w * 0.27, cy], c2: [bx.x + bx.w * 0.73, cy] }; }
+    const rw = Math.min(bx.h / 2 - 36, bx.w * 0.19), rs = Math.min(bx.w / 2 - 44, bx.h / 4 - 26);
+    if (rw >= rs) { const cy = bx.y + bx.h / 2 + 4; return { wide: true, R: Math.max(16, rw), c1: [bx.x + bx.w * 0.27, cy], c2: [bx.x + bx.w * 0.73, cy] }; }
     const cx = bx.x + bx.w / 2;
     return { wide: false, R: Math.max(16, rs), c1: [cx, bx.y + bx.h * 0.25 + 8], c2: [cx, bx.y + bx.h * 0.75] };
   }
@@ -184,28 +184,31 @@
     const at = (c, z, r = R) => [c[0] + r * z[0], c[1] - r * z[1]];
     const snapMode = S.mode === 'snapshot', named = S.mode !== 'history', nm = NAMES();
     const j = Math.min(LIFT_N, Math.floor(t * LIFT_N + 1e-9));
-    // the covering circle: plain, or coloured by the names the rule gives its points, with the jumps marked
+    // the covering circle; under a naming rule, an outer band coloured by the name of each point, with the jumps marked
+    ring(ctx, c1[0], c1[1], R, TRV.alpha(P.ink, 0.32), 1.2);
+    const band = R + 9;
     if (named) {
       const rn = ringNames();
       ctx.lineWidth = 5 * thick(); ctx.lineCap = 'butt';
       let m0 = 0;
       for (let m = 1; m <= RING_M; m++) {
         if (m < RING_M && rn.names[m] === rn.names[m0]) continue;
-        ctx.strokeStyle = TRV.alpha(rn.names[m0] ? P.violet : P.cyan, 0.55);
-        ctx.beginPath(); ctx.arc(c1[0], c1[1], R, -(TW * m0) / RING_M, -(TW * m) / RING_M, true); ctx.stroke();
+        ctx.strokeStyle = TRV.alpha(rn.names[m0] ? P.violet : P.cyan, 0.6);
+        ctx.beginPath(); ctx.arc(c1[0], c1[1], band, -(TW * m0) / RING_M, -(TW * m) / RING_M, true); ctx.stroke();
         m0 = m;
       }
       for (const d of rn.jumps) {
-        const z = pt(d / DEG), a = at(c1, z, R - 11), b = at(c1, z, R + 11);
+        const z = pt(d / DEG), a = at(c1, z, band - 8), b = at(c1, z, band + 8);
         ctx.strokeStyle = P.magenta; ctx.lineWidth = 2.4 * thick(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
-    } else ring(ctx, c1[0], c1[1], R, TRV.alpha(P.ink, 0.32), 1.2);
+    }
     ring(ctx, c2[0], c2[1], R, TRV.alpha(P.ink, 0.32), 1.2);
     if (snapMode) {   // the cut of the snapshot rule on the base circle
       const z = pt(S.cut / DEG), a = at(c2, z, R * 0.55), b = at(c2, z, R + 12);
       ctx.strokeStyle = TRV.alpha(P.magenta, 0.85); ctx.lineWidth = 1.6 * thick(); ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
-      if (words) { const p = at(c2, z, R * 0.42); label(ctx, L(`切口 ${S.cut}°`, `cut ${S.cut}°`), p[0], p[1], P.magenta, { size: 10 }, bx); }
+      // the label sits just below the cut line, inside the circle
+      if (words && R >= 50) { const p = at(c2, z, R * 0.42); label(ctx, L(`切口 ${S.cut}°`, `cut ${S.cut}°`), p[0] - z[1] * 12, p[1] + z[0] * 12, P.magenta, { size: 10 }, bx); }
     }
     // the path of the appearance so far, drawn as a ribbon that moves outward with time, so that loops stay apart
     ctx.strokeStyle = TRV.alpha(P.ink, 0.5); ctx.lineWidth = 1.6 * thick(); ctx.lineCap = 'round'; ctx.beginPath();
@@ -222,33 +225,35 @@
     { const a = at(c1, N.A), b = at(c1, N.B); ctx.strokeStyle = TRV.alpha(P.ink, 0.28); ctx.lineWidth = 1 * thick(); ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
     // the anchors ±1 of the baptism and the base point 1
     for (const z of [[1, 0], [-1, 0]]) { const a = at(c1, z, R - 5), b = at(c1, z, R + 5); ctx.strokeStyle = TRV.alpha(P.ink, 0.6); ctx.lineWidth = 1.4 * thick(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-    if (words) {
-      for (const [z, s] of [[[1, 0], '+1'], [[-1, 0], '−1']]) { const p = at(c1, z, R * 0.72); label(ctx, s, p[0], p[1], P.dim, { size: 10 }, bx); }
-      const p = at(c2, [1, 0], R * 0.76); label(ctx, '1', p[0], p[1], P.dim, { size: 10 }, bx);
+    if (words && R >= 70) {   // the anchors and the base point 1, just below the horizontal diameter
+      for (const [z, s] of [[[1, 0], '+1'], [[-1, 0], '−1']]) { const p = at(c1, z, R * 0.8); label(ctx, s, p[0], p[1] + 13, P.dim, { size: 10 }, bx); }
+      const p = at(c2, [1, 0], R * 0.8); label(ctx, '1', p[0], p[1] + 13, P.dim, { size: 10 }, bx);
     }
-    // the snapshot rule's choice now
+    // the snapshot rule's choice now, labelled beside the circle (along the tangent) to keep clear of the names
     if (snapMode) {
       const p = at(c1, N.s), bad = N.pick === 'beta';
       ring(ctx, p[0], p[1], 12, bad ? P.magenta : TRV.alpha(P.ink, 0.85), 2);
-      if (words) { const q = at(c1, N.s, R - 26); label(ctx, 's(w)', q[0], q[1], bad ? P.magenta : P.ink, { size: 11, weight: 600 }, bx); }
+      if (words) { const q = at(c1, N.s, R - 10); label(ctx, 's(w)', q[0] - N.s[1] * 24, q[1] - N.s[0] * 24, bad ? P.magenta : P.ink, { size: 11, weight: 600 }, bx); }
     }
     // the individuals and the appearance now
-    const lbl = S.mode === 'constant' ? [nm[0], nm[0]] : nm;
+    // names go outside the circle, or just inside it when the frame leaves no margin beside the circles
+    const lbl = S.mode === 'constant' ? [nm[0], nm[0]] : nm, roomy = c1[0] - bx.x >= R + (named ? 28 : 19) + 30, out = roomy ? (named ? R + 28 : R + 19) : R - 22;
     [[N.A, P.cyan, lbl[0]], [N.B, P.violet, lbl[1]]].forEach(([z, col, s]) => {
       const p = at(c1, z); disc(ctx, p[0], p[1], 6.5 * Math.sqrt(thick()), col); ring(ctx, p[0], p[1], 6.5 * Math.sqrt(thick()), P.stage, 1.2);
-      if (words) { const q = at(c1, z, R + 19); label(ctx, s, q[0], q[1], col, { size: 12, weight: 700, face: 'body' }, bx); }
+      if (words) { const q = at(c1, z, out); label(ctx, s, q[0], q[1], col, { size: 12, weight: 700, face: 'body' }, bx); }
     });
-    { const p = at(c2, N.w); disc(ctx, p[0], p[1], 6.5 * Math.sqrt(thick()), P.amber); if (words) { const q = at(c2, N.w, R + 26); label(ctx, 'w(t)', q[0], q[1], P.amber, { size: 11, weight: 600 }, bx); } }
-    // p : z ↦ z², from the cover to the base
+    { const p = at(c2, N.w); disc(ctx, p[0], p[1], 6.5 * Math.sqrt(thick()), P.amber); if (words) { const q = at(c2, N.w, roomy ? R + 26 : R - 24); label(ctx, 'w(t)', q[0], q[1], P.amber, { size: 11, weight: 600 }, bx); } }
+    // p : z ↦ z², from the cover to the base, below the diameters where the names of ±1 sit
     if (lay.wide) {
-      const x1 = c1[0] + R + 14, x2 = c2[0] - R - 14, y = c1[1];
-      if (x2 - x1 > 16) { arrow(ctx, x1, y, x2, y, TRV.alpha(P.ink, 0.55), 1.3); if (words) label(ctx, 'z ↦ z²', (x1 + x2) / 2, y - 12, P.dim, { size: 11 }, bx); }
+      const y = c1[1] + R * 0.62, x1 = c1[0] + R * 0.785 + 12, x2 = c2[0] - R * 0.785 - 12;
+      if (x2 - x1 > 16) { arrow(ctx, x1, y, x2, y, TRV.alpha(P.ink, 0.55), 1.3); if (words) label(ctx, 'z ↦ z²', (x1 + x2) / 2, y + 13, P.dim, { size: 11 }, bx); }
     } else {
-      const y1 = c1[1] + R + 12, y2 = c2[1] - R - 12, x = c1[0];
+      const y1 = c1[1] + R + 14, y2 = c2[1] - R - 14, x = c1[0];
       if (y2 - y1 > 16) { arrow(ctx, x, y1, x, y2, TRV.alpha(P.ink, 0.55), 1.3); if (words) label(ctx, 'z ↦ z²', x + 10, (y1 + y2) / 2, P.dim, { size: 11, align: 'left' }, bx); }
     }
-    if (words) {
-      const t1 = L('个体 z · 覆叠', 'individuals z · cover'), t2 = L('外貌 w = z² · 基', 'appearance w = z² · base');
+    if (words) {   // titles, shortened when the stage is narrow
+      const room = lay.wide ? bx.w * 0.44 : bx.w, opts = [[L('个体 z · 覆叠', 'individuals z · cover'), L('外貌 w = z² · 基', 'appearance w = z² · base')], [L('个体 z', 'individuals z'), L('外貌 w = z²', 'appearance w = z²')], ['z', 'w = z²']];
+      const [t1, t2] = opts.find(([a, b]) => Math.max(measure(ctx, a, { size: 11 }), measure(ctx, b, { size: 11 })) <= room) || opts[2];
       if (lay.wide) { label(ctx, t1, c1[0], c1[1] - R - 22, P.dim, { size: 11 }, bx); label(ctx, t2, c2[0], c2[1] - R - 22, P.dim, { size: 11 }, bx); }
       else { label(ctx, t1, bx.x, bx.y + 8, P.dim, { size: 11, align: 'left' }, bx); label(ctx, t2, bx.x, bx.y + bx.h / 2 + 8, P.dim, { size: 11, align: 'left' }, bx); }
     }
@@ -259,20 +264,22 @@
   function drawTol(ctx, bx, t, words) {
     const D = tol(), G = progress(t, 2), table = words && bx.w >= 620;
     const hw = table ? bx.w * 0.58 : bx.w, cx = bx.x + hw / 2, cy = bx.y + bx.h / 2;
-    const R = Math.max(30, Math.min(hw / 2 - 46, bx.h / 2 - 30)), nw = clamp(R * 0.5, 38, 72), nh = clamp(nw * 0.68, 28, 46);
-    const pos = (i) => [cx + R * Math.cos(-Math.PI / 2 + (i * Math.PI) / 3), cy + R * Math.sin(-Math.PI / 2 + (i * Math.PI) / 3)];
+    // the hexagon may be wider than tall, so that a short frame still has room for six readable sentences
+    const nw = clamp(Math.min(hw, bx.h * 1.6) * 0.16, 40, 72), nh = clamp(nw * 0.68, 28, 46);
+    const Ry = Math.max(24, bx.h / 2 - nh / 2 - 4), Rx = Math.max(30, Math.min(hw / 2 - nw / 2 - 8, Ry * 1.6)), R = Math.min(Rx, Ry);
+    const pos = (i) => [cx + Rx * Math.cos(-Math.PI / 2 + (i * Math.PI) / 3), cy + Ry * Math.sin(-Math.PI / 2 + (i * Math.PI) / 3)];
     const i0 = sIndex(D.s0), i1 = sIndex(D.s1), i2 = sIndex(D.s2), ib = sIndex(D.bm);
     const within = (i) => Math.abs(S.m[i] - S.m[i0]) <= S.eps;
     // the hexagon of swaps of neighbouring positions
     for (let i = 0; i < 6; i++) {
       const a = pos(i), b = pos((i + 1) % 6);
       ctx.strokeStyle = TRV.alpha(P.ink, 0.22); ctx.lineWidth = 1.2 * thick(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      if (words && R > 70) { const mid = lerp(a, b, 0.5), o = lerp([cx, cy], mid, 1.2); label(ctx, i % 2 ? '(0 1)' : '(1 2)', o[0], o[1], P.faint, { size: 10 }, bx); }
+      if (words && R > 80) { const mid = lerp(a, b, 0.5), o = lerp([cx, cy], mid, 1.22); label(ctx, i % 2 ? '(0 1)' : '(1 2)', o[0], o[1], P.faint, { size: 10 }, bx); }
     }
     // arrows end at the edge of the boxes
     const trim = (a, b, ra, rb) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; return [[a[0] + u[0] * ra, a[1] + u[1] * ra], [b[0] - u[0] * rb, b[1] - u[1] * rb]]; };
     const rr = Math.min(nw, nh) / 2 + 5;
-    const loopAt = (i, color, dash) => { const p = pos(i), o = lerp([cx, cy], p, 1 + (nh * 0.9) / R); ctx.strokeStyle = color; ctx.lineWidth = 1.8 * thick(); if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.arc(o[0], o[1], nh * 0.32, 0, kit.TAU); ctx.stroke(); ctx.setLineDash([]); };
+    const loopAt = (i, color, dash) => { const p = pos(i), o = lerp([cx, cy], p, 1 + (nh * 0.9) / Math.hypot(p[0] - cx, p[1] - cy)); ctx.strokeStyle = color; ctx.lineWidth = 1.8 * thick(); if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.arc(o[0], o[1], nh * 0.32, 0, kit.TAU); ctx.stroke(); ctx.setLineDash([]); };
     const go = (ia, ib2, u, color, width, dash, tag) => {
       if (ia === ib2) { loopAt(ia, color, dash); return; }
       const [a, b] = trim(pos(ia), pos(ib2), rr, rr), e = lerp(a, b, u);
@@ -304,7 +311,7 @@
       }
       nodes.push([x, y]);
     }
-    disc(ctx, tok[0], tok[1], 5.5 * Math.sqrt(thick()), P.amber);
+    if (G.fr > 0) disc(ctx, tok[0], tok[1], 5.5 * Math.sqrt(thick()), P.amber);   // at rest, the amber frame marks the sentence instead
     geo.tol = { nodes, nw, nh };
     // the six permutations at s₀
     if (table) {
@@ -329,8 +336,10 @@
   function drawGlue(ctx, bx, t, words) {
     const G = glue(), Pg = progress(t, 3), table = words && bx.w >= 620;
     const hw = table ? bx.w * 0.6 : bx.w, cx = bx.x + hw / 2;
-    const R = Math.max(30, Math.min(hw / 2 - 64, (bx.h - 96) / 1.5)), nr = clamp(R * 0.2, 15, 28), cy = bx.y + bx.h / 2 + R / 4;
-    const pos = [[cx, cy - R], [cx + R * 0.866, cy + R / 2], [cx - R * 0.866, cy + R / 2]];
+    // an isosceles triangle that fills the frame: equilateral when there is room, flatter in a short frame
+    const nr = clamp(Math.min(hw, bx.h) * 0.08, 14, 26), topY = bx.y + nr + 20, botY = bx.y + bx.h - nr - 20, ht = Math.max(20, botY - topY);
+    const halfW = Math.max(40, Math.min(hw / 2 - nr - 56, Math.max(ht * 0.58, Math.min(ht * 1.2, hw / 2 - nr - 56))));
+    const pos = [[cx, topY], [cx + halfW, botY], [cx - halfW, botY]], cy = (topY + 2 * botY) / 3;
     const val = (i) => (i === 0 ? G.walk[0] : Pg.k >= i ? G.walk[i] : null);
     const chap = (i) => L(`第 ${i + 1} 章`, `Ch. ${i + 1}`);
     const pills = {};
@@ -339,7 +348,7 @@
       const a = pos[i], b = pos[j], v = S.tr[k], col = v > 0 ? P.cyan : P.violet;
       ctx.strokeStyle = TRV.alpha(col, 0.75); ctx.lineWidth = 2.2 * thick(); if (v < 0) ctx.setLineDash([7, 5]);
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
-      const mid = lerp(a, b, 0.5), cen = [cx, cy + R / 6], d = Math.hypot(mid[0] - cen[0], mid[1] - cen[1]) || 1, o = [mid[0] + ((mid[0] - cen[0]) / d) * 20, mid[1] + ((mid[1] - cen[1]) / d) * 20];
+      const mid = lerp(a, b, 0.5), cen = [cx, cy], d = Math.hypot(mid[0] - cen[0], mid[1] - cen[1]) || 1, o = [mid[0] + ((mid[0] - cen[0]) / d) * 20, mid[1] + ((mid[1] - cen[1]) / d) * 20];
       if (words) {
         const s = `t${sub(k[0])}${sub(k[1])} = ${sgn(v)}`, w = measure(ctx, s, { size: 11, weight: 600 }) + 14, h = 20;
         const x = clamp(o[0] - w / 2, bx.x + 2, bx.x + bx.w - w - 2), y = clamp(o[1] - h / 2, bx.y + 2, bx.y + bx.h - h - 2);
@@ -365,13 +374,12 @@
       if (v != null) disc(ctx, x, y, nr, TRV.alpha(v > 0 ? P.cyan : P.violet, 0.28));
       ring(ctx, x, y, nr, i === 0 && clash ? P.magenta : v == null ? TRV.alpha(P.ink, 0.4) : v > 0 ? P.cyan : P.violet, i === 0 && clash ? 2.6 : 1.6);
       if (words) text(ctx, v == null ? '?' : sgn(v), x, y + 0.5, v == null ? P.dim : P.ink, { align: 'center', size: clamp(nr * 0.62, 11, 16), weight: 700 });
-      if (words) label(ctx, chap(i), x, i === 0 ? y - nr - 12 : y + nr + 13, P.dim, { size: 11 }, bx);
+      // back at chapter 1, its label also says what the loop requires there
+      const back = i === 0 && Pg.k >= 3, req = G.walk[3];
+      const s = back ? `${chap(0)} · ${clash ? L(`要求 ${sgn(req)} ≠ ${sgn(G.walk[0])}`, `requires ${sgn(req)} ≠ ${sgn(G.walk[0])}`) : L(`要求 ${sgn(req)} ✓`, `requires ${sgn(req)} ✓`)}` : chap(i);
+      if (words) label(ctx, s, x, i === 0 ? y - nr - 13 : y + nr + 13, back ? (clash ? P.magenta : P.cyan) : P.dim, { size: 11, weight: back ? 600 : 400 }, bx);
     });
-    if (Pg.k >= 3) {   // back at chapter 1: what the loop requires
-      const [x, y] = pos[0], req = G.walk[3];
-      ring(ctx, x, y, nr + 6, clash ? P.magenta : TRV.alpha(P.cyan, 0.7), clash ? 2 : 1.2, [4, 3]);
-      if (words) label(ctx, clash ? L(`要求 ${sgn(req)} ≠ ${sgn(G.walk[0])}`, `requires ${sgn(req)} ≠ ${sgn(G.walk[0])}`) : L(`要求 ${sgn(req)} ✓`, `requires ${sgn(req)} ✓`), x + nr + 12, y, clash ? P.magenta : P.cyan, { size: 11, weight: 600, align: 'left' }, bx);
-    }
+    if (Pg.k >= 3) ring(ctx, pos[0][0], pos[0][1], nr + 6, clash ? P.magenta : TRV.alpha(P.cyan, 0.7), clash ? 2 : 1.2, [4, 3]);
     geo.glue = { pills, pos, nr };
     // all eight readings, checked equation by equation
     if (table) {
@@ -381,7 +389,7 @@
         const y = y0 + 6 + rh * (r + 1.2), e = G.eqs(g), all = e.every(Boolean);
         if (all) { ctx.fillStyle = TRV.alpha(P.cyan, 0.1); ctx.fillRect(x0, y - rh / 2 + 1, w, rh - 2); }
         label(ctx, fmtG(g), x0 + 4, y, all ? P.ink : P.dim, { size: 11, align: 'left' }, bx);
-        label(ctx, EDGES.map(([k], q) => `${sub(k[0])}${sub(k[1])}${e[q] ? '✓' : '✗'}`).join(' '), x0 + w - 4, y, all ? P.cyan : P.faint, { size: 10.5, align: 'right' }, bx);
+        label(ctx, EDGES.map(([k], q) => `${k}${e[q] ? '✓' : '✗'}`).join(' '), x0 + w - 4, y, all ? P.cyan : P.dim, { size: 10.5, align: 'right' }, bx);
       });
     }
   }
@@ -420,8 +428,8 @@
       const items = [[P.cyan, L('甲（历史）', 'Alpha (history)')], [P.violet, L('乙（历史）', 'Beta (history)')]];
       if (S.mode === 'snapshot') {
         const pts = []; let last = null;
-        for (let i = 0; i <= j; i++) { const p = pickAt(i / LIFT_N); if (last && p !== last) pts.push(null); pts.push([i / LIFT_N, (p === 'alpha' ? ua : ub)[i]]); last = p; }
-        g.line(pts, P.magenta, { width: 2, dash: [5, 4] }); items.push([P.magenta, L('快照规则指的', 'picked by the snapshot rule'), 'dash']);
+        for (let i = 0; i <= j; i++) { const p = pickAt(i / LIFT_N); if (last && p !== last) pts.push(null); pts.push([i / LIFT_N, (p === 'alpha' ? ua : ub)[i] + 0.07]); last = p; }   // drawn just above the line it follows
+        g.line(pts, P.magenta, { width: 2.4, dash: [5, 4] }); items.push([P.magenta, L('快照规则指的', 'picked by the snapshot rule'), 'dash']);
       }
       g.vline(clock.t, P.amber, { alpha: 0.8 });
       g.legend(items, { bottom: ua[LIFT_N] > (lo + hi) / 2, right: false });
@@ -437,7 +445,7 @@
       });
       g.hline(S.eps, P.ink, { alpha: 0.7, dash: [4, 3] });
       if (G.k >= 2 && D.in1 && D.in2) g.line([[2.65, D.d21 + S.eps], [3.35, D.d21 + S.eps]], P.ink, { width: 2 });
-      g.legend([[P.ink, L('ε；短横：d(s₂, s₁) + ε', 'ε; short bar: d(s₂, s₁) + ε'), 'dash']]);
+      g.legend([[P.ink, L('ε；短横：d(s₂, s₁) + ε', 'ε; short bar: d(s₂, s₁) + ε'), 'dash']], { right: false });
       $('plotTitle').textContent = L('每一步的意义变化', 'Change of meaning at each step');
       $('plotMeta').textContent = `ε = ${fmtM(S.eps)}`;
     } else {
@@ -526,10 +534,10 @@
       $('kT').textContent = L('p₂p₁ 在 s₀ 的容差集里吗？', 'Is p₂p₁ in the tolerance set of s₀?');
       $('kV').innerHTML = D.inC ? L(`在 ${mark(`✓ d = ${fmtM(D.d20)} ≤ ε`)}`, `Yes ${mark(`✓ d = ${fmtM(D.d20)} ≤ ε`)}`) : L(`不在 ${mark(`✗ d = ${fmtM(D.d20)} > ε = ${fmtM(S.eps)}`)}`, `No ${mark(`✗ d = ${fmtM(D.d20)} > ε = ${fmtM(S.eps)}`)}`);
       $('kS').textContent = D.lean ? L('与 Lean 的例子相同', 'the Lean example') : L('页面上改过的例子', 'an example changed on the page');
-      setRow('r1', L('容差集 T_ε(s₀)', 'Tolerance set T_ε(s₀)'), `${setOf(D.T)} ${mark(`${D.T.length} / 6`)}`);
-      setRow('r2', L('路径', 'Path'), L(`${w0} → ${w1} → ${w2}；p₂p₁ = ${PNAME[D.comp]} 直接作用也得 ${word3(D.sc)} ${yes(D.same)}`, `${w0} → ${w1} → ${w2}; p₂p₁ = ${PNAME[D.comp]} acting directly also gives ${word3(D.sc)} ${yes(D.same)}`));
-      setRow('r3', L('三角不等式', 'Triangle inequality'), D.in1 && D.in2 ? `d(s₂, s₀) = ${fmtM(D.d20)} ≤ d(s₂, s₁) + ε = ${fmtM(D.d21 + S.eps)} ${mark(yes(D.d20 <= D.d21 + S.eps))}` : L('p₁ 或 p₂ 不在容差集里：前提不成立', 'p₁ or p₂ is outside the tolerance set: the hypothesis fails'));
-      setRow('r4', L('容差集里复合出界的有序对', 'Ordered pairs in the tolerance set whose composite escapes'), `${D.failures.length} / ${D.T.length * D.T.length}${D.failures.length ? ` ${mark(D.failures.slice(0, 4).map(([a, b]) => `${PNAME[b]}·${PNAME[a]}`).join(', ') + (D.failures.length > 4 ? ' …' : ''))}` : ''}`);
+      setRow('r1', 's₁ = p₁ · s₀', `${w1} ${mark(`m = ${fmtM(D.m(D.s1))}`)}`);
+      setRow('r2', 's₂ = p₂ · s₁', `${w2} ${mark(`m = ${fmtM(D.m(D.s2))} · (p₂p₁) · s₀ = ${word3(D.sc)} ${yes(D.same)}`)}`);
+      setRow('r3', L('容差集 T_ε(s₀)', 'Tolerance set T_ε(s₀)'), `${setOf(D.T)} ${mark(`${D.T.length} / 6`)}<br>${L('其中复合出界的有序对', 'ordered pairs in it whose composite escapes')}: ${D.failures.length} / ${D.T.length * D.T.length}${D.failures.length ? ` ${mark(D.failures.slice(0, 4).map(([a, b]) => `${PNAME[b]}·${PNAME[a]}`).join(', ') + (D.failures.length > 4 ? ' …' : ''))}` : ''}`);
+      setRow('r4', L('三角不等式', 'Triangle inequality'), D.in1 && D.in2 ? `d(s₂, s₀) = ${fmtM(D.d20)} ≤ d(s₂, s₁) + ε = ${fmtM(D.d21 + S.eps)} ${mark(yes(D.d20 <= D.d21 + S.eps))}` : L('p₁ 或 p₂ 不在容差集里：前提不成立', 'p₁ or p₂ is outside the tolerance set: the hypothesis fails'));
       note = L('p₂ 在 s₀ 处的零误差管不到它在 s₁ 处的效果：两张通行证都是在 s₀ 签的，而 p₂ 是在挪动之后才用。', 'The zero error of p₂ at s₀ says nothing about its effect at s₁: both tickets were issued at s₀, and p₂ is used only after the move.');
     } else {
       const G = glue(), Pg = progress(t, 3);
@@ -548,7 +556,7 @@
       $('kV').innerHTML = G.frames.length ? L(`存在 ${mark(`✓ g = ${G.frames.map(fmtG).join(' 或 ')}`)}`, `Yes ${mark(`✓ g = ${G.frames.map(fmtG).join(' or ')}`)}`) : L(`不存在 ${mark('✗ 八种读法都不行')}`, `No ${mark('✗ none of the eight')}`);
       $('kS').textContent = G.book ? L('书中算例三的数据', 'the data of Calculation 3 in the book') : L('页面上改过的数据', 'data changed on the page');
       setRow('r1', L('绕环乘积 t₁₂ t₂₃ t₁₃⁻¹', 'Product round the loop t₁₂ t₂₃ t₁₃⁻¹'), sgn(G.loop));
-      setRow('r2', L('满足三个方程的 g', 'Readings g satisfying all three equations'), `${G.frames.length} / 8${G.frames.length ? ` ${mark(G.frames.map(fmtG).join(' · '))}` : ''}`);
+      setRow('r2', L('满足三个方程的 g', 'Readings g satisfying all three equations'), `${G.frames.length} / 8`);
       setRow('r3', L('上边缘单位 u（t_ij = u_i⁻¹ u_j）', 'Coboundary units u (t_ij = u_i⁻¹ u_j)'), `${G.units.length} / 8${G.units.length ? ` ${mark(G.units.map(fmtG).join(' · '))}` : ''}`);
       setRow('r4', L('沿环传递', 'Passed round the loop'), `g₁ = ${sgn(G.walk[0])} → g₂ = ${sgn(G.walk[1])} → g₃ = ${sgn(G.walk[2])} → ${L('回到 1 要求', 'back at 1 requires')} ${sgn(G.walk[3])} ${mark(yes(G.ok))}`);
       note = G.loop > 0 ? L('乘积为 +1：从第 1 章传一圈回到原读法；每个 g 对应 u = g⁻¹，两边各有两种（整体翻转一次）。', 'The product is +1: passed round the loop, the reading of chapter 1 comes back unchanged; each g gives u = g⁻¹, and each side has two (one global flip).')

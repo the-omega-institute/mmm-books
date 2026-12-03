@@ -137,6 +137,10 @@
    特别地，最后一行 $(7, 8)$（或任一过中宫与外宫凑成洛书幻和 $15 = 13 + 2 = F_7 + F_3$ 的组合）清晰展示了进位归并如何将位权从三项收缩为两项，而无论加数在九宫或任意大整数中如何选取，归一化亏量 $c(v_1, v_2)$ 永远严格落在 $\{-1, 0, +1\}$ 三值之内。
 :::
 
+::: {.viz src="luoshu-torus" preset="descent" height="500"}
+**$10 \times 12$ 加对角反射：周期降到 2。** 先画水平周期 $10$、竖直周期 $12$ 的任意图案，再要求它关于 $(x, y) \mapsto (y, x)$ 对称（虚线为对称轴）。对称把水平周期 $10$ 搬成竖直周期、把竖直周期 $12$ 搬成水平周期，辗转相除 $12 \to 10 \to 2$ 的每一步都是两个方向的周期；琥珀色网格每 $2$ 格画一条线，$60 \times 60$ 环面上只剩 $3$ 类，正是 $2 \times 2$ 小环面在对角反射下的 $3$ 个轨道，即上面第 2 项中的 $g = \gcd(10, 12) = 2$。
+:::
+
 ::: {.remark #rem-xuan-ch05-s02-qianzaodu-calendrical-intercalation-and-torus-tilings title="文献考据：太乙九宫巡行、古历置闰“盈缩消长”与现代环面组合学"}
 东汉郑玄注《易纬·乾凿度》所详述的“太一下行九宫”与唐代《黄帝阴符经》遁甲九宫飞布，是中国数学史上最早在有限二维网格 $\mathrm{ZMod}(3) \times \mathrm{ZMod}(3)$ 上构造的分段仿射动力系统；而在传统天文历法（如汉《太初历》、唐《大衍历》、元郭守敬《授时历》）中，固定周期的干支环面步进（平气平朔）必须与跨尺度的余分进位及盈缩置闰（每隔若干周期触发一次 $\{-1, 0, +1\}$ 式的闰月或气差修正）耦合运作。本节的 [@thm-xuan-ch05-s02-torus-gcd-descent-and-modular-fibers]、[@thm-xuan-ch05-s02-three-valued-integer-carry-deficit-and-bridge] 与 [@thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy] 从数学上阐明了这两套机制的互补本质：固定模数的环面几何受制于最大公约数周期下降律，而跨尺度的进位亏量虽然无法由任何固定模数同余表决定（`carryCharge_not_determined_by_fixed_modulus`），却由连续黄金相位区间精确锁定在 $\{-1, 0, +1\}$ 三个离散层级之内。
 :::

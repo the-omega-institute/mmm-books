@@ -40,6 +40,10 @@ $$
 \mathrm{fairKernel}(\mathrm{evaluation}, \mathrm{control}) = \mathrm{EqvGen}\big(\{(x,y) \in X^2 \mid \mathrm{evaluation}(x) = \mathrm{evaluation}(y) \lor \mathrm{control}(x) = \mathrm{control}(y)\}\big).
 $$
 
+::: {.viz src="luck-and-agenda" preset="nagel" height="500"}
+**同样鲁莽，撞没撞人评价不同。** 三种驾车情境按（控制读出，评价）放进格子：$x_{\mathrm{safe}}$ 与 $x_{\mathrm{hit}}$ 同在 $\mathtt{Reckless}$ 一列，评价却分别是 $\mathtt{MinorFault}$ 与 $\mathtt{SevereGuilt}$。连接它们的品红线就是道德运气见证，页面穷举的 $9$ 个 $g : B \to L$ 中没有一个满足 $\mathrm{evaluation} = g \circ \mathrm{control}$。按“同评价或同控制”逐对粘合后，青色框给出两个公正类 $\{x_{\mathrm{safe}}, x_{\mathrm{hit}}\}$ 与 $\{x_{\mathrm{careful}}\}$（定理 [@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry] 第 5 项）。
+:::
+
 与此同时，从黄金律、康德普遍法则公式到黑尔（R. M. Hare）的普遍规定主义与罗尔斯的无知之幕，规范伦理学一再要求道德准入规则满足**角色对称性（role symmetry / impartiality）**：把施动者（actor）与受动者（recipient）的身份标签互换或任意重排，规范准入判定不应因纯粹的身份特权而改变。我们的角色轨道分解定理（`full_role_invariance_iff_orbit_factorization`, `role_swap_full_invariance_orbit_factorization`）证明了：准入谓词 $\mathrm{admission} : X \to U \to I \to I \to \mathrm{Prop}$ 在对称群 $\mathrm{Equiv.Perm}(I)$ 的全体角色置换下不变，当且仅当它完全通过角色轨道投影 $\mathrm{roleOrbitProjection}$ 分解；而在有限角色集 $I$ 上，**仅需检验一切成对角色对换（role swap）不变性**，即可等价推出全置换群下的完全公正性：
 
 $$
@@ -152,4 +156,10 @@ $$
 
 - 第一，`external_prediction_compatible_with_reflective_autonomy`、`appended_record_shrinks_consistent_actions`、`finite_action_sequence_preserves_rights`、`strong_contract_refines_weak`、`verification_collision_contract_incomplete` 与 `correct_challenge_blind_review_exists_iff_coverage` 共六条核心定理具有**零公理闭包（`axioms = []`）**；
 - 第二，角色置换轨道分解定理严格刻画了身份标签置换下的对称公正性（impartiality under role relabeling），至于康德定言命令中关于“准则能否无矛盾地被意欲为普遍自然律”的实质价值权衡，以及罗尔斯原初状态中关于风险规避与差别原则的分配正义论证，则属于需要作为规范前提输入到准入谓词或契约保障集 $G$ 中的实质哲学判断。在接下来的[终章](coda.md)中，我们将汇总全书六章的方法论脉络，并考察当制度规则发生宪制自指、否决死锁与信息俘获时的终极结构边界。
+:::
+
+本章的道德运气、标度翻转与多数循环共用一个交互实验室：可以移动状态、换读出，在标度平面上点选起点，或者改一张选票，看结论如何随之改变。
+
+::: {.viz src="luck-and-agenda" height="620"}
+**运气与议程：完整实验室。** “道德运气”场景把状态放进（读出，评价）的格子，逐对粘合出公正评价；“标度”场景沿 $(\alpha, \beta) \to (\beta, \alpha)$ 观察期望效用的选择；“投票”场景逐对计票，并走完六个两两淘汰议程（定理 [@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry]、定理 [@thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient]、定理 [@thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits]）。
 :::

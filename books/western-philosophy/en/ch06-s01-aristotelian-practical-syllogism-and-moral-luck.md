@@ -61,6 +61,10 @@ For the informational requirements of the minor premise and the cardinal scaling
 In Item 1, direct evaluation of the two-state payoff table confirms that the argmax set is identical at both states, so $T_{\mathrm{opt}}$ is constant on the state space and factors through the constant readout, whereas $T_{\mathrm{full}}$ takes distinct values at the two states and cannot factor through a constant map. In Item 2, any positive pair $\alpha, \beta > 0$ enforces $u(\mathrm{true},\mathrm{true}) = \alpha > 0 = u(\mathrm{true},\mathrm{false})$ under doctrine $\mathrm{true}$ and $u(\mathrm{false},\mathrm{false}) = \beta > 0 = u(\mathrm{false},\mathrm{true})$ under doctrine $\mathrm{false}$, so all intra-doctrinal strict inequalities agree; choosing $(\alpha_1, \beta_1) = (2, 1)$ and $(\alpha_2, \beta_2) = (1, 2)$ yields expected utilities $\frac{1}{2}\alpha_1 = 1 > \frac{1}{2} = \frac{1}{2}\beta_1$ and $\frac{1}{2}\beta_2 = 1 > \frac{1}{2} = \frac{1}{2}\alpha_2$. The full proof is checked by the Lean 4 kernel.
 :::
 
+::: {.viz src="luck-and-agenda" preset="reversal" height="500"}
+**Rankings fixed, new scales flip the choice.** Two doctrines with probability $1/2$ each, $u(\mathrm{true}, \mathrm{true}) = \alpha$, $u(\mathrm{false}, \mathrm{false}) = \beta$ and $0$ otherwise. The rail moves the scales along the dashed line from $(3, 1)$, as in this section's worked example, to $(1, 3)$: the preferred cell of each doctrine in the payoff table never changes (all $8$ strict comparisons stay the same), yet the expected utilities go from $(1.5, 0.5)$ to $(0.5, 1.5)$ and the best action flips from $\mathrm{true}$ to $\mathrm{false}$. On the plane the diagonal $\alpha = \beta$ is the line of ties, and the small squares mark the pair $(2, 1)$, $(1, 2)$ used in the Lean proof (item 2 of Theorem [@thm-wp-ch06-s01-practical-decision-sufficiency-and-scale-nonuniqueness]).
+:::
+
 ## 6.1.2 Hume's Is-Ought Separation, History-Sensitive Evaluation, and Normative Scale Non-Uniqueness
 
 In Book III, Part I, Section I of *A Treatise of Human Nature* (1739), David Hume observed that no collection of purely descriptive "is" premises can deductively force a normative "ought" conclusion. Translated into the structure of the practical syllogism, **even an omniscient descriptive minor premise cannot by itself supply or uniquely determine the normative major premise**.
@@ -77,6 +81,10 @@ For the logical boundary between factual description and normative valuation, an
 
 ::: {.proof}
 In Item 1, the first clause defines the constant norms $\lambda \_.\,u_1$ and $\lambda \_.\,u_2$ on the inhabited carrier $X$, while the second clause uses a colliding pair $q(x_1) = q(x_2)$ ($x_1 \neq x_2$) of a non-injective readout to construct a Boolean target separating $x_1$ and $x_2$. Item 2 pairs the common descriptive record $\mathcal{D}$ with the universally true predicate $\lambda s\,a.\,\mathrm{True}$ and the universally false predicate $\lambda s\,a.\,\mathrm{False}$, which disagree at the supplied action $a$ and therefore cannot both equal $\mathrm{infer}(\mathcal{D})$. Item 3 notes that $\mathrm{evaluation} = \mathrm{outcomeEvaluation} \circ \mathrm{endpoint}$ and $\mathrm{endpoint}(p_1) = \mathrm{endpoint}(p_2)$ would force $\mathrm{evaluation}(p_1) = \mathrm{evaluation}(p_2)$, contradicting the history-sensitive witness pair. The full proof is checked by the Lean 4 kernel.
+:::
+
+::: {.viz src="luck-and-agenda" preset="history" height="500"}
+**One outcome, two verdicts: outcomes are not enough.** Gauguin's four paths from the worked example later in this section, placed by (artistic outcome, evaluation): $p_{\mathrm{G,succ}}$ and $p_{\mathrm{D,succ}}$ share the column $\mathtt{Masterpiece}$ yet are judged $\mathtt{VindicatedFault}$ and $\mathtt{AdmirableVirtue}$, while $p_{\mathrm{G,fail}}$ and $p_{\mathrm{D,fail}}$ share $\mathtt{NoMasterpiece}$ and are judged differently too. The two magenta lines are two witnesses of history sensitivity, and none of the $9$ maps $g$ gives $\mathrm{evaluation} = g \circ \mathrm{endpoint}$; gluing by equal outcome or equal evaluation merges all four paths into one class (item 3 of Theorem [@thm-wp-ch06-s01-descriptive-normative-separation-and-history-sensitivity]).
 :::
 
 ## 6.1.3 Kant's Ought-Implies-Can, the Control Principle, and the Williams-Nagel Moral Luck Quotient
@@ -141,6 +149,10 @@ We trace two explicit finite calculations illustrating the theorems of this sect
    | Scale 2: $(\alpha_2, \beta_2) = (1, 3)$ | $(1, 0)$ (strictly prefers $\mathrm{true}$) | $(0, 3)$ (strictly prefers $\mathrm{false}$) | $(0.5,\ 1.5)$ | $\mathrm{false}$ |
 
    While every intra-doctrinal strict ordinal preference is preserved, the aggregate expected-utility choice reverses from $\mathrm{true}$ to $\mathrm{false}$.
+:::
+
+::: {.viz src="luck-and-agenda" preset="gauguin" height="500"}
+**Four life paths glue into two classes.** The four paths above, placed by (controlled choice, evaluation): $p_{\mathrm{G,succ}}$ and $p_{\mathrm{G,fail}}$, the same choice to abandon duty, share a column with different evaluations, a moral-luck witness. The rail glues the paths with equal control or equal evaluation pair by pair, and what remains are two cyan diagonal blocks, $\{p_{\mathrm{G,succ}}, p_{\mathrm{G,fail}}\}$ and $\{p_{\mathrm{D,succ}}, p_{\mathrm{D,fail}}\}$, exactly the $\mathrm{fairEvaluation}$ column of the table. Of the $15$ partitions of the four paths only $2$ are coarser than both the evaluation kernel and the control kernel, and both are coarser than these two classes (Theorem [@thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient]).
 :::
 
 ::: {.remark #rem-wp-ch06-s01-aristotle-anscombe-davidson-kant-williams-scope title="Formal Dialogue Across Aristotle, Hume, Kant, and Williams"}

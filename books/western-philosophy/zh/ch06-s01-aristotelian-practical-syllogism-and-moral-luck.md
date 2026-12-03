@@ -61,6 +61,10 @@
 第 1 项通过显式核验两个状态下的行动收益在最高点处达到相同的最大化子集，故 $T_{\mathrm{opt}}$ 在整个二状态空间上为常值映射，从而自然通过常值读出分解；而两状态的收益数值不同，故 $T_{\mathrm{full}}$ 在常值纤维上非常值，无法分解。第 2 项中，只要 $\alpha, \beta > 0$，学说 $\mathrm{true}$ 下必有 $u(\mathrm{true},\mathrm{true}) = \alpha > 0 = u(\mathrm{true},\mathrm{false})$，学说 $\mathrm{false}$ 下必有 $u(\mathrm{false},\mathrm{false}) = \beta > 0 = u(\mathrm{false},\mathrm{true})$，故任意两组正参数均保持完全一致的学说内序数偏好；取 $(\alpha_1, \beta_1) = (2, 1)$ 与 $(\alpha_2, \beta_2) = (1, 2)$，则期望效用分别为 $\frac{1}{2}\alpha_1 = 1 > \frac{1}{2} = \frac{1}{2}\beta_1$ 与 $\frac{1}{2}\beta_2 = 1 > \frac{1}{2} = \frac{1}{2}\alpha_2$，严格翻转。完整证明由 Lean 4 内核检验。
 :::
 
+::: {.viz src="luck-and-agenda" preset="reversal" height="500"}
+**排序不变，换标度选择就翻转。** 两个学说各占 $1/2$，$u(\mathrm{true}, \mathrm{true}) = \alpha$、$u(\mathrm{false}, \mathrm{false}) = \beta$，其余为 $0$。时间轴把标度从本节手算例的 $(3, 1)$ 沿虚线换到 $(1, 3)$：右侧收益表里每个学说偏好的格子始终不变（$8$ 项严格比较全部相同），期望效用却从 $(1.5, 0.5)$ 变成 $(0.5, 1.5)$，最优行动由 $\mathrm{true}$ 翻成 $\mathrm{false}$。平面上的对角线 $\alpha = \beta$ 是平局线，小方块标出 Lean 证明所用的 $(2, 1)$ 与 $(1, 2)$（定理 [@thm-wp-ch06-s01-practical-decision-sufficiency-and-scale-nonuniqueness] 第 2 项）。
+:::
+
 ## 6.1.2 休谟实然—应然分离、历史敏感评价与规范标度非唯一性
 
 休谟在《人性论》（第三卷第一章第一节）中提出了著名的“实然—应然”（is–ought）诘难：我们不能从纯粹陈述“是什么”的描述性命题中，直接演绎出“应当做什么”的规范性命题。在实践三段论的语言里，这意味着：**小前提（哪怕是完备无遗的事实描述）永远无法单独充当或唯一决定大前提（规范许可或价值评判）**。
@@ -77,6 +81,10 @@
 
 ::: {.proof}
 第 1 项前半部分在非空载体 $X$ 上直接取常值映射 $\lambda \_.\,u_1$ 与 $\lambda \_.\,u_2$，其分歧与 $q$ 是否为单射无关；后半部分利用非单射读出 $q$ 的碰撞对 $q(x_1) = q(x_2)$（$x_1 \neq x_2$）构造在该对上取值相反的布尔目标。第 2 项对给定的 $\mathcal{D}$ 显式填入全真谓词 $\lambda s\,a.\,\mathrm{True}$ 与全假谓词 $\lambda s\,a.\,\mathrm{False}$ 构成 $\mathcal{N}_1, \mathcal{N}_2$，在给定行动 $a$ 上验证 $\mathcal{N}_1.\mathrm{permitted} \neq \mathcal{N}_2.\mathrm{permitted}$，从而任何单值函数 $\mathrm{infer}(\mathcal{D})$ 均不可能同时等于两者。第 3 项由函数复合的核包含性质直接得出：若 $\mathrm{evaluation} = \mathrm{outcomeEvaluation} \circ \mathrm{endpoint}$，则 $\mathrm{endpoint}(p_1) = \mathrm{endpoint}(p_2)$ 必强制 $\mathrm{evaluation}(p_1) = \mathrm{evaluation}(p_2)$，与历史敏感见证对矛盾。完整证明由 Lean 4 内核检验。
+:::
+
+::: {.viz src="luck-and-agenda" preset="history" height="500"}
+**同一终局，评价不同：只看结果不够。** 本节后面手算例中高更的四条路径，按（艺术终局，评价）排列：$p_{\mathrm{G,succ}}$ 与 $p_{\mathrm{D,succ}}$ 同在 $\mathtt{Masterpiece}$ 一列，评价却是 $\mathtt{VindicatedFault}$ 与 $\mathtt{AdmirableVirtue}$；$p_{\mathrm{G,fail}}$ 与 $p_{\mathrm{D,fail}}$ 同在 $\mathtt{NoMasterpiece}$ 一列，评价也不同。两条品红线是两个历史敏感见证，$9$ 个 $g$ 中没有一个满足 $\mathrm{evaluation} = g \circ \mathrm{endpoint}$；按同终局或同评价粘合，四条路径并成一个类（定理 [@thm-wp-ch06-s01-descriptive-normative-separation-and-history-sensitivity] 第 3 项）。
 :::
 
 ## 6.1.3 康德“应当蕴含能够”、控制原则与威廉姆斯—内格尔道德运气商
@@ -141,6 +149,10 @@
    | 标度二 $(\alpha_2, \beta_2) = (1, 3)$ | $(1, 0)$（严格偏好 $\mathrm{true}$） | $(0, 3)$（严格偏好 $\mathrm{false}$） | $(0.5,\ 1.5)$ | $\mathrm{false}$ |
 
    在每个单一学说内部的严格偏好序毫无改变的前提下，跨学说聚合的最优行动却由 $\mathrm{true}$ 彻底翻转为 $\mathrm{false}$。
+:::
+
+::: {.viz src="luck-and-agenda" preset="gauguin" height="500"}
+**四条人生路径粘成两类。** 按（可控抉择，评价）排列上面的四条路径：同样弃责的 $p_{\mathrm{G,succ}}$ 与 $p_{\mathrm{G,fail}}$ 同列而评价不同，构成道德运气见证。时间轴逐对粘合同控制或同评价的路径，粘到底剩下两个青色对角块 $\{p_{\mathrm{G,succ}}, p_{\mathrm{G,fail}}\}$ 与 $\{p_{\mathrm{D,succ}}, p_{\mathrm{D,fail}}\}$，正是表中的 $\mathrm{fairEvaluation}$。四条路径的 $15$ 种划分中只有 $2$ 种同时粗于评价核与控制核，它们都粗于这两类（定理 [@thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient]）。
 :::
 
 ::: {.remark #rem-wp-ch06-s01-aristotle-anscombe-davidson-kant-williams-scope title="亚里士多德、康德与威廉姆斯的形式化对话边界"}

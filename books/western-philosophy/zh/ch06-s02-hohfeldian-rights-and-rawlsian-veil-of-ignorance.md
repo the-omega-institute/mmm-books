@@ -94,6 +94,10 @@
 
 最后，为什么共和主义宪政必须依靠权利边际约束与个人上诉可争辩性，而不能把一切正义裁决简单交给无约束的**多数投票（majority voting）**？定理 [@thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits] 的后四项结论给出了马基雅维利、孔多塞（Marquis de Condorcet, 1785）与肯尼思·阿罗（Kenneth Arrow, 1951）社会选择理论的精确代数见证：即使每个投票者各自拥有完全传递、完备的理性偏好序，三选民三候选人的成对多数决也会产生严格的**孔多塞循环**（$0 \succ_{\mathrm{maj}} 1 \succ_{\mathrm{maj}} 2 \succ_{\mathrm{maj}} 0$），不存在任何实数或全序效用标度表示（`individual_rationality_majority_cycle`, `majority_cycle_not_scalar_order`）；在循环多数关系下，掌握投票顺序的议程设定者（agenda setter）可以通过合法调整两两淘汰议程，让**任何一个候选人当选**（`agenda_power`）；甚至在最简单的两人二元投票平局中，也不存在任何同时满足选民匿名性（anonymity）与选项中立性（neutrality）的确定性裁决规则（`symmetric_tie_impossibility`）。
 
+::: {.viz src="luck-and-agenda" preset="cycle" height="500"}
+**三张传递的选票，多数成环。** 三位选民的选票 $0 \succ 1 \succ 2$、$1 \succ 2 \succ 0$、$2 \succ 0 \succ 1$ 各自传递且完备。时间轴逐对计票，三角形上的三条青色箭头都是 $2 : 1$，由胜者指向败者，合起来成环 $0 \succ 1 \succ 2 \succ 0$；右侧 $6$ 种严格排序每种都违反其中一条，连同允许平局的排序在内，$13$ 种排序没有一种能表示多数关系（定理 [@thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits] 第 4 项）。
+:::
+
 ::: {.theorem #thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits title="共和主义可争辩性正交分离、程序正义盲区与多数投票循环及议程权力定理" lean="D5/S3/ConceptDynamics/Contestability/FullContestability.full_contestability_yields_correct_review D5/S3/ConceptDynamics/Contestability/InvisibleDefectUnrepairable.correct_challenge_blind_review_exists_iff_coverage D5/S3/ConceptDynamics/Appeal/ExplainableNotContestable.explainable_not_contestable D5/S3/ConceptDynamics/Appeal/ContestabilityWithoutRuleExplanation.contestable_outcome_can_lack_rule_explanation D5/S3/ConceptDynamics/InstitutionalCapture/ProceduralJusticeNotOutcomeCorrect.procedural_completeness_permits_wrong_outcome D5/S3/ConceptDynamics/Aggregation/IndividualRationalityMajorityCycle.individual_rationality_majority_cycle D5/S3/ConceptDynamics/Aggregation/MajorityCycleNotScalarOrder.majority_cycle_not_scalar_order D5/S3/ConceptDynamics/Aggregation/AgendaPower.agenda_power D5/S3/ConceptDynamics/Aggregation/SymmetricTieImpossibility.symmetric_tie_impossibility"}
 关于共和主义可争辩复审、程序完备性局限以及集体多数决聚合的不可能性边界，以下五项定理成立：
 
@@ -106,6 +110,10 @@
 
 ::: {.proof}
 第 1 项通过选择见证挑战并在挑战回答商集上应用核包含判据证得。第 2 项（i）取第一投影为规则/语言/案卷、常值假为上诉、第二投影为目标；（ii）令上诉读出直接等于目标、解释日志为到 `Unit` 的常值映射。第 3 项在 $\mathrm{Bool}$ 上令 $\mathrm{facts}$ 与 $\mathrm{rules}$ 均为到 `PUnit` 的常值映射，令 $\mathrm{truth} = \mathrm{id}_{\mathrm{Bool}}$，则任何程序完备候选函数必为常值，从而在 $\mathrm{true}$ 或 $\mathrm{false}$ 上出错。第 4 项对 $\mathrm{Fin}\,3$ 上的循环廓线 $(0 \succ 1 \succ 2),\ (1 \succ 2 \succ 0),\ (2 \succ 0 \succ 1)$ 穷举核验：任何满足 $u(0) > u(1) > u(2) > u(0)$ 的全序值均违反反自反性，而顺序淘汰议程先让指定获胜者 $d$ 的手下败将淘汰克星即可保送 $d$ 胜出。第 5 项在平局廓线 $(\mathrm{true}, \mathrm{false})$ 上结合匿名性与中立性推出 $\mathrm{rule}(\mathrm{true}, \mathrm{false}) = \mathrm{rule}(\mathrm{false}, \mathrm{true}) = \neg\mathrm{rule}(\mathrm{true}, \mathrm{false})$，在 $\mathrm{Bool}$ 上无不动点。完整证明由 Lean 4 内核检验。
+:::
+
+::: {.viz src="luck-and-agenda" preset="agenda" height="500"}
+**定顺序的人定结果。** 同样的三张选票，依次走完六个两两淘汰议程：前两位先比，胜者再对第三位。表格前三行就是下面手算例的议程 $[1, 2, 0]$、$[2, 0, 1]$、$[0, 1, 2]$，分别选出 $0$、$1$、$2$；在这个循环下，六个议程的赢家都是最后进场的候选人，选票一张没改，议程就能让任何一位候选人当选（定理 [@thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits] 第 4 项）。
 :::
 
 ::: {.example #ex-wp-ch06-s02-hohfeld-empty-action-rawls-surplus-and-pettit-appeal-matrix title="霍菲尔德空行动分离、罗尔斯合作剩余分配、孔多塞议程操纵与可解释—可争辩四象限手算"}

@@ -64,6 +64,10 @@ In the modules `ChineseRemainder`, `FiniteWindowCRTIndistinguishability`, and `R
 Clause (1) (`chinese_remainder_bijective`) follows immediately from the ring equivalence `ZMod.chineseRemainder`. For clause (2) (`finite_window_cannot_separate_shift`), given any target tuple $\operatorname{target} \in \prod_{w \in W} \operatorname{ZMod}\,w$, `Nat.chineseRemainderOfFinset` constructs a natural number $\operatorname{crt} \in \mathbb{N}$ congruent to $(\operatorname{target}\,w).\operatorname{val}$ modulo $w$ for every $w \in W$, proving $\operatorname{windowReading}(W, \operatorname{crt}) = \operatorname{target}$. For clause (3) (`agree_on_iff_prod_dvd`), the forward implication combines the pairwise coprime divisibilities $m(f(i)) \mid (y - x)$ into product divisibility $\prod_i m(f(i)) \mid (y - x)$ via `Fintype.prod_dvd_of_coprime`; the reverse implication uses `Finset.dvd_prod_of_mem` to recover each coordinate congruence. The full proof is checked by the Lean kernel.
 :::
 
+::: {.viz src="ganzhi-residues" preset="sieve" height="500"}
+**Three residues leave only *Wùchén*.** The ten stems run down and the twelve branches across; the column heads give each branch's residues mod 3 and mod 4, and the row heads each stem's residue mod 5. The true day is *Wùchén*, $t = 4$ (amber frame), with code word $(t \bmod 3, t \bmod 4, t \bmod 5) = (1, 0, 4)$. With all three channels kept, two days have the same word exactly when $3 \cdot 4 \cdot 5 = 60$ divides their difference (clause (3)), so of the $60$ days only *Wùchén* remains a cyan candidate and every dark cell is ruled out by some channel; the idempotent formula $40 \cdot 1 + 45 \cdot 0 + 36 \cdot 4 = 184 \equiv 4 \pmod{60}$ gives the same day.
+:::
+
 ---
 
 ## 4.2.3 Exact Minimum Hamming Distance, Joint Error-Erasure Decoding, and Full-Capacity Distance Collapse
@@ -160,6 +164,10 @@ We now apply these theorems to the coprime factorization $\mathbb{Z}/60\mathbb{Z
 
    - **Single-Channel Erasure Recovery ($\mathbf{m} = (3, 4, 5, 7),\; d = 2,\; e = 0,\; s = 1$)**: Let the true day be $t = 51$ (***Yǐmǎo***, 52nd *Jiazi*), with four-channel codeword $(51 \bmod 3, 51 \bmod 4, 51 \bmod 5, 51 \bmod 7) = (0, 3, 1, 2)$. Suppose damage erases the mod-$5$ stem channel, leaving $(0, 3, ?, 2)$. On the retained channels $(3, 4, 7)$ (product $84 > 60$), $t \equiv 0 \pmod 3$ and $t \equiv 3 \pmod 4$ restrict $t < 60$ to $\{3, 15, 27, 39, 51\}$; their mod-$7$ residues are $(3, 1, 6, 4, 2)$, uniquely identifying $t = \mathbf{51}$.
    - **Verification of the $(4, 9, 25)$ Window Certificate**: In `FiniteWindowCRTIndistinguishability.window_4_9_25_certificate`, the pairwise coprime window $W = \{4, 9, 25\}$ has product cardinality $4 \times 9 \times 25 = 900$, and step $n = 511$ realizes the target tuple $(3, 7, 11)$ via $511 = 127 \times 4 + 3 \equiv 3 \pmod 4$, $511 = 56 \times 9 + 7 \equiv 7 \pmod 9$, and $511 = 20 \times 25 + 11 \equiv 11 \pmod{25}$.
+:::
+
+::: {.viz src="ganzhi-residues" preset="seven" height="500"}
+**With mod 7 added, erasing mod 5 still leaves only *Yǐmǎo*.** With the four channels $(3, 4, 5, 7)$ the true day is *Yǐmǎo*, $t = 51$ (amber frame), with code word $(0, 3, 1, 2)$; erasing mod 5 leaves $(0, 3, ?, 2)$. Mod 3 and mod 4 narrow the candidates to the *Mǎo* column, $t = 3, 15, 27, 39, 51$, whose residues mod 7 are $3, 1, 6, 4, 2$; only $51$ agrees with $2$, and the kept product is $3 \cdot 4 \cdot 7 = 84 \ge 60$. In the table $(3, 4, 5, 7)$ has minimum distance $d = 2$, so by [@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding] any single erased channel can be recovered; the figure shows the erasure of mod 5.
 :::
 
 ::: {.remark #rem-xuan-ch04-s02-sunzi-qin-jiushao-dayan-history title="Historical Notes: From the Orthogonal Idempotents of Sunzi Suanjing to Qin Jiushao's Coprime Reduction Rule"}

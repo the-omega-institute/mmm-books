@@ -440,18 +440,67 @@
     {
       "id": "restoration-asymmetry",
       "code": "RESTORATION//ASYMMETRY",
-      "title": "复原的不对称 · 补偿、回滚与解释不动点",
-      "title_en": "Restoration asymmetry · compensation, rollback and interpretive fixed points",
-      "summary": "",
-      "summary_en": "",
+      "title": "复原的不对称 · 补偿、回滚、标度与不动点",
+      "title_en": "Restoration asymmetry · compensation, rollback, scale and fixed points",
+      "summary": "补回的是效用，不是那个人：只有记住区分的记录才能把原来的状态找回，偏好不变时换一个标度就能翻转最优，自洽的诠释可以不唯一，也可以不在实在之中。四个场景：Bool 上的创伤与两种修复、约伯四个状态上的粗略账本与纪念册、两个等权教义维度的标度、幂集上四个算子的不动点与实在性鸿沟。",
+      "summary_en": "What comes back is the value, not the person: only a record that keeps the distinction can bring the original state back, a change of scale flips the optimum while every preference stays put, and a stable interpretation need not be unique or actual. Four scenes: a harm on Bool and two repairs, the coarse ledger and the book of remembrance on Job's four states, the scale of two equally weighted doctrines, and the fixed points and the actuality gap of four maps on powersets.",
       "path": "restoration-asymmetry/",
       "thumbnail": "restoration-asymmetry/thumb.jpg",
-      "status": "draft",
+      "status": "live",
       "added": "2026-12-03",
-      "tags": [],
-      "tags_en": [],
-      "theory": [],
-      "lean": []
+      "tags": [
+        "神义论",
+        "补偿",
+        "复原",
+        "回滚",
+        "效用标度",
+        "诠释不动点"
+      ],
+      "tags_en": [
+        "theodicy",
+        "compensation",
+        "restoration",
+        "rollback",
+        "utility scale",
+        "interpretive fixed points"
+      ],
+      "theory": [
+        {
+          "label": "第六章 · 神义论、补偿与末世复原",
+          "label_en": "Chapter 6 · Theodicy, compensation and eschatological restoration",
+          "href": "../zh/ch06-psychology-of-god-and-catuskoti.html",
+          "href_en": "../en/ch06-psychology-of-god-and-catuskoti.html"
+        },
+        {
+          "label": "6.1 奥古斯丁与爱任纽神义论、功能效用补偿与不可抹除创伤残差",
+          "label_en": "6.1 Augustinian and Irenaean theodicies, functional compensation and ineliminable trauma residuals",
+          "href": "../zh/ch06-s01-augustinian-irenaean-theodicy-and-compensation-limits.html",
+          "href_en": "../en/ch06-s01-augustinian-irenaean-theodicy-and-compensation-limits.html"
+        },
+        {
+          "label": "6.2 末世个体同一性复原、终极善目标闭包与圣典四重诠释多义性",
+          "label_en": "6.2 Eschatological identity restoration, the closure of the good and fourfold scriptural polysemy",
+          "href": "../zh/ch06-s02-eschatological-identity-restoration-and-canonical-polysemy.html",
+          "href_en": "../en/ch06-s02-eschatological-identity-restoration-and-canonical-polysemy.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DecisionValueScale/NormativeScaleChoiceNonuniqueness.normative_scale_choice_nonuniqueness"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap"
+        }
+      ]
     }
   ]
 }

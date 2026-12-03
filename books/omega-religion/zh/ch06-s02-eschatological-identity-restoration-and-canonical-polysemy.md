@@ -2,6 +2,12 @@
 
 在第 6.1 节中，我们证明了标量功能效用补偿严格弱于传记同一性复原，并导出了创伤残差精确回滚的单射充要判据。作为第三卷与全书六章正文的收官之节，本节直面形式化神学与比较圣典诠释学的最后两座高峰：**第一，在末世复原论（Eschatological Restoration / *Apokatastasis*）与复活神学中，多维指标读出如何在超越分叉记忆复制（Branching Memory Replication）的前提下恢复个体独特的存在同一性，并达成“至善（*Summum Bonum*）”的目标闭包？第二，在圣典诠释学中，为何同一部正典文本能在四重释经法（*Quadriga*）或佛教四悉檀中同时涌现出多个自洽稳定的意义不动点，而这些多元灵意又必须在何种不变共同因子与字面保守性法则下保持教义统一？**
 
+第 6.1 节的不对称也可以从复原一侧来看：保留同一个创伤，换一个真正逆转它的修复。
+
+::: {.viz src="restoration-asymmetry" preset="restore" height="500"}
+**复原身份，效用随之补回。** 仍取 $X = \mathrm{Bool}$、$\mathrm{harm} = \neg$，修复改为 $\mathrm{repair} = \neg$：两个个体都被换回原位，$\mathrm{identity}(\mathrm{repair}(\mathrm{harm}(x))) = \mathrm{identity}(x)$ 在两点都成立，常值效用也随之补回。复原蕴涵补偿；反过来，$\mathrm{repair} = \mathrm{id}$ 只给出补偿。
+:::
+
 在基督教末世论史上，从保罗《哥林多前书》15:42–54 对复活身体“所种的是必朽坏的，复活的是不朽坏的”之连续性与转化张力的论述，到俄利根（Origen，《论首要原理》*De Principiis*）与尼撒的格列高利（Gregory of Nyssa，《论灵魂与复活》*De Anima et Resurrectione*）对“万物复原（*apokatastasis*）”的哲学省思，再到托马斯·阿奎那（*Summa Theologiae*, Suppl. q. 79, a. 1–2）对复活者在数上保持个体同一（*identitas secundum numerum*）而非仅仅制造一个相似替代品的严密辩护，核心难题始终在于：任何单一的世俗概念读出都严格粗于存在论同一性；甚至单纯的“记忆继承关系（Memory Inheritance）”一旦允许分叉（同一个前驱记忆复制到两个互异的后继主体上），就会立即违背同一性的传递与单值结构。与此同时，奥古斯丁（《上帝之城》第 19 卷）、阿奎那（*ST* I-II, q. 1–5）与康德（《实践理性批判》辩证论）所追寻的**终极至善（*Summum Bonum*）**——即德行与福乐、历史过程与终极目的的完备合一——在概念动力学中恰恰对应于向基线历史读出添加规范终极目标的**目标闭包算子（Target Closure Operator）**。
 
 而在圣典诠释学维度，从俄利根的三重灵意解经、约翰·卡西安（John Cassian，《教父谈话录》*Conlationes* XIV.8）对“耶路撒冷”四重意义的经典剖析，到阿奎那在《神学大全》开篇（*ST* I, q. 1, a. 10）与但丁（Dante Alighieri，《飨宴》*Convivio* II.1 及《致康格兰德亲王书》*Epistola XIII*）系统确立的**四重释经法（*Quadriga*）**——字面/历史义（*sensus litteralis*）、寓意/基督论义（*sensus allegoricus*）、道德/劝善义（*sensus tropologicus*）与奥义/末世上导义（*sensus anagogicus*）——以及天台宗智顗在《法华玄义》中提出的“四悉檀（世界、为人、对治、第一义）”，各大传统均承认正典具有内禀的**规范多义性（Canonical Polysemy）**。本节用十条零公理内核验证定理，将多指标同一性复原、至善目标闭包、四重语境不动点选择、客观诠释的共同因子要求以及灵意对字面基础的定义保守性熔铸为一个完整的形式化体系。
@@ -67,6 +73,12 @@
 为什么面对**同一部正典文本**（$\mathrm{text}$）并遵循**同一套形式解经推理规则**（$\mathrm{interpretationRule}$），字面历史考据家、基督论寓意解经家、修道伦理导师与末世论默观者会得出截然不同却各自内部高度稳定自洽的诠释结论？定理 `context_parameters_can_select_distinct_fixed_points` 在概念动力学中给出了精确解释：诠释语境 $\mathrm{context}$ 不仅包含文本与形式规则，还包含**读者准入边界（$\mathrm{readerAdmission}$）、背景神学预设（$\mathrm{background}$）与评估目标（$\mathrm{evaluationGoal}$）**；保持文本与规则完全不变，仅切换这三项语境参数，就会在二元意义空间上选出截然不同的相对诠释不动点 $(\mathrm{false}, \mathrm{false}, \mathrm{false}) \neq (\mathrm{true}, \mathrm{true}, \mathrm{true})$！
 
 那么，四重释经的多义性是否会滑向任意主观主义？定理 `objective_claim_requires_invariant_common_factor` 与 `fixed_point_multiplicity_and_actuality_gap` 确立了两条刚性护栏：第一，任何宣称多元语境不动点共同指向同一客观救恩真理的主张（`ObjectiveInterpretationClaim`），都**必须提供一个把各语境不动点映射到同一不变核心值的公共因子映射（Invariant Common Factor）**；第二，内部达到不动点自洽绝不等于命中末世真实实在（Actuality Gap）——若诠释算子排除了真实显现（如常值空集算子），即便它拥有唯一不动点，该不动点也会严格落在非空实在集 $\mathrm{actual}$ 之外（参见 [@thm-rel-ch06-s02-quadriga-polysemy-and-invariant-factor]）。
+
+实在性鸿沟最小的例子只有两个子集：
+
+::: {.viz src="restoration-asymmetry" preset="gap" height="500"}
+**唯一的不动点，也可以不是实在。** $\mathcal{P}(\mathrm{Unit})$ 只有 $\emptyset$ 与 $\{()\}$ 两个子集。常值算子 $\Phi(S) = \emptyset$ 把两者都送到 $\emptyset$，所以 $\emptyset$ 是唯一不动点；取非空的 $\mathrm{actual} = \{\{()\}\}$，唯一的不动点 $\emptyset$ 不在其中。
+:::
 
 ::: {.theorem #thm-rel-ch06-s02-quadriga-polysemy-and-invariant-factor title="语境参数选择互异诠释不动点、客观诠释共同因子要求与实在性鸿沟定理" lean="D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.conceptual_equivalence_and_stability_reach_fixed_point D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap"}
 在 [@def-rel-ch06-s02-indexed-restoration-quadriga-and-closure] 的圣典多义诠释模型中，以下四条严格定理成立：

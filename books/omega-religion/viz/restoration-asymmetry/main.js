@@ -134,7 +134,7 @@
     ctx.globalAlpha = o.alpha == null ? 1 : o.alpha; ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = o.width || 1.4;
     if (o.glow) { ctx.shadowColor = color; ctx.shadowBlur = o.glow; }
     if (o.dash) ctx.setLineDash(o.dash);
-    const bend = o.bend || 0, mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+    const bend = o.ctrl ? 1 : o.bend || 0, mx = o.ctrl ? o.ctrl[0] : (x1 + x2) / 2 - (y2 - y1) * bend, my = o.ctrl ? o.ctrl[1] : (y1 + y2) / 2 + (x2 - x1) * bend;
     ctx.beginPath(); ctx.moveTo(x1, y1); if (bend) ctx.quadraticCurveTo(mx, my, x2, y2); else ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
     if (o.head !== false) { const a = bend ? Math.atan2(y2 - my, x2 - mx) : Math.atan2(y2 - y1, x2 - x1), s = 7; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - s * Math.cos(a - 0.4), y2 - s * Math.sin(a - 0.4)); ctx.lineTo(x2 - s * Math.cos(a + 0.4), y2 - s * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); }
     ctx.globalAlpha = 1;
@@ -148,8 +148,8 @@
     const labW = words ? clamp(bx.w * 0.13, 56, 120) : 0, chkW = words ? clamp(bx.w * 0.2, 84, 210) : 0, colW = (bx.w - labW - chkW) / 3;
     const headH = words ? 40 : 0, ys = [bx.y + headH + (bx.h - headH) * 0.3, bx.y + headH + (bx.h - headH) * 0.72];
     const r = clamp(Math.min(colW * 0.17, (ys[1] - ys[0]) * 0.24), 10, 34), cx = (j) => bx.x + labW + (j + 0.5) * colW;
-    const heads = ['x', 'harm(x) = ¬x', `repair(harm(x)), repair = ${REPAIR[rep].code}`];
-    if (words) heads.forEach((h, j) => { const s = fit(ctx, h, 12, colW - 8); text(ctx, h, cx(j), bx.y + 14, j === k ? P.amber : P.dim, { align: 'center', size: s }); });
+    const narrow = bx.w < 600, heads = narrow ? ['x', 'harm(x)', 'repair(·)'] : ['x', 'harm(x) = ¬x', `repair(harm(x)), repair = ${REPAIR[rep].code}`];
+    if (words) heads.forEach((h, j) => { const s = fit(ctx, h, 12, colW - 8); text(ctx, h, cx(j), Math.max(bx.y + 10, ys[0] - r - 40), j === k ? P.amber : P.dim, { align: 'center', size: s }); });
     // the column in view
     frame(ctx, cx(k) - colW / 2 + 8, ys[0] - r - (words ? 24 : 12), colW - 16, ys[1] - ys[0] + 2 * r + (words ? 52 : 24), { stroke: P.amber, fill: P.amber, fillAlpha: 0.04, lw: 1.4 });
     range(2).forEach((x) => {
@@ -161,7 +161,7 @@
         token(ctx, cx(j), y, r, { fill: same ? P.cyan : P.magenta, alpha: vis });
         if (words) {
           text(ctx, BN[tr[j]], cx(j), y - r - 10, same ? P.ink : P.magenta, { align: 'center', size: clamp(r * 0.55, 10.5, 14), alpha: vis });
-          text(ctx, `value = ${value(tr[j])}`, cx(j), y + r + 12, P.violet, { align: 'center', size: clamp(r * 0.45, 9.5, 12), alpha: vis });
+          text(ctx, narrow ? value(tr[j]) : `value = ${value(tr[j])}`, cx(j), y + r + 12, P.violet, { align: 'center', size: clamp(r * 0.45, 9.5, 12), alpha: vis });
         }
       });
       if (words) {
@@ -175,32 +175,38 @@
   function drawRollback(ctx, bx, t, words, lg) {
     lg = lg || S.log;
     const k = stepOf(t, 4), e = TRV.smooth(fracOf(t, 4));
-    const gW = bx.w * (words ? 0.42 : 0.46), cell = Math.min(gW / 2.4, bx.h / 2.6), gx = bx.x + (gW - 2 * cell) / 2 + (words ? 20 : 0), gy = bx.y + (bx.h - 2 * cell) / 2;
+    const gW = bx.w * (words ? (bx.w < 600 ? 0.56 : 0.42) : 0.46), cell = Math.min(gW / 2.4, bx.h / 2.6), gx = bx.x + (gW - 2 * cell) / 2 + (words ? 20 : 0), gy = bx.y + (bx.h - 2 * cell) / 2;
     const pos = RX.map(([w, c]) => [gx + (c === 'A' ? 0.5 : 1.5) * cell, gy + (w ? 0.5 : 1.5) * cell]), r = clamp(cell * 0.17, 9, 26);
     if (words) {
       text(ctx, 'A', pos[0][0], gy - 12, P.dim, { align: 'center', size: 12 }); text(ctx, 'B', pos[1][0], gy - 12, P.dim, { align: 'center', size: 12 });
       text(ctx, 'w = 1', gx - 10, pos[2][1], P.dim, { align: 'right', size: 11.5 }); text(ctx, 'w = 0', gx - 10, pos[0][1], P.dim, { align: 'right', size: 11.5 });
     }
-    // the records: one box per value of (U, L)
+    // the records: one box per value of (U, L), in a column beside the grid; a coarse record sits level with its row of w,
+    // the two records of a row in the book of remembrance sit just outside (c = A, on the side its arch comes from) and inside (c = B) it
     const recs = []; RX.forEach((_, i) => { const n = recName(rec(i, lg)); if (!recs.includes(n)) recs.push(n); });
-    const rx0 = bx.x + bx.w * (words ? 0.62 : 0.66), rW = bx.x + bx.w - rx0 - 6, perRow = LOG[lg].M.length;
-    const boxW = Math.min(rW / perRow - 10, 150), boxH = clamp(cell * 0.42, 26, 54);
-    const boxAt = (n) => { const [w, m] = n.slice(1, -1).split(', '), j = LOG[lg].M.map(String).indexOf(m); return [rx0 + (j + 0.5) * (rW / perRow), w === '1' ? pos[2][1] : pos[0][1]]; };
+    const rx0 = bx.x + bx.w * (words ? (bx.w < 600 ? 0.66 : 0.62) : 0.66), rW = bx.x + bx.w - rx0 - 6, sacred = LOG[lg].M.length > 1;
+    const boxW = Math.min(rW - 10, 150), boxH = sacred ? clamp(cell * 0.3, 22, 46) : clamp(cell * 0.42, 26, 54), boxX = rx0 + rW / 2;
+    const boxAt = (n) => { const [w, m] = n.slice(1, -1).split(', '), y = w === '1' ? pos[2][1] : pos[0][1]; return [boxX, sacred ? y + (m === 'A' ? -1 : 1) * (w === '1' ? 1 : -1) * (boxH / 2 + 5) : y]; };
     const members = (n, upto) => range(upto).filter((i) => recName(rec(i, lg)) === n);
     recs.forEach((n) => {
       const [x, y] = boxAt(n), m = members(n, k), col = m.length > 1 ? P.magenta : m.length ? P.cyan : P.lineHot;
       frame(ctx, x - boxW / 2, y - boxH / 2, boxW, boxH, { stroke: col, fill: col, fillAlpha: m.length ? 0.1 : 0.03, lw: m.length > 1 ? 2 : 1.3 });
       if (words) text(ctx, n, x, y, m.length ? P.ink : P.faint, { align: 'center', size: fit(ctx, n, 13, boxW - 10) });
     });
-    // the scanned states and their arrows into the records
+    // the scanned states and their arrows into the records: from column B straight across, from column A arched over
+    // (w = 1) or under (w = 0) the B state of the same row
     RX.forEach((_, i) => {
       const n = recName(rec(i, lg)), [x2, y2] = boxAt(n), scanned = i < k, scanning = i === k && e > 0, alpha = scanned ? 1 : scanning ? e : 0;
-      const col = members(n, Math.max(k, i + 1)).length > 1 && (scanned || scanning) ? P.magenta : P.cyan;
-      if (alpha > 0) { const [ax, ay] = toward(pos[i][0], pos[i][1], x2 - boxW / 2, y2, r + 4); arrow(ctx, ax, ay, x2 - boxW / 2 - 3, y2 + (RX[i][1] === 'A' ? -5 : 5), col, { width: 1.4, alpha: alpha * 0.85, bend: 0.06 }); }
+      if (!(alpha > 0)) return;
+      const col = members(n, Math.max(k, i + 1)).length > 1 ? P.magenta : P.cyan, isA = RX[i][1] === 'A', [px, py] = pos[i];
+      const ey = y2 + (sacred ? 0 : (isA ? -0.22 : 0.22) * (RX[i][0] ? 1 : -1) * boxH), ex = x2 - boxW / 2 - 3;
+      if (!isA) { const [ax, ay] = toward(px, py, ex, ey, r + 4); arrow(ctx, ax, ay, ex, ey, col, { width: 1.4, alpha: alpha * 0.85 }); return; }
+      const ctrl = [px + (ex - px) * 0.45, py + (RX[i][0] ? -1 : 1) * cell * 0.8], [ax, ay] = toward(px, py, ctrl[0], ctrl[1], r + 4);
+      arrow(ctx, ax, ay, ex, ey, col, { width: 1.4, alpha: alpha * 0.85, ctrl });
     });
     // Job's path (1, A) → (0, A) → (1, B)
     const jp = JOB.map((i) => pos[i]);
-    { const [a1, b1] = toward(jp[0][0], jp[0][1], jp[1][0], jp[1][1], r + 5), [a2, b2] = toward(jp[1][0], jp[1][1], jp[0][0], jp[0][1], r + 8); arrow(ctx, a1 - r * 0.9, b1, a2 - r * 0.9, b2, P.violet, { width: 1.6, dash: [5, 4], bend: 0.25 }); }
+    arrow(ctx, jp[0][0] - r - 3, jp[0][1] + r * 0.35, jp[1][0] - r - 4, jp[1][1] - r * 0.45, P.violet, { width: 1.6, dash: [5, 4], bend: 0.3 });
     { const [a1, b1] = toward(jp[1][0], jp[1][1], jp[2][0], jp[2][1], r + 5), [a2, b2] = toward(jp[2][0], jp[2][1], jp[1][0], jp[1][1], r + 8); arrow(ctx, a1, b1, a2, b2, P.violet, { width: 1.6 }); }
     RX.forEach((_, i) => {
       const scanned = i < k, coll = scanned && members(recName(rec(i, lg)), k).length > 1, just = i === k - 1;
@@ -208,49 +214,55 @@
       if (words) text(ctx, RN[i], pos[i][0], pos[i][1] + r + 12, P.ink, { align: 'center', size: clamp(r * 0.5, 10, 12.5) });
     });
     if (words) {
-      text(ctx, 'harm', (jp[0][0] + jp[1][0]) / 2 - r * 1.9, (jp[0][1] + jp[1][1]) / 2, P.violet, { align: 'right', size: 11 });
-      text(ctx, 'repair', (jp[1][0] + jp[2][0]) / 2 + 8, (jp[1][1] + jp[2][1]) / 2 + 14, P.violet, { size: 11 });
+      if (cell >= 110) {
+        text(ctx, 'harm', jp[0][0] - r - 10 - cell * 0.15, (jp[0][1] + jp[1][1]) / 2, P.violet, { align: 'right', size: 11 });
+        text(ctx, 'repair', (jp[1][0] + jp[2][0]) / 2 + 10, (jp[1][1] + jp[2][1]) / 2 + 12, P.violet, { size: 11 });
+      }
       text(ctx, `(U, L)(w, c) = (w, ${lg === 'coarse' ? '0' : 'c'})`, rx0 + rW / 2, gy - 12, P.dim, { align: 'center', size: fit(ctx, '(U, L)(w, c) = (w, 0)', 12, rW), within: [rx0 - 30, bx.x + bx.w] });
     }
   }
 
   function drawScale(ctx, bx, t, words) {
     const tt = clamp(t, 0, 10), k = stepOf(t, 10), s = { a10: 20 - tt, b10: 10 + tt }, sk = scaleAt(k);
-    const gap = words ? 26 : 14, pw = (bx.w - 2 * gap) / 3.3, top = bx.y + (words ? 34 : 6), base = bx.y + bx.h - (words ? 46 : 10), hMax = base - top - (words ? 22 : 6);
-    const yOf = (v10, max10) => base - hMax * v10 / max10;
-    const panels = [{ d: true, x: bx.x }, { d: false, x: bx.x + pw + gap }];
-    const ax = bx.x + 2 * (pw + gap) + gap * 0.5, aw = bx.x + bx.w - ax;
+    // wide: three columns (two doctrines, then the aggregate); narrow: the two doctrines above the aggregate
+    const narrow = words && bx.w < 600, gap = words && !narrow ? 26 : 14;
+    let R;
+    if (narrow) { const pw = (bx.w - gap) / 2, h1 = (bx.h - gap) / 2; R = [{ x: bx.x, y: bx.y, w: pw, h: h1 }, { x: bx.x + pw + gap, y: bx.y, w: pw, h: h1 }, { x: bx.x, y: bx.y + h1 + gap, w: bx.w, h: bx.h - h1 - gap }]; }
+    else { const pw = (bx.w - 2 * gap) / 3.3, ax = bx.x + 2 * (pw + gap) + gap * 0.5; R = [{ x: bx.x, y: bx.y, w: pw, h: bx.h }, { x: bx.x + pw + gap, y: bx.y, w: pw, h: bx.h }, { x: ax, y: bx.y, w: bx.x + bx.w - ax, h: bx.h }]; }
+    // top of the bar area, the base line, the tallest bar (utility 2), and where the title sits
+    const pad = !words ? [6, 10, 6] : narrow ? [26, 24, 16] : [34, 46, 44];
+    const geo = (r) => { const top = r.y + pad[0], base = r.y + r.h - pad[1]; return { top, base, hMax: base - top - pad[2], title: narrow ? r.y + 11 : top + 6 }; };
+    const baseLine = (x0, x1, y) => { ctx.strokeStyle = TRV.alpha(P.ink, 0.4); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); };
     // the two doctrines: bars for a = true and a = false, scale 0 … 2
-    panels.forEach(({ d, x }) => {
-      const bw = Math.min(pw * 0.3, 70), xs = [x + pw * 0.3, x + pw * 0.7];
-      frame(ctx, x, top - 8, pw, base - top + (words ? 40 : 16), { fillAlpha: 0.03 });
-      if (words) text(ctx, `d = ${d}  ·  p = 1/2`, x + pw / 2, top + 6, P.ink, { align: 'center', size: fit(ctx, `d = ${d}  ·  p = 1/2`, 12.5, pw - 10), weight: 600 });
+    [true, false].forEach((d, q) => {
+      const r = R[q], g = geo(r), bw = Math.min(r.w * 0.3, 70), xs = [r.x + r.w * 0.3, r.x + r.w * 0.7];
+      if (narrow) frame(ctx, r.x, r.y, r.w, r.h, { fillAlpha: 0.03 }); else frame(ctx, r.x, g.top - 8, r.w, g.base - g.top + (words ? 40 : 16), { fillAlpha: 0.03 });
+      if (words) text(ctx, `d = ${d}  ·  p = 1/2`, r.x + r.w / 2, g.title, P.ink, { align: 'center', size: fit(ctx, `d = false  ·  p = 1/2`, 12.5, r.w - 12, null, 9), weight: 600 });
       [true, false].forEach((a, j) => {
-        const v = util10(s, d, a), y = yOf(v, 20), pref = prefers(sk, d).includes(a);
-        ctx.fillStyle = TRV.alpha(pref ? P.cyan : P.ink, pref ? 0.8 : 0.25); ctx.fillRect(xs[j] - bw / 2, y, bw, base - y);
+        const v = util10(s, d, a), y = g.base - g.hMax * v / 20, pref = prefers(sk, d).includes(a);
+        ctx.fillStyle = TRV.alpha(pref ? P.cyan : P.ink, pref ? 0.8 : 0.25); ctx.fillRect(xs[j] - bw / 2, y, bw, g.base - y);
         if (words) {
-          text(ctx, `a = ${a}`, xs[j], base + 13, P.dim, { align: 'center', size: fit(ctx, 'a = false', 11, pw * 0.4) });
+          text(ctx, `a = ${a}`, xs[j], g.base + 13, P.dim, { align: 'center', size: fit(ctx, 'a = false', 11, r.w * 0.38, null, 8.5) });
           text(ctx, v ? dec(util10(sk, d, a), 10) : '0', xs[j], y - 10, pref ? P.cyan : P.dim, { align: 'center', size: 12 });
         }
       });
-      if (words) text(ctx, `${prefers(sk, d)[0]} ≻ ${!prefers(sk, d)[0]}`, x + pw / 2, base + 31, P.cyan, { align: 'center', size: 12 });
-      ctx.strokeStyle = TRV.alpha(P.ink, 0.4); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 8, base); ctx.lineTo(x + pw - 8, base); ctx.stroke();
-      arrow(ctx, x + pw - 6, top + hMax * 0.35 + (d ? 0 : 18), ax - 6, top + hMax * 0.45, P.violet, { width: 1.2, alpha: 0.7, bend: d ? 0.08 : -0.04, head: true });
+      if (words && !narrow) text(ctx, `${prefers(sk, d)[0]} ≻ ${!prefers(sk, d)[0]}`, r.x + r.w / 2, g.base + 31, P.cyan, { align: 'center', size: 12 });
+      baseLine(r.x + 8, r.x + r.w - 8, g.base);
     });
-    // the aggregate: E(a) = ½ u(true, a) + ½ u(false, a), scale 0 … 1
-    const win = winner(sk), bw = Math.min(aw * 0.28, 80), xs = [ax + aw * 0.3, ax + aw * 0.72];
-    if (words) text(ctx, L('期望效用 E(a)', 'expected utility E(a)'), ax + aw / 2, top + 6, P.ink, { align: 'center', size: fit(ctx, 'expected utility E(a)', 12.5, aw), weight: 600 });
+    // the aggregate: E(a) = ½ u(true, a) + ½ u(false, a), on the same scale as the utilities
+    const r = R[2], g = geo(r), win = winner(sk), bw = Math.min(r.w * 0.28, 80), xs = [r.x + r.w * 0.3, r.x + r.w * 0.72];
+    if (words) text(ctx, 'E(a) = ½ u(true, a) + ½ u(false, a)', r.x + r.w / 2, g.title, P.ink, { align: 'center', size: fit(ctx, 'E(a) = ½ u(true, a) + ½ u(false, a)', 12.5, r.w - 6, null, 9), weight: 600 });
     [true, false].forEach((a, j) => {
-      const v = E20(s, a), y = yOf(v, 20), best = win === String(a) || win === 'tie';
-      ctx.fillStyle = TRV.alpha(P.violet, 0.55); ctx.fillRect(xs[j] - bw / 2, y, bw, base - y);
-      if (best) { ctx.strokeStyle = P.amber; ctx.lineWidth = 2.2; ctx.shadowColor = P.amber; ctx.shadowBlur = 8; ctx.strokeRect(xs[j] - bw / 2 - 3, y - 3, bw + 6, base - y + 3); ctx.shadowBlur = 0; }
+      const v = E20(s, a), y = g.base - g.hMax * v / 20, isBest = win === String(a) || win === 'tie';
+      ctx.fillStyle = TRV.alpha(P.violet, 0.55); ctx.fillRect(xs[j] - bw / 2, y, bw, g.base - y);
+      if (isBest) { ctx.strokeStyle = P.amber; ctx.lineWidth = 2.2; ctx.shadowColor = P.amber; ctx.shadowBlur = 8; ctx.strokeRect(xs[j] - bw / 2 - 3, y - 3, bw + 6, g.base - y + 3); ctx.shadowBlur = 0; }
       if (words) {
-        text(ctx, `E(${a})`, xs[j], base + 13, best ? P.amber : P.dim, { align: 'center', size: 11.5 });
-        text(ctx, dec(E20(sk, a), 20), xs[j], y - 12, best ? P.amber : P.ink, { align: 'center', size: 13, weight: 600 });
+        text(ctx, `E(${a})`, xs[j], g.base + 13, isBest ? P.amber : P.dim, { align: 'center', size: 11.5 });
+        text(ctx, dec(E20(sk, a), 20), xs[j], y - 12, isBest ? P.amber : P.ink, { align: 'center', size: 13, weight: 600 });
       }
     });
-    ctx.strokeStyle = TRV.alpha(P.ink, 0.4); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, base); ctx.lineTo(ax + aw, base); ctx.stroke();
-    if (words) text(ctx, `(α, β) = (${dec(sk.a10, 10)}, ${dec(sk.b10, 10)})`, ax + aw / 2, base + 31, P.amber, { align: 'center', size: 12.5 });
+    baseLine(r.x, r.x + r.w, g.base);
+    if (words && !narrow) text(ctx, `(α, β) = (${dec(sk.a10, 10)}, ${dec(sk.b10, 10)})`, r.x + r.w / 2, g.base + 31, P.amber, { align: 'center', size: 12.5 });
   }
 
   function drawFixed(ctx, bx, t, words, op) {
@@ -259,7 +271,7 @@
     const fH = words ? 40 : 0, h = bx.h - fH, cx = bx.x + bx.w / 2, r = clamp(Math.min(bx.w, h) * 0.085, 14, 40);
     let pos;
     if (n === 2) pos = [[cx - Math.min(bx.w * 0.22, 220), bx.y + h * 0.56], [cx + Math.min(bx.w * 0.22, 220), bx.y + h * 0.56]];
-    else { const dx = Math.min(bx.w * 0.2, 200), dy = h * 0.3; pos = [[cx, bx.y + h * 0.5 + dy], [cx - dx, bx.y + h * 0.5], [cx + dx, bx.y + h * 0.5], [cx, bx.y + h * 0.5 - dy]]; }
+    else { const dx = Math.min(bx.w * (bx.w < 600 ? 0.3 : 0.2), 200), dy = h * 0.3; pos = [[cx, bx.y + h * 0.5 + dy], [cx - dx, bx.y + h * 0.5], [cx + dx, bx.y + h * 0.5], [cx, bx.y + h * 0.5 - dy]]; }
     const act = O.actual || [];
     // the map S → Φ(S)
     range(n).forEach((Sx) => {

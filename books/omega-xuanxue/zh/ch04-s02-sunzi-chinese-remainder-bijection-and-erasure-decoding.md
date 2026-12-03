@@ -64,6 +64,10 @@ $$
 第 (1) 款在 `chinese_remainder_bijective` 中利用 `ZMod.chineseRemainder` 的环同构等价性直接导出双射。第 (2) 款在 `finite_window_cannot_separate_shift` 中：对任意目标余数族 $\operatorname{target} \in \prod_{w \in W} \operatorname{ZMod}\,w$，调用有限集中国剩余构造算子 `Nat.chineseRemainderOfFinset` 得到自然数解 $\operatorname{crt} \in \mathbb{N}$，使得对每个 $w \in W$ 均有 $\operatorname{crt} \equiv (\operatorname{target}\,w).\operatorname{val} \pmod w$，从而证明 $\operatorname{windowReading}(W, \operatorname{crt}) = \operatorname{target}$。第 (3) 款在 `agree_on_iff_prod_dvd` 中：正向利用两两互素性（`Fintype.prod_dvd_of_coprime`）将逐坐标同余 $m(f(i)) \mid (y - x)$ 合并为乘积整除 $\prod_i m(f(i)) \mid (y - x)$；反向由因子整除乘积（`Finset.dvd_prod_of_mem`）立即还原每个坐标的同余等式。完整证明由 Lean 内核检查。
 :::
 
+::: {.viz src="ganzhi-residues" preset="sieve" height="500"}
+**三个余数只留下戊辰。** 竖排十天干、横排十二地支，列头给出各地支的 mod 3、mod 4 余数，行头给出各天干的 mod 5 余数。真实的日子是戊辰 $t = 4$（琥珀色框），码字 $(t \bmod 3, t \bmod 4, t \bmod 5) = (1, 0, 4)$。三个通道都保留时，两个日子码字相同当且仅当 $3 \cdot 4 \cdot 5 = 60$ 整除二者之差（第 (3) 款），所以 $60$ 个日子里只有戊辰仍是青色的候选，暗格都被某个通道排除；正交幂等公式 $40 \cdot 1 + 45 \cdot 0 + 36 \cdot 4 = 184 \equiv 4 \pmod{60}$ 给出同一天。
+:::
+
 ---
 
 ## 4.2.3 余数码精确最小汉明距离公式、联合错误—抹除解码与满容量无冗余定理
@@ -160,6 +164,10 @@ $$
 
    - **单通道抹除恢复实例（$\mathbf{m} = (3, 4, 5, 7),\; d = 2,\; e = 0,\; s = 1$）**：设真实历日为 $t = 51$（**乙卯**，第 $52$ 干支），其完整四通道码字为 $(51 \bmod 3, 51 \bmod 4, 51 \bmod 5, 51 \bmod 7) = (0, 3, 1, 2)$。若简牍残损抹去了模 $5$ 天干通道，接收字为 $(0, 3, ?, 2)$。在保留的三通道 $(3, 4, 7)$（乘积 $84 > 60$）上，由 $t \equiv 0 \pmod 3$ 与 $t \equiv 3 \pmod 4$ 先锁定 $t \equiv 3 \pmod{12}$，在 $t < 60$ 中仅有 $5$ 个候选 $\{3, 15, 27, 39, 51\}$；再核对模 $7$ 余数 $(3, 1, 6, 4, 2)$，唯有 $t = \mathbf{51}$ 满足 $51 \bmod 7 = 2$，实现唯一解码！
    - **有限窗口源码证书复核（$\mathbf{m} = (4, 9, 25)$，总容量 $900$）**：在模块 `FiniteWindowCRTIndistinguishability` 的源码证书 `window_4_9_25_certificate` 中，两两互素窗口 $W = \{4, 9, 25\}$ 的状态空间基数为 $4 \times 9 \times 25 = 900$；对目標余数 $(3, 7, 11)$，自然数步 $n = 511$ 精确满足 $511 = 127 \times 4 + 3 \equiv 3 \pmod 4$、$511 = 56 \times 9 + 7 \equiv 7 \pmod 9$、$511 = 20 \times 25 + 11 \equiv 11 \pmod{25}$。
+:::
+
+::: {.viz src="ganzhi-residues" preset="seven" height="500"}
+**加上 mod 7，抹去 mod 5 仍只剩乙卯。** 换用 $(3, 4, 5, 7)$ 四个通道，真实的日子是乙卯 $t = 51$（琥珀色框），码字 $(0, 3, 1, 2)$；抹去 mod 5 后只剩 $(0, 3, ?, 2)$。mod 3 与 mod 4 把候选缩到卯这一列的 $t = 3, 15, 27, 39, 51$，它们的 mod 7 余数依次为 $3, 1, 6, 4, 2$，只有 $51$ 与 $2$ 一致，保留积 $3 \cdot 4 \cdot 7 = 84 \ge 60$。表中 $(3, 4, 5, 7)$ 的最小距离为 $d = 2$，按 [@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding] 任意单个通道被抹除都能恢复，图中是抹去 mod 5 的一例。
 :::
 
 ::: {.remark #rem-xuan-ch04-s02-sunzi-qin-jiushao-dayan-history title="文献考据：从《孙子算经》三模幂等元到秦九韶《数书九章》大衍总术的约奇弗约偶"}
