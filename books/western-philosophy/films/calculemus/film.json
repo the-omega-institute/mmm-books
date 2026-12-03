@@ -1,0 +1,35 @@
+{
+  "title": "Calculemus: Six Chapters, Six Hand Checks",
+  "title_zh": "让我们算一算：六章六例",
+  "summary": "Leibniz's Calculemus taken at its word: one Lean-checked theorem and one hand-checkable example from each of the six chapters, on diagonal escape, Gettier cases, semantic tolerance, Pearl's causal ladder, crucial experiments and moral luck.",
+  "summary_zh": "把莱布尼茨的“让我们算一算”当真：六章各取一条经 Lean 检验的定理和一个可手算核验的例子——对角线逃逸、盖梯尔情形、语义容差、珀尔因果阶梯、关键实验与道德运气。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-03",
+  "duration": "0:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · six chapters, six hand checks: tables, worlds, word orders, a causal ladder, a pair cover and a moral-luck witness",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree",
+    "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_iff",
+    "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_concrete_examples",
+    "D5/S0/Naming/ToleranceNonGroup.tolerance_non_group",
+    "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_intervention_counterfactual_chain",
+    "D5/S3/ConceptDynamics/Interventions/InterventionCounterfactualSeparation.intervention_strictly_weaker_than_counterfactual",
+    "D5/S3/ConceptDynamics/ExperimentDesign/StaticExactExperimentDesign.static_exact_design",
+    "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_calculemus_720p_narrated.mp4",
+    "cover": "western-philosophy_calculemus_cover.jpg"
+  }
+}

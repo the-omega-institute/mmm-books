@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="NIDANA//INDRA · Dependent origination and Indra&#x27;s net · cones, cuts and gluing obstructions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NIDANA//INDRA 缘起与帝网 · 上集、截断与粘合阻断</title>
+<meta name="description" content="十二因缘加一条嗔习旁路构成一个有向无环图。条件沿上集向前传播，{x} 的闭包是它的下集；断除一组条件能让结果止息，当且仅当它命中每个极小支集；因陀罗网里两两相容的宝珠仍可能粘不成全局态。页面穷举检查每个数，定理已由 Lean 内核验证并冻结。The twelve links plus a bypass of aversion form a directed acyclic graph. Conditions spread forward along cones and the closure of {x} is its downset; removing conditions stops a result exactly when the removal hits every minimal support; jewels of Indra's net that agree pairwise can still fail to glue into a global state. The page checks every number by brute force; the theorems are kernel-verified in Lean and frozen.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="nidana-indra-net">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="NIDANA//INDRA">NIDANA<b>//</b>INDRA</h1>
+      <div class="tagline">
+        <span class="zh">缘起与帝网 · <em>条件沿上集向前传；断除命中每个极小支集才止息；两两相容的宝珠仍可能粘不成全局</em></span>
+        <span class="en">Dependent origination and Indra's net · <em>conditions spread along cones; a cut stops the result only if it hits every minimal support; jewels that agree pairwise may still not glue</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill hot" id="pillFocus">x <strong>—</strong></span>
+      <span class="pill" id="pillVerdict"><span class="zh">判定</span><span class="en">VERDICT</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="cone" aria-pressed="false"><span class="code">CONE</span><span class="cn zh">爱的上集与闭包</span><span class="cn en">Craving: its cone and its closure</span></button>
+        <button class="preset" data-preset="craving" aria-pressed="false"><span class="code">CUT-CRAVING</span><span class="cn zh">只断爱：嗔习一路仍通</span><span class="cn en">Remove craving only: aversion still leads on</span></button>
+        <button class="preset" data-preset="cut" aria-pressed="false"><span class="code">CUT-FEELING</span><span class="cn zh">断受：一个就够</span><span class="cn en">Remove feeling: one is enough</span></button>
+        <button class="preset" data-preset="triangle" aria-pressed="false"><span class="code">TRIANGLE</span><span class="cn zh">三珠环：同、同、异</span><span class="cn en">Three jewels: same, same, different</span></button>
+        <button class="preset" data-preset="square" aria-pressed="false"><span class="code">SQUARE</span><span class="cn zh">四珠无弦环：两行一扭</span><span class="cn en">A chordless four-cycle: two rows, one twist</span></button>
+        <button class="preset" data-preset="clique" aria-pressed="false"><span class="code">CLIQUE</span><span class="cn zh">三变量团：两个值不够</span><span class="cn en">A three-variable clique: two values are too few</span></button>
+        <button class="preset" data-preset="nori" aria-pressed="false"><span class="code">NO-RI</span><span class="cn zh">树上断流：边边相容仍无解</span><span class="cn en">A tree without running intersection</span></button>
+        <button class="preset" data-preset="ritree" aria-pressed="false"><span class="code">RI-TREE</span><span class="cn zh">补一条弦：证书解码</span><span class="cn en">Add a chord: the certificate decodes</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" data-scenes="dag">
+      <h2><span class="zh">缘起支 x</span><span class="en">The link x</span><span class="aside">upset · downset</span></h2>
+      <div class="field">
+        <label for="xNode"><span class="zh">选一支</span><span class="en">Pick a link</span><small class="zh">也可以在舞台上点一个节点</small><small class="en">or click a node on the stage</small></label><output id="oNode" for="xNode">—</output>
+        <input type="range" id="xNode" min="0" max="12" step="1" value="7">
+      </div>
+    </section>
+
+    <section class="panel sec" data-scenes="cut" hidden>
+      <h2><span class="zh">断除哪些条件</span><span class="en">Which conditions to remove</span><span class="aside">R ⊆ Source</span></h2>
+      <div class="chips" id="srcChips" role="group" aria-label="断除集 R" data-aria-en="The removed set R"></div>
+      <p class="note"><span class="zh">也可以在舞台上点这五个条件节点。时间轴按大小依次走过全部 32 个断除集。</span><span class="en">Or click one of the five condition nodes on the stage. The rail runs through all 32 removal sets by size.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="net" hidden>
+      <h2><span class="zh">宝珠网</span><span class="en">The net of jewels</span><span class="aside">scopes · rows</span></h2>
+      <div class="chips" id="modelChips" role="group" aria-label="宝珠网" data-aria-en="The net of jewels">
+        <button class="chip" data-model="triangle" aria-pressed="true"><span class="zh">三珠环</span><span class="en">Triangle</span></button>
+        <button class="chip" data-model="square" aria-pressed="false"><span class="zh">四珠环</span><span class="en">Four-cycle</span></button>
+        <button class="chip" data-model="clique" aria-pressed="false"><span class="zh">三变量团</span><span class="en">Clique</span></button>
+        <button class="chip" data-model="nori" aria-pressed="false"><span class="zh">断流树</span><span class="en">No RI</span></button>
+        <button class="chip" data-model="ritree" aria-pressed="false"><span class="zh">流交树</span><span class="en">RI tree</span></button>
+      </div>
+      <p class="note"><span class="zh">点一颗珠子翻转它的值；时间轴依次走过全部 2ⁿ 个全局赋值。</span><span class="en">Click a pearl to flip its value; the rail runs through all 2ⁿ global assignments.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：十二因缘与嗔习旁路的依赖图、断除条件后的结果，或因陀罗网的宝珠与珠子" data-aria-en="Stage: the dependency graph of the twelve links and the bypass of aversion, the result after removing conditions, or the jewels and pearls of Indra's net">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="dag" aria-pressed="true"><span class="zh">缘起锥</span><span class="en">Cones</span></button>
+        <button class="chip" data-scene="cut" aria-pressed="false"><span class="zh">断除</span><span class="en">Cuts</span></button>
+        <button class="chip" data-scene="net" aria-pressed="false"><span class="zh">帝网</span><span class="en">Net</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="pTitle"></h2><span id="pMeta"></span></div>
+        <canvas id="plot" aria-label="本场景沿时间轴的小图" data-aria-en="Small plot of the scene along the rail"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro" id="roList"></dl>
+      <p class="note" id="roNote"></p>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean" data-scenes="dag"><span class="ok">LEAN ✓</span><span><span class="zh">对任意自反、传递的关系与任意 x，上集 upset(x) 在上集拓扑中是开集；含 x 的开集都包含 upset(x)。已冻结：</span><span class="en">For any reflexive, transitive relation and any x, upset(x) is open in the upper-set topology, and every open set containing x contains upset(x). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_isOpen" href="#" target="_blank" rel="noopener"><code>upset_isOpen</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_minimal_open" href="#" target="_blank" rel="noopener"><code>upset_minimal_open</code></a></span></div>
+      <div class="lean" data-scenes="dag"><span class="ok">LEAN ✓</span><span><span class="zh">在上集拓扑中，x 特化到 y 当且仅当 y 沿关系到达 x，所以 {x} 的闭包就是下集 downset(x)；无环边的可达关系是偏序（自反、传递、反对称）。已冻结：</span><span class="en">In the upper-set topology x specializes to y iff y reaches x along the relation, so the closure of {x} is downset(x); the reachability of an acyclic edge relation is a partial order (reflexive, transitive, antisymmetric). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.specializes_iff_reverse" href="#" target="_blank" rel="noopener"><code>specializes_iff_reverse</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DependencyTopology/DependencyReachabilityOrder.reachable_partial_order" href="#" target="_blank" rel="noopener"><code>reachable_partial_order</code></a></span></div>
+      <div class="lean" data-scenes="cut" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对有限源集上的单调可证性谓词：断除集 R 是源割集，当且仅当 R 与每个极小证明支集相交；最小割集的大小等于极小支集族的最小命中集大小。已冻结：</span><span class="en">For a monotone provability predicate on a finite set of sources: a removed set R is a source cut iff it meets every minimal proof support, and the least size of a cut equals the least size of a hitting set of the minimal supports. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality" href="#" target="_blank" rel="noopener"><code>source_cutset_hitting_duality</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Provenance/SourceCutsetInclusionMinimalHittingDuality.source_cutset_inclusion_minimal_hitting_duality" href="#" target="_blank" rel="noopener"><code>source_cutset_inclusion_minimal_hitting_duality</code></a></span></div>
+      <div class="lean" data-scenes="cut" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对单调支集谓词，包含极小等价于单点删除极小：只需逐个删去一个元素检查。已冻结：</span><span class="en">For a monotone support predicate, inclusion minimality is equivalent to single-element deletion minimality: it suffices to delete one element at a time. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DagCompletion/MinimalDependencySupport.inclusionMinimal_iff_deletionMinimal" href="#" target="_blank" rel="noopener"><code>inclusionMinimal_iff_deletionMinimal</code></a></span></div>
+      <div class="lean" data-scenes="net" data-models="triangle" hidden><span class="ok">LEAN ✓</span><span><span class="zh">Bool × Bool 上的 sameLaw 与 differentLaw 在每个交叠处的单坐标投影相同，但没有三元组同时满足两条“相同”与一条“不同”的三环约束。已冻结：</span><span class="en">On Bool × Bool, sameLaw and differentLaw have the same single-coordinate projections on every overlap, yet no triple satisfies two "same" laws and one "different" law around a three-cycle. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state" href="#" target="_blank" rel="noopener"><code>compatible_local_laws_can_lack_global_state</code></a></span></div>
+      <div class="lean" data-scenes="net" data-models="square" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对长度 n ≥ 4 的诱导无弦环，存在每个视域至多两行的布尔局部关系，任意两视域在完整交集上的投影相同，却没有全局布尔赋值。已冻结：</span><span class="en">For an induced chordless cycle of length n ≥ 4 there are Boolean local relations with at most two rows per scope whose projections agree on every full overlap, yet no global Boolean assignment exists. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/TwoRowCycleObstruction.two_row_cycle_obstruction" href="#" target="_blank" rel="noopener"><code>two_row_cycle_obstruction</code></a></span></div>
+      <div class="lean" data-scenes="net" data-models="clique" hidden><span class="ok">LEAN ✓</span><span><span class="zh">若 |C| ≥ 3 的变量集 C 中任两点同在某个视域、却没有视域包含整个 C，则存在取值于 Fin(|C| − 1) 的非空局部关系，交叠处投影相同，却没有全局赋值。已冻结：</span><span class="en">If every two variables of a set C with |C| ≥ 3 share some scope but no scope contains all of C, there are nonempty local relations valued in Fin(|C| − 1) whose projections agree on every overlap, yet no global assignment exists. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/NonconformalCliqueObstruction.nonconformal_clique_obstruction" href="#" target="_blank" rel="noopener"><code>nonconformal_clique_obstruction</code></a></span></div>
+      <div class="lean" data-scenes="net" data-models="nori" hidden><span class="ok">LEAN ✓</span><span><span class="zh">“三节点树上只要树边投影相容、全局联结就非空”这一断言是假的：缺少流交性质时，边边相容仍可能无解。已冻结：</span><span class="en">The claim "on a tree with three nodes, edge-projection consistency makes the global join nonempty" is false: without running intersection, matching edges can still leave no solution. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/RunningIntersectionNecessity.edge_matching_without_ri_is_false" href="#" target="_blank" rel="noopener"><code>edge_matching_without_ri_is_false</code></a></span></div>
+      <div class="lean" data-scenes="net" data-models="ritree" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在满足流交性质的树上，对任何树边相容的局部证书 a，解码得到的全局赋值在每个节点 n 的视域上的限制恰好是 a(n)。已冻结：</span><span class="en">On a tree with the running intersection property, for every edge-compatible local certificate a, the decoded global assignment restricts on the scope of each node n to exactly a(n). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/FiniteRunningIntersection.decode_spec" href="#" target="_blank" rel="noopener"><code>decode_spec</code></a></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把十二因缘读成一条有向链、把嗔习读成一条旁路、把灭谛读成源割集、把因陀罗网的宝珠读成局部视域，是本书的模型诠释，不是数学定理，也不对佛教教义作数学断言。</span><span class="en">Reading the twelve links as a directed chain, aversive habit as a bypass, cessation as a source cut and the jewels of Indra's net as local scopes is this book's model, not a mathematical theorem, and makes no mathematical claim about Buddhist doctrine.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：13 个节点的可达关系、2¹³ 个子集里的全部开集、32 个断除集与 2ⁿ 个全局赋值都由页面穷举算出。有限的检查只覆盖这几个例子，一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: the reachability of the 13 nodes, every open set among the 2¹³ subsets, the 32 removal sets and the 2ⁿ global assignments are all enumerated by the page. A finite check covers only these examples; the general statements come from the Lean theorems.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：传播的层数、断除集的编号或全局赋值的编号" data-aria-en="Rail: the layer of propagation, the number of the removal set or of the global assignment">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">十二因缘 v₁ 无明 → v₂ 行 → … → v₁₂ 老死 连成一条有向链，再加一条从受 v₇ 经嗔习 v₈′ 到取 v₉ 的旁路，得到 13 个节点的有向无环图。三个场景各看一面：条件怎样沿上集向前传播，断除哪些条件能让结果止息，以及因陀罗网里两两相容的局部宝珠能否粘成全局态。本页是数值演示，不是证明。</p>
+      <ol>
+        <li><b>缘起锥。</b>选一支 x：青色是它的上集 upset(x)（x 能到达的一切），品红是它的下集 downset(x)（能到达 x 的一切）。时间轴按距离一层层展开。页面穷举 2¹³ 个子集，找出全部对向前传播封闭的开集，核对含 x 的开集之交正是 upset(x)，{x} 的闭包正是 downset(x)。</li>
+        <li><b>断除。</b>五个可断除的条件是触 v₆、受 v₇、爱 v₈、嗔习 v₈′、取 v₉；“有”v₁₀ 生起，当且仅当剩下的条件里有一条从触到有的通路，即包含 S₁ = {触, 受, 爱, 取} 或 S₂ = {触, 受, 嗔习, 取}。页面对全部 32 个断除集分别判定“是否截断”与“是否命中每个极小支集”，两者处处一致；最小截断的大小是 1。</li>
+        <li><b>帝网。</b>珠子是变量（只取 0 与 1，0 表示 false），每颗宝珠是一个视域和它允许的局部行。时间轴依次走过全部全局赋值；宝珠满足时为青色，违反时为品红。下方一排小格是全部赋值各满足几颗宝珠，满格才是全局态。三珠环、四珠环、三变量团与断流树没有全局态，流交树恰有一个，就是证书解码的结果。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch01-single-field-and-indra-net.html#thm-relig-ch01-alexandrov-dependency-and-support-realization" target="_top">第一章 · 依赖拓扑与源割集对偶</a> · <a href="../../zh/ch01-single-field-and-indra-net.html#thm-relig-ch01-dependent-fiber-and-gluing-obstruction" target="_top">局部相容律的全局粘合阻断</a> · <a href="../../zh/ch01-s01-pratityasamutpada-dependency-posets-and-minimal-cutsets.html#ex-rel-ch01-s01-twelve-nidanas-downset-and-minimal-cut" target="_top">1.1 十二因缘算例</a> · <a href="../../zh/ch01-s02-huayan-indra-net-and-sheaf-gluing-obstructions.html#ex-rel-ch01-s02-four-jewel-cycle-vs-running-intersection-tree" target="_top">1.2 四宝珠环网算例</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">The twelve links v₁ ignorance → v₂ formations → … → v₁₂ aging-and-death form a directed chain; a bypass from feeling v₇ through aversive habit v₈′ to clinging v₉ makes a directed acyclic graph of 13 nodes. The three scenes show one face each: how conditions spread forward along cones, which removals make a result cease, and whether local jewels of Indra's net that agree pairwise glue into a global state. The page is a numerical illustration, not a proof.</p>
+      <ol>
+        <li><b>Cones.</b> Pick a link x: cyan is its upset (everything x reaches), magenta its downset (everything that reaches x). The rail unfolds them one layer of distance at a time. The page enumerates the 2¹³ subsets, finds every open set (closed under forward propagation) and checks that the open sets containing x meet exactly in upset(x), and that the closure of {x} is exactly downset(x).</li>
+        <li><b>Cuts.</b> The five removable conditions are contact v₆, feeling v₇, craving v₈, aversive habit v₈′ and clinging v₉; becoming v₁₀ arises iff the remaining conditions still hold a path from contact to becoming, that is, contain S₁ = {contact, feeling, craving, clinging} or S₂ = {contact, feeling, aversive habit, clinging}. For all 32 removal sets the page decides "is it a cut?" and "does it hit every minimal support?", and the two answers agree everywhere; the least cut has size 1.</li>
+        <li><b>The net.</b> Pearls are variables (valued 0 and 1; 0 means false) and each jewel is a scope with the local rows it allows. The rail runs through every global assignment; a jewel is cyan when satisfied and magenta when violated. The row of small cells below shows how many jewels each assignment satisfies; only a full cell is a global state. The triangle, the four-cycle, the clique and the tree without running intersection have none; the running-intersection tree has exactly one, the decoded certificate.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch01-single-field-and-indra-net.html#thm-relig-ch01-alexandrov-dependency-and-support-realization" target="_top">Chapter 1 · dependency topology and the source-cut duality</a> · <a href="../../en/ch01-single-field-and-indra-net.html#thm-relig-ch01-dependent-fiber-and-gluing-obstruction" target="_top">the gluing obstruction of compatible local laws</a> · <a href="../../en/ch01-s01-pratityasamutpada-dependency-posets-and-minimal-cutsets.html#ex-rel-ch01-s01-twelve-nidanas-downset-and-minimal-cut" target="_top">1.1 the twelve links worked example</a> · <a href="../../en/ch01-s02-huayan-indra-net-and-sheaf-gluing-obstructions.html#ex-rel-ch01-s02-four-jewel-cycle-vs-running-intersection-tree" target="_top">1.2 the four-jewel worked example</a></p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

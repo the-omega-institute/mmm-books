@@ -1,0 +1,13 @@
+/* TAIJI//TRANSVERSAL: the shared lab layout (../assets/theme.css) carries the page. Only what belongs to this
+   visualization lives here; colours come from the tokens (var(--cyan) …), never from hex values. */
+#stage { container-type: inline-size; }
+.hud-tl .big { color: var(--sigma); }
+.deck .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.deck h2.sub2 { margin-top: 12px; }
+/* The cube, its labels and the rings need room even in a short full lab; a cited figure fits its frame. */
+.lab .center > #stage { min-height: 360px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+@container (max-width: 560px) {
+  .hud-tl .sub { font-size: 11px; }
+  .hud-bl { font-size: 10.5px; }
+}

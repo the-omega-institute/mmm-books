@@ -1,0 +1,52 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen"},
+  "music": {"bpm": 78, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "SIX CHAPTERS", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["This book reads six religious ideas as small, finite models.", "本书把六个宗教观念读成小而有限的模型。"],
+      ["Each chapter gives one Lean theorem and an example you can check by hand.", "每章取一条 Lean 定理，配一个可以手算核验的例子。"],
+      ["Links to the traditions are model readings; only the mathematics is kernel-checked.", "与任何传统的对位都只是模型诠释；经内核检查的只有数学。"]
+    ], "cues": [{"line": 2, "at": 0.2, "kind": "chime"}]},
+    {"id": "cut", "name": "CH1 · CUTSET", "lead": 0.6, "tail": 1.0, "music": [0.9, 0.6, 0.6, 0.3, 0.3], "lines": [
+      ["Chapter one. An outcome arises whenever one of its minimal supports is complete.", "第一章：只要某一组极小支集齐备，结果就会生起。"],
+      ["Two supports here: ignorance, contact and craving; or ignorance, proliferation and craving.", "这里有两组：无明、外境触、爱取；或无明、内妄想、爱取。"],
+      ["Removing contact alone fails; removing ignorance, or craving, or contact with proliferation, succeeds.", "只断外境触不够；断无明、断爱取，或把外境触连同内妄想一起断，都能成功。"],
+      ["Lean proves that a removal blocks the outcome exactly when it hits every minimal support.", "Lean 证明：移除的集合能阻断结果，当且仅当它命中每一组极小支集。"]
+    ], "cues": [{"line": 3, "at": 0.4, "kind": "stamp"}]},
+    {"id": "rope", "name": "CH2 · ROPE AND SNAKE", "lead": 0.6, "tail": 1.0, "music": [0.9, 0.7, 0.7, 0.4, 0.3], "lines": [
+      ["Chapter two. At dusk, a glance reads only coiled or straight.", "第二章：黄昏时一瞥，只读得出“盘着”还是“直的”。"],
+      ["Rope, snake and stream all read coiled: one concept, three different things.", "绳、蛇、溪流都读作“盘着”：概念相同，却是三样不同的东西。"],
+      ["A lamp confuses rope with stick, yet the two readouts together separate all four.", "灯下看表面会把绳与木棍混为一谈；两种读出合起来，却把四个状态全部分开。"],
+      ["Lean proves that the joint readout's kernel is the intersection of the two kernels.", "Lean 证明：联合读出的核，正是两个核的交。"]
+    ], "cues": [{"line": 3, "at": 0.4, "kind": "stamp"}]},
+    {"id": "seed", "name": "CH3 · SEED AND APPEARANCE", "lead": 0.6, "tail": 1.0, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Chapter three. A state is a hidden seed and a visible appearance.", "第三章：状态由潜藏的种子和显现的现行组成。"],
+      ["Each step, the seed surfaces as the next appearance, and the appearance perfumes the seed.", "每一步，种子现起为下一刻的现行，当下的现行又回熏种子。"],
+      ["Two states that look the same now can part one step later.", "此刻看起来相同的两个状态，一步之后就可能分道。"],
+      ["Lean proves that two states share their whole future exactly when they agree after every number of steps.", "Lean 证明：两个状态的整个未来相同，当且仅当迭代任意步后读出都相同。"]
+    ], "cues": [{"line": 3, "at": 0.4, "kind": "stamp"}]},
+    {"id": "blind", "name": "CH4 · BLIND PAIR", "lead": 0.6, "tail": 1.0, "music": [0.8, 0.7, 0.9, 0.5, 0.4], "lines": [
+      ["Chapter four. Every affirmative predicate here reads only the first coordinate.", "第四章：这里每个肯定性谓词都只读第一个坐标。"],
+      ["So each column hides a pair with different targets: the blind residual is not empty.", "于是每一列都藏着一对目标不同的状态：盲残差非空。"],
+      ["A predicate that flips under negation splits every such pair, and lies outside the vocabulary's closure.", "在否定下翻转的谓词能拆开每一对，并且落在词库的语义闭包之外。"],
+      ["Lean checks the whole chain: a blind residual, a separation, and an escape.", "Lean 检查了整条链：盲残差、分离与逃逸。"]
+    ], "cues": [{"line": 3, "at": 0.3, "kind": "stamp"}]},
+    {"id": "letter", "name": "CH5 · LETTER AND SPIRIT", "lead": 0.6, "tail": 1.0, "music": [0.9, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Chapter five. A state records outward ritual and inner fidelity.", "第五章：状态记录外在礼仪与内在忠信。"],
+      ["Two states pass the same ritual check but owe different obligations.", "两个状态通过同样的礼仪检验，承担的义务却不同。"],
+      ["None of the four rules that read only the check recovers the obligation.", "只读检验结果的四条规则逐一试过，没有一条能还原义务。"],
+      ["Lean proves that once two states collide on the check, no contract on the check can recover the obligation.", "Lean 证明：只要两个状态在检验上碰撞，任何只依赖检验的契约都做不到。"]
+    ], "cues": [{"line": 3, "at": 0.4, "kind": "stamp"}]},
+    {"id": "restore", "name": "CH6 · RESTORATION", "lead": 0.6, "tail": 1.2, "music": [1.0, 0.8, 0.6, 0.4, 0.3], "lines": [
+      ["Chapter six. Harm swaps two identities, and the repair leaves them swapped.", "第六章：伤害对调了两个身份，修补之后仍是对调的。"],
+      ["A constant ledger still balances: compensation holds, yet both identities are lost.", "常值账本依然平衡：补偿成立，两个身份却都丢失了。"],
+      ["Lean proves that restoring identity implies compensation, and this exact countermodel shows the converse fails.", "Lean 证明：复原同一性蕴含补偿；而这个反模型正说明逆命题不成立。"]
+    ], "cues": [{"line": 2, "at": 0.4, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.6, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Six chapters, six kernel-checked theorems.", "六章，六条经内核检查的定理。"],
+      ["The religious readings remain models, not verdicts on any doctrine.", "宗教诠释始终是模型，不是对任何教义的裁决。"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

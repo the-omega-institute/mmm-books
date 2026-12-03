@@ -1,0 +1,6 @@
+/* NIDANA//INDRA: the shared lab layout (../assets/theme.css) carries the page. Only what belongs to this visualization:
+   room for the six rows of the graph in a short full lab, and the toggles of the removal set. */
+#cv { cursor: pointer; touch-action: manipulation; }
+.lab .center > #stage { min-height: 400px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+#srcChips { flex-wrap: wrap; }

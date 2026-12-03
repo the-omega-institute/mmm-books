@@ -1,4 +1,37 @@
 {
   "version": 1,
-  "visualizations": []
+  "visualizations": [
+    {
+      "id": "diagonal-escape",
+      "code": "DIAGONAL//ESCAPE",
+      "title": "对角线逃逸 · 翻转目录的对角线，得到的那一行目录里没有",
+      "title_en": "Diagonal escape · flip the diagonal of a catalog and get a row it does not list",
+      "summary": "",
+      "summary_en": "",
+      "path": "diagonal-escape/",
+      "thumbnail": "diagonal-escape/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "same-readings",
+      "code": "SAME//READINGS",
+      "title": "同样的读数 · 不可分辨、粘合阻挫与因果阶梯",
+      "title_en": "Same readings · indiscernibility, gluing frustration and the causal ladder",
+      "summary": "",
+      "summary_en": "",
+      "path": "same-readings/",
+      "thumbnail": "same-readings/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    }
+  ]
 }

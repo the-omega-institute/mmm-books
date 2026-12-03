@@ -1,0 +1,47 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Gettier": "Get-ee-ay", "ABC": "ay, bee, see", "ACB": "ay, see, bee", "BAC": "bee, ay, see", "CAB": "see, ay, bee"},
+  "music": {"bpm": 80, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "CALCULEMUS", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Leibniz dreamed that philosophers could settle a dispute by sitting down and saying: let us calculate.", "莱布尼茨曾梦想，哲学家遇到争论时，可以坐下来说：让我们算一算。"],
+      ["This book takes him at his word: six chapters, each with a theorem checked by Lean and an example you can check by hand.", "本书把这话当真：六章各有一条经 Lean 检验的定理，配一个可亲手核验的例子。"]
+    ], "cues": [{"line": 1, "at": 0.4, "kind": "chime"}]},
+    {"id": "logic", "name": "I · DIAGONAL", "lead": 0.6, "tail": 0.6, "music": [0.9, 0.5, 0.6, 0.0, 0.2], "lines": [
+      ["Chapter one, logic. Fill a table with trues and falses, then read its diagonal and flip it.", "第一章，逻辑。在表中填上真与假，沿对角线读出，再逐项翻转。"],
+      ["The diagonal is true, true; flipped, false, false. It misses row one at column one, and row two at column two.", "对角线为真、真，翻转得假、假：第一列异于第一行，第二列异于第二行。"],
+      ["Lean proves the general law: a twist with no fixed point always yields a diagonal outside the table.", "Lean 证明了一般定律：只要扭转没有不动点，扭转后的对角线就必定不在表中。"]
+    ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
+    {"id": "knowledge", "name": "II · GETTIER", "lead": 0.6, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.3, 0.3], "lines": [
+      ["Chapter two, knowledge. Two worlds show the same evidence, the number seven, but P holds only in world zero.", "第二章，知识。两个世界呈现同一份证据——数字 7，但 P 只在世界 0 中成立。"],
+      ["At world zero, P is true, believed, and justified by the seven; yet world one, with the same seven, makes P false.", "世界 0 里 P 为真、被相信、由 7 得到辩护；世界 1 同样显示 7，P 却为假。"],
+      ["That is the book's model of a Gettier case, and Lean checks this very example.", "这正是本书对盖梯尔情形的模型，Lean 检验了这个例子本身。"]
+    ], "cues": [{"line": 2, "at": 2.6, "kind": "stamp"}]},
+    {"id": "language", "name": "III · TOLERANCE", "lead": 0.6, "tail": 0.6, "music": [0.9, 0.7, 0.8, 0.4, 0.4], "lines": [
+      ["Chapter three, language. Every order of three words means zero, except CAB, which means one.", "第三章，语言。三个词的每种排列，意义都是 0，只有 CAB 的意义是 1。"],
+      ["Swap the last two words of ABC, or the first two: the meaning stays put.", "交换 ABC 的后两个词，或前两个词，意义都不变。"],
+      ["Do both swaps in turn, and you reach CAB. The meaning jumps.", "两次交换接连进行，就到了 CAB，意义随之跳变。"],
+      ["Lean proves this tolerance is not closed under composition; reading it as translation drift is a model.", "Lean 证明这种容差在复合下不封闭；把它读作翻译漂移，则是模型诠释。"]
+    ], "cues": [{"line": 2, "at": 2.2, "kind": "glitch"}, {"line": 3, "at": 0.6, "kind": "stamp"}]},
+    {"id": "causation", "name": "IV · LADDER", "lead": 0.6, "tail": 0.6, "music": [0.9, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Chapter four, metaphysics. Pearl's causal ladder climbs from seeing, to doing, to imagining.", "第四章，形而上学。珀尔的因果阶梯从观察，到干预，再到想象。"],
+      ["In one model, treatment does nothing; in another, it flips each unit's outcome. Every interventional count agrees.", "一个模型中处理毫无作用，另一个则翻转每个个体的结果；所有干预计数都相同。"],
+      ["Yet had the first unit been treated, one model answers false and the other true.", "然而若第一个个体接受处理，一个模型给出假，另一个给出真。"],
+      ["Lean proves the ladder: agreement higher up forces agreement below, never the reverse.", "Lean 证明了这道阶梯：高层一致必致低层一致，反之不然。"]
+    ], "cues": [{"line": 3, "at": 0.6, "kind": "stamp"}]},
+    {"id": "science", "name": "V · CRUCIAL TEST", "lead": 0.6, "tail": 0.6, "music": [0.9, 0.7, 0.9, 0.6, 0.5], "lines": [
+      ["Chapter five, science. Three rival models; test X fires only on model one, test Y only on model two.", "第五章，科学。三个竞争模型：X 只对模型 1 有反应，Y 只对模型 2 有反应。"],
+      ["Alone, each test leaves one pair of models tied, the book's model of underdetermination. Together, they split all three pairs.", "单用一项，总有一对分不开，即本书的非充分决定模型；两项合用，三对全分开。"],
+      ["Lean proves that every exact fixed design here needs both tests.", "Lean 证明：这里每个精确的固定设计都必须同时用到两项实验。"]
+    ], "cues": [{"line": 2, "at": 0.6, "kind": "stamp"}]},
+    {"id": "ethics", "name": "VI · MORAL LUCK", "lead": 0.6, "tail": 0.6, "music": [1.0, 0.7, 0.6, 0.4, 0.3], "lines": [
+      ["Chapter six, ethics. Two drivers make the same reckless choice; only one of them hits a pedestrian.", "第六章，伦理。两位司机做出同样鲁莽的选择，只有其中一位撞上了行人。"],
+      ["Same control, different verdicts: that pair is a moral-luck witness.", "控制相同，评价不同：这一对就是道德运气见证。"],
+      ["Lean proves that verdicts follow from control alone exactly when no such witness exists. Casting the drivers as states is a model.", "Lean 证明：评价仅由控制决定，当且仅当无此见证；把司机写成状态是模型诠释。"]
+    ], "cues": [{"line": 2, "at": 0.6, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Six chapters, six hand checks. Every green mark in this film is a theorem frozen in trureturing.", "六章，六次手算。片中每个绿色标记，都是 trureturing 中已冻结的定理。"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

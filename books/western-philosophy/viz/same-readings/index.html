@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="SAME//READINGS · Same readings · indiscernibility, gluing frustration and the causal ladder">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAME//READINGS 同样的读数 · 不可分辨、粘合阻挫与因果阶梯</title>
+<meta name="description" content="三个场景看同一件事：读数全对得上，并不保证是同一个东西、同一个世界，甚至不保证有一个世界。同一：读出族的联合核等于对角线，当且仅当它分得开任意两个状态；重复的动作标签不增加一比特。粘合：三条局部规律在每个顶点上的边缘都相同，却没有一个全局状态。阶梯：两个模型的干预分布逐点相同，个体反事实却截然相反。Three scenes, one point: readings that all agree do not guarantee the same thing, the same world, or any world at all. Identity: the joint kernel of a family of readouts is the diagonal exactly when the family tells every two states apart, and duplicate action labels add no bit. Gluing: three local laws with the same marginals at every vertex admit no global state. Ladder: two models with identical intervention distributions can have opposite individual counterfactuals.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="same-readings">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="SAME//READINGS">SAME<b>//</b>READINGS</h1>
+      <div class="tagline">
+        <span class="zh">同样的读数 · <em>读数全对得上，世界仍可能不同，或者根本不存在</em></span>
+        <span class="en">Same readings · <em>readings that all agree can still hide different worlds, or no world at all</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill hot" id="pillScene"><span class="zh">场景</span><span class="en">SCENE</span> <strong>—</strong></span>
+      <span class="pill" id="pillKey"><span id="pillKeyName"></span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="black" aria-pressed="false"><span class="code">BLACK</span><span class="cn zh">双球：加上锚点才分得开</span><span class="cn en">Two spheres: only an anchor parts them</span></button>
+        <button class="preset" data-preset="relabel" aria-pressed="false"><span class="code">RELABEL</span><span class="cn zh">改名零比特，新动作一比特</span><span class="cn en">New names add 0 bits, a new action 1</span></button>
+        <button class="preset" data-preset="sections" aria-pressed="false"><span class="code">SECTIONS</span><span class="cn zh">相容的局部截面：恰好一个整体</span><span class="cn en">Compatible sections: exactly one whole</span></button>
+        <button class="preset" data-preset="frustrated" aria-pressed="false"><span class="code">FRUSTRATED</span><span class="cn zh">边缘全相同，整体不存在</span><span class="cn en">Same marginals, no whole at all</span></button>
+        <button class="preset" data-preset="obsint" aria-pressed="false"><span class="code">OBS-INT</span><span class="cn zh">看见的一样，干预后分开</span><span class="cn en">Same to watch, apart once you act</span></button>
+        <button class="preset" data-preset="stableflip" aria-pressed="false"><span class="code">STABLE-FLIP</span><span class="cn zh">干预分布全同，反事实相反</span><span class="cn en">Same interventions, opposite counterfactuals</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" data-scenes="identity">
+      <h2><span class="zh">读出语汇</span><span class="en">Vocabulary</span><span class="aside">q<sub>i</sub> : X → Y<sub>i</sub></span></h2>
+      <div class="chips" id="worldChips" role="group" aria-label="状态空间" data-aria-en="State space">
+        <button class="chip" data-world="black" aria-pressed="true"><span class="zh">双球 {a, b}</span><span class="en">Two spheres {a, b}</span></button>
+        <button class="chip" data-world="four" aria-pressed="false"><span class="zh">四个状态</span><span class="en">Four states</span></button>
+      </div>
+      <div class="chips toggles" id="readoutChips" role="group" aria-label="读出（点一下加入或移除）" data-aria-en="Readouts (click to add or remove)"></div>
+      <p class="note"><span class="zh">点一个读出把它加入或移出读出族；时间轴按加入的先后逐个施加。点舞台右边矩阵的一格，看这一对由哪个读出分开。</span><span class="en">Click a readout to add it to the family or take it out; the rail applies them in the order they were added. Click a cell of the matrix on the right of the stage to see which readout parts that pair.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="gluing" hidden>
+      <h2><span class="zh">局部数据</span><span class="en">Local data</span><span class="aside">Bool³</span></h2>
+      <div class="chips" id="modeChips" role="group" aria-label="局部数据的种类" data-aria-en="Kind of local data">
+        <button class="chip" data-mode="laws" aria-pressed="true"><span class="zh">局部规律（关系）</span><span class="en">Local laws (relations)</span></button>
+        <button class="chip" data-mode="sections" aria-pressed="false"><span class="zh">局部截面（取值）</span><span class="en">Local sections (values)</span></button>
+      </div>
+      <div class="chips" id="edgeChips" role="group" aria-label="改一条边" data-aria-en="Change an edge">
+        <button class="chip" data-edge="0">a–b</button><button class="chip" data-edge="1">b–c</button><button class="chip" data-edge="2">a–c</button>
+      </div>
+      <p class="note"><span class="zh">点一条边（或上面的按钮）：规律在“=”与“≠”之间切换；截面依次取四种值。</span><span class="en">Click an edge (or a button above): a law switches between “=” and “≠”; a section runs through its four values.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="ladder" hidden>
+      <h2><span class="zh">两个模型</span><span class="en">Two models</span><span class="aside">Y(u, x)</span></h2>
+      <div class="model-pick">
+        <span class="lab-m">M</span>
+        <div class="chips" id="mChips" role="group" aria-label="模型 M" data-aria-en="Model M">
+          <button class="chip" data-m="const" aria-pressed="false"><span class="zh">常值</span><span class="en">const</span></button><button class="chip" data-m="treat" aria-pressed="false"><span class="zh">随处方</span><span class="en">treat</span></button><button class="chip" data-m="no" aria-pressed="false"><span class="zh">无效应</span><span class="en">no effect</span></button><button class="chip" data-m="flip" aria-pressed="false"><span class="zh">翻转</span><span class="en">flip</span></button>
+        </div>
+        <span class="lab-m">N</span>
+        <div class="chips" id="nChips" role="group" aria-label="模型 N" data-aria-en="Model N">
+          <button class="chip" data-n="const" aria-pressed="false"><span class="zh">常值</span><span class="en">const</span></button><button class="chip" data-n="treat" aria-pressed="false"><span class="zh">随处方</span><span class="en">treat</span></button><button class="chip" data-n="no" aria-pressed="false"><span class="zh">无效应</span><span class="en">no effect</span></button><button class="chip" data-n="flip" aria-pressed="false"><span class="zh">翻转</span><span class="en">flip</span></button>
+        </div>
+      </div>
+      <p class="note"><span class="zh">也可以点舞台上表格的一格，改掉那个单元在那个处方下的结果。</span><span class="en">Or click a cell of a table on the stage to change that unit's outcome under that treatment.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：状态与读出族的联合核；三变量的局部规律与 8 个候选全局状态；两个布尔因果模型的三层比较" data-aria-en="Stage: states and the joint kernel of a family of readouts; local laws on three variables and the 8 candidate global states; two Boolean causal models compared layer by layer">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="identity" aria-pressed="true"><span class="zh">同一</span><span class="en">Identity</span></button>
+        <button class="chip" data-scene="gluing" aria-pressed="false"><span class="zh">粘合</span><span class="en">Gluing</span></button>
+        <button class="chip" data-scene="ladder" aria-pressed="false"><span class="zh">阶梯</span><span class="en">Ladder</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="pATitle"></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="本场景的第一张小图" data-aria-en="First small plot of the scene"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2 id="pBTitle"></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="本场景的第二张小图" data-aria-en="Second small plot of the scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="ro0t"></dt><dd><b id="ro0"></b></dd></div>
+        <div class="wide"><dt id="ro1t"></dt><dd id="ro1"></dd></div>
+        <div class="wide"><dt id="ro2t"></dt><dd id="ro2"></dd></div>
+        <div class="wide"><dt id="ro3t"></dt><dd id="ro3"></dd></div>
+        <div class="wide"><dt id="ro4t"></dt><dd id="ro4"></dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="identity"><span class="ok">LEAN ✓</span><span><span class="zh">对任意读出族 q<sub>i</sub> : X → Y<sub>i</sub>，三条等价：联合读出是单射；在全部 q<sub>i</sub> 下读数相同的两个状态必定相等；联合核等于对角线 Δ<sub>X</sub>。已冻结：</span><span class="en">For any family of readouts q<sub>i</sub> : X → Y<sub>i</sub> the following are equivalent: the joint readout is injective; two states with equal readings under every q<sub>i</sub> are equal; the joint kernel is the diagonal Δ<sub>X</sub>. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Faithfulness/JointFaithfulnessLeibnizCriterion.joint_faithfulness_tfae" href="#" target="_blank" rel="noopener"><code>joint_faithfulness_tfae</code></a></span></div>
+      <div class="lean" data-scenes="identity"><span class="ok">LEAN ✓</span><span><span class="zh">若每个扩展动作标签复制它的代表动作的延续剖面（代表映射是嵌入的左逆），扩展前后两个剖面商集之间的自然映射是双射，二者的 log₂ 基数相等。已冻结：</span><span class="en">If every extended action label copies the continuation profile of its representative (the representative map is a left inverse of the embedding), the natural map between the two profile quotients is a bijection and their log₂ cardinalities are equal. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/OperationalOntology/DuplicateActionLabelInvariance.duplicate_action_labels_preserve_effective_space" href="#" target="_blank" rel="noopener"><code>duplicate_action_labels_preserve_effective_space</code></a></span></div>
+      <div class="lean" data-scenes="gluing" hidden><span class="ok">LEAN ✓</span><span><span class="zh">令 sameLaw = {(u, v) | u = v}、differentLaw = {(u, v) | u ≠ v} ⊆ Bool²。两者向第一、第二坐标的投影都相同，但没有 (a, b, c) ∈ Bool³ 同时满足 (a, b) ∈ sameLaw、(b, c) ∈ sameLaw、(a, c) ∈ differentLaw。已冻结：</span><span class="en">Let sameLaw = {(u, v) | u = v} and differentLaw = {(u, v) | u ≠ v} in Bool². Their projections to the first and to the second coordinate agree, yet no (a, b, c) ∈ Bool³ has (a, b) ∈ sameLaw, (b, c) ∈ sameLaw and (a, c) ∈ differentLaw. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state" href="#" target="_blank" rel="noopener"><code>compatible_local_laws_can_lack_global_state</code></a></span></div>
+      <div class="lean" data-scenes="gluing" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对有拉回的覆盖与满足其层条件的类型值预层 F：全局截面与两两重叠上相容的局部截面族之间有典范等价（由限制给出）；每个相容族来自唯一的全局截面。已冻结：</span><span class="en">For a cover with pullbacks and a type-valued presheaf F satisfying its sheaf condition: restriction gives a canonical equivalence between global sections and families of local sections compatible on every pairwise overlap; each compatible family comes from a unique global section. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/SheafPairwiseEqualizer.sheaf_sections_equiv_pairwise_equalizer" href="#" target="_blank" rel="noopener"><code>sheaf_sections_equiv_pairwise_equalizer</code></a></span></div>
+      <div class="lean" data-scenes="ladder" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在确定性布尔因果模型上：CF(M) = CF(N) ⇒ Int(M) = Int(N) ⇒ Obs(M) = Obs(N)；两个逆向蕴含都不成立（各有一对模型作见证）。已冻结：</span><span class="en">On deterministic Boolean causal models: CF(M) = CF(N) ⇒ Int(M) = Int(N) ⇒ Obs(M) = Obs(N); neither converse holds (each has a pair of models as a witness). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_intervention_counterfactual_chain" href="#" target="_blank" rel="noopener"><code>observation_intervention_counterfactual_chain</code></a></span></div>
+      <div class="lean" data-scenes="ladder" hidden><span class="ok">LEAN ✓</span><span><span class="zh">无效应模型（稳态）与翻转模型：稳态模型两个潜在结果相同的概率为 1，翻转模型相异的概率为 1；在每个单世界完美干预下两者的内生联合律相等；而 CF 不相等。已冻结：</span><span class="en">The no-effect (stable) model and the flip model: the stable model's two potential outcomes agree with probability 1, the flip model's disagree with probability 1; under every single-world perfect intervention their endogenous joint laws are equal; yet their CF differ. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InterventionsExchange/StableFlipCounterfactualOpposition.stable_flip_intervention_equivalent_counterfactual_opposite" href="#" target="_blank" rel="noopener"><code>stable_flip_intervention_equivalent_counterfactual_opposite</code></a></span></div>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的有限核对，不是证明：联合核、类数与 log₂ 容量逐对算出；8 个候选全局状态逐个对照三条边；Obs、Int、CF 与 P(Y<sub>F</sub> = Y<sub>T</sub>) 按定义从 2 × 2 结果表算出，256 对模型的计数是穷举。一般结论来自 Lean 定理。</span><span class="en">Finite checks on the page, not a proof: the joint kernel, the number of classes and the log₂ capacity are computed pair by pair; the 8 candidate global states are checked against the three edges one by one; Obs, Int, CF and P(Y<sub>F</sub> = Y<sub>T</sub>) are computed from the 2 × 2 tables by their definitions, and the counts over 256 pairs of models are exhaustive. The general statements come from the Lean theorems.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">诠释：把“质量、形状、位置锚点”读成双球上的读出，把 V ↦ Bool<sup>V</sup> 读成三点覆盖上的层，把 u 读成个体、x 读成处方，都是本书为哲学论题选的模型，不是 Lean 定理的一部分。</span><span class="en">Interpretation: reading “mass, shape, anchor” as readouts on the two spheres, V ↦ Bool<sup>V</sup> as a sheaf on a three-point cover, u as an individual and x as a treatment are models this book chooses for the philosophical theses; they are not part of the Lean theorems.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：已施加的读出数、已检查的候选数或已比较的层数" data-aria-en="Rail: readouts applied, candidates checked or layers compared">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">三个场景回答同一个问题：读数全对得上，能不能断定是同一个东西、同一个世界？本页是有限情形的数值演示，不是证明。</p>
+      <ol>
+        <li><b>同一。</b>每个圆点是一个状态，下面一列是它在读出族中各个读出下的读数。读数逐项全同的状态落在同一个框里；右边的矩阵画出联合核：格 (x, y) 着色当且仅当 x 与 y 在全部读出下读数相同。对角线上的格永远着色；品红的非对角格就是“读数全同却不相同”的一对。读出族满足莱布尼茨不可分辨者同一，当且仅当没有品红格，当且仅当联合读出是单射。四个状态的世界里，a₁′ 与 a₁″ 是复制 a₁ 的标签：它们不改变任何一个框，商集大小与 log₂ 容量都不变；真正的新动作 a₂ 才把容量从 1 比特加到 2 比特。</li>
+        <li><b>粘合。</b>三角形的三个顶点是三个布尔变量 a、b、c，每条边上是一条局部数据：一条规律（“=”或“≠”），或一个局部截面（两个端点上的具体取值）。右边逐个检查 Bool³ 的 8 个候选全局状态。只给局部规律时，每条规律在两个端点上的投影都是 {T, F}，顶点上看不出任何冲突；但“≠”边的条数为奇数时，没有一个候选通过三条边。给的是两两重叠上相容的局部截面时，恰好有一个候选通过：它就是粘合出的全局截面。</li>
+        <li><b>阶梯。</b>每个模型是一张 2 × 2 结果表 Y(u, x)：行是两个个体 u，列是两个处方 x。观察层 Obs 只看处方 x = F 那一列里 Y 的计数；干预层 Int 看两列各自的计数；反事实层 CF 看整张表，也就是每个个体在两个处方下的结果。上一层相等推出下一层相等；反过来不行：常值模型与随处方模型的 Obs 相同、Int 不同；无效应模型与翻转模型的 Int 相同、CF 不同，而且前者两个潜在结果相同的概率是 1，后者是 0。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch04-metaphysics-identity-and-causation.html#thm-wphil-ch04-identity-operational-ontology-and-gluing" target="_top">第四章 · 相对同一性与局部粘合阻断</a> · <a href="../../zh/ch04-metaphysics-identity-and-causation.html#thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions" target="_top">珀尔三层因果阶梯</a> · <a href="../../zh/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html#thm-wp-ch04-s01-leibniz-joint-faithfulness-tfae" target="_top">4.1 联合忠实性三等价</a> · <a href="../../zh/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html#thm-wp-ch04-s01-operational-ontology-expansion-and-redundancy-invariance" target="_top">操作扩张与冗余标签</a> · <a href="../../zh/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html#thm-wp-ch04-s01-sheaf-equalizer-and-mereological-gluing-obstruction" target="_top">层粘合与奇环阻挫</a> · <a href="../../zh/ch04-s02-woodward-interventions-and-counterfactual-invariance.html#thm-wp-ch04-s02-counterfactual-opposition-under-interventional-equivalence" target="_top">4.2 稳态与翻转</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">Three scenes answer one question: when all the readings agree, may we conclude that it is the same thing, the same world? The page is a numerical illustration of finite cases, not a proof.</p>
+      <ol>
+        <li><b>Identity.</b> Each disc is a state, and the column under it lists its readings under the readouts of the family. States whose readings agree item by item share a frame; the matrix on the right draws the joint kernel: cell (x, y) is filled exactly when x and y read the same under every readout. Diagonal cells are always filled; a magenta off-diagonal cell is a pair that reads the same without being the same. The family satisfies Leibniz's identity of indiscernibles exactly when there is no magenta cell, exactly when the joint readout is injective. In the world of four states, a₁′ and a₁″ are labels that copy a₁: they change no frame, and neither the size of the quotient nor its log₂ capacity moves; only the genuinely new action a₂ raises the capacity from 1 bit to 2 bits.</li>
+        <li><b>Gluing.</b> The three vertices of the triangle are three Boolean variables a, b, c, and each edge carries one piece of local data: a law (“=” or “≠”), or a local section (definite values at its two ends). On the right, the 8 candidate global states of Bool³ are checked one by one. With local laws only, every law projects to {T, F} at both of its ends, so no vertex shows any conflict; yet when the number of “≠” edges is odd, no candidate passes all three edges. With local sections that agree on every pairwise overlap, exactly one candidate passes: it is the glued global section.</li>
+        <li><b>Ladder.</b> Each model is a 2 × 2 table of outcomes Y(u, x): rows are the two individuals u, columns the two treatments x. The observational layer Obs only counts Y in the column x = F; the interventional layer Int counts each column; the counterfactual layer CF reads the whole table, that is, each individual's outcome under both treatments. Equality at a higher layer gives equality below; not the other way round: the constant and the treatment-following models have the same Obs and different Int; the no-effect and the flip models have the same Int and different CF, and the first has its two potential outcomes agree with probability 1, the second with probability 0.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch04-metaphysics-identity-and-causation.html#thm-wphil-ch04-identity-operational-ontology-and-gluing" target="_top">Chapter 4 · Relative identity and the gluing obstruction</a> · <a href="../../en/ch04-metaphysics-identity-and-causation.html#thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions" target="_top">Pearl's causal ladder</a> · <a href="../../en/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html#thm-wp-ch04-s01-leibniz-joint-faithfulness-tfae" target="_top">4.1 Joint faithfulness</a> · <a href="../../en/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html#thm-wp-ch04-s01-operational-ontology-expansion-and-redundancy-invariance" target="_top">Action expansion and duplicate labels</a> · <a href="../../en/ch04-s01-leibniz-indiscernibility-and-mereological-gluing.html#thm-wp-ch04-s01-sheaf-equalizer-and-mereological-gluing-obstruction" target="_top">Sheaf gluing and frustration</a> · <a href="../../en/ch04-s02-woodward-interventions-and-counterfactual-invariance.html#thm-wp-ch04-s02-counterfactual-opposition-under-interventional-equivalence" target="_top">4.2 Stable and flip</a></p>
+    </div>
+    <h3 class="evh"><span class="zh">全部依据</span><span class="en">All evidence</span></h3>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">若 A₀ ⊆ A₁，则 Indist(A₁) ⊆ Indist(A₀)；在新增动作 a ∈ A₁ \ A₀ 下观测不同的原不可分辨对不在 Indist(A₁) 中；且有一个 Bool 上的模型，使动作集从空集扩到单点集时核严格缩小。已冻结：</span><span class="en">If A₀ ⊆ A₁ then Indist(A₁) ⊆ Indist(A₀); a formerly indistinguishable pair whose observations differ after a new action a ∈ A₁ \ A₀ is not in Indist(A₁); and a model on Bool shrinks the kernel strictly when the action set grows from the empty set to a singleton. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law" href="#" target="_blank" rel="noopener"><code>action_expansion_indistinguishability_law</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">存在模型 M、N 使 Obs(M) = Obs(N) 而 Int(M) ≠ Int(N)。已冻结：</span><span class="en">There are models M, N with Obs(M) = Obs(N) and Int(M) ≠ Int(N). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_kernel_strictness_witness" href="#" target="_blank" rel="noopener"><code>observation_kernel_strictness_witness</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">存在模型 M、N 使 Int(M) = Int(N) 而 CF(M) ≠ CF(N)。已冻结：</span><span class="en">There are models M, N with Int(M) = Int(N) and CF(M) ≠ CF(N). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Interventions/InterventionCounterfactualSeparation.intervention_strictly_weaker_than_counterfactual" href="#" target="_blank" rel="noopener"><code>intervention_strictly_weaker_than_counterfactual</code></a></span></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

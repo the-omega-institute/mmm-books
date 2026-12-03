@@ -1,0 +1,8 @@
+/* DIAGONAL//ESCAPE: the shared lab layout (../assets/theme.css) plus labelled rows of chips in the deck. */
+#cv { cursor: pointer; }
+#stage { container-type: inline-size; }
+/* The catalog, its diagonal and the list of all rows need room even in a short full lab; cited figures fit their frame. */
+.lab .center > #stage { min-height: 380px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.ctl { display: grid; gap: 4px; margin-bottom: 8px; }
+.ctl .lbl { font-size: 12px; color: var(--dim); }

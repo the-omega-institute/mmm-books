@@ -65,6 +65,10 @@ For instance, when Chapter 2 examines the opening lines of the *Laozi*, the theo
 
 The monograph is organized into three volumes comprising six chapters, followed by a synthesizing Coda and two reference appendices. The argument advances along a single cumulative chain: **from reference and conceptual cuts (Chapter 1) to Dao-name boundaries and relative negation (Chapter 2), from diagonal self-reference and minimal dialectical repair (Chapter 3) to first-person consciousness and public criteria for other minds (Chapter 4), then to memory, forgetting, and experienced time (Chapter 5), and finally to cross-tradition universal values and comparative metaphilosophy (Chapter 6).**
 
+::: {.film src="six-cuts"}
+Film *Six Cuts of an Observer*: one core result from each of the six chapters, each worked on a small finite example you can check by hand; the theorems are checked by Lean, the examples are computed on screen, and the philosophical readings are models.
+:::
+
 ### Volume I Perspective, Conceptual Cuts, and the Dao-Name Boundary
 
 - **Chapter 1: *Reference, Comparison, and Conceptual Cuts: Relative Position, the Four-Role Kernel, and Observation Boundaries***:

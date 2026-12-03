@@ -1,0 +1,5 @@
+/* APOPHATIC//KERNEL: the shared lab layout (../assets/theme.css); the stage is a row of tokens in fiber boxes. */
+#cv { cursor: default; }
+/* The token rows, their readings and the formulas need room even in a short full lab. Cited figures fit their frame. */
+.lab .center > #stage { min-height: 390px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }

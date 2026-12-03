@@ -1,0 +1,64 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Lean": "Leen",
+    "Laozi": "Lao-dzuh",
+    "Zhuangzi": "Jwahng-dzuh",
+    "Huizi": "Hway-dzuh",
+    "Mozi": "Mo-dzuh",
+    "Hao River": "How River",
+    "not-P": "not pee",
+    "states P": "states pee",
+    "read A and B": "read ay and bee",
+    "A, A, A and A, B, B": "ay, ay, ay, and ay, bee, bee",
+    "both read A.": "both read ay.",
+    "read A, two reads B": "read ay, two reads bee"
+  },
+  "music": {"bpm": 78, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "OBSERVER", "lead": 2.0, "tail": 0.5, "music": [1.0, 0.3, 0.3, 0.0, 0.1], "lines": [
+      ["An observer meets the world only through readouts, which cut it into fibers.", "观察者只能通过读出接触世界，而每个读出都把世界切成一根根纤维。"],
+      ["Six chapters, six cuts, each a Lean-checked theorem with a hand-sized example.", "六章，六道切分：每一道都是经 Lean 检验的定理，并配一个能用纸笔核对的小例子。"],
+      ["The readings of Leibniz, Laozi or Confucius are models; only the mathematics is verified.", "对莱布尼茨、老子或孔子的解读是模型诠释；被验证的只有其中的数学。"]
+    ]},
+    {"id": "origin", "name": "CH1 · NO ORIGIN", "lead": 0.6, "tail": 0.5, "music": [0.9, 0.5, 0.6, 0.0, 0.2], "lines": [
+      ["Leibniz asked: if God shifted the whole world three feet, who could tell?", "莱布尼茨问：若上帝把整个世界平移三尺，谁能察觉？"],
+      ["Lean proves no one inside can: if shifts move any origin to any other, a shift-invariant readout is constant.", "Lean 证明内部无人能察觉：只要平移能把任一原点移到任一原点，平移不变的读出就是常值。"],
+      ["Differences survive: shift two and one by three, and five minus four is still one.", "差值却留了下来：把 2 和 1 各平移 3，5 − 4 仍然等于 1。"]
+    ], "cues": [{"line": 1, "at": 3.2, "kind": "chime"}]},
+    {"id": "dao", "name": "CH2 · DAO AND NAME", "lead": 0.6, "tail": 0.5, "music": [0.9, 0.6, 0.7, 0.2, 0.3], "lines": [
+      ["The Laozi opens: the name that can be named is not the constant name.", "《老子》开篇：名可名，非常名。"],
+      ["Lean: a concept inside its horizon is a proper part exactly when it leaves a nonempty remainder.", "Lean：视域内的概念是视域的真部分，当且仅当它留下非空余量。"],
+      ["Name one of three states P, and not-P is the other two. Admit a fourth, and not-P grows by exactly that state.", "在三个状态中把一个命名为 P，非 P 就是另外两个；准入第四个状态，非 P 恰好多出这一个。"]
+    ]},
+    {"id": "dialectic", "name": "CH3 · REPAIR", "lead": 0.6, "tail": 0.5, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Read Hegel as a model: a concept refuted from within, then repaired.", "把黑格尔读作模型：概念从内部被驳倒，再得到修复。"],
+      ["Zero goes to one, one to two, two stays; zero and one read A, two reads B.", "0 走到 1，1 走到 2，2 停住；0 和 1 读作 A，2 读作 B。"],
+      ["Alike now, they read A and B one step later: a carry witness.", "0 和 1 此刻相同，一步之后却读出 A 和 B：这就是进位见证。"],
+      ["Lean proves the least repair keeping the old cut and fixing the next step is the joint readout of now and next.", "Lean 证明：保留旧切分并确定下一步的最小修复，正是“此刻”与“下一步”的联合读出。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "impact"}]},
+    {"id": "minds", "name": "CH4 · OTHER MINDS", "lead": 0.6, "tail": 0.5, "music": [1.0, 0.6, 0.6, 0.3, 0.3], "lines": [
+      ["At the Hao River, Huizi asks Zhuangzi how he knows the joy of fish.", "濠梁之上，惠子问庄子：你怎么知道鱼的快乐？"],
+      ["Lean: the inner readout is fixed by the public one exactly when no zombie pair exists.", "Lean：内在读出由公共读出决定，当且仅当不存在僵尸对。"],
+      ["States zero and one share a public record, yet one is in distress, one in joy.", "状态 0 和 1 的公共记录相同，一个苦，一个乐。"],
+      ["A probe sends one to three, the public readouts split, so the pair is not dynamically equivalent.", "探针把 1 送到 3，公共读出随之分开，所以这一对不是动态等价的。"]
+    ], "cues": [{"line": 3, "at": 1.4, "kind": "glitch"}]},
+    {"id": "memory", "name": "CH5 · MEMORY", "lead": 0.6, "tail": 0.5, "music": [0.9, 0.5, 0.8, 0.3, 0.4], "lines": [
+      ["Locke tied identity to memory; as a model, memory is what keeps futures apart.", "洛克把同一性系于记忆；作为模型来读，记忆就是把不同未来分开的东西。"],
+      ["Zero stays, one moves to two, two stays; zero and one both read A.", "0 停住，1 走到 2，2 停住；0 和 1 都读作 A。"],
+      ["Their readouts run A, A, A and A, B, B, so they first differ at step one.", "它们的读出依次是 A, A, A 与 A, B, B，第一次不同出现在第 1 步。"],
+      ["Lean proves the memory distance of such states is exactly this earliest future mismatch.", "Lean 证明：这类状态的记忆距离，恰好就是这个最早的未来分歧。"]
+    ], "cues": [{"line": 2, "at": 3.2, "kind": "chime"}]},
+    {"id": "reciprocity", "name": "CH6 · RECIPROCITY", "lead": 0.6, "tail": 0.5, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Confucius asks us to trade places; Mozi asks for care without distinction.", "孔子要我们推己及人、彼此换位；墨子要求兼爱，不分差等。"],
+      ["Lean: for finitely many roles, swap invariance, full permutation invariance and orbit factorization are equivalent.", "Lean：角色有限时，两两对换不变、全置换不变与经角色轨道分解，三者等价。"],
+      ["With three roles, nine actor and recipient pairs form two orbits: three with oneself, six with others.", "三个角色时，九个施受对构成两条轨道：对己 3 个，对人 6 个。"],
+      ["The rule that only role one may demand fails: swap one and two, and true becomes false.", "“只有角色 1 可以索取”的规则不成立：对换 1 和 2，真就变成假。"]
+    ], "cues": [{"line": 3, "at": 2.6, "kind": "impact"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 2.8, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Six cuts, one discipline: Lean checks the theorems, examples are computed, philosophy is a model.", "六道切分，一条纪律：定理由 Lean 检验，例子当场算出，哲学对位是模型。"],
+      ["Observers, Self-Reference, and Comparative Philosophy.", "《观察者、自指与东西比较哲学》"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

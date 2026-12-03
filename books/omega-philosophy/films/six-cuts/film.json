@@ -1,0 +1,35 @@
+{
+  "title": "Six Cuts of an Observer",
+  "title_zh": "观察者的六道切分",
+  "summary": "One result from each of the six chapters, each worked on a finite example: no shift-invariant readout recovers an absolute origin, a name leaves a nonempty remainder in its horizon, a carry witness is repaired by the joint readout of now and next, public causal activity rules out dynamic equivalence, memory distance is the earliest future mismatch, and pairwise role swaps give full role symmetry. The philosophical readings are models; the theorems are checked by Lean.",
+  "summary_zh": "六章各取一个核心结论，并各配一个有限的手算例子：平移不变的读出找不回绝对原点；命名在视域里留下非空余量；进位见证由“此刻”与“下一步”的联合读出修复；公共因果活跃性排除动态等价；记忆距离就是最早的未来分歧；两两换位即全角色对称。哲学对位是模型诠释，定理由 Lean 检验。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-03",
+  "duration": "2:52",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · six chapters, six finite examples: number line, horizon cells, carry table, four-state probe, itinerary grid, role orbits",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Observer/Naturality/InvariantOriginRecoveryObstruction.no_absolute_origin_reconstruction",
+    "D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder",
+    "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion",
+    "D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair.minimal_dialectical_repair",
+    "D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness",
+    "D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence",
+    "D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness",
+    "D5/S3/ConceptDynamics/NormativeOrbits/RoleSwapOrbitFactorization.role_swap_full_invariance_orbit_factorization"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_six-cuts_720p_narrated.mp4",
+    "cover": "omega-philosophy_six-cuts_cover.jpg"
+  }
+}

@@ -1,4 +1,127 @@
 {
   "version": 1,
-  "visualizations": []
+  "visualizations": [
+    {
+      "id": "observer-cuts",
+      "code": "OBSERVER//CUTS",
+      "title": "观察者切分：无原点比较与概念纤维",
+      "title_en": "Observer cuts: origin-free comparison and concept fibers",
+      "summary": "整体平移下一对位置的差不变，读出还原不出原点；读出把四个状态切成纤维，再加一把刀只会把纤维切细（联合读出、共同粗化、四角色签名与精化塔）；三个观察站的 ℤ/4 参照能否粘成全局标架，看转移沿闭路的和是否为 0。",
+      "summary_en": "Under a global shift the difference of a pair stays the same, so no readout recovers the origin; readouts cut four states into fibers and one more cut only splits them (the joint readout, the common coarsening, four-role signatures and the refinement tower); three stations' ℤ/4 frames glue into a global frame exactly when the transitions sum to 0 round the loop.",
+      "path": "observer-cuts/",
+      "thumbnail": "observer-cuts/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [
+        "无原点比较",
+        "概念纤维",
+        "联合读出",
+        "四角色核",
+        "精化塔",
+        "上边缘"
+      ],
+      "tags_en": [
+        "origin-free comparison",
+        "concept fibers",
+        "joint readout",
+        "four-role nucleus",
+        "refinement tower",
+        "coboundary"
+      ],
+      "theory": [
+        {
+          "label": "第一章 参照、比较与概念切分",
+          "label_en": "Chapter 1 Reference, comparison and conceptual cuts",
+          "href": "../zh/ch01-origin-free-comparison.html",
+          "href_en": "../en/ch01-origin-free-comparison.html"
+        },
+        {
+          "label": "1.1 无原点相对参照系与观察者读出商",
+          "label_en": "1.1 Origin-free reference frames and observer quotients",
+          "href": "../zh/ch01-s01-relational-reference-frames-and-observer-cuts.html",
+          "href_en": "../en/ch01-s01-relational-reference-frames-and-observer-cuts.html"
+        },
+        {
+          "label": "1.2 四角色认知核与边界稳定性",
+          "label_en": "1.2 Four-role epistemic nuclei and boundary stability",
+          "href": "../zh/ch01-s02-four-role-epistemic-nuclei-and-horizon-boundaries.html",
+          "href_en": "../en/ch01-s02-four-role-epistemic-nuclei-and-horizon-boundaries.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Observer/Naturality/InvariantOriginRecoveryObstruction.no_absolute_origin_reconstruction"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/CIRPT/PrimitiveKernel.cutKernel_relation_iff"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ConceptJoinUniversal.concept_join_universal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality.concept_kernel_order_duality"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/ObservationOrderEquivalence.refines_iff_partition_open_inclusion"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/CIRPT/RoleSignature.four_role_signature_partition"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/RefinementGeometry/PrecisionSeparationPersistence.precision_separation_persists"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary"
+        }
+      ]
+    },
+    {
+      "id": "dao-name-horizon",
+      "code": "DAO//HORIZON",
+      "title": "道名视界：相对否定、饱和事件与定义盲核",
+      "title_en": "Dao and name: relative negation, saturated events, blind kernels",
+      "summary": "",
+      "summary_en": "",
+      "path": "dao-name-horizon/",
+      "thumbnail": "dao-name-horizon/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "diagonal-repair",
+      "code": "DIAGONAL//REPAIR",
+      "title": "对角逃逸与辩证修复",
+      "title_en": "Diagonal escape and dialectical repair",
+      "summary": "",
+      "summary_en": "",
+      "path": "diagonal-repair/",
+      "thumbnail": "diagonal-repair/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "qualia-fibers",
+      "code": "QUALIA//FIBER",
+      "title": "感受质纤维",
+      "title_en": "Qualia fibers",
+      "summary": "",
+      "summary_en": "",
+      "path": "qualia-fibers/",
+      "thumbnail": "qualia-fibers/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    }
+  ]
 }

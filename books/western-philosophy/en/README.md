@@ -25,6 +25,10 @@ To draw an unmistakable boundary between machine-checked proof and philosophical
 3. **Philosophical Modeling Assumptions (`MODEL`)**: Every bridge from a philosophical category (such as "epistemic justification," "hermeneutic horizon," "concept stretching," "moral luck," or "institutional contestability") to a formal mathematical structure (such as evidence fibers, readout equivalence kernels, submodular capture weights, interventional transition kernels, or institutional appeal graphs) represents an explicit **modeling commitment**. In the Definition and Remark environments of each chapter, we examine both what these formal structures capture from the primary texts and which intentional, historical, or normative dimensions remain outside the formal model.
 4. **Open Philosophical Problems (`OPEN`)**: Where formal theorems expose structural limits without settling substantive normative or metaphysical questions, we never claim that formalization has "solved" philosophy; instead, we mark those frontiers as open problems for philosophical judgment and future inquiry.
 
+::: {.film src="calculemus"}
+Film *Calculemus: Six Chapters, Six Hand Checks*: one core result from each of the six chapters, each paired with a small example you can check by hand; the theorems marked in green are checked by Lean, the examples are computed on screen, and the philosophical readings are models.
+:::
+
 ## Structure of the Book and Chapter Roadmap
 
 The monograph is organized into two volumes comprising six chapters, followed by a synthesizing Coda and two reference appendices:

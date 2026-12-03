@@ -1,0 +1,33 @@
+{
+  "title": "From Cutset to Restoration",
+  "title_zh": "从断集到复原",
+  "summary": "One theorem and one hand-checkable example from each of the six chapters: minimal cutsets of dependent origination, the rope and the snake, seeds and future itineraries, the apophatic blind pair, letter and spirit of the covenant, and why compensation is not restoration. The religious readings are tagged as models; only the theorems are kernel-checked.",
+  "summary_zh": "六章各取一条定理与一个可以手算核验的例子：缘起的极小断集、绳与蛇、种子与未来行程、否定神学的盲对、盟约的字句与精意，以及补偿为何不等于复原。宗教诠释一律标为模型，只有定理经内核检查。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-03",
+  "duration": "2:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · six worked examples, each beside its frozen theorem",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality",
+    "D5/S3/ConceptDynamics/Refinement/LeastCommonReadoutRefinement.least_common_readout_refinement",
+    "D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection",
+    "D5/S3/ConceptDynamics/Negation/InvolutiveBlindResidual.structured_negation_escape_chain",
+    "D5/S3/ConceptDynamics/Contracts/VerificationCollisionContractIncompleteness.verification_collision_contract_incomplete",
+    "D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-religion_from-cutset-to-restoration_720p_narrated.mp4",
+    "cover": "omega-religion_from-cutset-to-restoration_cover.jpg"
+  }
+}

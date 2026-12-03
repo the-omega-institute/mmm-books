@@ -1,0 +1,8 @@
+/* QUALIA//FIBER: the shared lab layout (../assets/theme.css) carries the page. The board and the ledger need room in
+   the full lab; a cited figure fits its frame. Colours come from the tokens. */
+#cv { cursor: pointer; }
+.lab .center > #stage { min-height: 380px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.sheet .evh { margin: 16px 0 6px; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+/* long declaration names wrap inside the evidence boxes instead of running past the panel */
+.lean a.leanref { overflow-wrap: anywhere; }

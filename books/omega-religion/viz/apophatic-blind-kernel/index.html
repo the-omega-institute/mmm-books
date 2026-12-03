@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="APOPHATIC//KERNEL · Apophatic blind kernel · the peeling filtration, the twisted blind pair and the four phases">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APOPHATIC//KERNEL 否定盲核 · 剥离滤链、扭转盲对与四句四相</title>
+<meta name="description" content="肯定词库再怎么扩充，在全部名号下读数相同、目标却不同的状态对（盲残差）一对也去不掉；只有被隐藏对称翻转的否定谓词，或扩大的论域，才把它们分开。四个场景：四态扭转盲对、六态剥离滤链与纤维知识、五态证据纤维四相、吉藏四重二谛的扩域相对否定。However far the affirmative lexicon is extended, the pairs that every name reads alike but the target tells apart (the blind residual) all survive; only a negation flipped by the hidden symmetry, or a wider universe, separates them. Four scenes: the twisted blind pair on four states, the peeling filtration and fiber knowledge on six states, the four evidence phases on five states, and the widening relative negation of Jizang's fourfold two truths.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="apophatic-blind-kernel">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="APOPHATIC//KERNEL">APOPHATIC<b>//</b>KERNEL</h1>
+      <div class="tagline">
+        <span class="zh">否定盲核 · <em>名号加得再多，盲残差一对也去不掉；只有翻转隐藏对称的否定或扩大的论域才分得开</em></span>
+        <span class="en">Apophatic blind kernel · <em>no number of names removes a blind pair; only a negation that flips the hidden symmetry, or a wider universe, separates it</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill hot" id="pillMain">— <strong>—</strong></span>
+      <span class="pill" id="pillSub">— <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="twist" aria-pressed="false"><span class="code">BLIND-PAIR</span><span class="cn zh">四个名号用尽：两对仍盲</span><span class="cn en">Four names used up: two pairs stay blind</span></button>
+        <button class="preset" data-preset="escape" aria-pressed="false"><span class="code">ESCAPE</span><span class="cn zh">翻转的否定谓词分开盲对</span><span class="cn en">A flipped negation splits the blind pairs</span></button>
+        <button class="preset" data-preset="peel" aria-pressed="false"><span class="code">PEEL</span><span class="cn zh">剥离三阶：10 → 6 → 6 → 4</span><span class="cn en">Three peels: 10 → 6 → 6 → 4</span></button>
+        <button class="preset" data-preset="dark" aria-pressed="false"><span class="code">DARKNESS</span><span class="cn zh">幽暗纤维：既不知是，也不知非</span><span class="cn en">The dark fiber: knowing neither yes nor no</span></button>
+        <button class="preset" data-preset="four" aria-pressed="false"><span class="code">FOUR-PHASES</span><span class="cn zh">四根纤维，各落一相</span><span class="cn en">Four fibers, one phase each</span></button>
+        <button class="preset" data-preset="saturate" aria-pressed="false"><span class="code">SATURATE</span><span class="cn zh">填满纤维，取补才可交换</span><span class="cn en">Fill the fiber and complements commute</span></button>
+        <button class="preset" data-preset="jizang" aria-pressed="false"><span class="code">FOURFOLD</span><span class="cn zh">四重二谛：每重吸纳新域</span><span class="cn en">Four levels: each admits a new region</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" data-scenes="twist">
+      <h2><span class="zh">候选否定谓词</span><span class="en">Candidate negation</span><span class="aside">c(a, b)</span></h2>
+      <div class="chips" id="candChips" role="group" aria-label="候选谓词" data-aria-en="Candidate predicate">
+        <button class="chip" data-cand="xor" aria-pressed="true">a ⊕ b</button>
+        <button class="chip" data-cand="notb" aria-pressed="false">¬b</button>
+        <button class="chip" data-cand="a" aria-pressed="false">a</button>
+      </div>
+      <p class="note"><span class="zh">时间轴的最后一步把候选并入读出。a ⊕ b 与 ¬b 被 τ 翻转；a 被 τ 保持，留在词库的语义闭包里。</span><span class="en">The last step of the rail adds the candidate to the readout. a ⊕ b and ¬b are flipped by τ; a is kept by τ and stays inside the semantic closure of the lexicon.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="peel" hidden>
+      <h2><span class="zh">目标与模态</span><span class="en">Target and modality</span><span class="aside">P ⊆ X</span></h2>
+      <div class="chips">
+        <button class="chip" id="modalChip" aria-pressed="false"><span class="zh">显示知 K 与可能 M</span><span class="en">Show knowledge K and possibility M</span></button>
+      </div>
+      <p class="note"><span class="zh">点舞台上的一个状态，把它放进或移出 P（目标就是 P 的示性函数）。</span><span class="en">Click a state on the stage to put it into P or take it out (the target is the indicator of P).</span></p>
+    </section>
+    <section class="panel sec" data-scenes="four" hidden>
+      <h2><span class="zh">谓词的真集</span><span class="en">The truth set</span><span class="aside">A ⊆ X</span></h2>
+      <p class="note"><span class="zh">点舞台上的一个状态，把它放进或移出 A。时间轴把 A 所触及纤维里缺的状态一个个补进来，直到 A 饱和。</span><span class="en">Click a state on the stage to put it into A or take it out. The rail adds, one by one, the missing states of the fibers that A touches, until A is saturated.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="chain" hidden>
+      <h2><span class="zh">论域链</span><span class="en">The chain of universes</span><span class="aside">U₁ ⊂ … ⊂ U₄</span></h2>
+      <p class="note"><span class="zh">时间轴从第一重走到第四重。P₀ = {s₁} 固定，论域每重多一个状态。</span><span class="en">The rail walks from the first level to the fourth. P₀ = {s₁} is fixed, and each level adds one state to the universe.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：状态排成一行，同一读出的状态框在同一纤维里；弧线连起读数相同、目标不同的状态对" data-aria-en="Stage: the states in a row, those with the same readout boxed into one fiber; arcs join pairs with the same readings and different targets">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="twist" aria-pressed="true"><span class="zh">扭转</span><span class="en">Twist</span></button>
+        <button class="chip" data-scene="peel" aria-pressed="false"><span class="zh">剥离</span><span class="en">Peel</span></button>
+        <button class="chip" data-scene="four" aria-pressed="false"><span class="zh">四相</span><span class="en">Phases</span></button>
+        <button class="chip" data-scene="chain" aria-pressed="false"><span class="zh">四重</span><span class="en">Levels</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="pATitle"></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="本场景的主要计数随时间轴的变化" data-aria-en="The main count of the scene along the rail"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2 id="pBTitle"></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="本场景的读数表" data-aria-en="The table of readings of the scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">X × X</span></h2>
+      <dl class="ro">
+        <div class="key" data-scenes="twist"><dt><span class="zh">盲残差 blindResidual(Γ, q, b) 的有序对数</span><span class="en">Ordered pairs in the blind residual blindResidual(Γ, q, b)</span></dt><dd><b id="roTwBlind">—</b><span id="roTwBlindSub"></span></dd></div>
+        <div class="wide" data-scenes="twist"><dt><span class="zh">当前读出的缺陷有序对数</span><span class="en">Ordered defect pairs of the current readout</span></dt><dd id="roTwDefect">—</dd></div>
+        <div class="wide" data-scenes="twist"><dt><span class="zh">词库隐藏 τ · 目标被 τ 翻转</span><span class="en">The lexicon hides τ · τ flips the target</span></dt><dd id="roTwHidden">—</dd></div>
+        <div class="wide" data-scenes="twist"><dt><span class="zh">候选：被 τ 翻转 · 分开一对盲对 · 逃出语义闭包</span><span class="en">Candidate: flipped by τ · splits a blind pair · escapes the closure</span></dt><dd id="roTwCand">—</dd></div>
+        <div class="key" data-scenes="peel" hidden><dt><span class="zh">各阶缺陷有序对数 S₀ ⊂ S₁ ⊂ S₂ ⊂ S₃</span><span class="en">Ordered defect pairs at S₀ ⊂ S₁ ⊂ S₂ ⊂ S₃</span></dt><dd><b id="roPeChain">—</b><span id="roPeChainSub"></span></dd></div>
+        <div class="wide" data-scenes="peel" hidden><dt><span class="zh">全词库缺陷 = 盲残差</span><span class="en">Defect of the whole lexicon = blind residual</span></dt><dd id="roPeBlind">—</dd></div>
+        <div class="wide" data-scenes="peel" hidden><dt><span class="zh">目标逃出 SemanticClosure(Γ) 的见证对</span><span class="en">A witness that the target escapes SemanticClosure(Γ)</span></dt><dd id="roPeWitness">—</dd></div>
+        <div class="wide" data-scenes="peel" hidden><dt><span class="zh">当前读出下的 K(P)、M(P) 与对偶 K(P) = (M(Pᶜ))ᶜ</span><span class="en">K(P), M(P) and the duality K(P) = (M(Pᶜ))ᶜ for the current readout</span></dt><dd id="roPeModal">—</dd></div>
+        <div class="key" data-scenes="four" hidden><dt><span class="zh">四根纤维的相位 b₁ · b₂ · b₃ · b₄</span><span class="en">Phases of the four fibers b₁ · b₂ · b₃ · b₄</span></dt><dd><b id="roFoPhases">—</b><span id="roFoPhasesSub"></span></dd></div>
+        <div class="wide" data-scenes="four" hidden><dt><span class="zh">f(Aᶜ) 与 (f(A))ᶜ（在像 {b₁, b₂, b₃} 中取补）</span><span class="en">f(Aᶜ) and (f(A))ᶜ (complement taken in the image {b₁, b₂, b₃})</span></dt><dd id="roFoImage">—</dd></div>
+        <div class="wide" data-scenes="four" hidden><dt><span class="zh">饱和：A = f⁻¹(f(A))？</span><span class="en">Saturated: A = f⁻¹(f(A))?</span></dt><dd id="roFoSat">—</dd></div>
+        <div class="key" data-scenes="chain" hidden><dt><span class="zh">相对否定 relNeg(U_k, P₀) = U_k \ P₀</span><span class="en">Relative negation relNeg(U_k, P₀) = U_k \ P₀</span></dt><dd><b id="roChNeg">—</b><span id="roChNegSub"></span></dd></div>
+        <div class="wide" data-scenes="chain" hidden><dt><span class="zh">这一重的真谛区域 U_k \ U_(k−1)，其中 U₀ = P₀</span><span class="en">The ultimate region of this level U_k \ U_(k−1), with U₀ = P₀</span></dt><dd id="roChNew">—</dd></div>
+        <div class="wide" data-scenes="chain" hidden><dt><span class="zh">各重新域两两不相交，且都不等于 P₀</span><span class="en">The new regions are pairwise disjoint and none equals P₀</span></dt><dd id="roChDisj">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="twist"><span class="ok">LEAN ✓</span><span><span class="zh">若对合 ν 被基线读出与词库 Γ 的每个定义隐藏，而布尔目标与布尔候选都被 ν 翻转，则盲残差非空，候选在盲残差的某一对上取值不同（生产性分离），且候选不在 Γ 的语义闭包中（原始逃逸）。已冻结：</span><span class="en">If an involution ν is hidden by the baseline readout and by every definition of the lexicon Γ, while a Boolean target and a Boolean candidate are both flipped by ν, then the blind residual is nonempty, the candidate takes different values on some pair of it (productive separation), and the candidate lies outside the semantic closure of Γ (primitive escape). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Negation/InvolutiveBlindResidual.structured_negation_escape_chain" href="#" target="_blank" rel="noopener"><code>structured_negation_escape_chain</code></a></span></div>
+      <div class="lean" data-scenes="twist"><span class="ok">LEAN ✓</span><span><span class="zh">盲残差非空时，对任何有限选择 d : Fin n → Γ 与任何子词库 Δ ⊆ Γ，目标都不能经由基线与所选定义的联合读出因子分解；盲残差为空时，全词库扩展能恢复目标，并且或有限选择已充分，或需要紧致化。已冻结：</span><span class="en">When the blind residual is nonempty, for no finite selection d : Fin n → Γ and no sub-lexicon Δ ⊆ Γ does the target factor through the joint readout of the baseline and the chosen definitions; when it is empty, the whole-lexicon extension recovers the target, and either a finite selection suffices or compactification is required. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscape/BlindKernelObstruction.blind_kernel_obstruction" href="#" target="_blank" rel="noopener"><code>blind_kernel_obstruction</code></a></span></div>
+      <div class="lean" data-scenes="peel" hidden><span class="ok">LEAN ✓</span><span><span class="zh">S ⊆ S′ 时，基线 q 与 S′ 中定义的联合读出的缺陷关系，包含于 q 与 S 中定义的联合读出的缺陷关系：多并入定义，缺陷只减不增。已冻结：</span><span class="en">For S ⊆ S′, the defect relation of the joint readout of the baseline q with the definitions in S′ is contained in that of q with the definitions in S: adding definitions never adds a defect. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscape/EscapeRefinementAntitone.escape_refinement_antitone" href="#" target="_blank" rel="noopener"><code>escape_refinement_antitone</code></a></span></div>
+      <div class="lean" data-scenes="peel" hidden><span class="ok">LEAN ✓</span><span><span class="zh">并入整个词库 Γ 之后的缺陷关系恰好等于盲残差 blindResidual(Γ, q, target)。已冻结：</span><span class="en">The defect relation after the whole lexicon Γ is added is exactly the blind residual blindResidual(Γ, q, target). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscape/DefinitionKernelGalois.languageExtension_defect_eq_blindResidual" href="#" target="_blank" rel="noopener"><code>languageExtension_defect_eq_blindResidual</code></a></span></div>
+      <div class="lean" data-scenes="peel" hidden><span class="ok">LEAN ✓</span><span><span class="zh">target ∉ SemanticClosure(Γ) 当且仅当有一对状态，Γ 的每个定义都给它们相同的读数，而 target 给它们不同的值。已冻结：</span><span class="en">target ∉ SemanticClosure(Γ) if and only if some pair of states gets the same reading from every definition of Γ and different values from target. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscape/DefinitionKernelGalois.not_mem_semanticClosure_iff_kernel_witness" href="#" target="_blank" rel="noopener"><code>not_mem_semanticClosure_iff_kernel_witness</code></a></span></div>
+      <div class="lean" data-scenes="peel" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对任一读出，纤维知识 K 满足 K(P) ⊆ P、单调、幂等并保交；可能算子 M 满足 P ⊆ M(P)、单调、幂等；且 K(P) = (M(Pᶜ))ᶜ。已冻结：</span><span class="en">For any readout, fiber knowledge K satisfies K(P) ⊆ P, is monotone and idempotent and preserves intersections; possibility M satisfies P ⊆ M(P) and is monotone and idempotent; and K(P) = (M(Pᶜ))ᶜ. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws" href="#" target="_blank" rel="noopener"><code>fiber_knowledge_and_possibility_operator_laws</code></a></span></div>
+      <div class="lean" data-scenes="four" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对任何有限纤维与可判定谓词 P，稳真、稳假、未决、不可得四相中恰有一相成立。已冻结：</span><span class="en">For any finite fiber and decidable predicate P, exactly one of the four phases stably true, stably false, undecided and impossible holds. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Evidence/EvidenceFourPhaseLaw.finite_classical_four_phase_law" href="#" target="_blank" rel="noopener"><code>finite_classical_four_phase_law</code></a></span></div>
+      <div class="lean" data-scenes="four" hidden><span class="ok">LEAN ✓</span><span><span class="zh">f 满射时，f(Aᶜ) = (f(A))ᶜ 当且仅当 A = f⁻¹(f(A))。已冻结：</span><span class="en">For surjective f, f(Aᶜ) = (f(A))ᶜ if and only if A = f⁻¹(f(A)). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated" href="#" target="_blank" rel="noopener"><code>image_complement_iff_saturated</code></a></span></div>
+      <div class="lean" data-scenes="chain" hidden><span class="ok">LEAN ✓</span><span><span class="zh">P ⊆ U ⊆ V 时，V \ P = (U \ P) ∪ (V \ U)。已冻结：</span><span class="en">For P ⊆ U ⊆ V: V \ P = (U \ P) ∪ (V \ U). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion" href="#" target="_blank" rel="noopener"><code>relative_complement_expansion</code></a></span></div>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：缺陷对、盲残差、语义闭包见证、K 与 M、四相、像集、饱和包与相对补，都在页面给出的有限集合上逐个枚举算出；各重新域的不相交性也由页面自己核对。一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: defect pairs, blind residuals, closure witnesses, K and M, the phases, images, saturations and relative complements are all enumerated on the finite sets the page shows, and the page checks the disjointness of the new regions itself. The general statements come from the Lean theorems.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把 Γ 读成肯定神学的名号、把盲残差读成格里高利与伪狄奥尼修斯的“神圣幽暗”、把四相读成龙树的四句、把论域扩张读成吉藏的四重二谛，是本书的比较宗教学模型，不是定理。</span><span class="en">Reading Γ as the names of affirmative theology, the blind residual as the “divine darkness” of Gregory and Pseudo-Dionysius, the four phases as Nāgārjuna's tetralemma and the widening universe as Jizang's fourfold two truths is this book's comparative model, not a theorem.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：并入的名号、剥离的阶、补进的状态或二谛的重数" data-aria-en="Rail: names added, peeling stage, states filled in, or level of the two truths">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>4</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>C</kbd> <span class="zh">换候选</span><span class="en">next candidate</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">状态排成一行；当前读出给出相同读数的状态框在同一根纤维里。一对状态若在同一纤维中而目标不同，就是一个缺陷对，舞台用弧线连起它们。并入整个词库后仍留下的缺陷对就是盲残差。本页是有限集合上的数值演示，不是证明。</p>
+      <ol>
+        <li><b>扭转。</b>X = {s₀⁺, s₀⁻, s₁⁺, s₁⁻}，sₐ^± 表示 (a, b)，目标是 b，对合 τ(a, b) = (a, ¬b)。基线 q 是常值，词库 Γ = {0, 1, a, ¬a} 只看 a。时间轴依次并入这四个名号：缺陷有序对从 8 降到 4 后不再变；剩下的 4 对正是 τ 连起的两对，即盲残差。最后一步并入候选：a ⊕ b 与 ¬b 被 τ 翻转，缺陷降到 0；a 被 τ 保持，缺陷仍是 4。</li>
+        <li><b>剥离。</b>六个状态 x₁ … x₄、x₅⁺、x₅⁻，三个定义 D₁、D₂、D₃ 逐级更细，目标只在 x₅⁺ 上为 1。滤链 S₀ = ∅ ⊂ S₁ ⊂ S₂ ⊂ S₃ = Γ 上的缺陷有序对数是 10、6、6、4：只减不增，第二阶没有减少；最后的 4 对等于盲残差，其中 (x₅⁺, x₅⁻) 是目标逃出语义闭包的见证。打开“知与可能”后，三行横条画出当前读出下的 K(P)、M(P) 与 K(Pᶜ)；在纤维 {x₄, x₅⁺, x₅⁻} 上，K(P) 与 K(Pᶜ) 都不含任何一点。</li>
+        <li><b>四相。</b>f 把 s₁、s₂ 分别送到 b₁、b₂，把 s₃、s₄、s₅ 送到 b₃；b₄ 的纤维是空的。对真集 A，每根纤维恰落在稳真、稳假、未决、不可得之一。在像 {b₁, b₂, b₃} 上比较 f(Aᶜ) 与 (f(A))ᶜ：A = {s₁, s₃} 切开了 b₃ 的纤维，两者不同；时间轴补进 s₄、s₅ 后 A 饱和，两者相同。</li>
+        <li><b>四重。</b>P₀ = {s₁}，论域 U₁ = {s₁, s₂} ⊂ U₂ ⊂ U₃ ⊂ U₄ = X，每重多一个状态。每一重都按 V \ P = (U \ P) ∪ (V \ U) 把相对否定拆成旧的一份与新准入的一份；各重新域两两不相交，没有一重回到 P₀。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch04-karma-records-and-dream-erasure.html#ex-relig-ch04-apophatic-chain-and-blind-pair" target="_top">第四章 · 四态对合盲核算例</a> · <a href="../../zh/ch04-karma-records-and-dream-erasure.html#thm-relig-ch04-blind-kernel-and-semantic-diagonal" target="_top">盲核阻断与结构化否定链定理</a> · <a href="../../zh/ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.html#ex-rel-ch04-s01-six-state-apophatic-filtration-and-eckhart-blind-kernel" target="_top">4.1 六态剥离滤链算例</a> · <a href="../../zh/ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.html#ex-rel-ch04-s02-jizang-fourfold-two-truths-and-four-phase-fibers" target="_top">4.2 四相与四重二谛算例</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">The states stand in a row; the states to which the current readout gives the same reading are boxed into one fiber. A pair of states in one fiber with different targets is a defect pair, and the stage joins it with an arc. The defect pairs that remain after the whole lexicon is added form the blind residual. The page is a numerical illustration on finite sets, not a proof.</p>
+      <ol>
+        <li><b>Twist.</b> X = {s₀⁺, s₀⁻, s₁⁺, s₁⁻}, where sₐ^± stands for (a, b); the target is b and the involution is τ(a, b) = (a, ¬b). The baseline q is constant and the lexicon Γ = {0, 1, a, ¬a} only sees a. The rail adds the four names in turn: the ordered defect pairs fall from 8 to 4 and then stay; the 4 that remain are exactly the two pairs joined by τ, the blind residual. The last step adds the candidate: a ⊕ b and ¬b are flipped by τ and the defect falls to 0; a is kept by τ and the defect stays at 4.</li>
+        <li><b>Peel.</b> Six states x₁ … x₄, x₅⁺, x₅⁻, three ever finer definitions D₁, D₂, D₃, and a target equal to 1 only at x₅⁺. Along the filtration S₀ = ∅ ⊂ S₁ ⊂ S₂ ⊂ S₃ = Γ the ordered defect pairs number 10, 6, 6, 4: they never grow, and the second stage removes none. The last 4 are the blind residual, and (x₅⁺, x₅⁻) witnesses that the target escapes the semantic closure. With knowledge and possibility shown, three bars draw K(P), M(P) and K(Pᶜ) for the current readout; on the fiber {x₄, x₅⁺, x₅⁻} neither K(P) nor K(Pᶜ) contains a single point.</li>
+        <li><b>Phases.</b> f sends s₁ and s₂ to b₁ and b₂, and s₃, s₄, s₅ to b₃; the fiber of b₄ is empty. For a truth set A, each fiber lies in exactly one of stably true, stably false, undecided and impossible. On the image {b₁, b₂, b₃} the page compares f(Aᶜ) with (f(A))ᶜ: A = {s₁, s₃} cuts the fiber of b₃ and the two differ; once the rail has added s₄ and s₅, A is saturated and they agree.</li>
+        <li><b>Levels.</b> P₀ = {s₁} and the universes U₁ = {s₁, s₂} ⊂ U₂ ⊂ U₃ ⊂ U₄ = X, one more state at each level. At every level V \ P = (U \ P) ∪ (V \ U) splits the relative negation into an old part and a newly admitted part; the new regions are pairwise disjoint, and no level returns to P₀.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch04-karma-records-and-dream-erasure.html#ex-relig-ch04-apophatic-chain-and-blind-pair" target="_top">Chapter 4 · the four-state involution example</a> · <a href="../../en/ch04-karma-records-and-dream-erasure.html#thm-relig-ch04-blind-kernel-and-semantic-diagonal" target="_top">blind-kernel obstruction and the structured negation chain</a> · <a href="../../en/ch04-s01-pseudo-dionysius-via-negativa-and-apophatic-filtrations.html#ex-rel-ch04-s01-six-state-apophatic-filtration-and-eckhart-blind-kernel" target="_top">4.1 the six-state peeling filtration</a> · <a href="../../en/ch04-s02-catuskoti-tetralemma-and-non-collapsible-predication.html#ex-rel-ch04-s02-jizang-fourfold-two-truths-and-four-phase-fibers" target="_top">4.2 the four phases and the fourfold two truths</a></p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

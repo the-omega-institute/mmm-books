@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="QUALIA//FIBER · Qualia fibers: public blind spots and the readout that cuts them">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QUALIA//FIBER 感受质纤维：公共盲区与切进纤维的新读出</title>
+<meta name="description" content="同一根公共纤维里的两个状态，公共读出相同、内在读出不同：这是僵尸见证，也是共同盲区。只用公共读出的函数谈多少轮都分不开它们；只有不经由公共读出分解的新读出（投饵探针、亲见红色、复制探针）才能把盲区清零。三个四态模型：濠梁四态、黑白玛丽、双比特鱼。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="qualia-fibers">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="QUALIA//FIBER">QUALIA<b>//</b>FIBER</h1>
+      <div class="tagline">
+        <span class="zh">感受质纤维 · <em>藏在同一根公共纤维里的差异，谈多少轮都分不开；只有切进纤维的新读出能分开它</em></span>
+        <span class="en">Qualia fibers · <em>a difference hidden inside one public fiber survives any number of rounds of talk; only a new readout that cuts the fiber separates it</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="pillRound"><span class="zh">轮次</span><span class="en">ROUND</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillDeficit"><span class="zh">盲区</span><span class="en">BLIND</span> <strong>—</strong></span>
+      <span class="pill" id="pillBlocks"><span class="zh">块数</span><span class="en">BLOCKS</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="zombie" aria-pressed="false"><span class="code">ZOMBIE</span><span class="cn zh">僵尸对：同读出，一苦一乐</span><span class="cn en">Zombie pair: same readout, distress and joy</span></button>
+        <button class="preset" data-preset="talk" aria-pressed="false"><span class="code">TALK</span><span class="cn zh">庄惠对谈六轮：盲区不动</span><span class="cn en">Six rounds of debate: the blind spot stays</span></button>
+        <button class="preset" data-preset="probe" aria-pressed="false"><span class="code">PROBE</span><span class="cn zh">投饵探针：苦者不动，乐者跃迁</span><span class="cn en">Bait probe: distress stays, joy darts</span></button>
+        <button class="preset" data-preset="room" aria-pressed="false"><span class="code">ROOM</span><span class="cn zh">玛丽在房内推演：赤字仍是 4</span><span class="cn en">Mary derives inside the room: deficit still 4</span></button>
+        <button class="preset" data-preset="outside" aria-pressed="false"><span class="code">OUTSIDE</span><span class="cn zh">走出房间：开集 4 → 16</span><span class="cn en">Out of the room: open sets 4 → 16</span></button>
+        <button class="preset" data-preset="echo" aria-pressed="false"><span class="code">ECHO</span><span class="cn zh">同源回声：只谈 b₁</span><span class="cn en">Common-source echo: talking about b₁ only</span></button>
+        <button class="preset" data-preset="copy" aria-pressed="false"><span class="code">COPY</span><span class="cn zh">复制探针：预算扩到 {q₁, q₂}</span><span class="cn en">Copy probe: the budget grows to {q₁, q₂}</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="zh">第 1 轮做什么</span><span class="en">What round 1 does</span><span class="aside">MODE</span></h2>
+      <div class="chips" id="modeChips" role="group" aria-label="第 1 轮" data-aria-en="Round 1">
+        <button class="chip" data-mode="talk" aria-pressed="true"><span class="zh">只靠交谈</span><span class="en">Talk only</span></button>
+        <button class="chip" data-mode="cut" aria-pressed="false"><span class="zh">并入新读出</span><span class="en">Join a new readout</span></button>
+      </div>
+      <p class="note" id="modeNote"></p>
+      <p class="note"><span class="zh">点舞台上的一个状态，看它和谁同纤维、能否分开。</span><span class="en">Click a state on the stage to see which states share its fiber and whether they can be told apart.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：四个状态按公共读出分列、按内在读出分行；右侧是逐轮的公共记录" data-aria-en="Stage: four states in columns by public readout and rows by inner readout; on the right, the public record round by round">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="hao" aria-pressed="true"><span class="zh">濠梁</span><span class="en">Hao River</span></button>
+        <button class="chip" data-scene="mary" aria-pressed="false"><span class="zh">玛丽</span><span class="en">Mary</span></button>
+        <button class="chip" data-scene="bits" aria-pressed="false"><span class="zh">双比特</span><span class="en">Two bits</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2><span class="zh">盲区里的有序对</span><span class="en">Ordered pairs in the blind spot</span></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="盲区有序对数随轮次的变化" data-aria-en="Ordered pairs in the blind spot against the round"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2><span class="zh">读出分出的块数 = dim K(q)</span><span class="en">Blocks the readout separates = dim K(q)</span></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="联合读出的块数随轮次的变化" data-aria-en="Blocks of the joint readout against the round"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">ker q ∩ target</span></h2>
+      <dl class="ro">
+        <div class="key"><dt><span class="zh">盲区：读出相同而目标不同的有序对</span><span class="en">Blind spot: ordered pairs with equal readouts and different targets</span></dt><dd><b id="roDeficit">—</b><span id="roDeficitSub"></span></dd></div>
+        <div class="c"><dt><span class="zh">联合读出分出的块数 = dim K(q)</span><span class="en">Blocks of the joint readout = dim K(q)</span></dt><dd id="roBlocks">—</dd></div>
+        <div class="m"><dt><span class="zh">分区拓扑的开集数 2^块数</span><span class="en">Open sets of the partition topology, 2^blocks</span></dt><dd id="roOpen">—</dd></div>
+        <div class="wide"><dt><span class="zh">目标是否附随于当前读出</span><span class="en">Does the target supervene on the current readout?</span></dt><dd id="roSuper">—</dd></div>
+        <div class="wide"><dt><span class="zh">选中的状态</span><span class="en">The selected state</span></dt><dd id="roSel">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="hao"><span class="ok">LEAN ✓</span><span><span class="zh">附随与僵尸二者恰有其一：现象读出经由公共联合读出分解，当且仅当不存在僵尸见证（公共读出相同、现象读出不同的一对状态）。已冻结：</span><span class="en">Exactly one of supervenience and a zombie: the phenomenal readout factors through the joint public readout if and only if there is no zombie witness, a pair of states with equal public readouts and different phenomenal readouts. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness" href="#" target="_blank" rel="noopener">supervenience_xor_zombie_witness</a></span></div>
+      <div class="lean" data-scenes="hao"><span class="ok">LEAN ✓</span><span><span class="zh">有界讨论除不掉共同盲区：若目标在双方的联合读出上已有盲区，而每条消息都经由这个联合读出分解，那么并入全部消息之后，目标仍不经由它分解。已冻结：</span><span class="en">Bounded discussion cannot remove a joint blind spot: if the target is already blind to the joint readout of the two parties and every message factors through that joint readout, then after all the messages are joined in the target still does not factor through it. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot" href="#" target="_blank" rel="noopener">bounded_discussion_cannot_remove_joint_blind_spot</a></span></div>
+      <div class="lean" data-scenes="hao"><span class="ok">LEAN ✓</span><span><span class="zh">若某个容许干预之后两状态的公共读出不同（公共因果活跃），它们就不是公共动态等价的；若现象读出可由公共报告恢复（真诚报告），公共报告相同的两个状态现象读出也相同。已冻结：</span><span class="en">If some allowed intervention leaves two states with different public readouts (public causal activity), they are not publicly dynamically equivalent; if the phenomenal readout can be recovered from the public report (a truthful report), two states with equal reports have equal phenomenal readouts. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence" href="#" target="_blank" rel="noopener">public_causal_activity_excludes_dynamic_equivalence</a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement" href="#" target="_blank" rel="noopener">truthful_public_report_forces_phenomenal_agreement</a></span></div>
+      <div class="lean" data-scenes="mary" hidden><span class="ok">LEAN ✓</span><span><span class="zh">并入候选坐标后的分离赤字 = 原赤字 ∩ 候选坐标下仍不可分的对；候选坐标不经由当前读出分解，当且仅当并入它之后分区拓扑严格变细。已冻结：</span><span class="en">After a candidate coordinate is joined, the separation deficit is the old deficit intersected with the pairs the candidate still cannot separate; the candidate does not factor through the current readout if and only if joining it strictly refines the partition topology. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/ResidualSeparationTopology.separationDeficit_join_law" href="#" target="_blank" rel="noopener">separationDeficit_join_law</a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/RedundantCoordinateTopology.coordinate_inadequate_iff_strict_join_refinement" href="#" target="_blank" rel="noopener">coordinate_inadequate_iff_strict_join_refinement</a></span></div>
+      <div class="lean" data-scenes="mary" hidden><span class="ok">LEAN ✓</span><span><span class="zh">语言读出相同、现象读出不同的一对状态，在任何后处理 postprocess ∘ language 之下读数仍然相同。已冻结：</span><span class="en">A pair of states with equal language readouts and different phenomenal readouts still reads the same under every postprocessing postprocess ∘ language. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Communication/LanguagePostprocessingObstruction.language_postprocessing_preserves_missing_distinction" href="#" target="_blank" rel="noopener">language_postprocessing_preserves_missing_distinction</a></span></div>
+      <div class="lean" data-scenes="bits" hidden><span class="ok">LEAN ✓</span><span><span class="zh">同源回声的极限：若目标在源读出上有盲区，而每条消息都经由源读出分解，全部消息的联合转录仍分不出目标；反过来，联合转录若能分出目标，必有一条消息不经由源读出分解。已冻结：</span><span class="en">The limit of a common-source echo: if the target is blind to the source readout and every message factors through the source, the joint transcript of all messages still cannot separate the target; conversely, if the joint transcript does separate it, some message does not factor through the source. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Discussion/CommonSourceEchoLimit.common_source_repetition_cannot_resolve_blind_target" href="#" target="_blank" rel="noopener">common_source_repetition_cannot_resolve_blind_target</a></span></div>
+      <div class="lean" data-scenes="bits" hidden><span class="ok">LEAN ✓</span><span><span class="zh">预算 J ⊆ K 时，K 的目标缺陷包含于 J 的目标缺陷；对静态读出 b₁ 与复制探针 (b₁, b₂) ↦ (b₂, b₂)，状态 (0, 0) 与 (0, 1) 静态读出相同、却在探针后公共读出不同，因此不是公共动态等价的。已冻结：</span><span class="en">For budgets J ⊆ K, the target defect of K is contained in that of J; for the static readout b₁ and the copy probe (b₁, b₂) ↦ (b₂, b₂), the states (0, 0) and (0, 1) have equal static readouts but different public readouts after the probe, so they are not publicly dynamically equivalent. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/RefinementFactorization/IndexedTargetDefectMonotonicity.larger_observation_budget_shrinks_target_defect" href="#" target="_blank" rel="noopener">larger_observation_budget_shrinks_target_defect</a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.static_public_equality_with_dynamic_separation" href="#" target="_blank" rel="noopener">static_public_equality_with_dynamic_separation</a></span></div>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：把濠梁之鱼的苦乐、玛丽的色觉、鱼的从容读成这三个四态模型里的“内在读出”，把一轮发言读成一条只依赖公共读出的消息，是本书的哲学诠释，不是 Lean 定理的内容。</span><span class="en">Model reading: taking the fish's distress or joy, Mary's colour experience and the fish's ease as the "inner readout" of these three four-state models, and a turn of speech as a message that depends on the public readout only, is the book's philosophical interpretation, not part of the Lean theorems.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：盲区对、块数、开集数与每轮消息都在四个状态上逐个算出；消息规则只是一组固定的示例函数。一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: the blind-spot pairs, blocks, open sets and every message are computed state by state on the four states; the message rules are one fixed set of sample functions. The general statements come from the Lean theorems.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="6" step="any" value="0" aria-label="时间轴：对话轮次" data-aria-en="Rail: the round of the exchange">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐轮</span><span class="en">one round</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>J</kbd> <span class="zh">切换第 1 轮</span><span class="en">toggle round 1</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">舞台左边是四个状态：同一列的状态公共读出相同（一根公共纤维），同一行的状态内在读出（目标）相同。同一列里一青一品红的两个状态就是一对盲区：公共读出分不开它们，目标却不同。右边是逐轮的公共记录：每一行是一个状态从第 0 轮到当前轮收到的全部读数。两行完全一样，就说明到这一轮为止仍分不开。本页是数值演示，不是证明。</p>
+      <ol>
+        <li><b>只靠交谈。</b>每一轮的消息都是此前公共记录的函数。同一根纤维里的两个状态记录相同，所以收到的消息也相同，记录继续相同：盲区里的 4 个有序对一轮也不会少。这正是有界讨论与同源回声两条定理所说的情形。</li>
+        <li><b>并入新读出。</b>第 1 轮换成一个不经由公共读出分解的新读出：濠梁的投饵探针 F（读出 q_pub ∘ F），玛丽亲见的色觉坐标 q_chrom，双比特鱼的复制探针 q₂ = q₁ ∘ ι。它把每根纤维横向切开，四个状态各成一块，盲区归零；块数从 2 变成 4，开集从 4 个变成 16 个。之后的交谈也不会再把它们并回去。</li>
+        <li><b>块数与知识维数。</b>有限情形下读出 q 的知识空间维数 dim K(q) 等于 q 的像的大小，也就是它分出的块数；粗化只会让它变小。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch04-spinor-spacetime-and-self-folding.html#thm-phil-ch04-supervenience-zombie-and-inverted-spectrum" target="_top">第四章 · 附随性互斥律与公共因果判据</a> · <a href="../../zh/ch04-spinor-spacetime-and-self-folding.html#thm-phil-ch04-readout-coarsening-and-joint-blind-spot" target="_top">读出粗化与有界讨论的共同盲区</a> · <a href="../../zh/ch04-spinor-spacetime-and-self-folding.html#ex-phil-ch04-hao-river-dialogue-and-zombie-table" target="_top">濠梁四态表</a> · <a href="../../zh/ch04-s01-nagel-first-person-perspectives-and-qualia-residuals.html#ex-oph-ch04-s01-mary-room-separation-deficit-audit" target="_top">4.1 黑白玛丽四状态审计</a> · <a href="../../zh/ch04-s02-hao-river-debate-and-behavioral-other-minds.html#ex-oph-ch04-s02-haoliang-intervention-quotient-and-budget-audit" target="_top">4.2 濠梁双比特手算表</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">On the left of the stage are four states: states in one column have equal public readouts (one public fiber), states in one row have equal inner readouts (the target). A cyan and a magenta state in the same column form a pair of the blind spot: the public readout cannot tell them apart, yet their targets differ. On the right is the public record round by round: each row holds every reading a state has produced from round 0 to the current round. Two identical rows mean the two states are still indistinguishable at that round. The page is a numerical illustration, not a proof.</p>
+      <ol>
+        <li><b>Talk only.</b> Each round's message is a function of the public record so far. Two states in one fiber have the same record, so they receive the same message and their records stay the same: not one of the 4 ordered pairs leaves the blind spot. This is the situation of the theorems on bounded discussion and on common-source echoes.</li>
+        <li><b>Join a new readout.</b> Round 1 is replaced by a readout that does not factor through the public readout: the bait probe F at the Hao River (read as q_pub ∘ F), Mary's chromatic coordinate q_chrom once she sees colour, the fish's copy probe q₂ = q₁ ∘ ι. It cuts every fiber across, each of the four states becomes a block of its own and the blind spot empties; the blocks go from 2 to 4 and the open sets from 4 to 16. Later talk never merges them again.</li>
+        <li><b>Blocks and the dimension of knowledge.</b> For finite sets the knowledge space of a readout q has dimension dim K(q) equal to the size of the image of q, which is the number of blocks it separates; coarsening can only lower it.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch04-spinor-spacetime-and-self-folding.html#thm-phil-ch04-supervenience-zombie-and-inverted-spectrum" target="_top">Chapter 4 · Supervenience, zombies and public causal activity</a> · <a href="../../en/ch04-spinor-spacetime-and-self-folding.html#thm-phil-ch04-readout-coarsening-and-joint-blind-spot" target="_top">Readout coarsening and the joint blind spot</a> · <a href="../../en/ch04-spinor-spacetime-and-self-folding.html#ex-phil-ch04-hao-river-dialogue-and-zombie-table" target="_top">The four-state Hao River table</a> · <a href="../../en/ch04-s01-nagel-first-person-perspectives-and-qualia-residuals.html#ex-oph-ch04-s01-mary-room-separation-deficit-audit" target="_top">4.1 The four-state audit of Mary's room</a> · <a href="../../en/ch04-s02-hao-river-debate-and-behavioral-other-minds.html#ex-oph-ch04-s02-haoliang-intervention-quotient-and-budget-audit" target="_top">4.2 The two-bit Hao River table</a></p>
+    </div>
+    <h3 class="evh"><span class="zh">全部依据</span><span class="en">All evidence</span></h3>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">读出粗化缩小知识空间：若 q₁ = forget ∘ q₀，则 K(q₁) ≤ K(q₀)；有限情形下 dim K(qᵢ) 等于 qᵢ 的像的大小，两维数之差等于两像大小之差。已冻结：</span><span class="en">Coarsening a readout shrinks the knowledge space: if q₁ = forget ∘ q₀ then K(q₁) ≤ K(q₀); for finite sets dim K(qᵢ) equals the size of the image of qᵢ, and the difference of the dimensions equals the difference of the image sizes. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge" href="#" target="_blank" rel="noopener">readout_coarsening_shrinks_knowledge</a> · <a class="leanref" data-lean-gid="D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity" href="#" target="_blank" rel="noopener">finite_knowledge_capacity</a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">实验商集刻画：目标经由实验行为商集唯一分解，当且仅当在一切有限干预序列下轨迹都相同的两个状态目标也相同。已冻结：</span><span class="en">The experimental quotient: the target factors uniquely through the quotient by experimental behaviour if and only if any two states with equal traces under every finite sequence of interventions have equal targets. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InterventionLaws/ExperimentalQuotientCharacterization.experimental_quotient_characterization" href="#" target="_blank" rel="noopener">experimental_quotient_characterization</a></span></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

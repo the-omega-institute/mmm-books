@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OBSERVER//CUTS · Observer cuts: origin-free comparison and concept fibers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OBSERVER//CUTS 观察者切分：无原点比较与概念纤维</title>
+<meta name="description" content="观察者切分：无原点比较与概念纤维 · Observer cuts: origin-free comparison and concept fibers">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="observer-cuts">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OBSERVER//CUTS">OBSERVER<b>//</b>CUTS</h1>
+      <div class="tagline">
+        <span class="zh">观察者切分 · <em>内部观察者还原不出绝对原点；它做的每一次比较都把状态切成纤维，再加一把刀只会把纤维切得更细。</em></span>
+        <span class="en">Observer cuts · <em>an observer inside cannot recover an absolute origin; every comparison it makes cuts the states into fibers, and one more cut only splits them further.</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="pillScene"><span class="zh">场景</span><span class="en">SCENE</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillKey"><span id="pillKeyName">—</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="shift" aria-pressed="false"><span class="code">SHIFT</span><span class="cn zh">整体平移三格</span><span class="cn en">Shift everything by three</span></button>
+        <button class="preset" data-preset="join" aria-pressed="false"><span class="code">JOIN</span><span class="cn zh">两把刀的联合切分</span><span class="cn en">Two knives: the joint cut</span></button>
+        <button class="preset" data-preset="coarsen" aria-pressed="false"><span class="code">COARSEN</span><span class="cn zh">共同粗化连成一类</span><span class="cn en">The common coarsening is one class</span></button>
+        <button class="preset" data-preset="roles" aria-pressed="false"><span class="code">ROLES</span><span class="cn zh">12 个有序对的四角色签名</span><span class="cn en">Four-role signatures of 12 pairs</span></button>
+        <button class="preset" data-preset="tower" aria-pressed="false"><span class="code">TOWER</span><span class="cn zh">精化塔：分开就不再合</span><span class="cn en">The tower: once apart, never rejoined</span></button>
+        <button class="preset" data-preset="coherent" aria-pressed="false"><span class="code">COHERENT</span><span class="cn zh">相容：绕一圈回到 0</span><span class="cn en">Coherent: back to 0 round the loop</span></button>
+        <button class="preset" data-preset="frustrated" aria-pressed="false"><span class="code">FRUSTRATED</span><span class="cn zh">受挫：绕一圈差 3</span><span class="cn en">Frustrated: off by 3 round the loop</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" data-scenes="origin">
+      <h2><span class="zh">一对状态</span><span class="en">The pair</span><span class="aside">(x, y)</span></h2>
+      <div class="chips" id="pairChips" role="group" aria-label="起始的一对" data-aria-en="Starting pair">
+        <button class="chip" data-pair="21" aria-pressed="true">(2, 1) · d = 1</button><button class="chip" data-pair="12" aria-pressed="false">(1, 2) · d = −1</button>
+      </div>
+      <p class="note"><span class="zh">在舞台上左右拖动这一对，就是整体平移。</span><span class="en">Drag the pair left or right on the stage: that is the global shift.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="cuts" hidden>
+      <h2><span class="zh">状态与刀</span><span class="en">States and knives</span><span class="aside">q</span></h2>
+      <div class="chips" id="modeChips" role="group" aria-label="算例" data-aria-en="Worked example">
+        <button class="chip" data-mode="bits" aria-pressed="true"><span class="zh">{0,1}² 两把刀</span><span class="en">{0,1}², two knives</span></button><button class="chip" data-mode="coarsen" aria-pressed="false"><span class="zh">共同粗化</span><span class="en">Common coarsening</span></button><button class="chip" data-mode="roles" aria-pressed="false"><span class="zh">四角色精化塔</span><span class="en">Four-role tower</span></button>
+      </div>
+      <p class="note"><span class="zh">点舞台上的一个状态或矩阵里的一格，选中一对状态。</span><span class="en">Click a state or a cell of the matrix on the stage to pick a pair of states.</span></p>
+    </section>
+    <section class="panel sec" data-scenes="frames" hidden>
+      <h2><span class="zh">闭路边的转移</span><span class="en">The closing edge</span><span class="aside">T(1, 3)</span></h2>
+      <div class="chips" id="t13Chips" role="group" aria-label="T(1, 3) 的值" data-aria-en="Value of T(1, 3)">
+        <button class="chip" data-t13="0" aria-pressed="false">0</button><button class="chip" data-t13="1" aria-pressed="false">1</button><button class="chip" data-t13="2" aria-pressed="false">2</button><button class="chip" data-t13="3" aria-pressed="true">3</button>
+      </div>
+      <p class="note"><span class="zh">T(1, 2) = 1，T(2, 3) = 2 固定。也可以点舞台上的边 1–3 换值。</span><span class="en">T(1, 2) = 1 and T(2, 3) = 2 stay fixed. You can also click the edge 1–3 on the stage to change its value.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：整体平移下的一对位置；四个状态被读出切成纤维，旁边是等价核矩阵；三个观察站的模 4 参照转移" data-aria-en="Stage: a pair of positions under a global shift; four states cut into fibers by readouts, beside the kernel matrix; three stations and their mod-4 frame transitions">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="origin" aria-pressed="false"><span class="zh">原点</span><span class="en">Origin</span></button>
+        <button class="chip" data-scene="cuts" aria-pressed="true"><span class="zh">切分</span><span class="en">Cuts</span></button>
+        <button class="chip" data-scene="frames" aria-pressed="false"><span class="zh">标架</span><span class="en">Frames</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-label="本场景沿时间轴变化的量" data-aria-en="What changes along the rail in this scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside">—</span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="roKeyName">—</dt><dd><b id="roKey">—</b><span id="roKeySub"></span></dd></div>
+        <div class="c"><dt id="roAName">—</dt><dd id="roA">—</dd></div>
+        <div class="m"><dt id="roBName">—</dt><dd id="roB">—</dd></div>
+        <div class="wide"><dt id="roCName">—</dt><dd id="roC">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean" data-scenes="origin"><span class="ok">LEAN ✓</span><span><span class="zh">群 G 在非平凡集合 A 上可迁地作用，读出 readout : A → Y 满足 readout(g·a) = readout(a)。那么 readout 是常值；不存在左逆解码器 decoder（decoder(readout a) = a）；不存在复制过程 duplicate（duplicate(readout a) = (a, a)）；并且有 a ≠ b 而 readout(a) = readout(b)。已冻结：</span><span class="en">A group G acts transitively on a nontrivial set A, and a readout readout : A → Y satisfies readout(g·a) = readout(a). Then readout is constant; there is no left-inverse decoder (decoder(readout a) = a); there is no duplicating process (duplicate(readout a) = (a, a)); and some a ≠ b have readout(a) = readout(b). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Observer/Naturality/InvariantOriginRecoveryObstruction.no_absolute_origin_reconstruction" href="#" target="_blank" rel="noopener"><code>no_absolute_origin_reconstruction</code></a></span></div>
+      <div class="lean" data-scenes="cuts" hidden><span class="ok">LEAN ✓</span><span><span class="zh">切分核的关系就是读出相等：(cutKernel q).relation x y ↔ q x = q y。舞台上一个框住的组就是一根纤维。已冻结：</span><span class="en">The relation of the cut kernel is equality of readouts: (cutKernel q).relation x y ↔ q x = q y. Each boxed group on the stage is one fiber. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/CIRPT/PrimitiveKernel.cutKernel_relation_iff" href="#" target="_blank" rel="noopener"><code>cutKernel_relation_iff</code></a></span></div>
+      <div class="lean" data-scenes="cuts" hidden><span class="ok">LEAN ✓</span><span><span class="zh">联合读出 conceptJoin(q_C, q_D) 比 q_C 和 q_D 都细；凡比二者都细的读出 q_E，也比联合读出细。已冻结：</span><span class="en">The joint readout conceptJoin(q_C, q_D) is finer than both q_C and q_D, and every readout q_E finer than both is also finer than the joint readout. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ConceptJoinUniversal.concept_join_universal" href="#" target="_blank" rel="noopener"><code>concept_join_universal</code></a></span></div>
+      <div class="lean" data-scenes="cuts" hidden><span class="ok">LEAN ✓</span><span><span class="zh">核与精化反序对应：对有效概念，Refines C D ↔ ker D ≤ ker C；ker(conceptJoin q_C q_D) = ker q_C ⊓ ker q_D；共同粗化的核是 ker q_C ∪ ker q_D 生成的等价关系。已冻结：</span><span class="en">Kernels reverse refinement: for effective concepts, Refines C D ↔ ker D ≤ ker C; ker(conceptJoin q_C q_D) = ker q_C ⊓ ker q_D; and the kernel of the common coarsening is the equivalence relation generated by ker q_C ∪ ker q_D. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Refinement/ConceptKernelOrderDuality.concept_kernel_order_duality" href="#" target="_blank" rel="noopener"><code>concept_kernel_order_duality</code></a></span></div>
+      <div class="lean" data-scenes="cuts" hidden><span class="ok">LEAN ✓</span><span><span class="zh">Refines coarse fine 当且仅当 coarse 的划分拓扑的每个开集都是 fine 的划分拓扑的开集。已冻结：</span><span class="en">Refines coarse fine holds exactly when every open set of the partition topology of coarse is open in the partition topology of fine. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/ObservationOrderEquivalence.refines_iff_partition_open_inclusion" href="#" target="_blank" rel="noopener"><code>refines_iff_partition_open_inclusion</code></a></span></div>
+      <div class="lean" data-scenes="cuts" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在有限集 X 上，对任意当前核与四角色原语束，按当前核限定的签名直方图各格之和等于非对角有序对的个数（这里是 4 × 3 = 12）。已冻结：</span><span class="en">On a finite set X, for any current kernel and any four-role bundle, the counts of the current-qualified signature histogram add up to the number of ordered off-diagonal pairs (here 4 × 3 = 12). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/CIRPT/RoleSignature.four_role_signature_partition" href="#" target="_blank" rel="noopener"><code>four_role_signature_partition</code></a></span></div>
+      <div class="lean" data-scenes="cuts" hidden><span class="ok">LEAN ✓</span><span><span class="zh">相容精化塔（q_k = lower_k ∘ q_{k+1}）中，若 k ≤ m 且 q_k x ≠ q_k y，则 q_m x ≠ q_m y：在某一层分开的一对，在更高层不会再合。已冻结：</span><span class="en">In a compatible tower (q_k = lower_k ∘ q_{k+1}), if k ≤ m and q_k x ≠ q_k y then q_m x ≠ q_m y: a pair separated at one level is never rejoined higher up. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/RefinementGeometry/PrecisionSeparationPersistence.precision_separation_persists" href="#" target="_blank" rel="noopener"><code>precision_separation_persists</code></a></span></div>
+      <div class="lean" data-scenes="frames" hidden><span class="ok">LEAN ✓</span><span><span class="zh">重叠处的转移数据 T 有全局标架系数 g（g_i = T(i, j)·g_j），当且仅当 T 是上边缘：T(i, j) = u_i⁻¹·u_j。在加法写的 ℤ/4 中即 T(i, j) = u(j) − u(i)。已冻结：</span><span class="en">Transition data T on the overlaps has global frame coefficients g (g_i = T(i, j)·g_j) exactly when T is a coboundary: T(i, j) = u_i⁻¹·u_j. Written additively in ℤ/4 this is T(i, j) = u(j) − u(i). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary" href="#" target="_blank" rel="noopener"><code>global_frame_iff_transition_coboundary</code></a></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把莱布尼茨的“整体平移三尺”读成平移不变的读出，把《墨经》的“法”读成切分状态的读出，是本书的诠释模型，不是定理。</span><span class="en">Reading Leibniz's shift of the whole world by three feet as a shift-invariant readout, and the Mohist <i>fǎ</i> (standard) as a readout that cuts the states, is this book's interpretive model, not a theorem.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：纤维、核、签名、分离层级与模 4 标架都在有限模型上逐对、逐个枚举算出；开集个数按 2 的纤维数次方算。一般结论来自上面的 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: the fibers, kernels, signatures, separation levels and mod-4 frames are enumerated pair by pair in finite models, and the number of open sets is 2 to the number of fibers. The general statements come from the Lean theorems above.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="2" step="any" value="0" aria-label="时间轴：平移量、刀数或绕行的边数" data-aria-en="Rail: the shift, the number of cuts or the edges walked">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> <span class="zh">场景</span><span class="en">scenes</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">一个在系统内部的观察者只能比较。页面画出三件事：整体平移下一对位置的差保持不变，所以读出还原不出原点；读出把有限个状态切成纤维，再加一把刀只会把纤维切细；三个观察站的局部参照能否粘成一个全局标架，看转移数据沿闭路的和是否为 0。本页是有限模型上的数值演示，不是证明。</p>
+      <ol>
+        <li><b>原点。</b>一对位置 (x, y) 整体平移 c：两个绝对位置都在变，差 x − y 不变。同一个读出值对应整条平移轨道，所以没有解码器能从读出回到原点。</li>
+        <li><b>切分。</b>一个读出 q 把状态分成纤维（读出相同的状态放在一起）；右边的矩阵在 (x, y) 处着色，当且仅当 x、y 在同一纤维。加一把刀就是取联合读出，矩阵里的格子只减不增；共同粗化则相反，把两个核的并按传递性闭合。四角色算例按书中的表计算每个有序对在当前核下的四比特签名，并记录它在精化塔中第一次被切开的层级。</li>
+        <li><b>标架。</b>三个观察站的转移 T(i, j) ∈ ℤ/4。从站 1 出发沿 1 → 2 → 3 → 1 携带一个值：沿边正向加 T，逆向减 T。回到站 1 时若差为 0，就存在全局标架；页面同时把 64 个候选 u 逐个检验。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch01-origin-free-comparison.html#thm-phil-ch01-no-absolute-origin-and-cut-kernel" target="_top">第一章 · 绝对原点重构障碍</a> · <a href="../../zh/ch01-origin-free-comparison.html#thm-phil-ch01-concept-fiber-and-universal-join" target="_top">概念纤维与联合精化</a> · <a href="../../zh/ch01-s01-relational-reference-frames-and-observer-cuts.html#thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization" target="_top">1.1 全局参照系上边缘判据</a> · <a href="../../zh/ch01-s02-four-role-epistemic-nuclei-and-horizon-boundaries.html#ex-oph-ch01-s02-four-role-signature-histogram-and-tower-persistence" target="_top">1.2 四角色签名与精化塔算例</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">An observer inside a system can only compare. The page draws three things: under a global shift the difference of a pair of positions stays the same, so no readout recovers the origin; a readout cuts finitely many states into fibers, and one more cut only splits them further; three stations' local frames glue into one global frame exactly when the transition data sum to 0 round the loop. The page is a numerical illustration on finite models, not a proof.</p>
+      <ol>
+        <li><b>Origin.</b> A pair of positions (x, y) is shifted by c: both absolute positions move, the difference x − y does not. One readout value covers the whole orbit of shifts, so no decoder can go back from the readout to the origin.</li>
+        <li><b>Cuts.</b> A readout q splits the states into fibers (states with the same readout go together); the matrix on the right colours (x, y) exactly when x and y share a fiber. One more knife means taking the joint readout, and cells of the matrix only disappear; the common coarsening goes the other way and closes the union of two kernels under transitivity. The four-role example follows the book's table: each ordered pair gets its four-bit signature under the current kernel, and the level of the tower where it is first separated.</li>
+        <li><b>Frames.</b> Three stations with transitions T(i, j) in ℤ/4. Starting at station 1, a value is carried along 1 → 2 → 3 → 1: add T along an edge, subtract it against the edge. If it comes back to station 1 with difference 0 there is a global frame; the page also tests all 64 candidates u one by one.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch01-origin-free-comparison.html#thm-phil-ch01-no-absolute-origin-and-cut-kernel" target="_top">Chapter 1 · No absolute origin</a> · <a href="../../en/ch01-origin-free-comparison.html#thm-phil-ch01-concept-fiber-and-universal-join" target="_top">Concept fibers and the joint refinement</a> · <a href="../../en/ch01-s01-relational-reference-frames-and-observer-cuts.html#thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization" target="_top">1.1 The coboundary criterion for global frames</a> · <a href="../../en/ch01-s02-four-role-epistemic-nuclei-and-horizon-boundaries.html#ex-oph-ch01-s02-four-role-signature-histogram-and-tower-persistence" target="_top">1.2 The four-role signature and tower example</a></p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

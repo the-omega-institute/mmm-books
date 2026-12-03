@@ -1,0 +1,15 @@
+/* SAME//READINGS: the shared lab layout (../assets/theme.css) plus the controls of the three scenes. Colours come from
+   the tokens (var(--cyan) …), never from hex values. */
+#cv { cursor: default; }
+#stage { container-type: inline-size; }
+/* The matrix, the eight candidates and the two tables need room even in a short full lab. Cited figures fit their frame. */
+.lab .center > #stage { min-height: 380px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.toggles { margin-top: 8px; }
+.model-pick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.model-pick .lab-m { font-family: var(--font-display); font-size: 13px; color: var(--sigma); }
+.sheet .evh { margin: 16px 0 6px; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+@container (max-width: 560px) {
+  .hud-tl .sub { font-size: 11px; }
+  .hud-bl { font-size: 10.5px; }
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="TAIJI//TRANSVERSAL · Taiji transversal · the two modes, orbit transversals and the conserved XOR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAIJI//TRANSVERSAL 太极横截 · 两仪对合、轨道横截与异或守恒</title>
+<meta name="description" content="太极横截：唯一的“非我”只容得下两点；点一多，阴阳判词只能在每一对对立里各选一端，两条翻转判词的异或在每一对上不变；粗粒化读数分不清一对对立时，下沉的对合就有不动点。三个场景：两仪、轨道、下沉。Taiji transversal: a unique opposite fits only two points; on a larger space a yin–yang verdict picks one end of every opposite pair, the XOR of two flipping verdicts is constant on every pair, and a coarse readout that cannot tell a pair apart gives the descended involution fixed points. Three scenes: two modes, orbits, descent.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="taiji-transversal">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="TAIJI//TRANSVERSAL">TAIJI<b>//</b>TRANSVERSAL</h1>
+      <div class="tagline">
+        <span class="zh">太极横截 · <em>唯一的“非我”只容得下两点；点一多，阴阳判词只能在每对对立里各选一端，两条判词的异或在每对上不变</em></span>
+        <span class="en">Taiji transversal · <em>a unique opposite fits only two points; with more points a yin–yang verdict picks one end of every opposite pair, and the XOR of two verdicts never changes within a pair</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="pillSize"><span class="zh">状态</span><span class="en">STATES</span> <strong>—</strong></span>
+      <span class="pill hot" id="pillVerdict"><span class="zh">判定</span><span class="en">VERDICT</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="two" aria-pressed="false"><span class="code">TWO</span><span class="cn zh">两点：非我只有一个</span><span class="cn en">Two points: one opposite</span></button>
+        <button class="preset" data-preset="three" aria-pressed="false"><span class="code">THREE</span><span class="cn zh">第三点：非我裂成两个</span><span class="cn en">A third point: the opposite splits</span></button>
+        <button class="preset" data-preset="square" aria-pressed="false"><span class="code">FOUR-IMAGES</span><span class="cn zh">四象：每对各选一端</span><span class="cn en">Four images: one end of each pair</span></button>
+        <button class="preset" data-preset="xor" aria-pressed="false"><span class="code">XOR</span><span class="cn zh">两次翻转，异或不动</span><span class="cn en">Two flips: the XOR stays</span></button>
+        <button class="preset" data-preset="cube" aria-pressed="false"><span class="code">TRIGRAMS</span><span class="cn zh">八卦：四条轨道</span><span class="cn en">Trigrams: four orbits</span></button>
+        <button class="preset" data-preset="sons" aria-pressed="false"><span class="code">PARITY</span><span class="cn zh">乾与三男：奇数个阳爻</span><span class="cn en"><i>Qián</i> and the three sons</span></button>
+        <button class="preset" data-preset="keep" aria-pressed="false"><span class="code">KEEP</span><span class="cn zh">读下两爻：对合留下来</span><span class="cn en">Read two lines: the flip survives</span></button>
+        <button class="preset" data-preset="blur" aria-pressed="false"><span class="code">BLUR</span><span class="cn zh">只读异同：四个不动点</span><span class="cn en">Read differences: four fixed points</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" data-scenes="atom">
+      <h2><span class="zh">基点</span><span class="en">Base point</span><span class="aside">t ∈ Ω</span></h2>
+      <div class="chips" id="baseChips" role="group" aria-label="基点 t" data-aria-en="Base point t">
+        <button class="chip" data-base="0" aria-pressed="true">0</button><button class="chip" data-base="1" aria-pressed="false">1</button><button class="chip" data-base="2" aria-pressed="false">2</button><button class="chip" data-base="3" aria-pressed="false">3</button><button class="chip" data-base="4" aria-pressed="false">4</button>
+      </div>
+      <p class="note"><span class="zh">时间轴把论域从 Ω = {0, 1} 一点一点扩大到五个点。也可以直接点舞台上的点。</span><span class="en">The rail grows the universe from Ω = {0, 1} one point at a time up to five points. You can also click a point on the stage.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="orbit" hidden>
+      <h2><span class="zh">状态空间</span><span class="en">State space</span><span class="aside">𝔽₂ⁿ</span></h2>
+      <div class="chips" id="dimChips" role="group" aria-label="爻数 n" data-aria-en="Number of lines n">
+        <button class="chip" data-dim="1" aria-pressed="false"><span class="zh">两仪 n = 1</span><span class="en">Two modes n = 1</span></button><button class="chip" data-dim="2" aria-pressed="true"><span class="zh">四象 n = 2</span><span class="en">Four images n = 2</span></button><button class="chip" data-dim="3" aria-pressed="false"><span class="zh">八卦 n = 3</span><span class="en">Trigrams n = 3</span></button>
+      </div>
+      <h2 class="sub2"><span class="zh">判词 P</span><span class="en">Verdict P</span><span class="aside">x₁ = <span class="zh">初爻</span><span class="en">bottom line</span></span></h2>
+      <div class="chips" id="obsChips" role="group" aria-label="判词 P" data-aria-en="Verdict P">
+        <button class="chip" data-obs="x1" aria-pressed="true">x₁</button><button class="chip" data-obs="x2" aria-pressed="false">x₂</button><button class="chip" data-obs="x3" aria-pressed="false">x₃</button><button class="chip" data-obs="x12" aria-pressed="false">x₁ ⊕ x₂</button><button class="chip" data-obs="x123" aria-pressed="false">x₁ ⊕ x₂ ⊕ x₃</button><button class="chip" data-obs="and" aria-pressed="false">x₁ ∧ x₂</button>
+      </div>
+      <p class="note"><span class="zh">点舞台上的一个顶点，可以把它加入或移出真值集 S；拖动空白处转动视角。</span><span class="en">Click a vertex on the stage to put it into the truth set S or take it out; drag empty space to turn the view.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="descent" hidden>
+      <h2><span class="zh">粗粒化读数</span><span class="en">Coarse readout</span><span class="aside">c : 𝔽₂³ → 𝔽₂²</span></h2>
+      <div class="chips" id="readChips" role="group" aria-label="读数 c" data-aria-en="Readout c">
+        <button class="chip" data-read="1" aria-pressed="true">c₁ = (x₁, x₂)</button><button class="chip" data-read="2" aria-pressed="false">c₂ = (x₁ ⊕ x₂, x₂ ⊕ x₃)</button>
+      </div>
+      <p class="note"><span class="zh">左边是八卦的四条轨道，右边是四象。连线是读数 c；时间轴同时在左边作用 J、在右边作用下沉的 T̄。</span><span class="en">On the left the four orbits of the trigrams, on the right the four images. The lines are the readout c; the rail applies J on the left and the descended T̄ on the right at the same time.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb aria-label="舞台：论域上的点与它们的“非我”；两仪、四象或八卦的顶点、阴阳轨道与判词；或八卦到四象的读数与下沉的对合" data-aria-en="Stage: the points of a universe and their opposites; the vertices, yin–yang orbits and verdict of the two modes, four images or trigrams; or the readout from the trigrams to the four images and the descended involution">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="atom" aria-pressed="true"><span class="zh">两仪</span><span class="en">Two modes</span></button>
+        <button class="chip" data-scene="orbit" aria-pressed="false"><span class="zh">轨道</span><span class="en">Orbits</span></button>
+        <button class="chip" data-scene="descent" aria-pressed="false"><span class="zh">下沉</span><span class="en">Descent</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="stripTitle"></h2><span id="stripMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图" data-aria-en="Small plot of the scene"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="roKeyT"></dt><dd><b id="roKey">—</b><span id="roKeySub"></span></dd></div>
+        <div><dt id="roAT"></dt><dd id="roA">—</dd></div>
+        <div><dt id="roBT"></dt><dd id="roB">—</dd></div>
+        <div><dt id="roCT"></dt><dd id="roC">—</dd></div>
+        <div class="wide"><dt id="roDT"></dt><dd id="roD">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean" data-scenes="atom"><span class="ok">LEAN ✓</span><span><span class="zh">原子否定：若映射 neg 满足“对一切 x、y，y ≠ x 当且仅当 y = neg x”，则 neg x ≠ x，neg (neg x) = x，并且 {x}ᶜ = {neg x}。已冻结：</span><span class="en">Atomic negation: if a map neg satisfies “for all x and y, y ≠ x if and only if y = neg x”, then neg x ≠ x, neg (neg x) = x and {x}ᶜ = {neg x}. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.neg_ne" href="#" target="_blank" rel="noopener"><code>neg_ne</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.involutive" href="#" target="_blank" rel="noopener"><code>involutive</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.compl_singleton_eq_singleton" href="#" target="_blank" rel="noopener"><code>compl_singleton_eq_singleton</code></a></span></div>
+      <div class="lean" data-scenes="atom"><span class="ok">LEAN ✓</span><span><span class="zh">两点刚性：非空的 X 上存在原子否定，当且仅当 X ≃ Bool；有限非空时 X 恰有 2 个元素。对 t ∈ Ω：存在 s ∈ Ω、s ≠ t 使 Ω ∖ {t} = {s}，当且仅当存在这样的 s 使 Ω = {t, s}。已冻结：</span><span class="en">Two-point rigidity: on a nonempty X an atomic negation exists if and only if X ≃ Bool; a finite nonempty X then has exactly 2 elements. For t ∈ Ω: Ω ∖ {t} = {s} for some s ∈ Ω with s ≠ t if and only if Ω = {t, s} for some such s. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool" href="#" target="_blank" rel="noopener"><code>nonempty_iff_equiv_bool</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.card_eq_two" href="#" target="_blank" rel="noopener"><code>card_eq_two</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/SingletonRelativeComplementCriterion.singleton_relative_complement_iff_two_point_universe" href="#" target="_blank" rel="noopener"><code>singleton_relative_complement_iff_two_point_universe</code></a></span></div>
+      <div class="lean" data-scenes="atom"><span class="ok">LEAN ✓</span><span><span class="zh">三点阻塞与扩张：X 中有三个两两不同的点时，没有任何映射 neg 能对每个 x 满足 {neg x} = {x}ᶜ。若 P ⊆ Ω_old ⊆ Ω_new，则 Ω_new ∖ P = (Ω_old ∖ P) ∪ (Ω_new ∖ Ω_old)。已冻结：</span><span class="en">Three-point obstruction and expansion: if X has three pairwise distinct points, no map neg satisfies {neg x} = {x}ᶜ for every x. If P ⊆ Ω_old ⊆ Ω_new, then Ω_new ∖ P = (Ω_old ∖ P) ∪ (Ω_new ∖ Ω_old). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Negation/InvolutiveNegation.no_singletonComplementing_of_three_distinct" href="#" target="_blank" rel="noopener"><code>no_singletonComplementing_of_three_distinct</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion" href="#" target="_blank" rel="noopener"><code>relative_complement_expansion</code></a></span></div>
+      <div class="lean" data-scenes="orbit" hidden><span class="ok">LEAN ✓</span><span><span class="zh">翻转与横截：P 在 J 下翻转（对一切 x，P(J x) ↔ ¬P(x)），当且仅当真值集 S = {x | P x} 满足“J x ∈ S ↔ x ∉ S”，即 J⁻¹(S) = Sᶜ。已冻结：</span><span class="en">Flips and transversals: P flips under J (P(J x) ↔ ¬P(x) for every x) if and only if its truth set S = {x | P x} satisfies “J x ∈ S ↔ x ∉ S”, that is J⁻¹(S) = Sᶜ. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal" href="#" target="_blank" rel="noopener"><code>propFlip_iff_orbitTransversal</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl" href="#" target="_blank" rel="noopener"><code>orbitTransversal_iff_preimage_eq_compl</code></a></span></div>
+      <div class="lean" data-scenes="orbit" hidden><span class="ok">LEAN ✓</span><span><span class="zh">奇偶规则：两个翻转判词的异或在 J 下不变，它们的“当且仅当”也不变；翻转判词与不变判词的异或仍翻转；X 非空时，没有判词既翻转又不变。已冻结：</span><span class="en">The parity rules: the XOR of two flipping verdicts is invariant under J, and so is their “if and only if”; the XOR of a flipping and an invariant verdict flips; on a nonempty X no verdict both flips and is invariant. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips" href="#" target="_blank" rel="noopener"><code>xor_invariant_of_flips</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.iff_invariant_of_flips" href="#" target="_blank" rel="noopener"><code>iff_invariant_of_flips</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_flip_of_flip_invariant" href="#" target="_blank" rel="noopener"><code>xor_flip_of_flip_invariant</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.not_flip_and_invariant" href="#" target="_blank" rel="noopener"><code>not_flip_and_invariant</code></a></span></div>
+      <div class="lean" data-scenes="orbit" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对合否定 N（对合且无不动点）下：S 是轨道横截，当且仅当 S 与 N(S) 不交且 S ∪ N(S) = X；N(N(S)) = S；任一布尔读数 r 在每一对 x、N x 上恰好“相同”或“相反”之一。已冻结：</span><span class="en">For an involutive negation N (involutive, no fixed point): S is an orbit transversal if and only if S and N(S) are disjoint and S ∪ N(S) = X; N(N(S)) = S; any Boolean readout r is, on each pair x, N x, exactly one of “the same” and “opposite”. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Negation/OrbitOrientation.orbitTransversal_iff_disjoint_union" href="#" target="_blank" rel="noopener"><code>orbitTransversal_iff_disjoint_union</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Negation/InvolutiveNegation.imageSet_involutive" href="#" target="_blank" rel="noopener"><code>imageSet_involutive</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Negation/OrbitOrientation.boolean_orbit_exactly_one" href="#" target="_blank" rel="noopener"><code>boolean_orbit_exactly_one</code></a></span></div>
+      <div class="lean" data-scenes="descent" hidden><span class="ok">LEAN ✓</span><span><span class="zh">下沉：读数 c 满射、T 是对合、T̄ ∘ c = c ∘ T 时，T̄ 也是对合；并且 T̄ 没有不动点，当且仅当对一切 x 都有 c(T x) ≠ c(x)。已冻结：</span><span class="en">Descent: if the readout c is surjective, T is an involution and T̄ ∘ c = c ∘ T, then T̄ is an involution too; and T̄ has no fixed point if and only if c(T x) ≠ c(x) for every x. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent.involutive_descends" href="#" target="_blank" rel="noopener"><code>involutive_descends</code></a> · <a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent.descended_fixedPointFree_iff" href="#" target="_blank" rel="noopener"><code>descended_fixedPointFree_iff</code></a></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是对有限集合逐个枚举算出的：补集、轨道、横截个数、翻转与不变的判定、读数与不动点。这是数值演示，不是证明；一般结论来自上面的 Lean 定理。</span><span class="en">Every number on the page is computed by enumerating finite sets: complements, orbits, the number of transversals, the flip and invariance tests, readouts and fixed points. A numerical illustration, not a proof; the general statements come from the Lean theorems above.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">示意：J 作用时筹码沿圆弧换位，只为让读者看清“谁去了哪里”，Lean 中的 J 是一步完成的映射；阴阳、四象与八卦的名称与爻的画法是本书的易学诠释。</span><span class="en">Picture: while J acts the tokens swap places along arcs, only to show who goes where; in Lean J is a map applied in one step. The names of yin and yang, of the four images and of the trigrams, and the way the lines are drawn, are this book's reading of the Yijing.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="3" step="any" value="0" aria-label="时间轴：论域的大小，或 J 作用的进度" data-aria-en="Rail: the size of the universe, or the progress of J">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">第一章问两件事：为什么“每一物恰有一个异于自身的对立面”会把论域锁成两点；论域变大以后，哪些判词随阴阳互换而翻转、哪些不变。本页在有限集合上逐个枚举，是数值演示，不是证明。</p>
+      <ol>
+        <li><b>两仪。</b>论域 Ω 的点排在一个圆上，琥珀色的是基点 t。Ω ∖ {t} 的每个点都有一支箭头从 t 指过去：只有两点时只有一支，它就是 neg t，再走一次回到 t；第三个点一出现，Ω ∖ {t} 就有两个点，neg t 不可能同时等于二者。读数把 Ω_new ∖ {t} 拆成“旧论域里的否定”与“新加的点”；t 本身是新点时，定理的前提 {t} ⊆ Ω_old 不成立，这个拆法也就不再成立。</li>
+        <li><b>轨道。</b>𝔽₂ⁿ 的顶点按 x₁（初爻，画在最下面）到 xₙ 画成爻；J 把每一爻阴阳互换，x ↦ x ⊕ 1…1，把顶点两两配成 2ⁿ⁻¹ 条轨道（虚线）。青色环是真值集 S，品红环是 S 之外。时间轴让每个筹码带着自己出发处的颜色沿圆弧走到 J(x)。走完时，若每个筹码都落在与它颜色相反的环下，P 就在 J 下翻转，S 是轨道横截；若都落在同色环下，P 不变；否则两者都不是。在 m 条轨道上各选一端，横截共有 2ᵐ 个。条带小图逐条轨道列出 J 前后的值，异或判词同时列出它的因子。</li>
+        <li><b>下沉。</b>读数 c 把八卦映到四象。c₁ = (x₁, x₂) 分得清每一对 x 与 J x，下沉的 T̄ 把四象两两对调，没有不动点；c₂ = (x₁ ⊕ x₂, x₂ ⊕ x₃) 把每一对都读成同一个值，T̄ 只能是恒等，四个点全是不动点。</li>
+        <li><b>对照。</b>在三条爻任意置换下不变的横截不止“乾与三男”一个：按阳爻个数选取 {1, 3}、{2, 3}、{0, 1} 或 {0, 2}，共 4 个（页面枚举 16 个横截得到）。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch01-taiji-and-yin-yang-involution.html#thm-xuan-ch01-atomic-negation-rigidity-two-modes" target="_top">第一章 · 原子否定刚性</a> · <a href="../../zh/ch01-taiji-and-yin-yang-involution.html#thm-xuan-ch01-orbit-transversal-and-xor-invariance" target="_top">轨道横截与异或不变</a> · <a href="../../zh/ch01-s01-atomic-negation-rigidity-and-boolean-involutions.html#thm-xuan-ch01-s01-three-point-obstruction-and-boolean-flip" target="_top">1.1 三点阻塞</a> · <a href="../../zh/ch01-s02-yin-yang-orbit-transversals-and-complementary-observables.html#thm-xuan-ch01-s02-complementary-observable-algebra-and-descent" target="_top">1.2 奇偶规则与下沉</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">Chapter 1 asks two things: why “everything has exactly one opposite other than itself” locks a universe to two points, and, once the universe is larger, which verdicts flip when yin and yang are exchanged and which stay. The page enumerates finite sets one element at a time: a numerical illustration, not a proof.</p>
+      <ol>
+        <li><b>Two modes.</b> The points of the universe Ω sit on a circle; the amber one is the base point t. An arrow runs from t to every point of Ω ∖ {t}: with two points there is a single arrow, which is neg t, and going again returns to t; as soon as a third point appears, Ω ∖ {t} has two points and neg t cannot equal both. The readouts split Ω_new ∖ {t} into “the negation inside the old universe” and “the new points”; when t itself is a new point, the hypothesis {t} ⊆ Ω_old of the theorem fails, and so does the split.</li>
+        <li><b>Orbits.</b> The vertices of 𝔽₂ⁿ are drawn as lines from x₁ (the bottom line) up to xₙ; J exchanges yin and yang in every line, x ↦ x ⊕ 1…1, and pairs the vertices into 2ⁿ⁻¹ orbits (dashed). Cyan rings are the truth set S, magenta rings lie outside it. The rail moves each token, in the colour of the vertex it started from, along an arc to J(x). At the end, if every token sits under a ring of the opposite colour, P flips under J and S is an orbit transversal; if every token sits under a ring of its own colour, P is invariant; otherwise it is neither. Choosing one end of each of m orbits gives 2ᵐ transversals. The strip lists the values before and after J orbit by orbit, and for an XOR verdict also its factors.</li>
+        <li><b>Descent.</b> A readout c maps the trigrams to the four images. c₁ = (x₁, x₂) tells every pair x, J x apart, and the descended T̄ swaps the four images in pairs with no fixed point; c₂ = (x₁ ⊕ x₂, x₂ ⊕ x₃) reads both ends of every pair as the same value, so T̄ can only be the identity and all four points are fixed.</li>
+        <li><b>For comparison.</b> <i>Qián</i> with the three sons is not the only transversal that is unchanged by every permutation of the three lines: selecting by the number of yang lines, {1, 3}, {2, 3}, {0, 1} and {0, 2} give 4 of them (the page enumerates the 16 transversals).</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch01-taiji-and-yin-yang-involution.html#thm-xuan-ch01-atomic-negation-rigidity-two-modes" target="_top">Chapter 1 · Atomic negation rigidity</a> · <a href="../../en/ch01-taiji-and-yin-yang-involution.html#thm-xuan-ch01-orbit-transversal-and-xor-invariance" target="_top">Orbit transversals and the invariant XOR</a> · <a href="../../en/ch01-s01-atomic-negation-rigidity-and-boolean-involutions.html#thm-xuan-ch01-s01-three-point-obstruction-and-boolean-flip" target="_top">1.1 The three-point obstruction</a> · <a href="../../en/ch01-s02-yin-yang-orbit-transversals-and-complementary-observables.html#thm-xuan-ch01-s02-complementary-observable-algebra-and-descent" target="_top">1.2 Parity rules and descent</a></p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

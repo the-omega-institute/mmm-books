@@ -1,0 +1,52 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Lean": "Leen",
+    "Taiji": "Tie-jee",
+    "Qian": "Chyen",
+    "Lo Shu": "Lwaw Shoo",
+    "Mencius": "Mensheeus"
+  },
+  "music": {"bpm": 80, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "SIX SYSTEMS", "lead": 1.9, "tail": 0.5, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Yin and yang, the hexagrams, the five phases, a sixty-day cycle, a magic square, and fate.", "阴阳、六十四卦、五行、六十甲子、洛书幻方，以及命。"],
+      ["Each is read here as finite algebra. The match itself is a model, never a forecast.", "这里把它们逐一读作有限代数；象数与结构的对位只是模型诠释，绝不作占验。"]
+    ]},
+    {"id": "taiji", "name": "TAIJI · INVOLUTION", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Chapter one. If every state has exactly one other state, Lean proves the world is a copy of the Booleans: two poles.", "第一章。若每个状态都恰有唯一一个异于自身的状态，Lean 证明这个空间与布尔集等价：只有两极。"],
+      ["Flip both lines of the four images. Each line flips, yet their exclusive or never changes. Lean proves that too.", "四象两爻同时翻转：每一爻都翻转，两爻的异或却始终不变。这也由 Lean 证明。"]
+    ], "cues": [{"line": 0, "at": 3.8, "kind": "chime"}]},
+    {"id": "cube", "name": "HYPERCUBE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.8, 0.3, 0.3], "lines": [
+      ["Chapter two. Six lines, each yin or yang, make sixty-four hexagrams: the corners of a six-dimensional cube.", "第二章。六爻各取阴阳，得到六十四卦：六维超立方体的六十四个顶点。"],
+      ["Lean proves each corner has exactly six neighbours, one for each changed line.", "Lean 证明每个顶点恰有六个邻点，每变一爻对应一个。"],
+      ["Counting changed lines from Qian gives one, six, fifteen, twenty, fifteen, six, one. Sixty-four in all.", "按与乾卦相差的爻数分层：1、6、15、20、15、6、1，合计 64。"]
+    ]},
+    {"id": "wuxing", "name": "FIVE PHASES", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Chapter three numbers the five phases zero to four. Generation adds one; overcoming adds two.", "第三章把五行编号为 0 到 4：相生是加一，相克是加二。"],
+      ["Relabel by doubling, and the pentagon of generation becomes the pentagram of overcoming.", "按倍乘 x ↦ 2x 重新标号，相生的五边形就变成相克的五角星。"],
+      ["Doubling fixes only zero. Lean proves why: on a group of prime order, any automorphism but the identity fixes only the identity element.", "倍乘只固定 0。Lean 证明其缘由：素数阶群上，非恒等自同构只固定单位元。"]
+    ], "cues": [{"line": 1, "at": 1.0, "kind": "chime"}]},
+    {"id": "ganzhi", "name": "SEXAGENARY CYCLE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.9, 0.9, 0.7, 0.6], "lines": [
+      ["Chapter four steps ten stems and twelve branches together, one place a day.", "第四章让十天干与十二地支每日同步前进一格。"],
+      ["Lean's skew period theorem gives ten times twelve over two: sixty days, so only sixty of the hundred and twenty pairs ever occur.", "Lean 的斜积周期定理给出 10 × 12 / 2 = 60 天，因此 120 个干支对中只出现 60 个。"],
+      ["By the Chinese remainder theorem, also checked in Lean, the sixty days match the residue pairs mod five and mod twelve one to one.", "再由同样经 Lean 检验的中国剩余定理，六十天与模 5、模 12 的余数对一一对应。"]
+    ]},
+    {"id": "luoshu", "name": "LO SHU", "lead": 0.5, "tail": 0.6, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Chapter five. In the Lo Shu square, all eight lines sum to fifteen.", "第五章。洛书九宫中，八条线之和都是 15。"],
+      ["Write each entry minus one in base three: on every line, each digit adds up to three, so the line sums to nine plus three plus three.", "各数减一写成三进制：每条线上，每一位数字之和都是 3，所以线和为 9 + 3 + 3。"],
+      ["The wrap-around diagonals fail, because there a digit adds up to six or zero.", "环绕的泛对角线上，某一位之和为 6 或 0，故不成立。"],
+      ["Only eight fillings of the grid are magic: this square, turned and flipped.", "九宫的全部填法中只有 8 种是幻方：正是此方的旋转与翻转。"]
+    ]},
+    {"id": "ming", "name": "FATE AND AGENCY", "lead": 0.5, "tail": 0.6, "music": [1.0, 0.7, 0.6, 0.4, 0.3], "lines": [
+      ["Chapter six asks whether a forecast decides what to do.", "第六章追问：预测是否决定了该怎么做？"],
+      ["With one forecast, a cautious loss makes holding best, three against five; a bold loss makes expanding best, two against nine.", "同一份预测下，谨慎的损失使“守”最优（3 对 5），进取的损失使“进”最优（2 对 9）。"],
+      ["Lean proves that one prediction can have opposite unique optima under two losses.", "Lean 证明：同一预测在两种损失下可以有相反的唯一最优行动。"],
+      ["As a model of Mencius: knowing fate leaves the choice to you.", "作为孟子思想的模型诠释：知命，抉择仍在自己。"]
+    ], "cues": [{"line": 2, "at": 0.3, "kind": "chime"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Six chapters, seven Lean theorems, and every number checkable by hand.", "六章，七条 Lean 定理，每个数字都可以亲手核验。"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

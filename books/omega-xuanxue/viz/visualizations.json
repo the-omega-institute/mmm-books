@@ -1,4 +1,69 @@
 {
   "version": 1,
-  "visualizations": []
+  "visualizations": [
+    {
+      "id": "ganzhi-residues",
+      "code": "GANZHI//RESIDUE",
+      "title": "干支余数 · 六十甲子的轨道、筛子与抹除",
+      "title_en": "Sexagenary residues · the orbit, the sieve and the erasures",
+      "summary": "",
+      "summary_en": "",
+      "path": "ganzhi-residues/",
+      "thumbnail": "ganzhi-residues/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "luoshu-torus",
+      "code": "LUOSHU//TORUS",
+      "title": "洛书环面 · 九宫十二线与矩形环面的公约数下降",
+      "title_en": "Lo Shu torus · twelve lines of the nine palaces and the gcd descent",
+      "summary": "",
+      "summary_en": "",
+      "path": "luoshu-torus/",
+      "thumbnail": "luoshu-torus/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "fate-window",
+      "code": "FATE//WINDOW",
+      "title": "命理窗口 · 同一份预测，两种最优行动",
+      "title_en": "Fate window · one prediction, two optimal actions",
+      "summary": "",
+      "summary_en": "",
+      "path": "fate-window/",
+      "thumbnail": "fate-window/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    },
+    {
+      "id": "taiji-transversal",
+      "code": "TAIJI//TRANSVERSAL",
+      "title": "太极横截 · 两仪对合、轨道横截与异或守恒",
+      "title_en": "Taiji transversal · the two modes, orbit transversals and the conserved XOR",
+      "summary": "",
+      "summary_en": "",
+      "path": "taiji-transversal/",
+      "thumbnail": "taiji-transversal/thumb.jpg",
+      "status": "draft",
+      "added": "2026-12-03",
+      "tags": [],
+      "tags_en": [],
+      "theory": [],
+      "lean": []
+    }
+  ]
 }

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="GANZHI//RESIDUE · Sexagenary residues · the orbit, the sieve and the erasures">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GANZHI//RESIDUE 干支余数 · 六十甲子的轨道、筛子与抹除</title>
+<meta name="description" content="十天干乘十二地支的 120 格棋盘上，同步步进 (a, b) → (a + 1, b + 1) 从甲子出发只走过同奇偶的 60 格，最小周期 60 = 10 · 12 / gcd(12, 10)；每旬空出两支，六旬恰好把十二支各空一次。再把序号 t 拆成 t mod 3、t mod 4、t mod 5（或加上 t mod 7）的余数码字，抹去一些通道，看剩下的通道在 60 个日子里筛出几个候选。On the 120-cell board of ten stems by twelve branches the joint step (a, b) → (a + 1, b + 1) from Jiǎ Zǐ visits only the 60 cells of equal parity, with minimal period 60 = 10 · 12 / gcd(12, 10); each decade leaves two branches void, and the six decades void each of the twelve branches once. Then the day t is split into the residues t mod 3, t mod 4, t mod 5 (and t mod 7), some channels are erased, and the page counts how many of the 60 days the remaining channels still allow.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="ganzhi-residues">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="GANZHI//RESIDUE">GANZHI<b>//</b>RESIDUE</h1>
+      <div class="tagline">
+        <span class="zh">干支余数 · <em>干支同步走只走半个棋盘，60 天一圈；余数通道抹去一个，候选可能从 1 个变成 3 个</em></span>
+        <span class="en">Sexagenary residues · <em>stems and branches stepping together cover half the board in 60 days; erase one residue channel and one candidate can become three</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill hot" id="pillT">t <strong>—</strong></span>
+      <span class="pill" id="pillName"><span class="zh">干支</span><span class="en">PAIR</span> <strong>—</strong></span>
+      <span class="pill" id="pillCount"><span class="zh">候选</span><span class="en">LEFT</span> <strong>—</strong></span>
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="orbit" aria-pressed="false"><span class="code">SIXTY</span><span class="cn zh">同步走：60 步回到甲子</span><span class="cn en">Step together: back after 60</span></button>
+        <button class="preset" data-preset="cosets" aria-pressed="false"><span class="code">TWO-ORBITS</span><span class="cn zh">甲丑出发：另一条 60 格轨道</span><span class="cn en">From Jiǎ Chǒu: the other 60 cells</span></button>
+        <button class="preset" data-preset="xun" aria-pressed="false"><span class="code">XUN-VOID</span><span class="cn zh">每旬空两支，六旬空遍十二支</span><span class="cn en">Two void branches a decade, all twelve in six</span></button>
+        <button class="preset" data-preset="sieve" aria-pressed="false"><span class="code">SUNZI</span><span class="cn zh">三个余数：只剩戊辰</span><span class="cn en">Three residues: only Wù Chén</span></button>
+        <button class="preset" data-preset="lose" aria-pressed="false"><span class="code">LOSE-ONE</span><span class="cn zh">抹去 mod 3：剩三个候选</span><span class="cn en">Erase mod 3: three candidates</span></button>
+        <button class="preset" data-preset="seven" aria-pressed="false"><span class="code">SEVEN-SAVES</span><span class="cn zh">加上 mod 7：抹去 mod 5 仍唯一</span><span class="cn en">Add mod 7: unique without mod 5</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+
+    <section class="panel sec" id="orbitCtl" data-scenes="orbit xun">
+      <h2><span class="zh">轨道</span><span class="en">Orbit</span><span class="aside">(a, b) → (a + 1, b + 1)</span></h2>
+      <div class="chips"><button class="chip" id="second" aria-pressed="false"><span class="zh">同时画甲丑出发的轨道</span><span class="en">Also draw the orbit from Jiǎ Chǒu</span></button></div>
+      <p class="note"><span class="zh">点棋盘上任意一格，时间轴就跳到它在轨道上的那一步；点一个异奇偶格，就从甲丑出发去找它。</span><span class="en">Click any cell of the board and the rail jumps to its step on the orbit; click a cell of mixed parity and the orbit from Jiǎ Chǒu goes looking for it.</span></p>
+    </section>
+
+    <section class="panel sec" id="codeCtl" data-scenes="residue" hidden>
+      <h2><span class="zh">余数通道</span><span class="en">Residue channels</span><span class="aside">K = 60</span></h2>
+      <div class="chips" id="codeChips" role="group" aria-label="模数组" data-aria-en="Moduli">
+        <button class="chip" data-code="345" aria-pressed="true">(3, 4, 5)</button><button class="chip" data-code="3457" aria-pressed="false">(3, 4, 5, 7)</button>
+      </div>
+      <div class="chips" id="chanChips" role="group" aria-label="保留或抹去通道" data-aria-en="Keep or erase a channel"></div>
+      <p class="note"><span class="zh">亮着的通道被保留，点一下把它抹去，再点一下恢复。点棋盘上的一格，换一个真实日子。</span><span class="en">A lit channel is kept; click it to erase it and again to restore it. Click a cell of the board to choose another true day.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage still" id="stage" data-thumb aria-label="十天干乘十二地支的棋盘：同步步进的轨道、每旬的旬空，或余数通道筛出的候选日子" data-aria-en="The board of ten stems by twelve branches: the orbit of the joint step, the void branches of each decade, or the candidate days left by the residue channels">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="orbit" aria-pressed="true"><span class="zh">轨道</span><span class="en">Orbit</span></button>
+        <button class="chip" data-scene="xun" aria-pressed="false"><span class="zh">旬空</span><span class="en">Void</span></button>
+        <button class="chip" data-scene="residue" aria-pressed="false"><span class="zh">余数</span><span class="en">Residues</span></button>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="pTitle"></h2><span id="pMeta"></span></div>
+        <canvas id="plot" aria-label="本场景的小图：两个计数器、六旬的旬空表或全部 60 个码字" data-aria-en="The small plot of the scene: the two counters, the void table of the six decades, or all 60 code words"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">ℤ₁₀ × ℤ₁₂</span></h2>
+      <dl class="ro" id="ro"></dl>
+      <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="orbit xun"><span class="ok">LEAN ✓</span><span><span class="zh">斜积最小周期：q ≠ 0 时，minimalPeriod(skewStep f c, (x, a)) = minimalPeriod(f, x) · q / gcd(q, S)，S 是 c 沿基底一个周期的累加和（取自然数代表）。这里 f 是天干 +1（周期 10），c ≡ 1 进入 ℤ₁₂，S = 10，所以 10 · 12 / gcd(12, 10) = 60。已冻结：</span><span class="en">Minimal period of a skew product: for q ≠ 0, minimalPeriod(skewStep f c, (x, a)) = minimalPeriod(f, x) · q / gcd(q, S), where S is the sum of c along one base period (as a natural number). Here f is the stem step +1 (period 10), c ≡ 1 into ℤ₁₂ and S = 10, so 10 · 12 / gcd(12, 10) = 60. Frozen: </span><a class="leanref" data-lean-gid="D5/S1/Dynamics/PeriodicOrbits/SkewZModOrder.skew_minimalPeriod_zmod" href="#" target="_blank" rel="noopener"><code>skew_minimalPeriod_zmod</code></a></span></div>
+      <div class="lean" data-scenes="orbit"><span class="ok">LEAN ✓</span><span><span class="zh">循环群 Cyclic m 的生成元的阶恰为 m：天干一步的阶是 10，地支一步的阶是 12。已冻结：</span><span class="en">The generator of the cyclic group Cyclic m has order exactly m: one stem step has order 10 and one branch step order 12. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_order" href="#" target="_blank" rel="noopener"><code>generator_order</code></a></span></div>
+      <div class="lean" data-scenes="residue" hidden><span class="ok">LEAN ✓</span><span><span class="zh">保留通道的乘积容量：模数为正且两两互素时，Fin K 上的保留余数读出是单射，当且仅当 K ≤ 保留模数之积。已冻结：</span><span class="en">Product capacity of the kept channels: for positive, pairwise coprime moduli, the readout of the kept residues on Fin K is injective if and only if K ≤ the product of the kept moduli. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ResidueCoding/RetainedResidueRecoveryCriterion.retained_residue_recovery_iff_product_capacity" href="#" target="_blank" rel="noopener"><code>retained_residue_recovery_iff_product_capacity</code></a></span></div>
+      <div class="lean" data-scenes="residue" hidden><span class="ok">LEAN ✓</span><span><span class="zh">任意抹除：模数都 ≥ 2、严格递增且两两互素时，抹去任意 s 个通道（保留任意 n − s 个）都能唯一恢复 Fin K，当且仅当 K ≤ 前 n − s 个模数之积；这个前缀积也是所有保留集合的乘积中最小的。已冻结：</span><span class="en">Arbitrary erasures: for moduli that are all ≥ 2, strictly increasing and pairwise coprime, every choice of n − s kept channels recovers Fin K if and only if K ≤ the product of the first n − s moduli; that prefix product is also the smallest product over all kept sets of that size. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ResidueCoding/ArbitraryCoordinateErasureCriterion.arbitrary_coordinate_erasure_criterion" href="#" target="_blank" rel="noopener"><code>arbitrary_coordinate_erasure_criterion</code></a></span></div>
+      <div class="lean" data-scenes="residue" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在选定的两两互素通道上，x ≤ y 的两个码字一致，当且仅当这些模数之积整除 y − x：候选之间总是相差保留模数之积的倍数。已冻结：</span><span class="en">On selected pairwise coprime channels, the code words of x ≤ y agree if and only if the product of those moduli divides y − x: candidates always differ by multiples of the kept product. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Arith/Coding/ResidueCodeDynamicRange.agree_on_iff_prod_dvd" href="#" target="_blank" rel="noopener"><code>agree_on_iff_prod_dvd</code></a></span></div>
+    </section>
+
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型诠释：把十天干、十二地支读成 ℤ₁₀ 与 ℤ₁₂（甲 = 0、子 = 0），把 mod 3、mod 4、mod 5、mod 7 读成地支三合、四仲、天干五合与七曜通道，是本书的建模选择，不是定理。</span><span class="en">Model: reading the ten stems and twelve branches as ℤ₁₀ and ℤ₁₂ (Jiǎ = 0, Zǐ = 0), and the channels mod 3, mod 4, mod 5 and mod 7 as the branch triads, the four seasons, the stem pairs and the seven luminaries, is this book's modelling choice, not a theorem.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数值演示，不是证明：轨道逐步迭代、周期按公式另算一遍再比对；候选逐个筛出 60 个日子，再用中国剩余公式另算一遍；最小距离与盲坐标数都穷举得到。页面只看 K = 60 这一个实例，一般结论来自 Lean 定理。</span><span class="en">A numerical illustration on the page, not a proof: the orbit is iterated step by step and its period recomputed by the formula; candidates are sieved from all 60 days and recomputed by the Chinese remainder formula; the minimum distance and the blind count are found by exhaustive search. The page only looks at the single case K = 60; the general statements come from the Lean theorems.</span></span></div>
+      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="60" step="any" value="0" aria-label="时间轴：走了几步，或真实的日子 t" data-aria-en="Rail: the number of steps, or the true day t">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span> · <kbd>O</kbd> <span class="zh">第二条轨道</span><span class="en">second orbit</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">棋盘的行是十天干 a = 0 … 9（甲 … 癸），列是十二地支 b = 0 … 11（子 … 亥），共 120 格。一天走一步：(a, b) → (a + 1 mod 10, b + 1 mod 12)。读者拖动的是走过的步数，或者真实的日子 t；不变的是 a − b 的奇偶。本页是数值演示，不是证明。</p>
+      <ol>
+        <li><b>轨道。</b>从甲子 (0, 0) 出发，t 步后到达 (t mod 10, t mod 12)。a − b 的奇偶从不改变，所以只走得到同奇偶的 60 格；页面一步步迭代，第一次回到 (0, 0) 是在第 60 步，再用斜积周期公式 10 · 12 / gcd(12, 10) 另算一遍。从甲丑 (0, 1) 出发的轨道走遍另外 60 格，两条轨道互不相交。</li>
+        <li><b>旬空。</b>每走完一旬（十天，天干一圈），地支只走过十支，空出两支；下一旬从空出的第一支接着走。页面逐旬算出空出的两支，并检查六旬之后每一支恰好空过一次。</li>
+        <li><b>余数通道。</b>把 t ∈ {0, …, 59} 写成码字 (t mod 3, t mod 4, t mod 5)，或加上 t mod 7。抹去一些通道后，页面在 60 个日子里逐个筛出与保留的余数一致的候选，再用中国剩余公式另算一遍：x ≡ Σ eᵢ rᵢ（mod P），P 是保留模数之积，候选就是 x、x + P、x + 2P …（小于 60 者）。P ≥ 60 时候选唯一。</li>
+        <li><b>最小距离。</b>页面穷举 60 个码字两两之间的汉明距离，得到最小距离 d，再穷举乘积小于 60 的通道子集，得到最大盲坐标数 b，与 d = n − b 比对：(3, 4, 5) 是 1 = 3 − 2，(3, 4, 5, 7) 是 2 = 4 − 2。</li>
+        <li><b>模型。</b>把通道读成三合、四仲、五合、七曜是本书的模型诠释。Lean 中的中国剩余定理讲的是两个互素模数；三通道 (3, 4, 5) 的双射由它用两次得到，是手工推导。</li>
+      </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch04-sexagenary-periods-and-residues.html#thm-xuan-ch04-skew-period-and-chinese-remainder" target="_top">第四章 · 斜积最小周期与中国剩余双射</a> · <a href="../../zh/ch04-sexagenary-periods-and-residues.html#thm-xuan-ch04-residue-capacity-and-erasure-recovery" target="_top">保留余数的乘积容量与任意抹除</a> · <a href="../../zh/ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.html#ex-xuan-ch04-s01-six-xun-parity-and-void-branches" target="_top">4.1 · 六甲旬空</a> · <a href="../../zh/ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.html#ex-xuan-ch04-s02-sunzi-dayan-and-erasure-decoding-audit" target="_top">4.2 · 单抹除解码</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">The rows of the board are the ten stems a = 0 … 9 (Jiǎ … Guǐ), the columns the twelve branches b = 0 … 11 (Zǐ … Hài): 120 cells. One day is one step: (a, b) → (a + 1 mod 10, b + 1 mod 12). The reader moves the number of steps, or the true day t; what never changes is the parity of a − b. The page is a numerical illustration, not a proof.</p>
+      <ol>
+        <li><b>The orbit.</b> From Jiǎ Zǐ (0, 0), after t steps the pair is (t mod 10, t mod 12). The parity of a − b never changes, so only the 60 cells of equal parity can be reached; the page iterates step by step, first returns to (0, 0) at step 60, and recomputes this with the skew-product formula 10 · 12 / gcd(12, 10). The orbit from Jiǎ Chǒu (0, 1) covers the other 60 cells, and the two orbits never meet.</li>
+        <li><b>The void branches.</b> Each decade (ten days, one round of the stems) passes through ten branches only and leaves two void; the next decade carries on from the first void one. The page works out the two void branches decade by decade and checks that after six decades each branch has been void exactly once.</li>
+        <li><b>Residue channels.</b> The day t ∈ {0, …, 59} is written as the code word (t mod 3, t mod 4, t mod 5), or with t mod 7 added. With some channels erased, the page sieves the candidates that agree with the kept residues from all 60 days, then recomputes them with the Chinese remainder formula x ≡ Σ eᵢ rᵢ (mod P), where P is the product of the kept moduli: the candidates are x, x + P, x + 2P, … below 60. When P ≥ 60 the candidate is unique.</li>
+        <li><b>Minimum distance.</b> The page computes the Hamming distance between every two of the 60 code words to find the minimum distance d, finds the largest blind set of channels (product below 60) by exhaustive search, and compares d with n − b: 1 = 3 − 2 for (3, 4, 5) and 2 = 4 − 2 for (3, 4, 5, 7).</li>
+        <li><b>The model.</b> Reading the channels as the branch triads, the four seasons, the stem pairs and the seven luminaries is this book's interpretation. The Chinese remainder theorem in Lean is about two coprime moduli; the bijection for the three channels (3, 4, 5) follows by using it twice, a hand derivation.</li>
+      </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch04-sexagenary-periods-and-residues.html#thm-xuan-ch04-skew-period-and-chinese-remainder" target="_top">Chapter 4 · The skew-product period and the Chinese remainder bijection</a> · <a href="../../en/ch04-sexagenary-periods-and-residues.html#thm-xuan-ch04-residue-capacity-and-erasure-recovery" target="_top">Product capacity and arbitrary erasures</a> · <a href="../../en/ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.html#ex-xuan-ch04-s01-six-xun-parity-and-void-branches" target="_top">4.1 · The void branches</a> · <a href="../../en/ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.html#ex-xuan-ch04-s02-sunzi-dayan-and-erasure-decoding-audit" target="_top">4.2 · Decoding one erasure</a></p>
+    </div>
+    <h3 class="evh"><span class="zh">全部依据</span><span class="en">All evidence</span></h3>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">中国剩余定理：m、n 互素时，ZMod(m · n) → ZMod m × ZMod n 的典范映射是双射。用在 (3, 4) 与 (12, 5) 上，得到 60 个日子与 60 个码字 (t mod 3, t mod 4, t mod 5) 一一对应（手工推导）。已冻结：</span><span class="en">The Chinese remainder theorem: for coprime m and n the canonical map ZMod(m · n) → ZMod m × ZMod n is bijective. Used on (3, 4) and on (12, 5) it matches the 60 days one to one with the 60 code words (t mod 3, t mod 4, t mod 5) (a hand derivation). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective" href="#" target="_blank" rel="noopener"><code>chinese_remainder_bijective</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">精确最小距离：模数都 ≥ 2、严格递增、两两互素，且 2 ≤ K ≤ 全部 n 个模数之积时，余数码的最小汉明距离等于 n 减去最大盲坐标数（乘积小于 K 的坐标集的最大基数）。已冻结：</span><span class="en">Exact minimum distance: for moduli that are all ≥ 2, strictly increasing and pairwise coprime, and 2 ≤ K ≤ the product of all n moduli, the minimum Hamming distance of the residue code is n minus the largest number of blind coordinates (the largest set whose product is below K). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/Arith/Coding/ExactResidueCodeMinimumDistance.exact_residue_code_minimum_distance" href="#" target="_blank" rel="noopener"><code>exact_residue_code_minimum_distance</code></a></span></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

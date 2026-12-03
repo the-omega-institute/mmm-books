@@ -1,0 +1,34 @@
+{
+  "title": "From Taiji to Agency: Six Chapters, Six Checks",
+  "title_zh": "从太极到立命：六章六算",
+  "summary": "One result and one hand check per chapter: two poles and the four images, the 64 hexagrams as corners of the 6-cube (shells 1, 6, 15, 20, 15, 6, 1), the five phases in Z5 with doubling turning generation into overcoming, the 60-day stem-branch cycle and the Chinese remainder theorem, the Luo Shu's eight lines of 15 in base three, and one forecast with opposite optimal actions under two losses. Seven Lean theorems; every match of a traditional symbol to a structure is a model interpretation, never a forecast.",
+  "summary_zh": "每章一条核心结论配一个可手算的小例：两极与四象、六十四卦即六维超立方体的顶点（分层 1、6、15、20、15、6、1）、五行即 ℤ₅ 且倍乘把相生变为相克、六十甲子周期与中国剩余定理、洛书八线皆 15 的三进制解释，以及同一预测在两种损失下的相反最优行动。七条 Lean 定理；象数与结构的每一处对位都只是模型诠释，绝不作占验。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-03",
+  "duration": "0:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · four images, hexagram cube, Z5 pentagon and pentagram, stem-branch grid, Luo Shu in base three, two loss tables",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool",
+    "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips",
+    "D5/S3/Combinatorics/Graph/Hypercube.hypercube_regular",
+    "D5/S3/FiniteGroups/CyclicPrimePowerAction.prime_automorphism_fixedPointFree",
+    "D5/S1/Dynamics/PeriodicOrbits/SkewZModOrder.skew_minimalPeriod_zmod",
+    "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective",
+    "D5/S3/ConceptDynamics/Decision/SamePredictionOppositeOptima.same_prediction_opposite_unique_optima"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-xuanxue_from-taiji-to-agency_720p_narrated.mp4",
+    "cover": "omega-xuanxue_from-taiji-to-agency_cover.jpg"
+  }
+}

@@ -1,0 +1,6 @@
+/* OBSERVER//CUTS: the shared lab layout (../assets/theme.css) carries the page; colours come from the tokens. */
+#cv { cursor: pointer; touch-action: none; }
+/* The kernel matrix and the stations need room even in a short full lab. Cited figures fit their frame. */
+.lab .center > #stage { min-height: 390px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.deck .chips { flex-wrap: wrap; }
