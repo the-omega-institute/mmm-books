@@ -49,7 +49,7 @@ $$
 | **有向因缘无环偏序** | `reachable_partial_order` | $\operatorname{AcyclicEdge}(\mathrm{edge}) \implies \operatorname{Reachable}(\mathrm{edge})$ 自反、传递、反对称 | 单层条件支托图无有向环时构成严格偏序，因支与果支层次分明 |
 | **特化与下集闭包对偶** | `upset_minimal_open`, `specializes_iff_reverse` | $\operatorname{Specializes}(x,y) \iff \mathrm{relation}(y,x)$，故 $\overline{\{x\}} = \operatorname{downset}(x)$ | 顺观生起对应极小开邻域 $\operatorname{upset}(x)$，逆观溯源对应单点拓扑闭包 $\operatorname{downset}(x)$ |
 | **缺一不可与全局极小** | `inclusionMinimal_iff_deletionMinimal` | 单调性下 $\operatorname{InclusionMinimalSupport} \iff \operatorname{DeletionMinimalSupport}$ | 检验一组因缘是否为极小支集，只需逐一测试剥离每一单缘是否导致果法不生 |
-| **规范极小命中割集** | `source_cutset_inclusion_minimal_hitting_duality` | $\operatorname{IsSourceCut}(R) \iff \forall S_{\min},\ (R \cap S_{\min}).\mathrm{Nonempty}$ | 灭谛断惑必须且只需截断每一条包含极小因缘路径的少なくとも一处关节点 |
+| **规范极小命中割集** | `source_cutset_inclusion_minimal_hitting_duality` | $\operatorname{IsSourceCut}(R) \iff \forall S_{\min},\ (R \cap S_{\min}).\mathrm{Nonempty}$ | 灭谛断惑必须且只需截断每一条包含极小因缘路径的至少一处关节点 |
 | **开放域无穷极小支集** | `InfiniteMinimalCertifiedSupports.result` | 存在满足 `SourceLaws` 的可判定证明核，同一目标拥有可数无穷个极小支集 $\{a_n, q\}$ | 若不对候选助缘域作有限约束，同一烦恼果可由无穷多条独立支集引发，故阿毗达磨必须先做有限法相分类 |
 
 最后，为什么佛教阿毗达磨（如《俱舍论》卷九对十二有支的“三世两重因果”或“刹那缘起”分类）坚持将无始轮回的万千助缘归纳为**十二有支**或有限的五蕴、十二处、十八界？形式化反例定理 `InfiniteMinimalCertifiedSupports.result`（**`LEAN ✓`**）给出了深刻的数学理由：如果不预先将候选条件源限制在有限分类域 $\mathrm{Fintype}\,\mathrm{Source}$ 内，那么即便在一个完全满足源可靠性、支集见证性与无矛盾性（`SourceLaws`）的可判定命题核 `kernel` 中，单一目标命题 $q$ 也完全可能拥有**无穷多个**包含极小认证支集 $\operatorname{pair}(n) = \{a_n, q\}$（$n \in \mathbb{N}$）！
