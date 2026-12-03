@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUCK//AGENDA 运气与议程 · 道德运气商、标度翻转与多数循环</title>
-<meta name="description" content="运气与议程 · 道德运气商、标度翻转与多数循环 · Luck and agenda · the moral-luck quotient, scale reversal and majority cycles">
+<meta name="description" content="同一份由主体掌握的输入，可以因主体之外的因素得到不同的结论：同样的鲁莽决定，撞没撞上人评价不同；各学说内部的排序一项不变，换一组标度选择就翻转；选票一张不改，换一个议程当选者就换人。道德运气可以精确修复：把同控制或同评价的状态粘合起来，得到的就是只看控制时最细的公正评价。The same input that the agent holds can lead to different verdicts because of something outside the agent: the same reckless decision is judged differently depending on whether someone was hit; with every ranking inside each doctrine unchanged, another pair of scales flips the choice; with not one ballot changed, another agenda changes the winner. Moral luck can be repaired exactly: glue together the states with the same control or the same evaluation, and what remains is the finest fair evaluation that looks only at control.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,19 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="luck-and-agenda">
-<!-- A working stage-first page. Replace the unit circle with your subject and keep the shape:
-     the stage is the page; each experiment card is one figure a chapter can cite; every claim is labelled.
-     Read skills/book-viz/SKILL.md before changing anything, and look at the result (node tools/node/viz-shots.mjs). -->
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="LUCK//AGENDA">LUCK<b>//</b>AGENDA</h1>
       <div class="tagline">
-        <span class="zh">运气与议程 · 道德运气商、标度翻转与多数循环 · <em>用一句读者能复述的话说出这个页面的结论</em></span>
-        <span class="en">Luck and agenda · the moral-luck quotient, scale reversal and majority cycles · <em>say the point of the page in one sentence a reader could repeat</em></span>
+        <span class="zh">运气与议程 · <em>同样的输入，结论却由主体之外的东西决定：运气、标度与议程</em></span>
+        <span class="en">Luck and agenda · <em>the same input, a verdict settled by something outside the agent: luck, scales, the agenda</em></span>
       </div>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill" id="pillAngle">θ <strong>—</strong></span>
-      <span class="pill hot" id="pillSum"><span class="zh">平方和</span><span class="en">SUM</span> <strong>1</strong></span>
+      <span class="pill hot" id="pillScene"><span class="zh">场景</span><span class="en">SCENE</span> <strong>—</strong></span>
+      <span class="pill" id="pillKey"><span id="pillKeyName"></span> <strong>—</strong></span>
       <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
     </div>
   </header>
@@ -38,36 +35,70 @@
   <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
-      <!-- one card = one named situation with one sentence of explanation; a chapter cites it with preset="<id>" -->
       <div class="presets cards" id="presets">
-        <button class="preset" data-preset="shadow" aria-pressed="false"><span class="code">ALL-SHADOW</span><span class="cn zh">全是影子</span><span class="cn en">All shadow</span></button>
-        <button class="preset" data-preset="even" aria-pressed="false"><span class="code">EVEN</span><span class="cn zh">45°：一半一半</span><span class="cn en">45°: half and half</span></button>
-        <button class="preset" data-preset="height" aria-pressed="false"><span class="code">ALL-HEIGHT</span><span class="cn zh">全是高度</span><span class="cn en">All height</span></button>
-        <button class="preset" data-preset="sweep" aria-pressed="false"><span class="code">SWEEP</span><span class="cn zh">转一圈：平方和不动</span><span class="cn en">Once around: the sum stays put</span></button>
+        <button class="preset" data-preset="nagel" aria-pressed="false"><span class="code">NAGEL</span><span class="cn zh">同样鲁莽，撞没撞人评价不同</span><span class="cn en">Equally reckless, judged by whether someone was hit</span></button>
+        <button class="preset" data-preset="gauguin" aria-pressed="false"><span class="code">GAUGUIN</span><span class="cn zh">四条人生路径粘成两类</span><span class="cn en">Four life paths glue into two classes</span></button>
+        <button class="preset" data-preset="history" aria-pressed="false"><span class="code">HISTORY</span><span class="cn zh">同一终局，评价不同：只看结果不够</span><span class="cn en">One outcome, two verdicts: outcomes are not enough</span></button>
+        <button class="preset" data-preset="reversal" aria-pressed="false"><span class="code">REVERSAL</span><span class="cn zh">排序不变，换标度选择就翻转</span><span class="cn en">Rankings fixed, new scales flip the choice</span></button>
+        <button class="preset" data-preset="cycle" aria-pressed="false"><span class="code">CYCLE</span><span class="cn zh">三张传递的选票，多数成环</span><span class="cn en">Three transitive ballots, a majority cycle</span></button>
+        <button class="preset" data-preset="agenda" aria-pressed="false"><span class="code">AGENDA</span><span class="cn zh">定顺序的人定结果</span><span class="cn en">Whoever sets the order sets the result</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
-      <h2><span class="zh">角度</span><span class="en">Angle</span><span class="aside">θ</span></h2>
-      <div class="field">
-        <label for="theta"><span class="zh">角度 θ</span><span class="en">Angle θ</span><small class="zh">也可以在圆上直接拖动</small><small class="en">or drag the point on the circle</small></label><output id="oTheta" for="theta">60°</output>
-        <input type="range" id="theta" min="0" max="360" step="1" value="60">
+
+    <section class="panel sec" data-scenes="luck">
+      <h2><span class="zh">案例与读出</span><span class="en">Case and readout</span><span class="aside">control · evaluation</span></h2>
+      <div class="chips" id="worldChips" role="group" aria-label="案例" data-aria-en="Case">
+        <button class="chip" data-world="nagel" aria-pressed="false"><span class="zh">内格尔的司机</span><span class="en">Nagel's drivers</span></button>
+        <button class="chip" data-world="gauguin" aria-pressed="true"><span class="zh">高更的四条路径</span><span class="en">Gauguin's four paths</span></button>
       </div>
+      <div class="sub-h"><span class="zh">列按哪个读出分</span><span class="en">Columns follow which readout</span></div>
+      <div class="chips" id="readoutChips" role="group" aria-label="读出" data-aria-en="Readout">
+        <button class="chip" data-readout="control" aria-pressed="true"><span class="zh">可控抉择 <span class="keepcase">control</span></span><span class="en">what the agent controls, <span class="keepcase">control</span></span></button>
+        <button class="chip" data-readout="endpoint" aria-pressed="false"><span class="zh">艺术终局 <span class="keepcase">endpoint</span></span><span class="en">the outcome, <span class="keepcase">endpoint</span></span></button>
+      </div>
+      <div class="sub-h"><button class="chip" id="resetLuck"><span class="zh">恢复正文的表</span><span class="en">Restore the table of the text</span></button></div>
+      <p class="note"><span class="zh">每一格是一对（读出值，评价）。点一个状态再点另一格，或直接把它拖过去，就改了它的读出与评价；见证对、能否写成 g ∘ 读出、公正类都会重算。时间轴逐对施加“同读出或同评价”的粘合。</span><span class="en">Each cell is a pair (readout value, evaluation). Click a state and then another cell, or drag it there, to change its readout and its evaluation; the witness pairs, whether the evaluation is g ∘ readout, and the fair classes are all recomputed. The rail applies the gluing “same readout or same evaluation” one pair at a time.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="scale" hidden>
+      <h2><span class="zh">两组标度</span><span class="en">The scales</span><span class="aside">α, β &gt; 0</span></h2>
+      <div class="field">
+        <label for="alpha"><span class="zh">学说 true 选 true 的收益 α（起点）</span><span class="en">Payoff α of true under doctrine true (start)</span></label>
+        <output for="alpha" id="alphaOut"></output>
+        <input type="range" id="alpha" min="1" max="16" step="1" value="12" aria-label="α 滑块" data-aria-en="Slider for α">
+      </div>
+      <div class="field">
+        <label for="beta"><span class="zh">学说 false 选 false 的收益 β（起点）</span><span class="en">Payoff β of false under doctrine false (start)</span></label>
+        <output for="beta" id="betaOut"></output>
+        <input type="range" id="beta" min="1" max="16" step="1" value="4" aria-label="β 滑块" data-aria-en="Slider for β">
+      </div>
+      <p class="note"><span class="zh">两个学说各占 1/2。时间轴把起点 (α, β) 逐步换成 (β, α)：每个学说内部的比较始终不变，看期望效用的选择在哪里翻转。也可以在舞台的平面上直接点选起点。</span><span class="en">The two doctrines have probability 1/2 each. The rail swaps the start (α, β) step by step into (β, α): the comparisons inside each doctrine never change; watch where the expected-utility choice flips. You can also pick the start directly on the plane of the stage.</span></p>
+    </section>
+
+    <section class="panel sec" data-scenes="vote" hidden>
+      <h2><span class="zh">选票与议程</span><span class="en">Ballots and agendas</span><span class="aside">Fin 3</span></h2>
+      <div class="chips" id="phaseChips" role="group" aria-label="时间轴走什么" data-aria-en="What the rail steps through">
+        <button class="chip" data-phase="cycle" aria-pressed="true"><span class="zh">逐对计票</span><span class="en">Pairwise counts</span></button>
+        <button class="chip" data-phase="agenda" aria-pressed="false"><span class="zh">六个议程</span><span class="en">The six agendas</span></button>
+      </div>
+      <div class="sub-h"><button class="chip" id="resetVote"><span class="zh">恢复拉丁方选票</span><span class="en">Restore the Latin-square ballots</span></button></div>
+      <p class="note"><span class="zh">点一位选民的选票，就换成下一种排序（共 6 种），多数关系、可表示的排序与各议程的赢家随之重算。点议程表的一行，直接跳到那个议程。</span><span class="en">Click a voter's ballot to switch it to the next of the 6 rankings; the majority relation, the orderings that represent it and the winner of every agenda are recomputed. Click a row of the agenda table to jump to that agenda.</span></p>
     </section>
   </aside>
 
   <main class="center">
-    <div class="stage still" id="stage" data-thumb aria-label="单位圆上的一点，它在横轴上的影子与它的高度" data-aria-en="A point on the unit circle, its shadow on the horizontal axis and its height">
+    <div class="stage still" id="stage" data-thumb aria-label="舞台：按读出与评价排成的格子与公正类；两组标度下的期望效用；三张选票、多数关系与议程" data-aria-en="Stage: the grid of readout and evaluation with the fair classes; the expected utilities under two scales; three ballots, the majority relation and the agendas">
       <canvas class="fill" id="cv"></canvas>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
-      <div class="hud-bl">
-        <span><i class="sw cy"></i><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></span>
-        <span><i class="sw mg"></i><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></span>
-        <span><i class="sw am"></i><span class="zh">当前的点</span><span class="en">the current point</span></span>
+      <div class="hud-tr chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+        <button class="chip" data-scene="luck" aria-pressed="true"><span class="zh">道德运气</span><span class="en">Moral luck</span></button>
+        <button class="chip" data-scene="scale" aria-pressed="false"><span class="zh">标度</span><span class="en">Scales</span></button>
+        <button class="chip" data-scene="vote" aria-pressed="false"><span class="zh">投票</span><span class="en">Voting</span></button>
       </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -76,31 +107,41 @@
     </div>
     <div class="strip">
       <section class="panel">
-        <div class="head"><h2><span class="zh">两个平方此消彼长</span><span class="en">One square grows as the other shrinks</span></h2><span id="plotMeta"></span></div>
-        <canvas id="plot" aria-label="cos²θ 与 sin²θ 随角度的变化" data-aria-en="cos²θ and sin²θ against the angle"></canvas>
+        <div class="head"><h2 id="pATitle"></h2><span id="pAMeta"></span></div>
+        <canvas id="plotA" aria-label="本场景的第一张小图" data-aria-en="First small plot of the scene"></canvas>
+      </section>
+      <section class="panel">
+        <div class="head"><h2 id="pBTitle"></h2><span id="pBMeta"></span></div>
+        <canvas id="plotB" aria-label="本场景的第二张小图" data-aria-en="Second small plot of the scene"></canvas>
       </section>
     </div>
   </main>
 
   <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec" id="readouts" aria-live="polite">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">cos² + sin²</span></h2>
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="roAside"></span></h2>
       <dl class="ro">
-        <div class="key"><dt><span class="zh">影子² + 高度²</span><span class="en">shadow² + height²</span></dt><dd><b id="roSum">—</b><span id="roSumSub"></span></dd></div>
-        <div class="c"><dt><span class="zh">影子 cos θ</span><span class="en">shadow cos θ</span></dt><dd id="roCos">—</dd></div>
-        <div class="m"><dt><span class="zh">高度 sin θ</span><span class="en">height sin θ</span></dt><dd id="roSin">—</dd></div>
+        <div class="key"><dt id="ro0t"></dt><dd><b id="ro0"></b></dd></div>
+        <div class="wide"><dt id="ro1t"></dt><dd id="ro1"></dd></div>
+        <div class="wide"><dt id="ro2t"></dt><dd id="ro2"></dd></div>
+        <div class="wide"><dt id="ro3t"></dt><dd id="ro3"></dd></div>
+        <div class="wide"><dt id="ro4t"></dt><dd id="ro4"></dd></div>
+        <div class="wide"><dt id="ro5t"></dt><dd id="ro5"></dd></div>
       </dl>
       <p class="note" id="roNote"></p>
+      <div class="lean" data-scenes="luck"><span class="ok">LEAN ✓</span><span><span class="zh">X、B、L 都是有限类型且 X 非空时，对 control : X → B 与 evaluation : X → L：存在 g : B → L 使 evaluation = g ∘ control（控制原则），当且仅当不存在 x、y 使 control x = control y 而 evaluation x ≠ evaluation y（道德运气见证）。已冻结：</span><span class="en">For finite types X, B, L with X nonempty, and control : X → B, evaluation : X → L: there is g : B → L with evaluation = g ∘ control (the control principle) exactly when there are no x, y with control x = control y and evaluation x ≠ evaluation y (a moral-luck witness). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff" href="#" target="_blank" rel="noopener"><code>moral_luck_descent_iff</code></a></span></div>
+      <div class="lean" data-scenes="luck"><span class="ok">LEAN ✓</span><span><span class="zh">X 非空。令 fairKernel 为 ker(evaluation) 与 ker(control) 生成的等价关系（“同评价或同控制”的等价闭包），fairEvaluation 为到商集的投影：它通过 evaluation 分解，也通过 control 分解；任何同时通过 evaluation 与 control 分解的 candidate，也通过 fairEvaluation 分解。已冻结：</span><span class="en">X nonempty. Let fairKernel be the equivalence relation generated by ker(evaluation) and ker(control), the equivalence closure of “same evaluation or same control”, and fairEvaluation the projection onto its quotient: it factors through evaluation and through control, and every candidate that factors through both evaluation and control also factors through fairEvaluation. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/MoralLuck/MaximalControlCompatibleEvaluation.maximal_control_compatible_evaluation" href="#" target="_blank" rel="noopener"><code>maximal_control_compatible_evaluation</code></a></span></div>
+      <div class="lean" data-scenes="luck" data-worlds="gauguin"><span class="ok">LEAN ✓</span><span><span class="zh">对 endpoint : Path → Outcome 与 evaluation : Path → Evaluation：若有两条路径终局相同而评价不同，就不存在 outcomeEvaluation : Outcome → Evaluation 使 evaluation = outcomeEvaluation ∘ endpoint。已冻结：</span><span class="en">For endpoint : Path → Outcome and evaluation : Path → Evaluation: if two paths have the same endpoint and different evaluations, there is no outcomeEvaluation : Outcome → Evaluation with evaluation = outcomeEvaluation ∘ endpoint. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/NormativeStructure/HistorySensitiveOutcomeReductionObstruction.history_sensitive_evaluation_not_outcome_reducible" href="#" target="_blank" rel="noopener"><code>history_sensitive_evaluation_not_outcome_reducible</code></a></span></div>
+      <div class="lean" data-scenes="scale" hidden><span class="ok">LEAN ✓</span><span><span class="zh">两个学说的概率各为 1/2，u(true, true) = α、u(false, false) = β、其余为 0。存在正数 α₁、β₁、α₂、β₂：在 (α₁, β₁) 下学说 true 严格偏好 true、学说 false 严格偏好 false；对每个学说 d 与行动 a、a′，u 在两组标度下对 a、a′ 的严格比较相同；而期望效用在 (α₁, β₁) 下选 true，在 (α₂, β₂) 下选 false。已冻结：</span><span class="en">Two doctrines with probability 1/2 each, u(true, true) = α, u(false, false) = β and 0 otherwise. There are positive α₁, β₁, α₂, β₂ such that under (α₁, β₁) doctrine true strictly prefers true and doctrine false strictly prefers false; for every doctrine d and actions a, a′, the strict comparison of a with a′ is the same under both pairs of scales; and expected utility chooses true under (α₁, β₁) and false under (α₂, β₂). Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/DecisionValueScale/NormativeScaleChoiceNonuniqueness.normative_scale_choice_nonuniqueness" href="#" target="_blank" rel="noopener"><code>normative_scale_choice_nonuniqueness</code></a></span></div>
+      <div class="lean" data-scenes="vote" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在 Fin 3 上，三位选民的排序 0 ≻ 1 ≻ 2、1 ≻ 2 ≻ 0、2 ≻ 0 ≻ 1 各自传递且完备；至少两人偏好即多数偏好，多数关系含 0 ≻ 1、1 ≻ 2、2 ≻ 0，不传递，也不存在 utility : Fin 3 → ℝ 使多数偏好 x 于 y 时 utility x &gt; utility y。已冻结：</span><span class="en">On Fin 3, the voters' rankings 0 ≻ 1 ≻ 2, 1 ≻ 2 ≻ 0 and 2 ≻ 0 ≻ 1 are each transitive and complete; with majority meaning at least two voters, the majority relation contains 0 ≻ 1, 1 ≻ 2 and 2 ≻ 0, is not transitive, and there is no utility : Fin 3 → ℝ with utility x &gt; utility y whenever a majority prefers x to y. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Aggregation/IndividualRationalityMajorityCycle.individual_rationality_majority_cycle" href="#" target="_blank" rel="noopener"><code>individual_rationality_majority_cycle</code></a></span></div>
+      <div class="lean" data-scenes="vote" hidden><span class="ok">LEAN ✓</span><span><span class="zh">对任意线性序 Utility，不存在 u : Fin 3 → Utility，使这一选票组合下多数偏好 x 于 y 时 u x &gt; u y。已冻结：</span><span class="en">For any linear order Utility, there is no u : Fin 3 → Utility with u x &gt; u y whenever a majority of these ballots prefers x to y. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Aggregation/MajorityCycleNotScalarOrder.majority_cycle_not_scalar_order" href="#" target="_blank" rel="noopener"><code>majority_cycle_not_scalar_order</code></a></span></div>
+      <div class="lean" data-scenes="vote" hidden><span class="ok">LEAN ✓</span><span><span class="zh">在同一多数关系下，议程 (first, second, final) 先比前两位、胜者再对第三位。对每个 d ∈ Fin 3 都有一个三人各出现一次的议程使 d 胜出；且有两个不同的议程胜者不同。已冻结：</span><span class="en">Under the same majority relation, an agenda (first, second, final) compares the first two and then their winner with the third. For every d ∈ Fin 3 there is an agenda using each candidate once that makes d win; and two different agendas have different winners. Frozen: </span><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/Aggregation/AgendaPower.agenda_power" href="#" target="_blank" rel="noopener"><code>agenda_power</code></a></span></div>
     </section>
+
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <!-- To cite a theorem of trureturing.lock.json, copy a green box from templates/viz/README.md ("LEAN ✓" with a
-           link that carries the GID), list the GID under "lean" in visualizations.json and run ./tbook pin --refresh.
-           Green is for the theorems the book's text cites with lean=. A theorem frozen in trureturing that no theorem
-           environment of the text cites goes in a neutral "FROZEN" box (class="lean frozen", same link; not listed
-           under "lean"). -->
-      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">起始模板的占位说明：cos²θ + sin²θ = 1 是勾股定理，这里没有引用任何冻结的 Lean 定理。把这一框换成你的页面真正依据的定理。</span><span class="en">Placeholder of the starter: cos²θ + sin²θ = 1 is the Pythagorean theorem, and no frozen Lean theorem is cited here. Replace this box with the theorems your page really rests on.</span></span></div>
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都是按双精度实时算出的数值演示，不是证明。</span><span class="en">Every number on the page is computed live in double precision: an illustration, not a proof.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的有限核对，不是证明：见证对逐对找出；“能否写成 g ∘ 读出”穷举全部 g : B → L；公正类由并查集逐对粘合；同时粗于两个核的划分在全部划分里枚举；期望效用按 1/2 精确求和，学说内的 8 项比较逐项核对；多数关系、13 种可含平局的排序与 6 个议程逐一枚举。改过的表与选票也照此重算，但 Lean 定理只就正文的表、标度存在性与拉丁方选票作出陈述。</span><span class="en">Finite checks on the page, not a proof: witness pairs are found pair by pair; “is the evaluation g ∘ readout” tries every g : B → L; the fair classes come from a union–find gluing pair by pair; the partitions coarser than both kernels are enumerated among all partitions; expected utilities are summed exactly with weights 1/2, and the 8 comparisons inside the doctrines are checked one by one; the majority relation, the 13 orderings with ties allowed and the 6 agendas are enumerated. Edited tables and ballots are recomputed the same way, but the Lean theorems speak only of the general criteria, of the existence of the scales, and of the Latin-square ballots.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">诠释：把内格尔的司机与高更的四条路径读成控制、终局与评价的取值，把学说 true、false 读成义务论与后果论，把三位选民读成一个议会，都是本书正文为哲学论题选的模型；表中的标签取自正文的手算例。</span><span class="en">Interpretation: reading Nagel's drivers and Gauguin's four paths as values of control, outcome and evaluation, the doctrines true and false as deontology and consequentialism, and the three voters as an assembly, are models the text chooses for the philosophical theses; the labels in the tables come from its worked examples.</span></span></div>
       <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
@@ -115,10 +156,10 @@
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
-      <input type="range" id="now" min="0" max="360" step="any" value="60" aria-label="角度" data-aria-en="Angle">
+      <input type="range" id="now" min="0" max="1" step="any" value="0" aria-label="时间轴：已粘合的对、标度互换的进度、已计票的对或已走完的议程" data-aria-en="Rail: pairs glued, progress of the swap of scales, pairs counted or agendas run">
     </div>
     <div class="keys">
-      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">每次 15°</span><span class="en">15° at a time</span>
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span> · <kbd>1</kbd>–<kbd>3</kbd> <span class="zh">场景</span><span class="en">scene</span>
     </div>
   </footer>
 </div>
@@ -127,21 +168,25 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 这个页面在演示什么</span><span class="en">Theory interface · what this page shows</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
     <div class="zh">
-      <p class="lede">用两三句话说明：页面画的是什么对象，读者拖动的是什么，哪个量保持不变。并说明本页是数值演示，不是证明。</p>
+      <p class="lede">三个场景是同一种现象：主体掌握的输入不变，结论却随主体之外的东西改变。第一种可以精确修复，后两种是聚合的边界。本页是有限情形的数值演示，不是证明。</p>
       <ol>
-        <li><b>依据的章节。</b>写出本书的章节（相对链接，如 <code>../../zh/chapter.html#thm-…</code>，加 <code>target="_top"</code>）。</li>
-        <li><b>已验证的定理。</b>逐条写出陈述与 <code>data-lean-gid</code> 链接；陈述与 Lean 一致，不夸大。</li>
-        <li><b>示意与简化。</b>哪些是为了画面选定的模型，哪些是文献结果、未在本书形式化，哪些仍是开放问题。</li>
+        <li><b>道德运气。</b>每个状态放进一格：列是读出值（主体能控制的抉择，或高更案例里的艺术终局），行是评价。同一列里评价不同的两个状态是见证对（品红）：只要有一对，评价就写不成 g ∘ 读出，页面穷举全部 g 核对这一点。时间轴逐对施加“同读出或同评价”的粘合，粘到底剩下的类就是公正评价：它只看读出，又尽量保留原评价的区分；任何同时只看评价、只看读出的划分都比它粗。行与列按类重排之后，每一类恰好是一个对角块。</li>
+        <li><b>标度。</b>两个学说各占 1/2，学说 true 下选 true 得 α，学说 false 下选 false 得 β，其余为 0。只要 α、β 为正，两个学说内部的排序就不变；期望效用却是 α/2 与 β/2 的比较，所以 α &gt; β 选 true，α &lt; β 选 false。时间轴把 (α, β) 换成 (β, α)，选择在 α = β 处翻转。</li>
+        <li><b>投票。</b>三张选票各自是一个传递、完备的排序；逐对计票，两人以上偏好即多数胜出。拉丁方选票下三对都是 2 : 1，多数关系成环，13 种可含平局的排序里没有一种与它一致。两两淘汰时最后进场的人总是赢，于是议程能让任何人当选。改一张选票，循环可能被打破，出现一个所有议程都选出的孔多塞赢家。</li>
       </ol>
+      <p class="lede refs">书中：<a href="../../zh/ch06-ethics-agency-and-political-philosophy.html#thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry" target="_top">第六章 · 道德运气下降与最大控制相容商</a> · <a href="../../zh/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html#thm-wp-ch06-s01-practical-decision-sufficiency-and-scale-nonuniqueness" target="_top">6.1 标度翻转</a> · <a href="../../zh/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html#thm-wp-ch06-s01-descriptive-normative-separation-and-history-sensitivity" target="_top">6.1 历史敏感评价</a> · <a href="../../zh/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html#thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient" target="_top">6.1 控制原则与公正评价商</a> · <a href="../../zh/ch06-s02-hohfeldian-rights-and-rawlsian-veil-of-ignorance.html#thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits" target="_top">6.2 多数循环与议程权力</a></p>
     </div>
     <div class="en">
-      <p class="lede">Say in two or three sentences what object the page draws, what the reader moves, and which quantity stays the same. Say that the page is a numerical illustration, not a proof.</p>
+      <p class="lede">The three scenes show one phenomenon: the input the agent holds stays the same, and the verdict changes with something outside the agent. The first case can be repaired exactly; the other two mark the limits of aggregation. The page is a numerical illustration of finite cases, not a proof.</p>
       <ol>
-        <li><b>The chapters behind it.</b> Name the sections of this book (relative links such as <code>../../en/chapter.html#thm-…</code>, with <code>target="_top"</code>).</li>
-        <li><b>Verified theorems.</b> State each one as Lean states it, with its <code>data-lean-gid</code> link; do not overstate.</li>
-        <li><b>Models and simplifications.</b> What was chosen for the picture, what is a literature result not formalized in this book, and what is still open.</li>
+        <li><b>Moral luck.</b> Each state sits in a cell: the column is its readout value (the choice the agent controls, or, in Gauguin's case, the artistic outcome) and the row is its evaluation. Two states in one column with different evaluations form a witness pair (magenta): a single such pair means the evaluation cannot be written as g ∘ readout, which the page checks by trying every g. The rail applies the gluing “same readout or same evaluation” one pair at a time; the classes left at the end are the fair evaluation, which looks only at the readout while keeping as many distinctions of the evaluation as possible; every partition that depends only on the evaluation and only on the readout is coarser. Once rows and columns are reordered by class, each class is exactly one diagonal block.</li>
+        <li><b>Scales.</b> Two doctrines with probability 1/2 each: true under doctrine true pays α, false under doctrine false pays β, and everything else pays 0. As long as α and β are positive, the rankings inside the two doctrines stay the same; expected utility, however, compares α/2 with β/2, so α &gt; β chooses true and α &lt; β chooses false. The rail swaps (α, β) into (β, α), and the choice flips at α = β.</li>
+        <li><b>Voting.</b> Each of the three ballots is a transitive, complete ranking; counting pair by pair, a candidate preferred by at least two voters wins. With the Latin-square ballots all three pairs go 2 : 1, the majority relation is a cycle, and none of the 13 orderings with ties allowed agrees with it. In pairwise elimination the last entrant always wins, so the agenda can make anyone the winner. Change one ballot and the cycle may break, leaving a Condorcet winner that every agenda elects.</li>
       </ol>
+      <p class="lede refs">In the book: <a href="../../en/ch06-ethics-agency-and-political-philosophy.html#thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry" target="_top">Chapter 6 · Moral-luck descent and the maximal control-compatible quotient</a> · <a href="../../en/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html#thm-wp-ch06-s01-practical-decision-sufficiency-and-scale-nonuniqueness" target="_top">6.1 Scale reversal</a> · <a href="../../en/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html#thm-wp-ch06-s01-descriptive-normative-separation-and-history-sensitivity" target="_top">6.1 History-sensitive evaluation</a> · <a href="../../en/ch06-s01-aristotelian-practical-syllogism-and-moral-luck.html#thm-wp-ch06-s01-kantian-control-descent-and-moral-luck-quotient" target="_top">6.1 Control principle and the fair quotient</a> · <a href="../../en/ch06-s02-hohfeldian-rights-and-rawlsian-veil-of-ignorance.html#thm-wp-ch06-s02-republican-contestability-and-democratic-aggregation-limits" target="_top">6.2 Majority cycles and agenda power</a></p>
     </div>
+    <h3 class="evh"><span class="zh">全部依据</span><span class="en">All evidence</span></h3>
+    <div id="allEvidence"></div>
   </div>
 </div>
 <script src="main.js"></script>

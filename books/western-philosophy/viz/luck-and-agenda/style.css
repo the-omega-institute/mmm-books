@@ -1,3 +1,18 @@
-/* LUCK//AGENDA: the shared lab layout (../assets/theme.css) carries the page. Put here only what belongs to this
-   visualization alone; colours come from the tokens (var(--cyan) …), never from hex values. */
-#cv { cursor: grab; touch-action: none; }
+/* LUCK//AGENDA: the shared lab layout (../assets/theme.css) plus the controls of the three scenes. Colours come from
+   the tokens (var(--cyan) …), never from hex values. */
+#cv { cursor: default; touch-action: none; }
+#stage { container-type: inline-size; }
+/* the grid beside its table, the plane beside the bars, the ballots beside the agendas need room even in a short full
+   lab; cited figures fit their frame */
+.lab .center > #stage { min-height: 380px; }
+:root[data-embed][data-figure] .lab .center > #stage { min-height: 0; }
+.sub-h { margin: 10px 0 4px; font-size: 11.5px; color: var(--dim); }
+.sheet .evh { margin: 16px 0 6px; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+@container (max-width: 560px) {
+  .hud-tl .sub { font-size: 11px; }
+  .hud-bl { font-size: 10.5px; }
+}
+/* amber marks only the current step or pick: the title, the tagline emphasis and the drawer's bold words take other tokens */
+.hud-tl .big { color: var(--sigma); }
+.tagline em { color: var(--cyan); }
+.sheet li b { color: var(--cyan); }
