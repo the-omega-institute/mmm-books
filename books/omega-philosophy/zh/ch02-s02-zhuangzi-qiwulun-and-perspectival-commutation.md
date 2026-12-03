@@ -54,6 +54,12 @@
 4. 在 `PluralIdentityTheoryJudgments.lean` 中，对比常值布尔概念 $q_1(b) := \mathrm{true}$ 与恒等布尔概念 $q_2(b) := b$：$q_1(\mathrm{false}) = q_1(\mathrm{true})$ 给出了在视角 $q_1$ 下的同一性，而 $q_2(\mathrm{false}) \ne q_2(\mathrm{true})$ 给出了在视角 $q_2$ 下的相异性。完整证明由 Lean 内核检查。
 :::
 
+取主章算例中的四状态视域，可以直接看到第 1 款的增量：
+
+::: {.viz src="dao-name-horizon" preset="expand" height="500"}
+名 $P = \{s_1\}$ 不变，视域从 $U_{\mathrm{old}} = \{s_1, s_2, s_3\}$（虚线框）扩到 $U_{\mathrm{new}} = X$（实线框）。相对否定（品红框）从 $\{s_2, s_3\}$ 变为 $\{s_2, s_3, s_4\}$；紫色圈出的新纳入状态 $s_4$ 恰好是新否定减去旧否定：$\{s_4\} = U_{\mathrm{new}} \setminus U_{\mathrm{old}}$。
+:::
+
 ---
 
 ## 2.2.3 相对同一性商精化与“道枢”跨视角双解释传输
@@ -89,16 +95,16 @@
    $$\operatorname{descriptiveCondition}\big(Q,\; \operatorname{descriptiveCondition}(P, A)\big) = \operatorname{descriptiveCondition}\big(P,\; \operatorname{descriptiveCondition}(Q, A)\big).$$
 2. **互不干扰观察更新的联合读出次序无关性定理（`mutual_nondisturbance_order_independence`）**：若两个更新算子 $u_1, u_2 : X \to X$ 与两个观察读出 $q_1, q_2$ 满足互不干扰假设（每个更新均保持另一观察的读出不变），则按 $1 \to 2$ 次序与按 $2 \to 1$ 次序先后执行观察更新所得的有序联合读出完全一致；若 $u_1$ 与 $u_2$ 作为状态函数亦交换，则配对状态输出亦逐点相等。
 3. **忠实联合观测下的算子交换充要判据（`faithful_observation_commutation_criterion`）**：若多坐标联合读出 $Q = \{q_i\}_{i \in I}$ 是单射（忠实观测，`Function.Injective`），且每一个坐标通道 $q_i$ 对任意状态 $x \in X$ 观察两个更新的两种复合次序均给出相同读数（$\forall i, x,\; q_i(u_1(u_2(x))) = q_i(u_2(u_1(x)))$），则两个更新算子在底层状态空间上必然严格交换（$u_1 \circ u_2 = u_2 \circ u_1$）。
-4. **三状态空间上冲突信念修正的非交换定理（`revision_conflict_noncommutation`）**：在三元状态空间 $\operatorname{Fin} 3 = \{0, 1, 2\}$ 上，存在两个显式构造的信念修正算子 $R_1$ 与 $R_2$，它们各自具有确定的一步修正结果，但以相反次序复合作用在初始集上却分别导出 $\{1\}$ 与 $\{1, 2\}$：
-   $$R_2(R_1(S_0)) = \{1\} \;\ne\; \{1, 2\} = R_1(R_2(S_0)),$$
-   因而两个带有回退冲突的信念修正算子不可交换。
+4. **三状态空间上冲突即重置修正的非交换定理（`revision_conflict_noncommutation`）**：定义修正算子 $\operatorname{Rev}_P(A) := A \cap P$（若 $A \cap P$ 非空），否则 $\operatorname{Rev}_P(A) := P$（旧状态与证据冲突时重置为证据集）。在三元状态空间 $\operatorname{Fin} 3 = \{0, 1, 2\}$ 上取 $A = \{0\}$，$P = \{1, 2\}$，$Q = \{0, 1\}$，则 $\operatorname{Rev}_P(A) = P$，$\operatorname{Rev}_Q(A) = A$，且
+   $$\operatorname{Rev}_Q(\operatorname{Rev}_P(A)) = \{1\} \;\ne\; \{1, 2\} = \operatorname{Rev}_P(\operatorname{Rev}_Q(A)),$$
+   因而冲突即重置的信念修正不可交换。
 :::
 
 ::: {.proof}
 1. 在 `DescriptiveAnnouncementCommutation.lean` 中，$\operatorname{descriptiveCondition}(Q, \operatorname{descriptiveCondition}(P, A)) = (A \cap P) \cap Q$，由集合交运算的结合律与交换律 $(A \cap P) \cap Q = A \cap (P \cap Q) = A \cap (Q \cap P) = (A \cap Q) \cap P$ 直接证得。
 2. 在 `MutualNondisturbanceOrderIndependence.lean` 中，按 $1 \to 2$ 次序采集的读出对为 $(q_1(u_1(x)),\; q_2(u_2(u_1(x))))$，按 $2 \to 1$ 次序采集的读出对为 $(q_1(u_1(u_2(x))),\; q_2(u_2(x)))$；由互不干扰条件 $q_1(u_1(u_2(x))) = q_1(u_1(x))$ 与 $q_2(u_2(u_1(x))) = q_2(u_2(x))$，两有序读出对完全相等。
 3. 在 `FaithfulObservationCommutationCriterion.lean` 中，对任意 $x \in X$，因所有坐标分量 $q_i$ 在 $u_1(u_2(x))$ 与 $u_2(u_1(x))$ 处取值相等，联合读出满足 $Q(u_1(u_2(x))) = Q(u_2(u_1(x)))$；再由 $Q$ 的单射性即消去 $Q$ 得 $u_1(u_2(x)) = u_2(u_1(x))$。
-4. 在 `RevisionConflictNoncommutation.lean` 中，在 $\operatorname{Fin} 3 = \{0, 1, 2\}$ 上，当优选交集非空时保留交集、交集为空时按各自优先回退规则扩充，直接对三元有限集求值可得一条次序输出单点集 $\{1\}$，另一条次序输出二元集 $\{1, 2\}$，因 $2 \in \{1, 2\}$ 而 $2 \notin \{1\}$，故非交换。完整证明由 Lean 内核检查。
+4. 在 `RevisionConflictNoncommutation.lean` 中，对三元有限集逐点求值：$A \cap P = \varnothing$，故 $\operatorname{Rev}_P(A) = P = \{1, 2\}$；$A \cap Q = \{0\}$ 非空，故 $\operatorname{Rev}_Q(A) = \{0\}$；再由 $\{1, 2\} \cap \{0, 1\} = \{1\}$ 非空得 $\operatorname{Rev}_Q(\operatorname{Rev}_P(A)) = \{1\}$，由 $\{0\} \cap \{1, 2\} = \varnothing$ 得 $\operatorname{Rev}_P(\operatorname{Rev}_Q(A)) = \{1, 2\}$。因 $2 \in \{1, 2\}$ 而 $2 \notin \{1\}$，故非交换。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -127,7 +133,7 @@ $$\Phi(b_1, b_2) := (b_1, 0), \qquad \Psi(b_1, b_2) := (b_1, 1).$$
 
 1. **纯描述性宣告条件化（`descriptive_announcement_commutation`）**：设谓词 $P = \{1, 2\}$，$Q = \{0, 1\}$。无论先宣告 $P$ 再宣告 $Q$，还是先宣告 $Q$ 再宣告 $P$，结果皆为交集：
    $$(S_0 \cap P) \cap Q = (\{0, 1\} \cap \{1, 2\}) \cap \{0, 1\} = \{1\} \cap \{0, 1\} = \{1\} = (S_0 \cap Q) \cap P.$$
-2. **带冲突回退的信念修正（`revision_conflict_noncommutation`）**：设修正算子 $R_1$ 尝试收缩至 $\{1\}$，而修正算子 $R_2$ 在面临特定单点状态 $\{1\}$ 时会触发怀疑回退并把状态 $2$ 重新吸纳进来（$R_2(\{1\}) = \{1, 2\}$），但在面对较宽集合 $\{0, 1\}$ 时则保持 $\{0, 1\}$（$R_2(\{0, 1\}) = \{0, 1\}$），且 $R_1(\{0, 1\}) = \{1\}$，$R_1(\{1, 2\}) = \{1\}$。计算两种复合次序可得，先 $R_2$ 后 $R_1$ 输出 $R_1(R_2(\{0, 1\})) = R_1(\{0, 1\}) = \{1\}$，而先 $R_1$ 后 $R_2$ 则输出 $R_2(R_1(\{0, 1\})) = R_2(\{1\}) = \{1, 2\}$；两个结果 $\{1\} \ne \{1, 2\}$ 严格分岔，印证了 `revision_conflict_noncommutation`。
+2. **冲突即重置的信念修正（`revision_conflict_noncommutation`）**：修正算子在交集非空时取交集，否则重置为证据集：$\operatorname{Rev}_P(B) := B \cap P$ 或 $P$。从上面的 $S_0 = \{0, 1\}$ 出发，两种次序都得 $\{1\}$：$\operatorname{Rev}_Q(\operatorname{Rev}_P(S_0)) = \operatorname{Rev}_Q(\{1\}) = \{1\}$，$\operatorname{Rev}_P(\operatorname{Rev}_Q(S_0)) = \operatorname{Rev}_P(\{0, 1\}) = \{1\}$——这里从未发生冲突，修正与条件化无异。改从与 $P$ 冲突的 $A = \{0\}$ 出发：先 $P$ 后 $Q$ 时，$A \cap P = \varnothing$ 触发重置 $\operatorname{Rev}_P(A) = \{1, 2\}$，再得 $\operatorname{Rev}_Q(\{1, 2\}) = \{1\}$；先 $Q$ 后 $P$ 时，$\operatorname{Rev}_Q(A) = \{0\}$，再遇冲突重置为 $\operatorname{Rev}_P(\{0\}) = \{1, 2\}$。两个结果 $\{1\} \ne \{1, 2\}$ 分岔，正是 `revision_conflict_noncommutation` 的陈述：次序敏感性只在冲突触发重置时出现。
 :::
 
 ---

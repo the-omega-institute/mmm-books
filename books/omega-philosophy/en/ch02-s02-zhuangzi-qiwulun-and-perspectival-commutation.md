@@ -54,6 +54,12 @@ In the Lean 4 kernel, the following four theorems hold regarding the incremental
 4. In `PluralIdentityTheoryJudgments.lean`, the constant Boolean readout $q_1(b) := \mathrm{true}$ satisfies $q_1(\mathrm{false}) = q_1(\mathrm{true})$, whereas the identity readout $q_2(b) := b$ satisfies $q_2(\mathrm{false}) \ne q_2(\mathrm{true})$. The full proof is checked by the Lean kernel.
 :::
 
+With the four-state horizon of the example in the main chapter, the increment of part 1 can be seen directly:
+
+::: {.viz src="dao-name-horizon" preset="expand" height="500"}
+The name $P = \{s_1\}$ stays fixed while the horizon grows from $U_{\mathrm{old}} = \{s_1, s_2, s_3\}$ (dashed frame) to $U_{\mathrm{new}} = X$ (solid frame). The relative negation (magenta frame) goes from $\{s_2, s_3\}$ to $\{s_2, s_3, s_4\}$, and the newly admitted state $s_4$, circled in violet, is exactly the new negation minus the old one: $\{s_4\} = U_{\mathrm{new}} \setminus U_{\mathrm{old}}$.
+:::
+
 ---
 
 ## 2.2.3 Relative Identity Quotient Refinement and Target-Relative Bi-Interpretation at the "Pivot of Dao"
@@ -89,16 +95,16 @@ In the Lean 4 kernel, the following four theorems hold regarding cross-perspecti
    $$\operatorname{descriptiveCondition}\big(Q,\; \operatorname{descriptiveCondition}(P, A)\big) = \operatorname{descriptiveCondition}\big(P,\; \operatorname{descriptiveCondition}(Q, A)\big).$$
 2. **Order Independence Under Mutual Nondisturbance (`mutual_nondisturbance_order_independence`)**: If two updates $u_1, u_2 : X \to X$ and two observations $q_1, q_2$ satisfy mutual nondisturbance (each update preserving the other observation's readout), then the ordered joint readouts collected in the $1 \to 2$ order and in the $2 \to 1$ order coincide; if $u_1$ and $u_2$ also commute as state maps, the paired state outputs agree pointwise.
 3. **Faithful Observation Criterion for Update Commutation (`faithful_observation_commutation_criterion`)**: If a multi-coordinate joint readout $Q = \{q_i\}_{i \in I}$ is injective (faithful observation, `Function.Injective`) and every coordinate $q_i$ observes two updates $u_1, u_2$ equally in either order ($\forall i, x,\; q_i(u_1(u_2(x))) = q_i(u_2(u_1(x)))$), then the updates commute as functions on the state space ($u_1 \circ u_2 = u_2 \circ u_1$).
-4. **Noncommutation of Conflicting Belief Revisions on Three States (`revision_conflict_noncommutation`)**: On the three-state space $\operatorname{Fin} 3 = \{0, 1, 2\}$, there exist two explicit revision operators $R_1$ and $R_2$, each having its stated one-step result, such that applying them in opposite orders to the initial set $S_0$ yields $\{1\}$ versus $\{1, 2\}$:
-   $$R_2(R_1(S_0)) = \{1\} \;\ne\; \{1, 2\} = R_1(R_2(S_0)),$$
-   proving that conflicting revisions do not commute.
+4. **Noncommutation of Reset-on-Conflict Revision on Three States (`revision_conflict_noncommutation`)**: Define the revision operator $\operatorname{Rev}_P(A) := A \cap P$ if $A \cap P$ is nonempty, and $\operatorname{Rev}_P(A) := P$ otherwise (the state resets to the evidence when the two conflict). On the three-state space $\operatorname{Fin} 3 = \{0, 1, 2\}$ take $A = \{0\}$, $P = \{1, 2\}$, $Q = \{0, 1\}$. Then $\operatorname{Rev}_P(A) = P$, $\operatorname{Rev}_Q(A) = A$, and
+   $$\operatorname{Rev}_Q(\operatorname{Rev}_P(A)) = \{1\} \;\ne\; \{1, 2\} = \operatorname{Rev}_P(\operatorname{Rev}_Q(A)),$$
+   so reset-on-conflict revisions do not commute.
 :::
 
 ::: {.proof}
 1. In `DescriptiveAnnouncementCommutation.lean`, unfolding $\operatorname{descriptiveCondition}$ reduces both sides to set intersections $(A \cap P) \cap Q$ and $(A \cap Q) \cap P$, which are equal by associativity and commutativity of $\cap$.
 2. In `MutualNondisturbanceOrderIndependence.lean`, the ordered joint readout in order $1 \to 2$ is $(q_1(u_1(x)),\; q_2(u_2(u_1(x))))$ and in order $2 \to 1$ is $(q_1(u_1(u_2(x))),\; q_2(u_2(x)))$; mutual nondisturbance equates both components.
 3. In `FaithfulObservationCommutationCriterion.lean`, coordinatewise agreement implies $Q(u_1(u_2(x))) = Q(u_2(u_1(x)))$ for every $x \in X$, and injectivity of $Q$ cancels $Q$ to yield $u_1(u_2(x)) = u_2(u_1(x))$.
-4. In `RevisionConflictNoncommutation.lean`, direct finite-set evaluation on $\operatorname{Fin} 3 = \{0, 1, 2\}$ computes one composite order as $\{1\}$ and the opposite order as $\{1, 2\}$, which differ at element $2 \in \operatorname{Fin} 3$. The full proof is checked by the Lean kernel.
+4. In `RevisionConflictNoncommutation.lean`, evaluation on the three-element type proceeds pointwise: $A \cap P = \varnothing$, so $\operatorname{Rev}_P(A) = P = \{1, 2\}$; $A \cap Q = \{0\}$ is nonempty, so $\operatorname{Rev}_Q(A) = \{0\}$; then $\{1, 2\} \cap \{0, 1\} = \{1\}$ is nonempty, giving $\operatorname{Rev}_Q(\operatorname{Rev}_P(A)) = \{1\}$, while $\{0\} \cap \{1, 2\} = \varnothing$ gives $\operatorname{Rev}_P(\operatorname{Rev}_Q(A)) = \{1, 2\}$. The two sets differ at the element $2$. The full proof is checked by the Lean kernel.
 :::
 
 ---
@@ -127,7 +133,7 @@ On $X = \{0, 1, 2\}$ starting from $S_0 = \{0, 1\}$, compare:
 
 1. **Pure Descriptive Conditioning (`descriptive_announcement_commutation`)**: With $P = \{1, 2\}$ and $Q = \{0, 1\}$, conditioning in either order yields the exact same survivor set:
    $$(S_0 \cap P) \cap Q = (\{0, 1\} \cap \{1, 2\}) \cap \{0, 1\} = \{1\} \cap \{0, 1\} = \{1\} = (S_0 \cap Q) \cap P.$$
-2. **Conflicting Belief Revisions with Fallback (`revision_conflict_noncommutation`)**: Let revision $R_1$ narrow $\{0, 1\}$ and $\{1, 2\}$ to $\{1\}$, while revision $R_2$ leaves $\{0, 1\}$ unchanged ($R_2(\{0, 1\}) = \{0, 1\}$) but triggers a fallback expansion when confronted with the singleton $\{1\}$ ($R_2(\{1\}) = \{1, 2\}$). Composing in opposite orders gives $R_1(R_2(\{0, 1\})) = R_1(\{0, 1\}) = \{1\}$ when $R_2$ is applied first, versus $R_2(R_1(\{0, 1\})) = R_2(\{1\}) = \{1, 2\}$ when $R_1$ is applied first; the two orders diverge ($\{1\} \ne \{1, 2\}$), confirming `revision_conflict_noncommutation`.
+2. **Reset-on-Conflict Belief Revision (`revision_conflict_noncommutation`)**: The revision operator intersects with the evidence when the intersection is nonempty and otherwise resets to the evidence: $\operatorname{Rev}_P(B) := B \cap P$ or $P$. Starting from the same $S_0 = \{0, 1\}$, both orders give $\{1\}$: $\operatorname{Rev}_Q(\operatorname{Rev}_P(S_0)) = \operatorname{Rev}_Q(\{1\}) = \{1\}$ and $\operatorname{Rev}_P(\operatorname{Rev}_Q(S_0)) = \operatorname{Rev}_P(\{0, 1\}) = \{1\}$, because no conflict ever arises and revision behaves like conditioning. Start instead from $A = \{0\}$, which conflicts with $P$. Revising by $P$ first, $A \cap P = \varnothing$ triggers the reset $\operatorname{Rev}_P(A) = \{1, 2\}$, and then $\operatorname{Rev}_Q(\{1, 2\}) = \{1\}$. Revising by $Q$ first, $\operatorname{Rev}_Q(A) = \{0\}$, and the conflict with $P$ then resets it to $\operatorname{Rev}_P(\{0\}) = \{1, 2\}$. The outcomes $\{1\} \ne \{1, 2\}$ diverge, which is exactly the statement of `revision_conflict_noncommutation`: order sensitivity appears only when a conflict triggers a reset.
 :::
 
 ---
