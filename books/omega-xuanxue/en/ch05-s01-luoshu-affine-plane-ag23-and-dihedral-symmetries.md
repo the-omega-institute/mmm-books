@@ -82,8 +82,8 @@ For part 1 (`exists_lifted_omission_family`), each affine zero-sum triple $u + v
 
 In the spatial geometry of the Nine Palaces, the eight outer palaces around Center $5$ divide naturally into two orbits under the dihedral group $D_4$:
 
-- **The Four Cardinal Palaces (*Sìzhèng* 四正宫: North *Kǎn* $1$, East *Zhèn* $3$, West *Duì* $7$, South *Lí* $9$)**: at Manhattan distance $1$ from Center $(0, 0)$, corresponding to orthogonal `squareAdj` steps (`neighbors`) on $\mathbb{Z} \times \mathbb{Z}$;
-- **The Four Corner Palaces (*Sìwéi* 四维宫: Southeast *Xùn* $4$, Southwest *Kūn* $2$, Northeast *Gèn* $8$, Northwest *Qián* $6$)**: at Chebyshev distance $1$ and Manhattan distance $2$ from Center $(0, 0)$, which together with the four cardinal steps form the eight-neighbor king adjacency graph `kingAdj`.
+- **The Four Cardinal Palaces (*Sìzhèng gōng*: North *Kǎn* $1$, East *Zhèn* $3$, West *Duì* $7$, South *Lí* $9$)**: at Manhattan distance $1$ from Center $(0, 0)$, corresponding to orthogonal `squareAdj` steps (`neighbors`) on $\mathbb{Z} \times \mathbb{Z}$;
+- **The Four Corner Palaces (*Sìwéi gōng*: Southeast *Xùn* $4$, Southwest *Kūn* $2$, Northeast *Gèn* $8$, Northwest *Qián* $6$)**: at Chebyshev distance $1$ and Manhattan distance $2$ from Center $(0, 0)$, which together with the four cardinal steps form the eight-neighbor king adjacency graph `kingAdj`.
 
 The lattice-routing theorem below establishes two exact algebraic bridges between these adjacencies: first, the $45^\circ$-scaled affine rotation-reflection $\mathrm{rotate}(x, y) = (x + y + 25,\, x - y + 1705)$ transports `squareAdj` on $\mathbb{Z} \times \mathbb{Z}$ bijectively onto `kingAdj` on its image; second, on any finite $n \times m$ grid (including the $3 \times 3$ Nine-Palace grid), the **strong product** of two path graphs $\mathrm{pathGraph}(n) \boxtimes \mathrm{pathGraph}(m)$ is equivalent to `kingAdj` on the integer coordinate representatives.
 
