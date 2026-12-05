@@ -105,8 +105,8 @@ $$
    $$
    每推进一位（$n \to n+1$），上一拍的余数 $r_n$ 被放大 $b$ 倍，随即由欧几里得带余除法精确拆分为新商位 $d_{n+1} = \lfloor b r_n / q \rfloor$ 与新余数 $r_{n+1} = (b r_n) \bmod q$，毫厘不爽地守恒于总尺度 $b^n p$。
 
-::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant" title="黄金加法三值进位亏量定律与长除法前缀—余数精确守恒定理"}
-在离散进位亏量与有理数循环展开模块中，以下两项算术不变量定理成立：
+::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.remainder_periodic_iff D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.digit_periodic_iff" title="黄金加法三值进位亏量定律、长除法前缀—余数精确守恒与循环节精确周期定理"}
+在离散进位亏量与有理数循环展开模块中，以下三项算术定理成立：
 
 1. **黄金进位亏量的三值封闭定律（`deficit_three_valued`）**：对任意两个自然数 $v_1, v_2 \in \mathbb{N}$，其归一化黄金加法进位亏量函数 $\mathrm{deficit}(v_1, v_2) \in \mathbb{Z}$ 恒取值于三元集 $\{-1, 0, 1\}$：
    $$
@@ -116,10 +116,18 @@ $$
    $$
    q \cdot \mathrm{longDivisionPrefix}(b, p, q, n) + \mathrm{remainder}(b, p, q, n) = b^n \cdot p.
    $$
+3. **余数流与数字流的精确周期（`remainder_periodic_iff`、`digit_periodic_iff`）**：对任意 $b, p, q, k \in \mathbb{N}$，若 $p < q$，记 $m = q / \gcd(p, q)$，$\operatorname{ord}_m(b)$ 为 $b$ 在 $\mathbb{Z}/m\mathbb{Z}$ 中的乘法阶（$b$ 模 $m$ 不可逆时为 $0$），则
+   $$
+   \bigl(\forall n,\ \mathrm{remainder}(b, p, q, n + k) = \mathrm{remainder}(b, p, q, n)\bigr) \iff \operatorname{ord}_m(b) \mid k;
+   $$
+   若再有 $b > 0$，则对第 $n$ 位商数字 $\mathrm{digit}(b, p, q, n) = \lfloor b \cdot \mathrm{remainder}(b, p, q, n) / q \rfloor$ 同样有
+   $$
+   \bigl(\forall n,\ \mathrm{digit}(b, p, q, n + k) = \mathrm{digit}(b, p, q, n)\bigr) \iff \operatorname{ord}_m(b) \mid k.
+   $$
 :::
 
 ::: proof
-第 1 项通过将自然数对 $(v_1, v_2)$ 在黄金基 $\beta$ 下的加法归约过程建模为有限状态进位转换器：每一次局部进位消除都将单位 $\beta$-权保持不变，而低位边界在截断归约时吸收的残余权重被严格夹逼在开区间 $(-\beta^2, \beta^2)$ 对应的整数格点内，经分情况归纳验证其归一化亏量必属于 $\{-1, 0, 1\}$。第 2 项对步数 $n \in \mathbb{N}$ 作数学归纳：$n = 0$ 时，$\mathrm{longDivisionPrefix}(b,p,q,0) = 0$ 且 $\mathrm{remainder}(b,p,q,0) = p$，等式化为 $q \cdot 0 + p = 1 \cdot p$；设第 $n$ 步成立 $q P_n + r_n = b^n p$，则第 $n+1$ 步由递归定义 $P_{n+1} = b P_n + (b r_n) / q$ 与 $r_{n+1} = (b r_n) \bmod q$，利用自然数带余除法恒等式 $q \cdot ((b r_n)/q) + (b r_n) \bmod q = b r_n$，立得 $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$。完整证明由 Lean 内核检查。
+第 1 项通过将自然数对 $(v_1, v_2)$ 在黄金基 $\beta$ 下的加法归约过程建模为有限状态进位转换器：每一次局部进位消除都将单位 $\beta$-权保持不变，而低位边界在截断归约时吸收的残余权重被严格夹逼在开区间 $(-\beta^2, \beta^2)$ 对应的整数格点内，经分情况归纳验证其归一化亏量必属于 $\{-1, 0, 1\}$。第 2 项对步数 $n \in \mathbb{N}$ 作数学归纳：$n = 0$ 时，$\mathrm{longDivisionPrefix}(b,p,q,0) = 0$ 且 $\mathrm{remainder}(b,p,q,0) = p$，等式化为 $q \cdot 0 + p = 1 \cdot p$；设第 $n$ 步成立 $q P_n + r_n = b^n p$，则第 $n+1$ 步由递归定义 $P_{n+1} = b P_n + (b r_n) / q$ 与 $r_{n+1} = (b r_n) \bmod q$，利用自然数带余除法恒等式 $q \cdot ((b r_n)/q) + (b r_n) \bmod q = b r_n$，立得 $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$。第 3 项中，从第 $k$ 位起的长除法正是以 $r_k$ 为被除数重新做的长除法，故 $k$ 是余数流的周期当且仅当 $r_k = r_0 = p$；由第 2 项，$r_k \equiv b^k p \pmod q$，两侧约去 $\gcd(p, q)$ 即得 $b^k \equiv 1 \pmod m$，亦即 $\operatorname{ord}_m(b) \mid k$（余数都小于 $q$，只用于把同余还原为相等）。余数流的周期自然是数字流的周期；反向在 $b > 1$ 时用到数字流的有限单射性：当 $m \le b^j$ 时，生成同样前 $j$ 位数字的两个约化余数必定相等，于是数字流的周期也是余数流的周期；$b = 1$ 时两条流都是常值，$\operatorname{ord}_m(1) = 1$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -151,7 +159,7 @@ $$
    - $n = 1$：$\mathrm{Prefix}_1 = \lfloor 10/7 \rfloor = 1$，$r_1 = 3$（震三宫），$7 \times 1 + 3 = 10 = 10^1 \times 1$；
    - $n = 2$：$\mathrm{Prefix}_2 = \lfloor 100/7 \rfloor = 14$，$r_2 = 2$（坤二宫），$7 \times 14 + 2 = 100 = 10^2 \times 1$；
    - $n = 3$：$\mathrm{Prefix}_3 = \lfloor 1000/7 \rfloor = 142$，$r_3 = 6$（乾六宫），$7 \times 142 + 6 = 1000 = 10^3 \times 1$；
-   - $n = 6$：$\mathrm{Prefix}_6 = 142{,}857$，$r_6 = 1$（回归坎一宫），$7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$，余数序列 $(1, 3, 2, 6, 4, 5)$ 在洛书宫位间形成周期为 $6$ 的精确循环。
+   - $n = 6$：$\mathrm{Prefix}_6 = 142{,}857$，$r_6 = 1$（回归坎一宫），$7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$，余数序列 $(1, 3, 2, 6, 4, 5)$ 在洛书宫位间循环。由第 3 项，$\gcd(1, 7) = 1$，$m = 7$，而 $10^1, \dots, 10^6 \equiv 3, 2, 6, 4, 5, 1 \pmod 7$，故 $\operatorname{ord}_7(10) = 6$：余数流的周期恰为 $6$ 的倍数，$6$ 是最小正周期；数字流 $1, 4, 2, 8, 5, 7, \dots$ 亦然。
 :::
 
 ::: {#rem-xuan-ch05-hetu-loshu-and-combinatorial-design .remark title="文献考据：明堂九室、杨辉“纵横图”与欧拉正交拉丁方设计"}

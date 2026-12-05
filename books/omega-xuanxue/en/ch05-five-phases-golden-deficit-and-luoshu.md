@@ -105,8 +105,8 @@ In our formalized arithmetic modules, these two mechanisms obey exact conservati
    $$
    At each step $n \to n + 1$, the previous remainder $r_n$ is scaled by the radix $b$ and split via Euclidean division into the next quotient digit $d_{n+1} = \lfloor b r_n / q \rfloor$ and the next remainder $r_{n+1} = (b r_n) \bmod q$, preserving the scaled dividend $b^n p$ without loss.
 
-::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant" title="Three-Valued Golden Carry Deficit Law and Long-Division Quotient-Remainder Invariant"}
-In the carry-deficit and repeating-decimal arithmetic modules, the following two invariant theorems hold:
+::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.remainder_periodic_iff D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.digit_periodic_iff" title="Three-Valued Golden Carry Deficit Law, Long-Division Quotient-Remainder Invariant, and Exact Periods of Repeating Expansions"}
+In the carry-deficit and repeating-decimal arithmetic modules, the following three arithmetic theorems hold:
 
 1. **Ternary Closure of the Golden Carry Deficit (`deficit_three_valued`)**: For every pair of natural numbers $v_1, v_2 \in \mathbb{N}$, the normalized golden-addition carry deficit $\mathrm{deficit}(v_1, v_2) \in \mathbb{Z}$ takes values exclusively in $\{-1, 0, 1\}$:
    $$
@@ -116,10 +116,18 @@ In the carry-deficit and repeating-decimal arithmetic modules, the following two
    $$
    q \cdot \mathrm{longDivisionPrefix}(b, p, q, n) + \mathrm{remainder}(b, p, q, n) = b^n \cdot p.
    $$
+3. **Exact Periods of the Remainder and Digit Streams (`remainder_periodic_iff`, `digit_periodic_iff`)**: For all $b, p, q, k \in \mathbb{N}$ with $p < q$, let $m = q / \gcd(p, q)$ and let $\operatorname{ord}_m(b)$ be the multiplicative order of $b$ in $\mathbb{Z}/m\mathbb{Z}$ (equal to $0$ when $b$ is not invertible modulo $m$). Then
+   $$
+   \bigl(\forall n,\ \mathrm{remainder}(b, p, q, n + k) = \mathrm{remainder}(b, p, q, n)\bigr) \iff \operatorname{ord}_m(b) \mid k;
+   $$
+   If moreover $b > 0$, the same holds for the $n$-th quotient digit $\mathrm{digit}(b, p, q, n) = \lfloor b \cdot \mathrm{remainder}(b, p, q, n) / q \rfloor$:
+   $$
+   \bigl(\forall n,\ \mathrm{digit}(b, p, q, n + k) = \mathrm{digit}(b, p, q, n)\bigr) \iff \operatorname{ord}_m(b) \mid k.
+   $$
 :::
 
 ::: proof
-For part 1, the normalization of the sum of two Zeckendorf representations in the golden base $\beta$ is analyzed through a finite-state carry transducer: every internal carry reduction preserves $\beta$-weight identically, while the boundary truncation at the lowest Fibonacci indices absorbs a residual weight strictly bounded within $(-\beta^2, \beta^2)$, whose integer image restricts the normalized deficit to $\{-1, 0, 1\}$. For part 2, we proceed by induction on $n \in \mathbb{N}$: at $n = 0$, $\mathrm{longDivisionPrefix}(b, p, q, 0) = 0$ and $\mathrm{remainder}(b, p, q, 0) = p$, so $q \cdot 0 + p = b^0 \cdot p$; assuming $q P_n + r_n = b^n p$ at step $n$, the recursive definitions $P_{n+1} = b P_n + (b r_n) / q$ and $r_{n+1} = (b r_n) \bmod q$ combine with Euclidean division $q \cdot ((b r_n) / q) + (b r_n) \bmod q = b r_n$ to yield $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$. The full proof is checked by the Lean kernel.
+For part 1, the normalization of the sum of two Zeckendorf representations in the golden base $\beta$ is analyzed through a finite-state carry transducer: every internal carry reduction preserves $\beta$-weight identically, while the boundary truncation at the lowest Fibonacci indices absorbs a residual weight strictly bounded within $(-\beta^2, \beta^2)$, whose integer image restricts the normalized deficit to $\{-1, 0, 1\}$. For part 2, we proceed by induction on $n \in \mathbb{N}$: at $n = 0$, $\mathrm{longDivisionPrefix}(b, p, q, 0) = 0$ and $\mathrm{remainder}(b, p, q, 0) = p$, so $q \cdot 0 + p = b^0 \cdot p$; assuming $q P_n + r_n = b^n p$ at step $n$, the recursive definitions $P_{n+1} = b P_n + (b r_n) / q$ and $r_{n+1} = (b r_n) \bmod q$ combine with Euclidean division $q \cdot ((b r_n) / q) + (b r_n) \bmod q = b r_n$ to yield $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$. In item 3, the long division from position $k$ onward is the long division restarted with dividend $r_k$, so $k$ is a period of the remainder stream exactly when $r_k = r_0 = p$; by item 2, $r_k \equiv b^k p \pmod q$, and cancelling $\gcd(p, q)$ gives $b^k \equiv 1 \pmod m$, that is, $\operatorname{ord}_m(b) \mid k$ (that all remainders are below $q$ is used only to turn the congruence back into an equality). Every period of the remainder stream is a period of the digit stream. For the converse with $b > 1$, the digit stream is injective on finite windows: when $m \le b^j$, two reduced remainders producing the same first $j$ digits are equal, so every period of the digits is a period of the remainders; for $b = 1$ both streams are constant and $\operatorname{ord}_m(1) = 1$. The full proof is checked by the Lean kernel.
 :::
 
 ---
@@ -151,7 +159,7 @@ The worked example below performs a complete hand calculation verifying all $8$ 
    - $n = 1$: $\mathrm{Prefix}_1 = \lfloor 10 / 7 \rfloor = 1$, $r_1 = 3$ (*Zhèn* palace), $7 \times 1 + 3 = 10 = 10^1 \times 1$;
    - $n = 2$: $\mathrm{Prefix}_2 = \lfloor 100 / 7 \rfloor = 14$, $r_2 = 2$ (*Kūn* palace), $7 \times 14 + 2 = 100 = 10^2 \times 1$;
    - $n = 3$: $\mathrm{Prefix}_3 = \lfloor 1000 / 7 \rfloor = 142$, $r_3 = 6$ (*Qián* palace), $7 \times 142 + 6 = 1000 = 10^3 \times 1$;
-   - $n = 6$: $\mathrm{Prefix}_6 = 142{,}857$, $r_6 = 1$ (returning to *Kǎn* palace $1$), $7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$, tracing out the $6$-cycle $(1, 3, 2, 6, 4, 5)$ across the Lo Shu palaces.
+   - $n = 6$: $\mathrm{Prefix}_6 = 142{,}857$, $r_6 = 1$ (returning to *Kǎn* palace $1$), $7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$, tracing out the cycle $(1, 3, 2, 6, 4, 5)$ across the Lo Shu palaces. By item 3, $\gcd(1, 7) = 1$ and $m = 7$, while $10^1, \dots, 10^6 \equiv 3, 2, 6, 4, 5, 1 \pmod 7$, so $\operatorname{ord}_7(10) = 6$: the periods of the remainder stream are exactly the multiples of $6$, and $6$ is the least positive period; the same holds for the digit stream $1, 4, 2, 8, 5, 7, \dots$.
 :::
 
 ::: {#rem-xuan-ch05-hetu-loshu-and-combinatorial-design .remark title="Historical Notes: Mingtang Nine Halls, Yang Hui's Magic Squares, and Euler's Graeco-Latin Designs"}

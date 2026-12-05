@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9be55f6ce1ec2c6052ae4ec8a7c3a2d5f54d7ac6",
-  "pinned_at": "2026-12-05T18:37:52Z",
+  "commit": "754b1947f6f45ff56ab5203706e5f0ecce54f9a1",
+  "pinned_at": "2026-12-05T18:51:05Z",
   "declarations": {
     "D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable": {
       "module": "D5/S0/Computability/ClosureUndecidable",
@@ -399,11 +399,37 @@
       "line": 14,
       "signature": "theorem exists_prime_factorization {n : ℕ} (hn : 1 < n) : ∃ l : List ℕ, (∀ p ∈ l, Nat.Prime p) ∧ l.prod = n"
     },
+    "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.digit_periodic_iff": {
+      "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder",
+      "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalPeriodOrder.digit_periodic_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1328a894c8c67c30a38baa32d435f6b2041c2deae92376f0560645ce1642d335",
+      "line": 137,
+      "signature": "theorem digit_periodic_iff {b p q : ℕ} (hb : 0 < b) (hp : p < q) (k : ℕ) : (∀ n, digit b p q (n + k) = digit b p q n) ↔ orderOf (b : ZMod (q / Nat.gcd p q)) ∣ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.remainder_periodic_iff": {
+      "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder",
+      "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalPeriodOrder.remainder_periodic_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1328a894c8c67c30a38baa32d435f6b2041c2deae92376f0560645ce1642d335",
+      "line": 112,
+      "signature": "theorem remainder_periodic_iff {b p q : ℕ} (hp : p < q) (k : ℕ) : (∀ n, remainder b p q (n + k) = remainder b p q n) ↔ orderOf (b : ZMod (q / Nat.gcd p q)) ∣ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:5abc9a924c79bebaaa007bb67ce76a5f19dc06d6f32a6afd8e03bb1e61e6ef59",
+      "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 39,
       "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p"
     },
