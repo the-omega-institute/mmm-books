@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aae3a41786ffb2a57283c5b533429577706b96cb",
-  "pinned_at": "2026-12-05T12:37:29Z",
+  "commit": "5fae61739bb4869c998aad9fcf525bbb48d0a761",
+  "pinned_at": "2026-12-05T18:02:52Z",
   "declarations": {
     "D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable": {
       "module": "D5/S0/Computability/ClosureUndecidable",
@@ -1419,13 +1419,18 @@
       "line": 60,
       "signature": "theorem reachable_partial_order {V : Type*} {edge : V -> V -> Prop} (acyclic : AcyclicEdge edge) : (∀ v, Reachable edge v v) ∧ (∀ ⦃u v w⦄, Reachable edge u v → Reachable edge v w → Reachable edge u w) ∧ (∀ ⦃u v⦄, Reachable edge u v → Reachable edge v u → u = v)"
     },
-    "D5/S3/ConceptDynamics/DependencyTopology/DominatorCut.unreachable_after_delete_of_dominates": {
-      "module": "D5/S3/ConceptDynamics/DependencyTopology/DominatorCut",
-      "name": "D5.S3.ConceptDynamics.DependencyTopology.DominatorCut.unreachable_after_delete_of_dominates",
+    "D5/S3/ConceptDynamics/DependencyTopology/DominatorCutCriterion.dominates_iff_unreachable_after_delete": {
+      "module": "D5/S3/ConceptDynamics/DependencyTopology/DominatorCutCriterion",
+      "name": "D5.S3.ConceptDynamics.DependencyTopology.DominatorCutCriterion.dominates_iff_unreachable_after_delete",
       "kind": "theorem",
-      "statement_id": "sha256:bdd0f2c3d92f07841165cae75b310b7ff034ad8c92cb15673f3e6b45c7f0bfc2",
-      "line": 66,
-      "signature": "theorem unreachable_after_delete_of_dominates {V : Type u} {root u v : V} {edge : V -> V -> Prop} (dominates : Dominates root edge u v) (proper : u ≠ v) : ¬ Nonempty (DirectedPath (deleteVertex edge u) root v)"
+      "statement_id": "sha256:2630b2bcf4204bd57e89d6b472eb7fa42340686d481fa642af07778ee0e6834a",
+      "line": 47,
+      "signature": "theorem dominates_iff_unreachable_after_delete {V : Type u} {root u v : V} {edge : V -> V -> Prop} (nondegenerate : u ≠ v ∨ root ≠ v) : Dominates root edge u v ↔ ¬ Nonempty (DirectedPath (deleteVertex edge u) root v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/DependencyTopology/FiniteSupportPatternRealization.finite_support_pattern_realization": {
       "module": "D5/S3/ConceptDynamics/DependencyTopology/FiniteSupportPatternRealization",
