@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5fae61739bb4869c998aad9fcf525bbb48d0a761",
-  "pinned_at": "2026-12-05T18:02:52Z",
+  "commit": "9be55f6ce1ec2c6052ae4ec8a7c3a2d5f54d7ac6",
+  "pinned_at": "2026-12-05T18:37:52Z",
   "declarations": {
     "D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable": {
       "module": "D5/S0/Computability/ClosureUndecidable",
@@ -2215,6 +2215,19 @@
       "statement_id": "sha256:65af0f176f7f9bf45a501861c3a6579769d4e0fb6576bd15c5e6f325584b7dcd",
       "line": 28,
       "signature": "theorem orbitTransversal_iff_preimage_eq_compl {X : Type*} (involution : X → X) (set : Set X) : OrbitTransversal involution set ↔ involution ⁻¹' set = setᶜ"
+    },
+    "D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversalCount.nat_card_orbitTransversal_eq": {
+      "module": "D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversalCount",
+      "name": "D5.S3.ConceptDynamics.InvolutionLogic.InvolutionTransversalCount.nat_card_orbitTransversal_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:8e226d5bd6ee891464a417d55039b8706ff0a1cf20c6f22aa65d7a670d7165c9",
+      "line": 135,
+      "signature": "theorem nat_card_orbitTransversal_eq {X : Type u} [Finite X] {involution : X → X} (involutive : Function.Involutive involution) : Nat.card {set : Set X // OrbitTransversal involution set} = if ∃ x, involution x = x then 0 else 2 ^ (Nat.card X / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion": {
       "module": "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation",

@@ -125,7 +125,7 @@
    $$
    \mathcal{O}_1 = \{000\,\text{(坤)},\; 111\,\text{(乾)}\},\quad \mathcal{O}_2 = \{100\,\text{(震)},\; 011\,\text{(巽)}\},\quad \mathcal{O}_3 = \{010\,\text{(坎)},\; 101\,\text{(离)}\},\quad \mathcal{O}_4 = \{001\,\text{(艮)},\; 110\,\text{(兑)}\}.
    $$
-   根据定理 `[@thm-xuan-ch01-s02-orbit-transversal-partition-and-readout-orientation]`（第 (1)–(3) 款），任一轨道横截 $S \subseteq \mathbb{F}_2^3$ 必须从 $\mathcal{O}_1, \mathcal{O}_2, \mathcal{O}_3, \mathcal{O}_4$ 中各选恰好一卦为阳（$|S| = 4$），其余四卦构成阴半区 $N.\mathrm{neg}''(S) = S^c$（满足 $S \sqcup S^c = \mathbb{F}_2^3$），故共有 $2^4 = 16$ 种轨道横截（对应 $16$ 个布尔极性翻转读数）。其中最经典的两类易学横截为：
+   根据定理 `[@thm-xuan-ch01-s02-orbit-transversal-partition-and-readout-orientation]`（第 (1)–(3) 款），任一轨道横截 $S \subseteq \mathbb{F}_2^3$ 必须从 $\mathcal{O}_1, \mathcal{O}_2, \mathcal{O}_3, \mathcal{O}_4$ 中各选恰好一卦为阳（$|S| = 4$），其余四卦构成阴半区 $N.\mathrm{neg}''(S) = S^c$（满足 $S \sqcup S^c = \mathbb{F}_2^3$），故共有 $2^4 = 16$ 种轨道横截（对应 $16$ 个布尔极性翻转读数）。这一总数也可由第一章定理 `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]` 第 4 项得到：本节的横截条件 $x \in S \leftrightarrow N.\mathrm{neg}(x) \notin S$ 中以 $N.\mathrm{neg}(x)$ 代 $x$、再用 $N.\mathrm{neg}$ 的对合性，即化为第一章的条件 $J(x) \in S \leftrightarrow x \notin S$（取 $J = N.\mathrm{neg}$），反向同理；$x \mapsto x \oplus 111$ 无不动点且 $|\mathbb{F}_2^3| = 8$，故横截恰有 $2^{8/2} = 16$ 个（`手工推导`）。其中最经典的两类易学横截为：
    - **按初爻分阴阳** $S_{\text{初爻}} = \{x \mid x_1 = 1\} = \{100\,\text{(震)}, 110\,\text{(兑)}, 101\,\text{(离)}, 111\,\text{(乾)}\}$；
    - **按奇偶爻数（说卦传“阳卦多阴，阴卦多阳”之汉明权重奇偶）分阴阳** $S_{\text{权重奇}} = \{x \mid x_1 \oplus x_2 \oplus x_3 = 1\} = \{100\,\text{(震)}, 010\,\text{(坎)}, 001\,\text{(艮)}, 111\,\text{(乾)}\}$（恰为乾与震坎艮三男四阳卦！其对合补集 $S_{\text{权重奇}}^c = \{000\,\text{(坤)}, 011\,\text{(巽)}, 101\,\text{(离)}, 110\,\text{(兑)}\}$ 恰为坤与巽离兑三女四阴卦！）。
 
