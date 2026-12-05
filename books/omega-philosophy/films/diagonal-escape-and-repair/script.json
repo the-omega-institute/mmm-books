@@ -30,7 +30,7 @@
       ["The repair reads two words at once, now and next. s zero gets A A, s one gets A B, and s two gets B B.", "修复同时读此刻与下一步的词：s₀ 得 (A, A)，s₁ 得 (A, B)，s₂ 得 (B, B)。"],
       ["It keeps the old cut and settles the next step, and Lean has checked that it is the least repair that does both.", "它保留旧切分，也决定了下一步；Lean 已检验，它是兼顾两者的最小修复。"]
     ], "cues": [{"line": 1, "at": 4.6, "kind": "chime"}]},
-    {"id": "closure", "name": "CLOSURE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+    {"id": "closure", "name": "CLOSURE", "lead": 0.5, "tail": 1.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
       ["Push the repaired concept one more step: A A goes to A B, A B to B B, and B B stays. No carry remains.", "修复后的概念再走一步：(A, A) → (A, B) → (B, B) → (B, B)，不再有进位。"],
       ["Lean has checked: having no carry is one-step closure, and a carry exists exactly when the repair strictly shrinks the kernel.", "Lean 已检验：无进位即一步闭合；有进位，当且仅当修复使核严格收缩。"],
       ["A blind observer with one word for everything has no carry either, but it cannot tell s zero from s two.", "对一切只用同一个词的盲观察者同样没有进位，却分不清 s₀ 与 s₂。"],

@@ -4,6 +4,10 @@ Across the first three chapters, we progressed from reference frames and the fou
 
 Whether in Thomas Nagel's classic inquiry *What Is It Like to Be a Bat?* (1974), Frank Jackson's knowledge argument concerning Mary the color scientist, David Chalmers's philosophical zombies, and John Locke's inverted spectrum hypothesis, or in the celebrated debate between Zhuangzi and Huizi on the bridge over the Hao River in Chapter 17 of the *Zhuangzi* (*Autumn Floods*, *Qiu Shui*: "You are not a fish; how do you know the joy of fishes?"), the controversy converges on the same structural tension. If internal phenomenal readout is strictly finer than external public readout, can two subjects who are completely indistinguishable in their public behavior nonetheless differ in their inner qualitative experience? Conversely, whenever inner experience exercises genuine causal efficacy over public transitions and truthful reporting, under what exact conditions are pure "phenomenal zombies" and undetectable "inverted spectra" logically excluded?
 
+::: {.film src="you-are-not-the-fish"}
+Explainer film: in a four-state Hao River model, states $0$ and $1$ share their public readout while one is joyful and the other is not, a zombie witness, so supervenience fails; bounded talk over the shared public readout cannot separate the pair, but one probe that splits their public readouts does, and the joint report before and after the probe recovers the inner value ([@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum], [@thm-phil-ch04-readout-coarsening-and-joint-blind-spot]). Reading the probe as Zhuangzi's "return to the root" is interpretation, not a theorem.
+:::
+
 This chapter deploys **phenomenal supervenience**, the **public causal activity criterion**, **monotonic knowledge shrinkage under readout coarsening**, and **joint blind-spot persistence under bounded discussion** from formal concept dynamics to chart a rigorous formal map of first-person qualia and the problem of other minds.
 
 ---

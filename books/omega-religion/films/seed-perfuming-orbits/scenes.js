@@ -301,7 +301,7 @@ SCENES.kernel = S => {
   /* the partitions */
   strip(470, SP.ker0, Q(S, 2, 'The surface kernel', 0.5) * out, 'ker q', '此刻 · now');
   strip(580, SP.ker1, Q(S, 2, 'pulled back one step', 0.5) * out, '(F × F)⁻¹ ker q', '下一刻 · next');
-  const both = Q(S, 4, 'split all four', 0.5) * out;
+  const both = at(S, 4, 0.5) * out;
   if (both > 0) line(150, 650, 1600, 650, C.dim, both, 1.5);
   strip(710, SP.ker01, both, 'both · 两核之交', 'ker q ∩ (F × F)⁻¹ ker q', { single: true });
   txt(`${SP.ker01.length} classes of 1 · computed here`, 1600, 800, { size: 20, fam: F.mono, w: 700, align: 'right', c: C.cyan, a: both });
@@ -341,13 +341,13 @@ SCENES.cycle = S => {
     if (k === '00') selfLoop(cx, cy, C.cyan, g);
     else link(cx, cy, tx, ty, 0, C.cyan, g, g);
   });
-  const np = Q(S, 3, 'no predecessor', 0.5) * out;
+  const np = Q(S, 3, 'now (1,1)', 0.5) * out;
   SP.X.forEach(x => node(x, ...GPOS[SP.key(x)], g, SP.key(x) === '11' ? C.mag : C.white, { hot: SP.key(x) === '11' && np > 0 }));
   txt('no predecessor', 1150, 684, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.mag, a: np });
   const br = Q(S, 4, 'breaks after one step', 0.5) * out;
   runs([['layer 1 of (0,1) = {(1,0), (1,1)}', F.math]], 1060, 732, { size: 22, c: C.white, a: br });
   runs([['layer 2 of (0,1) = ∅', F.math]], 1060, 768, { size: 22, c: C.mag, a: br });
-  const np2 = Q(S, 4, 'Neither is periodic', 0.5) * out;
+  const np2 = at(S, 4, 0.5, 1.5) * out;
   txt(`periodic: only (0,0) · computed here`, 1060, 804, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: np2 });
   leanChip(1060, 852, GID.layer, np2, 20);
 };
@@ -413,13 +413,13 @@ FILM.poster = () => {
   SP.X.forEach(x => node(x, ...FPOS[SP.key(x)], 1, C.white));
   ctx.restore();
   txt('F(s, e) = (s ⊕ e, s)', 540, 820, { size: 32, fam: F.math, w: 700, align: 'center', c: C.white });
-  txt(DATA.film.title_zh, 1340, 380, { size: 92, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
-  txt(DATA.film.title.toUpperCase(), 1340, 470, { size: 48, fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 5 });
-  txt('itin (F x) = tail (itin x)', 1340, 590, { size: 36, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
+  txt(DATA.film.title_zh, 1280, 380, { size: 92, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
+  txt(DATA.film.title.toUpperCase(), 1280, 470, { size: 48, fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 5 });
+  txt('itin (F x) = tail (itin x)', 1280, 590, { size: 36, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
   bloom(0.55);
-  txt(`${DATA.book.code} · FILM`, 1340, 790, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
-  txt(DATA.book.title.zh, 1340, 846, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
-  txt(DATA.book.title.en, 1340, 890, { size: 22, fam: F.disp, w: 700, align: 'center', c: C.white, a: 0.8 });
+  txt(`${DATA.book.code} · FILM`, 1280, 790, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
+  txt(DATA.book.title.zh, 1280, 846, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
+  txt(DATA.book.title.en, 1280, 890, { size: 22, fam: F.disp, w: 700, align: 'center', c: C.white, a: 0.8 });
   hud(t, 1800, 4, TL.scenes[4]);
   post(3);
 };

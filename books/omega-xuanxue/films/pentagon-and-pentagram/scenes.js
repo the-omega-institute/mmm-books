@@ -104,7 +104,8 @@ function node(i, cx, cy, r, a, o = {}) {
   const label = o.label == null ? String(i) : String(o.label);
   if (o.num !== false) txt(label, x, y + rr * 0.36, { size: rr * 0.95, fam: F.mono, w: 700, align: 'center', c: hot > 0 ? mix(C.white, C.now, hot) : C.white, a: a * (o.dim ? 0.4 : 1) * (o.numA == null ? 1 : o.numA) });
   if (o.name) {
-    const [nx, ny] = cpos(i, cx, cy, r + rr + 44, n), s = `${PH[i][0]} ${PH[i][1]}`;
+    const [nx0, ny] = cpos(i, cx, cy, r + rr + 44, n), s = `${PH[i][0]} ${PH[i][1]}`;
+    const nx = nx0 + Math.sin(TAU * i / n) * tw(s, o.nameSize || 24, F.zh, 700) * 0.45;
     txt(s, nx, ny + 9, { size: o.nameSize || 24, fam: F.zh, w: 700, align: 'center', c: C.argued, a: a * (o.nameA == null ? 1 : o.nameA) });
   }
 }
@@ -369,18 +370,18 @@ SCENES.close = S => {
 FILM.poster = () => {
   const t = 30;
   background(t, TL.scenes[2], 2, 6);
-  drawHyper(CUBE4, [[0, 3, t * 0.21], [1, 2, t * 0.13], [2, 3, t * 0.17]], { scale: 1.4, a: 0.22, cx: 1260, cy: 430, camZ: 7, lw: 1.4, dots: false });
-  const cx = 470, cy = 540, r = 280;
+  drawHyper(CUBE4, [[0, 3, t * 0.21], [1, 2, t * 0.13], [2, 3, t * 0.17]], { scale: 1.4, a: 0.22, cx: 1320, cy: 430, camZ: 7, lw: 1.4, dots: false });
+  const cx = 500, cy = 560, r = 220;
   FIVE.forEach(i => { chord(i, FV.g(i), cx, cy, r, C.cyan, 1, { w: 3 }); chord(i, FV.k(i), cx, cy, r, C.mag, 1, { w: 3 }); });
-  FIVE.forEach(i => node(i, cx, cy, r, 1, { name: true, nameSize: 28, rr: 50 }));
-  txt(DATA.film.title_zh, 1260, 360, { size: 112, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
+  FIVE.forEach(i => node(i, cx, cy, r, 1, { name: true, nameSize: 26, rr: 46 }));
+  txt(DATA.film.title_zh, 1320, 360, { size: fit(DATA.film.title_zh, 112, F.zh, 900, 800), fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
   const en = DATA.film.title.toUpperCase();
-  txt(en, 1260, 460, { size: fit(en, 54, F.orb, 900, 980, 6), fam: F.orb, w: 900, align: 'center', c: C.white, ab: 4, ls: 6 });
-  txt('A ∘ g ∘ A⁻¹ = k', 1260, 590, { size: 56, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
+  txt(en, 1320, 460, { size: fit(en, 54, F.orb, 900, 800, 6), fam: F.orb, w: 900, align: 'center', c: C.white, ab: 4, ls: 6 });
+  txt('A ∘ g ∘ A⁻¹ = k', 1320, 590, { size: 56, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
   bloom(0.6);
-  leanList(1260, 680, 1, { align: 'center', size: 17, gap: 38 });
-  txt(`${DATA.book.code} · FILM`, 1260, 880, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
-  txt(DATA.book.title.zh, 1260, 930, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
+  leanList(1320, 680, 1, { align: 'center', size: 16, gap: 36 });
+  txt(`${DATA.book.code} · FILM`, 1320, 880, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
+  txt(DATA.book.title.zh, 1320, 930, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
   hud(t, 900, 2, TL.scenes[2]);
   post(2);
 };

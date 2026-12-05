@@ -4,6 +4,10 @@
 
 无论是托马斯·内格尔（Thomas Nagel）在《成为一只蝙蝠是什么感觉？》（1974）中追问的第一人称主观视角、弗兰克·杰克逊（Frank Jackson）的“黑白玛丽”知识论证、大卫·查尔默斯（David Chalmers）的“哲学僵尸”（Philosophical Zombies）与约翰·洛克（John Locke）的“颠倒光谱”（Inverted Spectrum），还是《庄子·秋水》篇中庄子与惠子在濠梁之上围绕“子非鱼，安知鱼之乐”展开的千古之辩，争论的焦点都汇聚于同一组结构张力：如果内部现象读出严格精细于外部公共读出，两个公共表现毫无二致的主体能否拥有截然不同的内在体验？反过来，只要内在体验对公共行为与真诚报告具有真实的因果效力，纯粹的“现象僵尸”与“隐秘颠倒光谱”又在何种边界下被逻辑排除？
 
+::: {.film src="you-are-not-the-fish"}
+讲解视频：濠梁四态中，状态 $0$ 与 $1$ 公共读出相同、内在读出一有乐一无乐，构成僵尸见证，附随性因此不成立；只凭共同公共读出的有界讨论分不开这一对，一次让二者公共读出分离的探针却能分开，探针前后的联合报告可恢复内在值（[@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum]，[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot]）。把探针读作庄子“请循其本”是诠释，不是定理。
+:::
+
 本章将运用形式概念动力学中的**现象附随性（Phenomenal Supervenience）**、**公共因果活跃性判据（Public Causal Activity Criterion）**、**读出粗化知识空间单调缩减律（Readout Coarsening Knowledge Shrinkage）**以及**有界讨论共同盲区持久性定理（Joint Blind-Spot Persistence）**，为第一人称感受质与他心问题绘制一张严格的形式化地图。
 
 ---

@@ -243,8 +243,8 @@ SCENES.escape = S => {
   const lc = Q(S, 1, 'Lean has checked', 0.5) * out;
   leanChip(rx, 580, 'D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree', lc);
   txt('(∀ y, f y ≠ y)  →  ∀ g : A → A → Y,  IsEscaped f g', rx, 646, { size: 28, fam: F.math, w: 700, c: C.white, a: Q(S, 1, 'no fixed point', 0.5) * out });
-  txt('IsEscaped f g  :=  diagonal f g ∉ range g', rx, 698, { size: 24, fam: F.math, w: 700, c: C.dim, a: Q(S, 1, 'escapes every catalog', 0.5) * out });
-  txt('for all types A and Y, finite or not', rx, 744, { size: 22, fam: F.mono, w: 700, c: C.lean, a: Q(S, 1, 'finite or not', 0.5) * out });
+  txt('IsEscaped f g  :=  diagonal f g ∉ range g', rx, 698, { size: 24, fam: F.math, w: 700, c: C.dim, a: Q(S, 1, 'the diagonal escapes', 0.5) * out });
+  txt('for all types A and Y, finite or not', rx, 744, { size: 22, fam: F.mono, w: 700, c: C.lean, a: Q(S, 1, 'every catalog', 0.5, 0.3) * out });
 };
 
 /* ---------- the identity and the zero catalog: a caught diagonal ---------- */
@@ -333,7 +333,7 @@ SCENES.repair = S => {
   const lc = Q(S, 1, 'Lean has checked', 0.5) * out;
   leanChip(300, 776, 'D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair.minimal_dialectical_repair', lc, 22);
   txt('keeps q  ·  decides q∘F  ·  refined by every concept that does both', 800, 776, { size: 22, fam: F.mono, w: 700, c: C.lean, a: Q(S, 1, 'the least repair', 0.5) * out });
-  txt('and a carry witness refutes  q∘F = h∘q  for every h', 800, 820, { size: 22, fam: F.mono, w: 700, c: C.lean, a: Q(S, 1, 'does both', 0.5) * out });
+  txt('and a carry witness refutes  q∘F = h∘q  for every h', 800, 820, { size: 22, fam: F.mono, w: 700, c: C.lean, a: Q(S, 1, 'the least repair', 0.5, 0.8) * out });
 };
 
 /* ---------- closure, the blind observer, and the reading ---------- */
