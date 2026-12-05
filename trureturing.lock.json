@@ -3320,6 +3320,14 @@
       "line": 31,
       "signature": "lemma free_rewrite_eq (f : ℕ → SyntacticTerm L) (φ : S 1) : free ((Rew.rewrite fun x ↦ Rew.bShift (f x)) ▹ φ) = Rew.rewrite (&0 :>ₙ fun x ↦ Rew.shift (f x)) ▹ free φ"
     },
+    "D5/S3/Constants/PentagonCosines.pentagon_golden_cosines": {
+      "module": "D5/S3/Constants/PentagonCosines",
+      "name": "D5.S3.Constants.PentagonCosines.pentagon_golden_cosines",
+      "kind": "theorem",
+      "statement_id": "sha256:038cd8610f04ca79d22518cdee753555520de8a2c93fd7b411d397fa70b6ba42",
+      "line": 45,
+      "signature": "theorem pentagon_golden_cosines : 2 * Real.cos (Real.pi / 5) = Real.goldenRatio ∧ 2 * Real.cos (2 * Real.pi / 5) = Real.goldenRatio⁻¹ ∧ 2 * Real.cos (Real.pi / 5) + 2 * Real.cos (2 * Real.pi / 5) = Real.sqrt 5 ∧ Irrational (2 * Real.cos (2 * Real.pi / 5))"
+    },
     "D5/S3/Entropy/ConditionalEntropy.entropy_chain_rule": {
       "module": "D5/S3/Entropy/ConditionalEntropy",
       "name": "D5.S3.Entropy.ConditionalEntropy.entropy_chain_rule",
@@ -3668,6 +3676,22 @@
       "statement_id": "sha256:5c3876101994e3624f8b1279728b592d88b44c0fae670bf66c740d1278178816",
       "line": 40,
       "signature": "theorem forgot_iff_later_fiber_counterexample [Preorder Time] (readout : Time → World → View) (value : Event → World → Value) (ledger : Time → Set Event) (e : Event) (t0 t1 : Time) : Forgot readout value ledger e t0 t1 ↔ t0 < t1 ∧ Persists ledger e t0 t1 ∧ (∀ ⦃x y : World⦄, readout t0 x = readout t0 y → value e x = value e y) ∧ ∃ x y : World, readout t1 x = readout t1 y ∧ value e x ≠ value e y"
+    },
+    "D5/S3/Quantum/Matrix/CirculantCharpoly.realCirculant_charpoly": {
+      "module": "D5/S3/Quantum/Matrix/CirculantCharpoly",
+      "name": "D5.S3.Quantum.Matrix.CirculantCharpoly.realCirculant_charpoly",
+      "kind": "theorem",
+      "statement_id": "sha256:993acaf0b9a3d9dd72a113b9cc571f754572cf33347693c8c4efb785adad8ddc",
+      "line": 200,
+      "signature": "theorem realCirculant_charpoly (m : ℕ) (f : ℕ → ℝ) (hf : ∀ k ∈ Icc 1 (2 * m), f (2 * m + 1 - k) = f k) : (realCirculant m f).charpoly = (X - C (cosineValue m f 0)) * ∏ j ∈ Icc 1 m, (X - C (cosineValue m f j)) ^ 2"
+    },
+    "D5/S3/Quantum/Measurement/DetectorSensorDickeOptimality.weight_class_card": {
+      "module": "D5/S3/Quantum/Measurement/DetectorSensorDickeOptimality",
+      "name": "D5.S3.Quantum.Measurement.DetectorSensorDickeOptimality.weight_class_card",
+      "kind": "theorem",
+      "statement_id": "sha256:c0225ac9f169be88b09b10e198cae444cea88ee786ba68cdaa3079d718e99c2d",
+      "line": 263,
+      "signature": "theorem weight_class_card (n k : ℕ) : (Finset.univ.filter (fun x : Fin n → Bool => (Finset.univ.filter (fun j => x j = true)).card = k)).card = n.choose k"
     }
   }
 }

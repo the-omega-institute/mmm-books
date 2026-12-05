@@ -62,7 +62,7 @@ $$
 即：**在任何有限确定性状态空间中，一个状态拥有无穷无始的相容前驱历史链，当且仅当该状态是演化算子 $\tau$ 的周期点（存在 $m \ge 1$ 使得 $\tau^{[m]}(y) = y$）！** 这一纯数学定理为唯识学提供了清晰的分类视野：
 
 - **周期吸引子上的轮回相续态（$y \in \operatorname{periodicPts}(\tau)$）**：一旦种子—现行更新落入有限状态空间中的周期闭环，该状态不仅向未来无限循环（轮回流转），而且向过去也天然拥有可无限回溯的相容前驱链（“无始时来相续”）；
-- **非周期瞬态（$y \notin \operatorname{periodicPts}(\tau)$）**：处于进入周期环之前的分支瞬态，向过去回溯有限步后必然抵达无前驱的边界点，无法构成无穷逆向相容链。形式化定理 `backward_chain_and_layer_iff_periodic`（**`LEAN ✓`**）把这一点写成逐层判据：记 $k$ 步前驱层为 $\{x \mid \tau^{[k]}(x) = y\}$，则所有前驱层都非空当且仅当 $y$ 是周期点；因此非周期瞬态必有某个深度 $k$，其 $k$ 步前驱层为空。
+- **非周期瞬态（$y \notin \operatorname{periodicPts}(\tau)$）**：处于进入周期环之前的分支瞬态，向过去回溯有限步后必然抵达无前驱的边界点，无法构成无穷逆向相容链。形式化定理 `backward_chain_and_layer_iff_periodic`（**`LEAN ✓`**）把这一点写成逐层判据：记 $k$ 步前驱层为 $\{x \mid \tau^{[k]}(x) = y\}$，则所有前驱层都非空当且仅当 $y$ 是周期点；因此非周期瞬态必有某个深度 $k$，其 $k$ 步前驱层为空。这个深度不超过状态数：[`iterate_range_card_antitone_and_stable`](lean:D5/S3/ObserverMemory/InverseLimits/StableImagePeriodicCore.iterate_range_card_antitone_and_stable) 证明 $t \ge |Y|$ 时 $\operatorname{range}(\tau^{[t]}) = \operatorname{periodicPts}(\tau)$，非周期的 $y$ 不在 $\tau^{[|Y|]}$ 的像中，故其 $|Y|$ 步前驱层已为空，即 $k \le |Y|$（`手工推导`）。
 
 针对第二个问题，我们引入一个严格界定在有限维二能级记录模型上的辅助比较基准。设有限可判定记录拷贝集为 $\mathrm{Copy}$，环境记录族为 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$，二能级状态矩阵为 $\rho \in \mathrm{QubitMatrix}$，指定矩阵元索引为 $(i, j) \in \mathrm{Fin}\,2 \times \mathrm{Fin}\,2$。形式化定理 `phase_record_recovery_criterion`（**`LEAN ✓`**）精确刻画了该指定矩阵元 $\rho_{ij}$ 在多拷贝记录通道 `multiRecordChannel` 与共轭逆转操作下的**三分恢复行为**：
 
