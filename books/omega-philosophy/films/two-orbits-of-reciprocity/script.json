@@ -1,15 +1,41 @@
 {
   "voice": "af_heart",
   "speed": 0.94,
-  "say": {},
+  "say": {"Lean": "Leen", "Mozi": "Mwoh-dzuh", "512": "five hundred and twelve"},
   "music": {"bpm": 80, "progression": "a-minor"},
   "scenes": [
-    {"id": "open", "name": "OPEN", "lead": 1.5, "tail": 0.8, "lines": [
-      ["Two Orbits of Reciprocity.", "恕道的两条轨道。"],
-      ["Replace these lines with the narration. Each pair is the English line and its Chinese subtitle.", "把这些句子换成旁白：每一对是英文旁白和对应的中文字幕。"]
+    {"id": "open", "name": "RECIPROCITY", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Confucius named one word to live by: reciprocity. What you do not want for yourself, do not do to others.", "孔子以一个“恕”字终身行之：己所不欲，勿施于人。"],
+      ["Mozi asked for more: regard other people as you regard yourself, with no ranking at all.", "墨子要求更多：视人之身，若视其身，兼爱而无差等。"],
+      ["One test swaps two roles; the other renames everyone at once. Are they the same test?", "一个检验只对调两个角色，另一个让所有人同时换名。它们是同一个检验吗？"]
     ]},
-    {"id": "close", "name": "LEDGER", "lead": 0.6, "tail": 2.5, "lines": [
-      ["Every result marked Lean is kernel-checked and frozen in trureturing.", "凡标 Lean 的结论，都已由内核检验并冻结在 trureturing 中。"]
-    ]}
+    {"id": "privilege", "name": "NAMED PRIVILEGE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.0, 0.3], "lines": [
+      ["Start with two roles, self and other, and a norm that lets only self act, on anyone.", "从两个角色出发：己与人。有一条规范，只许“己”行动，对谁都可以。"],
+      ["Swap the two names. The same norm now favours other, so the claim that self is privileged does not survive the renaming.", "把两个名字对调，同一条规范就偏向了“人”：“己有特权”这一断言经不起换名。"],
+      ["Lean proves that a privilege tied to one name is not a universal schema.", "Lean 证明：系于某一专名的特权，不是普遍图式。"]
+    ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
+    {"id": "pairs", "name": "NINE PAIRS", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Now take three roles. Every act has an actor and a recipient, so there are nine role pairs.", "现在取三个角色。每次行动都有施动者与受动者，于是共有九个角色对。"],
+      ["A permutation renames both places at once, and under all six permutations the nine pairs fall into just two orbits.", "置换同时重命名两个位置；在全部六个置换下，九个角色对只落入两条轨道。"],
+      ["Three pairs where someone acts on themself, and six where one person acts on another.", "三对是自己对自己，六对是一人对另一人。"]
+    ], "cues": [{"line": 1, "at": 3.0, "kind": "chime"}]},
+    {"id": "swaps", "name": "SWAPS GENERATE", "lead": 0.5, "tail": 0.7, "music": [0.8, 0.7, 0.9, 0.5, 0.5], "lines": [
+      ["Confucius only asks about swapping two roles, and three roles allow three swaps.", "孔子只问两个角色的对调；三个角色共有三个对换。"],
+      ["Composing swaps reaches all six permutations, so passing every swap test means passing every renaming.", "把对换反复复合，可达全部六个置换：通过每个对换检验，就通过每一种重命名。"],
+      ["Lean proves this for any finite set of roles: swap invariance, full invariance, and factoring through the orbits are one condition.", "Lean 对任意有限角色集证明：对换不变、全置换不变与经轨道分解，是同一个条件。"]
+    ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
+    {"id": "count", "name": "FOUR RULES", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.7, 0.6], "lines": [
+      ["Count them. Of the 512 yes-or-no rules on nine pairs, exactly four pass every swap test.", "数一数：九个角色对上的 512 条是非规则中，恰有 4 条通过全部对换检验。"],
+      ["They are the four ways to answer once per orbit. The rule that only role one may act fails at the very first swap.", "它们正是每条轨道只作一次回答的四种方式。“只有角色 1 可以行动”的规则，在第一个对换就失败了。"]
+    ], "cues": [{"line": 0, "at": 3.4, "kind": "chime"}]},
+    {"id": "context", "name": "CONTEXTS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Traditions still read one classic differently.", "各传统读同一部经典，仍会读出不同的意义。"],
+      ["Lean exhibits two contexts with the same text and the same rule whose fixed meanings differ, because reader, background and goal differ.", "Lean 给出两个语境：文本与规则都相同，读者、背景与目标不同，不动意义也就不同。"],
+      ["By definition in Lean, an objective claim must supply a common factor that every contextual fixed meaning maps to.", "按 Lean 中的定义，客观断言必须给出一个共同因子，让每个语境的不动意义都映到它。"],
+      ["Read this way, the Confucian swap, Mohist impartial care and Kant's universal law share one factor: a rule that sees only orbits.", "如此读来，儒家的对调、墨家的兼爱与康德的普遍法则共享一个因子：只看轨道的规则。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Observers, Self-Reference, and Comparative Philosophy, chapter six.", "《观察者、自指与东西比较哲学》· 第六章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
   ]
 }

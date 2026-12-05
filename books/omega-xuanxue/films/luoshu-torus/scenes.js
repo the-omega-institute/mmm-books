@@ -433,7 +433,7 @@ FILM.poster = () => {
   txt('L = 3A + B + 1 · gcd(10, 12) = 2', cx, 600, { size: 40, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
   bloom(0.6);
   txt(`${DATA.book.code} · FILM`, cx, 680, { size: 22, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
-  leanList(cx, 760, 1, { align: 'center', size: 20, gap: 40 });
+  leanList(W / 2, 930, 1, { align: 'center', size: 20, gap: 40 });
   hud(t, 630, si, TL.scenes[si]);
   post(3);
 };
