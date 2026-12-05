@@ -32,6 +32,21 @@ $$
 
 Whenever $y = x$ and $z = x$ hold simultaneously, symmetry and transitivity of equality immediately force $y = z$, contradicting $y \neq z$. Parfit's conclusion that "what matters in survival is not numerical identity, but psychological continuity and connectedness (Relation R)" corresponds formally to replacing single-valued equality by a branching relation or quotient projection.
 
+The same argument strikes the memory criterion in John Locke's *Essay Concerning Human Understanding* (second edition, 1694, Book II, Chapter 27): "as far as this consciousness can be extended backwards to any past action or thought, so far reaches the identity of that person." Bernard Williams's reduplication argument (1956) observes that memory inheritance logically allows two successors to inherit the memories of one predecessor equally well, so it cannot define identity. The mathematical skeleton of the argument needs only the right uniqueness of a relation:
+
+::: {#thm-wphil-ch04-branching-memory-not-identity .theorem lean="D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_memory_is_not_equality D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_not_right_unique" title="A Branching Memory-Inheritance Relation Is Not Numerical Identity"}
+Let $M$ be any binary relation on a type $\mathrm{Person}$ (read $M(a, b)$ as "$b$ inherits the memories of $a$"). Say that $M$ **allows branching** if there are $x, y, z$ with $M(x, y)$, $M(x, z)$, and $y \neq z$. If $M$ allows branching, then:
+
+1. **Memory inheritance does not coincide with numerical identity** (`branching_memory_is_not_equality`): $\neg\big(\forall a, b,\ M(a, b) \leftrightarrow a = b\big)$;
+2. **Memory inheritance is not right unique** (`branching_not_right_unique`): it is not the case that $M(a, b) \land M(a, c) \implies b = c$ for all $a, b, c$.
+:::
+
+::: {.proof}
+For Clause 2, apply right uniqueness to the branching witness to get $y = z$, contradicting $y \neq z$. For Clause 1, if $M$ coincided with equality, then $M(a, b)$ and $M(a, c)$ would give $a = b$ and $a = c$, hence $b = c$; so $M$ would be right unique, contradicting Clause 2. The full proof is checked by the Lean kernel.
+:::
+
+Theorem [@thm-wphil-ch04-branching-memory-not-identity] denies only that memory inheritance *is* identity. It does not deny that memory inheritance can serve as evidence of identity, nor that psychological continuity is, as Parfit held, "what matters"; those two points belong to philosophical interpretation (`MODEL`), not to the conclusion of this theorem.
+
 Similarly, in debates over inter-level reduction between fundamental physics and the special sciences (Hilary Putnam's and Jerry Fodor's multiple realizability arguments), if the projection $p : S_j \to S_i$ from a higher-level state space $S_j$ to a lower-level readout space $S_i$ is non-injective (reflecting multiple realizability within merged fibers), then $p$ admits no left inverse $r : S_i \to S_j$ satisfying $r \circ p = \mathrm{id}_{S_j}$. Moreover, over any normative codomain $\mathrm{Norm}$ containing two distinct values $n_1 \neq n_2$, there exist distinct maps $q_1 \neq q_2 : S_j \to \mathrm{Norm}$ that are each constant on every fiber of $p$.
 
 ## 4.2 Quine's Operational Ontology, Dependent Fiber Bundles, and Local Gluing Obstructions

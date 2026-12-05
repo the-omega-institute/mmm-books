@@ -128,10 +128,26 @@ Let $\mathbb{Z}/5\mathbb{Z} = \{0:\text{Wood},\; 1:\text{Fire},\; 2:\text{Earth}
    $$
    I_5 + P + P^2 + P^3 + P^4 = J_5, \qquad (P + P^4) + (P^2 + P^3) = J_5 - I_5 = A(K_5),
    $$
-   where $A_{\text{gen}} = P + P^4$ is the adjacency matrix of the undirected generation pentagon $C_5^{(1)}$ and $A_{\text{ovc}} = P^2 + P^3$ is the adjacency matrix of the undirected overcoming pentagram $C_5^{(2)}$. Over the real quadratic field $\mathbb{Q}(\sqrt{5})$, their non-trivial eigenvalues are $2\cos\frac{2\pi}{5} = \varphi - 1$ and $2\cos\frac{4\pi}{5} = -\varphi$ (with $\varphi = \frac{1+\sqrt{5}}{2}$), which are exchanged directly by the Galois automorphism $\sqrt{5} \mapsto -\sqrt{5}$ induced by $A_2 : P \mapsto P^2$.
+   where $A_{\text{gen}} = P + P^4$ is the adjacency matrix of the undirected generation pentagon $C_5^{(1)}$ and $A_{\text{ovc}} = P^2 + P^3$ is the adjacency matrix of the undirected overcoming pentagram $C_5^{(2)}$. Over the real quadratic field $\mathbb{Q}(\sqrt{5})$, with $\varphi = \frac{1+\sqrt{5}}{2}$, the two matrices have the same spectrum $\{2,\; \varphi - 1,\; \varphi - 1,\; -\varphi,\; -\varphi\}$, where $2\cos\frac{2\pi}{5} = \varphi - 1$ and $2\cos\frac{4\pi}{5} = -\varphi$. They differ in how these values sit on the Fourier modes: on $\chi_1(x) = e^{2\pi i x/5}$, $A_{\text{gen}}$ takes $\varphi - 1$ while $A_{\text{ovc}}$ takes $-\varphi$. The group automorphism $A_2 : P \mapsto P^2$ exchanges the two assignments, which on eigenvalues is the Galois automorphism $\sqrt{5} \mapsto -\sqrt{5}$ (`NUM`).
 :::
 
 Example [@ex-xuan-ch03-s01-wuxing-cayley-automorphism-audit] demonstrates that the five classical relational categories (*liuqin* / *shishen*) are not arbitrary folk labels, but the five canonical basis powers $\{I_5, P, P^2, P^3, P^4\}$ of the cyclic group ring $\mathbb{Z}[\mathbb{Z}/5\mathbb{Z}]$ in its regular permutation representation.
+
+The golden eigenvalues in item 3 of the example are a numerical hand computation. They have one consequence, free of decimal approximation, that Lean can check: put a weight $t$ on every edge of the generation pentagon and ask when the weighted matrix $I_5 + t A_{\text{gen}}$ is positive semidefinite.
+
+::: {.theorem #thm-xuan-ch03-s01-pentagon-circulant-semidefinite title="Polynomial Criterion for Positive Semidefiniteness of the Pentagon Circulant" lean="D5/S3/FiniteGroups/GroupAlgebra/PentagonCirculant.pentagonCirculant_posSemidef_iff"}
+Let $R$ be a strictly ordered commutative ring with trivial star operation (for example $\mathbb{Q}$ or $\mathbb{R}$), and let $t \in R$. Write $\operatorname{pentagonCirculant}(t)$ for the $5 \times 5$ circulant matrix with first row $(1, t, 0, 0, t)$. Then
+
+$$
+\operatorname{pentagonCirculant}(t) \text{ is positive semidefinite} \iff 0 \le 1 + 2t \;\wedge\; t^2 + t \le 1.
+$$
+:::
+
+::: {.proof}
+Necessity uses two test vectors: the all-ones vector gives the quadratic-form value $5(1 + 2t) \ge 0$, and the vector $(-1, 1, -t, 0, t)$ gives, after simplification, $t^2 + t \le 1$. For sufficiency, symmetry of the matrix gives the Hermitian condition; then the quadratic form, multiplied by the positive number $25(2 - t)$, is written as five squares, plus $(1 - t - t^2)$ times a sum of squares, plus $5(2 - t)(1 + 2t)$ times the square of the coordinate sum, and each term is nonnegative under the two conditions. The full proof is checked by the Lean kernel.
+:::
+
+The circulant with first row $(1, t, 0, 0, t)$ is exactly $I_5 + t(P + P^4) = I_5 + t A_{\text{gen}}$. By the spectrum in item 3 of the example, its eigenvalues are $1 + 2t$, $1 + t(\varphi - 1)$, and $1 - t\varphi$ (the last two each twice), and $t^2 + t \le 1$ is equivalent to $-\varphi \le t \le \varphi^{-1}$ (hand derivation). The threshold $t = \varphi^{-1}$ of the theorem is therefore the trace of the smallest eigenvalue $-\varphi$ of the generation pentagon. The overcoming pentagram $A_{\text{ovc}} = P^2 + P^3$ is conjugate to it by the permutation $A_2$, so $I_5 + t A_{\text{ovc}}$ obeys the same criterion (hand derivation).
 
 
 ::: {.remark #rem-xuan-ch03-s01-hongfan-chunqiu-fanlu-history title="Historical Notes: From the Hongfan Enumeration to the Closed Bi-Generator Cycles of the Chunqiu Fanlu"}

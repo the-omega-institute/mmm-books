@@ -1,0 +1,38 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Gettier": "Getty-ay"},
+  "music": {"bpm": 76, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "KNOWLEDGE", "lead": 1.8, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["Plato asked why knowledge is worth more than true belief. For centuries, the answer was justified true belief.", "柏拉图问：知识何以胜过真信念？长期的答案是“得到辩护的真信念”。"],
+      ["In 1963, Gettier broke that answer in three pages, and the break has an exact finite shape.", "1963 年，盖梯尔用三页纸打破了这个答案；这道裂缝有精确的有限形状。"]
+    ]},
+    {"id": "fiber", "name": "THE FIBER", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.6, 0.5, 0.0, 0.2], "lines": [
+      ["Take two worlds. In world zero the proposition P is true; in world one it is false.", "取两个世界：在世界 0 中命题 P 为真，在世界 1 中为假。"],
+      ["Both worlds show the agent exactly the same evidence, the value seven. They lie in one evidence fiber.", "两个世界向主体呈现完全相同的证据值 7：它们落在同一条证据纤维里。"]
+    ]},
+    {"id": "jtb", "name": "GETTIER", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["At world zero, P is true, believed, and justified by the evidence. All three classic conditions hold.", "在世界 0，P 为真、被相信，并得到证据的辩护：经典三条件全部成立。"],
+      ["Yet world one is admissible, shows the same evidence, and makes P false. That is exactly a Gettier witness.", "然而世界 1 是容许的、证据相同，却使 P 为假：这正是一个盖梯尔见证。"],
+      ["Lean unfolds the definition and checks this very example.", "Lean 展开了这一定义，并核验了这个具体例子。"]
+    ], "cues": [{"line": 1, "at": 2.6, "kind": "stamp"}]},
+    {"id": "knows", "name": "FIBER KNOWLEDGE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.7, 0.8, 0.5, 0.4], "lines": [
+      ["Knowledge asks for more than truth. A world knows P only when its whole evidence fiber lies inside P.", "知识的要求高于真：只有整条证据纤维都落在 P 内，一个世界才知道 P。"],
+      ["Here P holds at four of six worlds, but only the three-world fiber knows it. World zero is true, yet not known.", "P 在六个世界中的四个成立，只有三世界纤维知道它；世界 0 真而不被知。"],
+      ["Lean proves the modal laws: knowledge implies truth, and knowing that you know adds nothing new.", "Lean 证明了这些模态定律：知识蕴涵真，而“知道自己知道”不增加任何新东西。"]
+    ], "cues": [{"line": 2, "at": 0.4, "kind": "chime"}]},
+    {"id": "revise", "name": "REVISION", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.7, 0.6, 0.3, 0.3], "lines": [
+      ["Now let belief move. Revision by new evidence keeps the overlap, or resets to the evidence when the two conflict.", "现在让信念动起来：用新证据修正时，相容就取交集，冲突就重置为证据本身。"],
+      ["Start from belief in world zero, with two reports: P says one or two, and Q says zero or one.", "从相信世界 0 出发，收到两份证据：P 说 {1, 2}，Q 说 {0, 1}。"]
+    ]},
+    {"id": "order", "name": "ORDER", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.9, 0.6, 0.5], "lines": [
+      ["P first: it conflicts, so belief resets to one or two. Then Q narrows it to world one.", "先收到 P：冲突，信念重置为 {1, 2}；再收到 Q，收窄为 {1}。"],
+      ["Q first: it agrees, so belief stays at zero. Then P conflicts, and the reset erases what Q had ruled out.", "先收到 Q：相容，信念仍是 {0}；再收到 P：冲突重置，抹掉了 Q 已排除的世界 2。"],
+      ["One world against two. The order of evidence matters, and Lean checks it on these three worlds.", "一个世界对两个世界：证据到达的次序有影响，Lean 在这三个世界上核验了这一点。"]
+    ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Formalized Western Philosophy, chapter two: epistemology and belief revision.", "《形式化西方哲学》· 第二章 知识论与信念修正"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

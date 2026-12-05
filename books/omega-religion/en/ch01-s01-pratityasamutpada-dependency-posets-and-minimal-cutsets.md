@@ -21,7 +21,7 @@ Furthermore, on the Alexandrov upper-set topology $\operatorname{upperSetTopolog
 - **Minimal Open Neighborhood Property of Principal Upsets (`upset_minimal_open`)**: Every open set $U$ containing a node $x \in V$ contains the principal upper set $\operatorname{upset}(\mathrm{relation}, x) = \{y \mid \mathrm{relation}(x, y)\}$. Thus $\operatorname{upset}(\mathrm{relation}, x)$ is the **unique minimal open neighborhood** of $x$, measuring the irreducible downstream cone of consequences propagated from $x$;
 - **Equivalence Between Topological Specialization and Reverse Causal Reachability (`specializes_iff_reverse`)**: In general topology, a point $x$ specializes to a point $y$ ($\operatorname{Specializes}(x, y)$, meaning that $y$ lies in the topological closure $\overline{\{x\}}$, or equivalently that every open neighborhood of $y$ contains $x$) if and only if $\mathrm{relation}(y, x)$ holds!
 
-Consequently, the topological closure of any singleton effect $\{x\}$ coincides identically with its **Alexandrov causal downset**:
+Rewriting specialization as membership in a closure, the topological closure of any singleton effect $\{x\}$ coincides identically with its **Alexandrov causal downset**; this closure identity is itself stated by the frozen theorem `closure_singleton_eq_downset` (**`LEAN ✓`**):
 
 $$
 \overline{\{x\}} = \{y \in V \mid \operatorname{Specializes}(x, y)\} = \{y \in V \mid \mathrm{relation}(y, x)\} = \operatorname{downset}(\mathrm{relation}, x).
@@ -40,12 +40,15 @@ Let $\mathrm{Coordinate}$ be a type of condition coordinates with decidable equa
 
 For arbitrary non-monotone predicates, single-element deletion minimality need not prevent a smaller proper subset obtained by deleting two or more elements from satisfying the predicate. However, the frozen theorem `inclusionMinimal_iff_deletionMinimal` (**`LEAN ✓`**) proves that whenever the arising predicate satisfies **monotonicity (`MonotoneSupport property`)**, global inclusion minimality and local single-element deletion minimality are strictly equivalent! Combined with `source_cutset_inclusion_minimal_hitting_duality` (**`LEAN ✓`**), a removed condition set $R$ is a cessation source cut if and only if $R$ intersects every canonical inclusion-minimal (and hence deletion-minimal) proof support.
 
+"When this ceases, that ceases" can also be stated directly at the level of paths in the conditioning chain. Let $\mathrm{edge}$ be the directed conditioning relation and $\mathrm{root}$ a starting point of the trace (such as ignorance). If a node $u$ lies on every directed path from $\mathrm{root}$ to an effect $v$ (we say that $u$ **dominates** $v$ from $\mathrm{root}$, `Dominates root edge u v`) and $u \neq v$, the frozen theorem `unreachable_after_delete_of_dominates` (**`LEAN ✓`**) proves that once $u$ and all its incident edges are deleted, no directed path from $\mathrm{root}$ to $v$ remains. The support–cutset duality answers "which conditions must be removed" at the level of condition sets; the dominator theorem answers "which single link, once cut, cuts off everything after it" at the level of the chain. In the twelve-links example below, the two viewpoints yield the same single-link cessation plans.
+
 | Dependency & Cutset Dimension | Formal Theorem Anchor | Mathematical Criterion | Buddhist Pratītyasamutpāda & Nirodha Reading (`MODEL`) |
 | :--- | :--- | :--- | :--- |
 | **Acyclic Reachability Poset** | `reachable_partial_order` | $\operatorname{AcyclicEdge}(\mathrm{edge}) \implies \operatorname{Reachable}(\mathrm{edge})$ is reflexive, transitive, and antisymmetric | An acyclic single-stratum conditioning graph forms a strict partial order separating cause and fruit |
-| **Specialization & Downset Closure** | `upset_minimal_open`, `specializes_iff_reverse` | $\operatorname{Specializes}(x,y) \iff \mathrm{relation}(y,x)$, so $\overline{\{x\}} = \operatorname{downset}(x)$ | Forward contemplation (*anuloma*) is the minimal open $\operatorname{upset}(x)$; reverse tracing (*paṭiloma*) is the closure $\operatorname{downset}(x)$ |
+| **Specialization & Downset Closure** | `upset_minimal_open`, `specializes_iff_reverse`, `closure_singleton_eq_downset` | $\operatorname{Specializes}(x,y) \iff \mathrm{relation}(y,x)$, so $\overline{\{x\}} = \operatorname{downset}(x)$ | Forward contemplation (*anuloma*) is the minimal open $\operatorname{upset}(x)$; reverse tracing (*paṭiloma*) is the closure $\operatorname{downset}(x)$ |
 | **Deletion vs. Inclusion Minimality** | `inclusionMinimal_iff_deletionMinimal` | Under monotonicity, $\operatorname{InclusionMinimalSupport} \iff \operatorname{DeletionMinimalSupport}$ | Testing whether a causal complex is minimal reduces to testing one-by-one deletion of each factor |
 | **Canonical Hitting Cutsets** | `source_cutset_inclusion_minimal_hitting_duality` | $\operatorname{IsSourceCut}(R) \iff \forall S_{\min},\ (R \cap S_{\min}).\mathrm{Nonempty}$ | Cessation (*nirodha*) requires and suffices to sever at least one factor in every inclusion-minimal causal support |
+| **Dominator Deletion Cut** | `unreachable_after_delete_of_dominates` | $\operatorname{Dominates}(\mathrm{root}, \mathrm{edge}, u, v) \land u \neq v \implies$ after deleting $u$ there is no directed path $\mathrm{root} \to v$ | Once a link lying on every arising path is cut, the later effect has no remaining route from the source ("when this ceases, that ceases") |
 | **Unbounded Infinite Minimal Supports** | `InfiniteMinimalCertifiedSupports.result` | A decidable kernel satisfying `SourceLaws` can have infinitely many minimal supports $\{a_n, q\}$ for one target | Without a finite factor taxonomy (like the 12 *nidānas*), one effect can admit infinitely many minimal causal supports |
 
 Finally, why did classical Buddhist Abhidharma (such as Vasubandhu's *Abhidharmakośabhāṣya* Book 3 on the twelve *nidānas*) insist on classifying the myriad conditions of experience into a **finite canonical taxonomy**—specifically the twelve links (*dvādaśa-nidānāni*), five aggregates (*skandhas*), or eighteen elements (*dhātus*)? The frozen refutation theorem `InfiniteMinimalCertifiedSupports.result` (**`LEAN ✓`**) reveals the formal reason: if we drop the finite-domain constraint (`Fintype Source`), there exists an explicit, decidable propositional proof kernel `kernel` satisfying all foundational soundness, support-witness, and consistency laws (`SourceLaws kernel`) in which a single target proposition $q$ possesses **countably infinitely many** distinct inclusion-minimal certified supports $\operatorname{pair}(n) = \{a_n, q\}$ ($n \in \mathbb{N}$)!
@@ -65,8 +68,8 @@ In our formal comparative model (`MODEL`), given a condition node type $V$, a di
 
 :::
 
-::: {.theorem #thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization title="Acyclic Reachability Partial Order, Minimal Open Upsets, and Specialization Reverse-Order Duality" lean="D5/S3/ConceptDynamics/DependencyTopology/DependencyReachabilityOrder.reachable_partial_order D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_minimal_open D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.specializes_iff_reverse"}
-Under [@def-rel-ch01-s01-pratityasamutpada-poset-and-cutset], the following three order-theoretic and topological theorems hold:
+::: {.theorem #thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization title="Acyclic Reachability Partial Order, Minimal Open Upsets, Specialization Reverse-Order Duality, and Singleton Closures as Downsets" lean="D5/S3/ConceptDynamics/DependencyTopology/DependencyReachabilityOrder.reachable_partial_order D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.upset_minimal_open D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.specializes_iff_reverse D5/S3/ConceptDynamics/DependencyTopology/AlexandrovDependencyTopology.closure_singleton_eq_downset"}
+Under [@def-rel-ch01-s01-pratityasamutpada-poset-and-cutset], the following four order-theoretic and topological theorems hold:
 
 1. **Partial-Order Laws of Acyclic Reachability (`reachable_partial_order`)**: If a directed edge relation satisfies $\operatorname{AcyclicEdge}(\mathrm{edge})$, then $\operatorname{Reachable}(\mathrm{edge})$ is a partial order on $V$, satisfying reflexivity, transitivity, and antisymmetry:
    $$
@@ -80,34 +83,46 @@ Under [@def-rel-ch01-s01-pratityasamutpada-poset-and-cutset], the following thre
    $$
    \forall x, y : V,\ \operatorname{Specializes}_{\operatorname{upperSetTopology}(\mathrm{relation})}(x, y) \leftrightarrow \mathrm{relation}(y, x).
    $$
+4. **Singleton Closures Are Reverse Downsets (`closure_singleton_eq_downset`)**: In $\operatorname{upperSetTopology}(\mathrm{relation})$, for every node $x \in V$, the topological closure of the singleton $\{x\}$ is exactly its downset:
+   $$
+   \overline{\{x\}} = \operatorname{downset}(\mathrm{relation}, x).
+   $$
 
 :::
 
 ::: {.proof}
-The three clauses are proved by their respective frozen declarations.
+The four clauses are proved by their respective frozen declarations.
 
 First, in `reachable_partial_order`, reflexivity holds by `Relation.ReflTransGen.refl` and transitivity by `Relation.ReflTransGen.trans`; for antisymmetry, `Relation.reflTransGen_iff_eq_or_transGen` decomposes $\operatorname{Reachable}(\mathrm{edge}, u, v)$ and $\operatorname{Reachable}(\mathrm{edge}, v, u)$ into equality or $\operatorname{StrictReachable}$: if both were strictly reachable, composing them via `huvStrict.trans hvuStrict` would yield $\operatorname{StrictReachable}(\mathrm{edge}, u, u)$, contradicting `acyclic u`, so $u = v$.
 
 Second, in `upset_minimal_open`, for any $y \in \operatorname{upset}(\mathrm{relation}, x)$ (so $\mathrm{relation}(x, y)$), the open-set condition `setOpen xInSet hxy` yields $y \in \mathrm{set}$.
 
-Third, in `specializes_iff_reverse`, rewriting by `specializes_iff_forall_open` characterizes $\operatorname{Specializes}(x, y)$ as "every open set containing $y$ contains $x$": in the forward direction, evaluating on the open set $\operatorname{upset}(\mathrm{relation}, y)$ (which contains $y$ by reflexivity) yields $x \in \operatorname{upset}(\mathrm{relation}, y)$, i.e., $\mathrm{relation}(y, x)$; in the reverse direction, any open set containing $y$ contains $x$ by upward closure along $\mathrm{relation}(y, x)$. The full proof is checked by the Lean kernel.
+Third, in `specializes_iff_reverse`, rewriting by `specializes_iff_forall_open` characterizes $\operatorname{Specializes}(x, y)$ as "every open set containing $y$ contains $x$": in the forward direction, evaluating on the open set $\operatorname{upset}(\mathrm{relation}, y)$ (which contains $y$ by reflexivity) yields $x \in \operatorname{upset}(\mathrm{relation}, y)$, i.e., $\mathrm{relation}(y, x)$; in the reverse direction, any open set containing $y$ contains $x$ by upward closure along $\mathrm{relation}(y, x)$.
+
+Fourth, in `closure_singleton_eq_downset`, for each $y$ the lemma `specializes_iff_mem_closure` rewrites $y \in \overline{\{x\}}$ as $\operatorname{Specializes}(x, y)$, and the third clause turns this into $\mathrm{relation}(y, x)$, that is, $y \in \operatorname{downset}(\mathrm{relation}, x)$. The full proof is checked by the Lean kernel.
 :::
 
-::: {.theorem #thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality title="Equivalence of Inclusion and Deletion Minimality and Canonical Inclusion-Minimal Source-Cutset Duality" lean="D5/S3/ConceptDynamics/DagCompletion/MinimalDependencySupport.inclusionMinimal_iff_deletionMinimal D5/S3/ConceptDynamics/Provenance/SourceCutsetInclusionMinimalHittingDuality.source_cutset_inclusion_minimal_hitting_duality"}
-For monotone support predicates over decidable condition coordinates, the following two theorems hold:
+::: {.theorem #thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality title="Equivalence of Inclusion and Deletion Minimality, Canonical Inclusion-Minimal Source-Cutset Duality, and Dominator Deletion Cuts" lean="D5/S3/ConceptDynamics/DagCompletion/MinimalDependencySupport.inclusionMinimal_iff_deletionMinimal D5/S3/ConceptDynamics/Provenance/SourceCutsetInclusionMinimalHittingDuality.source_cutset_inclusion_minimal_hitting_duality D5/S3/ConceptDynamics/DependencyTopology/DominatorCut.unreachable_after_delete_of_dominates"}
+For monotone support predicates over decidable condition coordinates, the following two theorems hold; the third gives a path cut on directed conditioning graphs:
 
 1. **Equivalence of Inclusion Minimality and Single-Element Deletion Minimality (`inclusionMinimal_iff_deletionMinimal`)**: If $\mathrm{property} : \mathrm{Finset}\,\mathrm{Coordinate} \to \mathrm{Prop}$ satisfies $\operatorname{MonotoneSupport}(\mathrm{property})$, then for every finite support $\mathrm{support} : \mathrm{Finset}\,\mathrm{Coordinate}$, global inclusion minimality coincides with single-element deletion minimality:
    $$
    \operatorname{InclusionMinimalSupport}(\mathrm{property}, \mathrm{support}) \leftrightarrow \operatorname{DeletionMinimalSupport}(\mathrm{property}, \mathrm{support}).
    $$
 2. **Duality Between Source Cuts and Canonical Inclusion-Minimal Hitting Sets (`source_cutset_inclusion_minimal_hitting_duality`)**: On a finite decidable source type $\mathrm{Source}$ with a monotone predicate $\mathrm{provable} : \mathrm{Finset}\,\mathrm{Source} \to \mathrm{Prop}$, a removed set $\mathrm{removed}$ is a source cut if and only if it intersects every support satisfying $\operatorname{InclusionMinimalSupport}(\mathrm{provable}, \mathrm{support})$, and $\operatorname{proofResilience}(\mathrm{provable})$ equals the infimum `sInf` in $\mathbb{N}$ of the cardinalities of those hitting sets.
+3. **Dominator Deletion Cut (`unreachable_after_delete_of_dominates`)**: For any node type $V$, directed edge relation $\mathrm{edge} : V \to V \to \mathrm{Prop}$, and nodes $\mathrm{root}, u, v \in V$, if every directed path from $\mathrm{root}$ to $v$ passes through $u$ ($\operatorname{Dominates}(\mathrm{root}, \mathrm{edge}, u, v)$) and $u \neq v$, then the graph $\operatorname{deleteVertex}(\mathrm{edge}, u)$ (keeping only edges with neither endpoint equal to $u$) has no directed path from $\mathrm{root}$ to $v$:
+   $$
+   \neg\operatorname{Nonempty}\big(\operatorname{DirectedPath}(\operatorname{deleteVertex}(\mathrm{edge}, u), \mathrm{root}, v)\big).
+   $$
 
 :::
 
 ::: {.proof}
 In `inclusionMinimal_iff_deletionMinimal`, the forward implication holds without monotonicity because $\mathrm{support}.\mathrm{erase}(c) \subsetneq \mathrm{support}$ (`Finset.erase_ssubset`) for every $c \in \mathrm{support}$; conversely, assuming deletion minimality, for any proper subset $\mathrm{smaller} \subsetneq \mathrm{support}$, `Finset.exists_of_ssubset` selects $c \in \mathrm{support} \setminus \mathrm{smaller}$, so $\mathrm{smaller} \subseteq \mathrm{support}.\mathrm{erase}(c)$, and if $\mathrm{property}(\mathrm{smaller})$ held, monotonicity would yield $\mathrm{property}(\mathrm{support}.\mathrm{erase}(c))$, contradicting deletion minimality.
 
-In `source_cutset_inclusion_minimal_hitting_duality`, `InclusionMinimalSupport` is definitionally $\alpha$-equivalent to `SourceCutsetHittingDuality.IsMinimalProofSupport`, so `simpa only` reduces the statement directly to `source_cutset_hitting_duality` with zero axioms. The full proof is checked by the Lean kernel.
+In `source_cutset_inclusion_minimal_hitting_duality`, `InclusionMinimalSupport` is definitionally $\alpha$-equivalent to `SourceCutsetHittingDuality.IsMinimalProofSupport`, so `simpa only` reduces the statement directly to `source_cutset_hitting_duality`.
+
+In `unreachable_after_delete_of_dominates`, suppose the deleted graph had a path $p : \mathrm{root} \to v$. Mapping each edge of $p$ back to the original graph gives an original path, which passes through $u$ by the domination hypothesis; on the other hand, structural induction on $p$ shows that the mapped path avoids $u$ (both endpoints of every surviving edge differ from $u$, and the endpoint $v \neq u$), a contradiction. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-rel-ch01-s01-infinite-minimal-certified-supports-refutation title="Refutation of Universal Finiteness of Inclusion-Minimal Certified Supports Over Unbounded Domains" lean="D5/S3/ConceptDynamics/DependencyTopology/InfiniteMinimalCertifiedSupports.result"}
@@ -128,7 +143,7 @@ We verify `source_laws : SourceLaws kernel`. For every $n \in \mathbb{N}$, the t
 Consider the directed chain of the twelve links of dependent origination (*dvādaśa-nidānāni*) $V = \{v_1, v_2, \dots, v_{12}\}$ ($v_1=\text{ignorance}$, $v_2=\text{formations}$, $v_3=\text{consciousness}$, $v_4=\text{name-and-form}$, $v_5=\text{six sense bases}$, $v_6=\text{contact}$, $v_7=\text{feeling}$, $v_8=\text{craving}$, $v_9=\text{clinging}$, $v_{10}=\text{becoming}$, $v_{11}=\text{birth}$, $v_{12}=\text{aging-and-death}$) with directed edges $E = \{(v_i, v_{i+1}) \mid 1 \le i \le 11\}$, augmented by a parallel conditioning branch from feeling ($v_7$) via aversive habit ($v_{8'}$) to clinging ($v_9$):
 
 1. **Partial Order and Alexandrov Specialization Downset**:
-   Because every edge strictly increases the link index, no node can reach itself along a nonempty directed path, so $\operatorname{AcyclicEdge}(E)$ holds. By [@thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization], clause (1), $\operatorname{Reachable}(E)$ is a partial order. In $\operatorname{upperSetTopology}(\operatorname{Reachable}(E))$, the minimal open neighborhood of craving ($v_8$) is the forward cone $\operatorname{upset}(v_8) = \{v_8, v_9, v_{10}, v_{11}, v_{12}\}$; by [@thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization], clause (3), the topological closure of $\{v_8\}$ is its upstream causal downset:
+   Because every edge strictly increases the link index, no node can reach itself along a nonempty directed path, so $\operatorname{AcyclicEdge}(E)$ holds. By [@thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization], clause (1), $\operatorname{Reachable}(E)$ is a partial order. In $\operatorname{upperSetTopology}(\operatorname{Reachable}(E))$, the minimal open neighborhood of craving ($v_8$) is the forward cone $\operatorname{upset}(v_8) = \{v_8, v_9, v_{10}, v_{11}, v_{12}\}$; by [@thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization], clause (4), the topological closure of $\{v_8\}$ is its upstream causal downset:
    $$
    \overline{\{v_8\}} = \operatorname{downset}(v_8) = \{v_1, v_2, v_3, v_4, v_5, v_6, v_7, v_8\}.
    $$
@@ -136,6 +151,7 @@ Consider the directed chain of the twelve links of dependent origination (*dvād
    Restricting attention to the sub-network between contact ($v_6$) and becoming ($v_{10}$) over candidate intervenable sources $\mathrm{Source} = \{v_6, v_7, v_8, v_{8'}, v_9\}$, suppose becoming ($v_{10}$) arises if and only if the active condition set contains either the craving branch $S_1 = \{v_6, v_7, v_8, v_9\}$ or the aversive-habit branch $S_2 = \{v_6, v_7, v_{8'}, v_9\}$.
    Applying [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality], clause (1) to $S_1$: erasing any single coordinate $c \in \{v_6, v_7, v_8, v_9\}$ leaves a 3-element set that contains neither $S_1$ nor $S_2$, verifying $\operatorname{DeletionMinimalSupport}$ and hence $\operatorname{InclusionMinimalSupport}$ (and similarly for $S_2$).
    By [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality], clause (2), any singleton cut from the intersection $S_1 \cap S_2 = \{v_6, v_7, v_9\}$—such as guarding sense contact $\{v_6\}$, mindful contemplation of feeling $\{v_7\}$, or relinquishing clinging $\{v_9\}$—hits both minimal supports simultaneously and achieves cessation with minimum cut cardinality $\operatorname{proofResilience} = 1$, whereas cutting $R = \{v_8\}$ alone misses $S_2$ ($R \cap S_2 = \emptyset$) and fails to form a source cut.
+   Checking the same at the level of paths: with ignorance $v_1$ as the starting point, there are exactly two directed paths from $v_1$ to $v_{10}$, one through $v_8$ and one through $v_{8'}$, and both pass through $v_6, v_7, v_9$. Hence each of $v_6, v_7, v_9$ dominates $v_{10}$ from $v_1$, and by [@thm-rel-ch01-s01-deletion-minimality-and-canonical-cutset-duality], clause (3), deleting any one of them makes $v_{10}$ unreachable from $v_1$; $v_8$ does not dominate $v_{10}$ (the aversive branch bypasses it), and after deleting $v_8$ the path $v_1 \to \cdots \to v_7 \to v_{8'} \to v_9 \to v_{10}$ remains. The two viewpoints yield the same single-link cessation plans.
 
 :::
 

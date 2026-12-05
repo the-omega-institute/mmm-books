@@ -4,7 +4,7 @@
 
 在神学认识论史上，这一结构曾引发两场影响深远的经典辩难。第一场是奥古斯丁（Augustine）于公元 391 年撰写的《论信之有益》（*De utilitate credendi*）：针对摩尼教徒宣称“不经纯粹理性自证便绝不轻信任何权威”的唯理主义口号，奥古斯丁严格区分了盲目轻信（*credulitas*）与有根基的受托信靠（*fides* / *credere*）——人类社会的一切亲子关系、历史知识与修道入门，都必须建立在对可信见证者（Witnesses）的理性信靠之上；若拒绝一切见证传递，人类认知将在起点处彻底瘫痪。第二场是约翰·亨利·纽曼（John Henry Newman）在 1870 年《信仰赞同论》（*An Essay in Aid of a Grammar of Assent*）中提出的“推论感（Illative Sense）”与多源证据收敛理论：单条历史证言或许存在传递损耗，但当多条真正独立的见证链如钢索般交织收敛时，信靠的认知风险（Epistemic Risk）便受到严格的结构性约束。
 
-在跨宗教文献学中，各传统为管控见证链的认知风险发展出了高度精密的形式检验机制：基督教早期教父（如爱任纽《驳异端》*Adversus Haereses* III.1–4）强调公开可溯的使徒传承链（*paradosis*，$\pi\alpha\rho\acute{\alpha}\delta\omicron\sigma\iota\varsigma$）；伊斯兰圣训学（*ʿulūm al-ḥadīth*）要求同时核验传述文本（*matn*）与传述人谱系链（*isnād*），并严格区分多条独立路径印证的“众传圣训（*mutawātir*）”与单线孤证的“单传圣训（*āḥād*）”；佛教三藏结集则以阿难尊者“如是我闻（*evaṃ mayā śrutam*）”的亲闻溯源与大众共同审定（*saṃgīti*）作为入藏准入判据。本节运用概念动力学中的带类型信任复合、有向无环溯源公式、源截断集—击中集对偶以及共同溯源阈值坍缩定理，为见证信靠的认知风险有界性与多源复合建立零公理内核验证模型。
+在跨宗教文献学中，各传统为管控见证链的认知风险发展出了高度精密的形式检验机制：基督教早期教父（如爱任纽《驳异端》*Adversus Haereses* III.1–4）强调公开可溯的使徒传承链（*paradosis*，$\pi\alpha\rho\acute{\alpha}\delta\omicron\sigma\iota\varsigma$）；伊斯兰圣训学（*ʿulūm al-ḥadīth*）要求同时核验传述文本（*matn*）与传述人谱系链（*isnād*），并严格区分多条独立路径印证的“众传圣训（*mutawātir*）”与单线孤证的“单传圣训（*āḥād*）”；佛教三藏结集则以阿难尊者“如是我闻（*evaṃ mayā śrutam*）”的亲闻溯源与大众共同审定（*saṃgīti*）作为入藏准入判据。本节运用概念动力学中的带类型信任复合、有向无环溯源公式、源截断集—击中集对偶以及共同溯源阈值坍缩定理，为见证信靠的认知风险有界性与多源复合建立经 Lean 内核验证的形式化模型。
 
 ---
 
@@ -50,7 +50,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款由精化传递律 `refinement_transitive`、非空值域因子分解等价律 `Function.factorsThrough_iff` 以及 $\mathrm{Bool} \times \mathrm{Bool}$ 上点对 $(\mathrm{false}, \mathrm{false})$ 与 $(\mathrm{false}, \mathrm{true})$ 在第一坐标重合而在第二坐标分离直接证得。第 (2) 款显式构造两份布尔报告，令两者内容同为 $\mathrm{true}$，而溯源签名核验位分别为 $\mathrm{true}$ 与 $\mathrm{false}$；在要求签名核验通过的准入规则下，两者准入结果一真一假，直接阻断通过 $\mathrm{content}$ 的因子分解。第 (3) 款对任意属于 $\mathrm{AnswerableTargets}(\mathrm{oldLog})$ 的目标 $T$，提取恢复函数 $f : \mathrm{OldLog} \to \mathrm{TargetValue}$ 使 $T = f \circ \mathrm{oldLog}$；将 $\mathrm{oldLog} = \mathrm{projection} \circ \mathrm{newLog}$ 代入得 $T = (f \circ \mathrm{projection}) \circ \mathrm{newLog}$，故 $T \in \mathrm{AnswerableTargets}(\mathrm{newLog})$。完整证明由 Lean 4 内核检查。
+第 (1) 款由精化传递律 `refinement_transitive`、非空值域因子分解等价律 `Function.factorsThrough_iff` 以及 $\mathrm{Bool} \times \mathrm{Bool}$ 上点对 $(\mathrm{false}, \mathrm{false})$ 与 $(\mathrm{false}, \mathrm{true})$ 在第一坐标重合而在第二坐标分离直接证得。第 (2) 款显式构造两份布尔报告，令两者内容同为 $\mathrm{true}$，而溯源签名核验位分别为 $\mathrm{true}$ 与 $\mathrm{false}$；在要求签名核验通过的准入规则下，两者准入结果一真一假，直接阻断通过 $\mathrm{content}$ 的因子分解。第 (3) 款对任意属于 $\mathrm{AnswerableTargets}(\mathrm{oldLog})$ 的目标 $T$，提取恢复函数 $f : \mathrm{OldLog} \to \mathrm{TargetValue}$ 使 $T = f \circ \mathrm{oldLog}$；将 $\mathrm{oldLog} = \mathrm{projection} \circ \mathrm{newLog}$ 代入得 $T = (f \circ \mathrm{projection}) \circ \mathrm{newLog}$，故 $T \in \mathrm{AnswerableTargets}(\mathrm{newLog})$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -80,7 +80,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款沿有限无环规则图的拓扑深度作良基归纳：源叶节点处公式求值直接对应源标签属于 $\mathrm{AvailableSources}$；内部结论节点处，析取分支对应存在一条适用规则使其全体前提的归纳假设均成立，从而双向构造或拆解有效源证明树。第 (2) 款由有限偏序集极小元性质证明：若剩余集 $S \setminus K$ 仍可证，则必包含某个极小证明见证集 $M \subseteq S \setminus K$，等价于 $K \cap M = \emptyset$；两边取否定即得“$K$ 为截断集 $\iff \forall M,\, K \cap M \neq \emptyset$”，进而在有限集基数最小值上导出证明韧性等于最小击中基数。第 (3) 款对独立架构 $\mathcal{D}_{\mathrm{ind}}(n)$ 利用第 $i$ 分支仅依赖第 $i$ 独立源坐标的性质，证明任何少于 $n$ 个源的子集必漏掉至少一个分支，故捕获数为 $n$；而在共同溯源架构 $\mathcal{D}_{\mathrm{shared}}(n)$ 中，全部 $n$ 个分支均通过唯一的共同上游通道因子分解，故单点源集即捕获全部分支，捕获数为 $1$。完整证明由 Lean 4 内核检查。
+第 (1) 款沿有限无环规则图的拓扑深度作良基归纳：源叶节点处公式求值直接对应源标签属于 $\mathrm{AvailableSources}$；内部结论节点处，析取分支对应存在一条适用规则使其全体前提的归纳假设均成立，从而双向构造或拆解有效源证明树。第 (2) 款由有限偏序集极小元性质证明：若剩余集 $S \setminus K$ 仍可证，则必包含某个极小证明见证集 $M \subseteq S \setminus K$，等价于 $K \cap M = \emptyset$；两边取否定即得“$K$ 为截断集 $\iff \forall M,\, K \cap M \neq \emptyset$”，进而在有限集基数最小值上导出证明韧性等于最小击中基数。第 (3) 款对独立架构 $\mathcal{D}_{\mathrm{ind}}(n)$ 利用第 $i$ 分支仅依赖第 $i$ 独立源坐标的性质，证明任何少于 $n$ 个源的子集必漏掉至少一个分支，故捕获数为 $n$；而在共同溯源架构 $\mathcal{D}_{\mathrm{shared}}(n)$ 中，全部 $n$ 个分支均通过唯一的共同上游通道因子分解，故单点源集即捕获全部分支，捕获数为 $1$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -91,8 +91,10 @@
 
 在圣训学的人物评鉴学（*ʿilm al-rijāl* / *al-jarḥ wa-l-taʿdīl*，贬损与公正评定）与教会牧职监督中，共同体根据传述人既往言行档案 $\mathrm{history}(x)$ 计算出声誉等级 $\mathrm{reputation}(x) = \mathrm{score}(\mathrm{history}(x))$，并依据制度审计日志 $\mathrm{auditLog}(e)$ 裁定某事件 $e \in E$ 是否构成背信违规 $\mathrm{violation}(e) \in \mathrm{Bool}$。下面的定理将这两项制度实践浓缩为两条等价判据：声誉评分足以无损预测真实可信度，当且仅当规范可信度读出精化于声誉评分；审计日志足以精确执行布尔违规分类，当且仅当审计日志对违规目标是充分的——一旦存在两个真实违规状态相反（一者守信、一者隐秘背信）却在审计日志中留下完全相同记录的事件，**任何仅依赖该审计日志的裁判器都必然在至少一个事件上误判**（参见 [@thm-rel-ch05-s02-reputation-and-audit-enforceability]）。
 
-::: {.theorem #thm-rel-ch05-s02-reputation-and-audit-enforceability title="传述人历史声誉充分性判据与受托职责违规的审计日志可强制性定理" lean="D5/S3/ConceptDynamics/Trust/ReputationSufficiencyCriterion.reputation_sufficiency_criterion D5/S3/ConceptDynamics/Rights/ViolationEnforceabilityCriterion.violation_enforceability_criterion"}
-在 [@def-rel-ch05-s02-testimony-dag-provenance-and-capture] 的声誉评鉴与受托审计模型中，以下三条充要判据与碰撞阻断性质成立：
+日志不足以精确裁判时，共同体还有一条退路：从实际传述场合的分布中独立抽取全新的检核点，逐一比对传述内容与应有内容。形式化定理 `fresh_independent_checkpoint_deployment_guarantee`（**`LEAN ✓`**）给出这种抽检的风险界：若一位传述人在抽检之前已经固定其传述方式，而其传述在部署分布下偏离应有内容的概率至少为 $\varepsilon$，则他通过 $m$ 个独立检核点的概率恰为“单次通过概率”的 $m$ 次幂，并且不超过 $e^{-\varepsilon m}$。这一界只覆盖检核点独立同分布、且受检方不能根据检核点调整说法的情形（`MODEL`）；对能够预知或适应抽检的受检方，它不提供保证。
+
+::: {.theorem #thm-rel-ch05-s02-reputation-and-audit-enforceability title="传述人历史声誉充分性判据、受托职责违规的审计日志可强制性与独立新鲜抽检风险界定理" lean="D5/S3/ConceptDynamics/Trust/ReputationSufficiencyCriterion.reputation_sufficiency_criterion D5/S3/ConceptDynamics/Rights/ViolationEnforceabilityCriterion.violation_enforceability_criterion D5/S3/ConceptDynamics/Interpretation/FreshIndependentCheckpointGuarantee.fresh_independent_checkpoint_deployment_guarantee"}
+在 [@def-rel-ch05-s02-testimony-dag-provenance-and-capture] 的声誉评鉴与受托审计模型中，以下充要判据、碰撞阻断性质与独立抽检风险界成立：
 
 1. **历史声誉对真实可信度的预测充分性判据**（`reputation_sufficiency_criterion`）：设历史声誉为 $\mathrm{reputation} = \mathrm{score} \circ \mathrm{history} : X \to \mathrm{Score}$，真实可信度为 $\mathrm{trustworthiness} : X \to \mathrm{Trustworthiness}$。则存在声誉预测器逐点恢复每个状态的真实可信度，当且仅当规范目标读出精化于声誉：
    $$
@@ -104,11 +106,15 @@
    \bigl(\exists \mathrm{classifier} : L \to \mathrm{Bool},\; \mathrm{violation} = \mathrm{classifier} \circ \mathrm{auditLog}\bigr) \iff \mathrm{Refines}\bigl(\mathrm{canonicalTargetReadout}(\mathrm{violation}),\, \mathrm{auditLog}\bigr).
    $$
 3. **同日志异违规碰撞下的分类器必错律**（`violation_enforceability_criterion`，后半部分）：若存在事件对 $e_1, e_2 \in E$ 满足 $\mathrm{auditLog}(e_1) = \mathrm{auditLog}(e_2)$ 且 $\mathrm{violation}(e_1) \neq \mathrm{violation}(e_2)$，则对**任意**日志分类器 $\mathrm{classifier} : L \to \mathrm{Bool}$，必有 $\mathrm{classifier}(\mathrm{auditLog}(e_1)) \neq \mathrm{violation}(e_1)$ 或 $\mathrm{classifier}(\mathrm{auditLog}(e_2)) \neq \mathrm{violation}(e_2)$。
+4. **独立新鲜检核点的部署风险界**（`fresh_independent_checkpoint_deployment_guarantee`）：设输入类型 $\mathrm{Input}$ 可数且单点集可测，$D$ 为 $\mathrm{Input}$ 上的概率质量函数（部署分布），$\mathrm{implementation}, \mathrm{expected} : \mathrm{Input} \to \mathrm{Output}$，$m \in \mathbb{N}$，$0 \le \varepsilon \le 1$，且 $\varepsilon \le D(\{u \mid \mathrm{implementation}(u) \neq \mathrm{expected}(u)\})$。在 $m$ 个检核点的乘积律 $D^{\otimes m}$ 下，记全部通过事件为 $\mathrm{allPass} = \{s : \mathrm{Fin}\,m \to \mathrm{Input} \mid \forall i,\ \mathrm{implementation}(s_i) = \mathrm{expected}(s_i)\}$，则
+   $$
+   D^{\otimes m}(\mathrm{allPass}) = D\bigl(\{u \mid \mathrm{implementation}(u) = \mathrm{expected}(u)\}\bigr)^m \ \land\ D^{\otimes m}(\mathrm{allPass}) \le e^{-\varepsilon m}.
+   $$
 
 :::
 
 ::: {.proof}
-第 (1) 款利用值域子类型 $\mathrm{TargetImage}(\mathrm{trustworthiness})$ 的外延性 `Subtype.ext`，将逐点恢复等式等价转化为规范目标读出的因子分解式，并在碰撞对 $(x,y)$ 上证明等价核分离。第 (2) 款在非空事件类型 $E$ 上将全值域布尔因子分解 $\mathrm{violation} = \mathrm{classifier} \circ \mathrm{auditLog}$ 与规范目标读出精化双向互推。第 (3) 款对任意分类器 $\mathrm{classifier}$，由于 $\mathrm{auditLog}(e_1) = \mathrm{auditLog}(e_2)$，分类器在两点上的输出必相等 $\mathrm{classifier}(\mathrm{auditLog}(e_1)) = \mathrm{classifier}(\mathrm{auditLog}(e_2))$，而真实违规值 $\mathrm{violation}(e_1) \neq \mathrm{violation}(e_2)$ 互异，故同一个布尔输出绝不可能同时等于两个不同的布尔真值，必在至少一点处失准。完整证明由 Lean 4 内核检查。
+第 (1) 款利用值域子类型 $\mathrm{TargetImage}(\mathrm{trustworthiness})$ 的外延性 `Subtype.ext`，将逐点恢复等式等价转化为规范目标读出的因子分解式，并在碰撞对 $(x,y)$ 上证明等价核分离。第 (2) 款在非空事件类型 $E$ 上将全值域布尔因子分解 $\mathrm{violation} = \mathrm{classifier} \circ \mathrm{auditLog}$ 与规范目标读出精化双向互推。第 (3) 款对任意分类器 $\mathrm{classifier}$，由于 $\mathrm{auditLog}(e_1) = \mathrm{auditLog}(e_2)$，分类器在两点上的输出必相等 $\mathrm{classifier}(\mathrm{auditLog}(e_1)) = \mathrm{classifier}(\mathrm{auditLog}(e_2))$，而真实违规值 $\mathrm{violation}(e_1) \neq \mathrm{violation}(e_2)$ 互异，故同一个布尔输出绝不可能同时等于两个不同的布尔真值，必在至少一点处失准。第 (4) 款中，全部通过事件是乘积测度下的矩形 $\prod_{i} \{u \mid \mathrm{implementation}(u) = \mathrm{expected}(u)\}$，由 `Measure.pi_pi` 其概率等于单次通过质量的 $m$ 次幂；通过集是失败集的补集，故单次通过质量不超过 $1 - \varepsilon$，再由仓库定理 `independent_sampling_exponential_bound` 给出的 $(1-\varepsilon)^m \le e^{-\varepsilon m}$ 即得指数界。完整证明由 Lean 内核检查。
 :::
 
 ---

@@ -73,7 +73,7 @@ Under [@def-rel-ch02-s02-two-truths-quotient-and-control-profile], factorization
 :::
 
 ::: {.proof}
-In `refinement_shrinks_indistinguishability`, unpacking $\operatorname{Refines}(q_C, q_D)$ yields a factor map $\mathrm{factor} : D \to C$ with $q_C = \mathrm{factor} \circ q_D$, so `congrFun` and `congrArg factor sameFineReadout` yield $q_C(x) = \mathrm{factor}(q_D(x)) = \mathrm{factor}(q_D(y)) = q_C(y)$ (zero axioms).
+In `refinement_shrinks_indistinguishability`, unpacking $\operatorname{Refines}(q_C, q_D)$ yields a factor map $\mathrm{factor} : D \to C$ with $q_C = \mathrm{factor} \circ q_D$, so `congrFun` and `congrArg factor sameFineReadout` yield $q_C(x) = \mathrm{factor}(q_D(x)) = \mathrm{factor}(q_D(y)) = q_C(y)$.
 
 In `realized_image_unique_factorization_iff_reverse_kernel`, packaging $\operatorname{Set.rangeFactorization}(q)$ and $\operatorname{Set.rangeFactorization}(r)$ as surjective effective concepts `qEffective` and `rEffective` via `Set.rangeFactorization_surjective` and applying `effective_refines_iff_reverse_kernel` together with `Set.rangeFactorization_eq_rangeFactorization_iff` identifies existence of a factor map with $\operatorname{Setoid.ker}(r) \le \operatorname{Setoid.ker}(q)$; uniqueness follows immediately from surjectivity of $\operatorname{Set.rangeFactorization}(r)$ by evaluating on any preimage $x \in X$. The full proof is checked by the Lean kernel.
 :::
@@ -93,9 +93,9 @@ For an indexed target family $\mathrm{targets} : \Pi i : I,\ X \to Y(i)$ with jo
 :::
 
 ::: {.proof}
-In `target_family_minimal_quotient`, for each index $i$, `Quotient.lift (targets i)` constructs the descending map $\mathrm{descend}$, whose uniqueness follows by `Quotient.inductionOn`; if $\mathrm{readout}(x) = \mathrm{readout}(y)$, the factorization $\mathrm{targets}(i) = f_i \circ \mathrm{readout}$ forces agreement on every target $i$, proving $\operatorname{Setoid.ker}(\mathrm{readout}) \le \operatorname{Setoid.ker}(\mathrm{profile})$ and, via `Quotient.sound`, $\operatorname{Setoid.ker}(\mathrm{readout}) \le \operatorname{Setoid.ker}(\mathrm{projection})$ (zero axioms).
+In `target_family_minimal_quotient`, for each index $i$, `Quotient.lift (targets i)` constructs the descending map $\mathrm{descend}$, whose uniqueness follows by `Quotient.inductionOn`; if $\mathrm{readout}(x) = \mathrm{readout}(y)$, the factorization $\mathrm{targets}(i) = f_i \circ \mathrm{readout}$ forces agreement on every target $i$, proving $\operatorname{Setoid.ker}(\mathrm{readout}) \le \operatorname{Setoid.ker}(\mathrm{profile})$ and, via `Quotient.sound`, $\operatorname{Setoid.ker}(\mathrm{readout}) \le \operatorname{Setoid.ker}(\mathrm{projection})$.
 
-In `task_identity_global_identity_criterion`, the first conjunct follows from `Quotient.exact`, `Quotient.sound`, and `Setoid.injective_iff_ker_bot`; the second conjunct applies `constant_concept_family_not_jointly_faithful` on $\mathrm{Bool}$ to exhibit $\mathrm{false} \neq \mathrm{true}$ with identical task-identity class (zero axioms). The full proof is checked by the Lean kernel.
+In `task_identity_global_identity_criterion`, the first conjunct follows from `Quotient.exact`, `Quotient.sound`, and `Setoid.injective_iff_ker_bot`; the second conjunct applies `constant_concept_family_not_jointly_faithful` on $\mathrm{Bool}$ to exhibit $\mathrm{false} \neq \mathrm{true}$ with identical task-identity class. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-rel-ch02-s02-control-refines-passive-and-universal-minimality title="Control Identity Refinement Over Passive Readouts, Reverse Failure Witness, and Universal Minimality of the Control Quotient" lean="D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.control_identity_refines_passive D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.reverse_control_refinement_can_fail D5/S3/ConceptDynamics/Control/ControlQuotientUniversalMinimality.control_quotient_universal_minimality"}

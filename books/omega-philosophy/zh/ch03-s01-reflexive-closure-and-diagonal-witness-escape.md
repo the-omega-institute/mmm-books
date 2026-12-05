@@ -107,6 +107,22 @@ $$\operatorname{observablePullback}(R)(q) := \lambda a : A \Rightarrow q\big(\la
 
 :::
 
+第 (3) 款只是一个单状态的布尔实例。反身预测障碍其实与状态空间的大小无关，也不依赖布尔值；决定成败的只是被预测者对公开预测的回应有没有不动点。下面的定理把它推广为一般陈述，并给出逆向的正面条件与一条“商盲”判据。
+
+::: {.theorem #thm-oph-ch03-s01-reflexive-prediction-and-twist-blindness title="反身预测的一般对角障碍、不动点下的正确预测与商盲扭转定理" lean="D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.no_correct_public_predictor D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.exists_correct_public_predictor_of_fixed_point D5/S0/Diagonal/Naturality/QuotientTwistBlindness.quotient_twist_blindness"}
+
+1. **策略性回应排除普遍预测器（`strategic_response_precludes_universal_predictor`）**：设 $\tau : Y \to Y$ 无不动点，回应算子 $\operatorname{response} : (X \to Y) \to X \to Y$ 满足：对每个预测器 $p : X \to Y$ 都存在某个状态 $x$ 使 $\operatorname{response}(p, x) = \tau(p(x))$。则不存在预测器 $p$ 使得对一切状态 $x$ 都有 $\operatorname{response}(p, x) = p(x)$。
+2. **公开预测的对角障碍（`no_correct_public_predictor`）**：设状态类型 $S$ 非空，回应 $r : V \to V$ 无不动点，实际行动定义为 $\operatorname{actual}(p, r, s) := r(p(s))$。则任何公开预测器 $p : S \to V$ 都不能在一切状态上满足 $p(s) = \operatorname{actual}(p, r, s)$。
+3. **不动点下的正确预测（`exists_correct_public_predictor_of_fixed_point`）**：反之，若回应 $r$ 有不动点 $v$（$r(v) = v$），则存在公开预测器（例如常值 $p \equiv v$）在一切状态上满足 $p(s) = \operatorname{actual}(p, r, s)$。
+4. **商盲扭转不改变对角读出（`quotient_twist_blindness`）**：设 $q : Y \to Z$ 与扭转 $\tau : Y \to Y$ 满足 $q \circ \tau = q$。则对任意目录 $E : A \to A \to Y$，扭转对角线 $a \mapsto \tau(E(a, a))$ 与未扭转对角线 $a \mapsto E(a, a)$ 在 $q$ 下的读出完全相同。
+:::
+
+::: {.proof}
+第 1 项：若预测器 $p$ 处处正确，取策略性条件给出的状态 $x$，得 $p(x) = \operatorname{response}(p, x) = \tau(p(x))$，与 $\tau$ 无不动点矛盾。第 2 项是第 1 项在 $\operatorname{response}(p, s) := r(p(s))$ 下的特例，非空性保证至少有一个状态可供代入。第 3 项中常值预测器 $p \equiv v$ 满足 $\operatorname{actual}(p, r, s) = r(v) = v = p(s)$。第 4 项逐点计算：$q(\tau(E(a, a))) = q(E(a, a))$。完整证明由 Lean 内核检查。
+:::
+
+第 2、3 项合起来是一条精确的二分：公开预测能否自我实现，只取决于回应有没有不动点，与状态空间的规模无关。第 4 项则给出对角逃逸的观察者相对性：如果观察者的读出 $q$ 看不见扭转 $\tau$ 造成的差别，那么在 $q$ 的层面上，逃逸的对角见证与被捕获的对角线毫无二致；对角逃逸要被看见，读出必须分辨得出扭转。
+
 ---
 
 ## 3.1.4 二元布尔自映射目录逃逸与分区拓扑精化手算审计
@@ -149,7 +165,7 @@ $$f_{00} = (\mathtt{0} \mapsto \mathtt{0}, \mathtt{1} \mapsto \mathtt{0}), \quad
 | **费希特“自我设定”与综合限制** | 单射读出 $\operatorname{id}_{\operatorname{Bool}}$ 与自映射目录 $\operatorname{Bool} \to (\operatorname{Bool} \to \operatorname{Bool})$ | `state_faithfulness_not_self_description_closure` | 状态无损忠实性绝不蕴涵同阶自描述闭包；必借类型扩张跃迁 |
 | **西田几多郎“自觉”与无之场所** | 单射拉回 $\operatorname{observablePullback}(R)$ 与目录 $\operatorname{catalog}$ | `lossless_observation_strict_reflexive_gap`、`observable_diagonal_escape` | “所见之像”虽与状态一一对应，“能见之对角见证”恒溢出对象化目录 |
 | **潜变量表征与拓扑精化** | 满射解码器目录 $D : A \to (L \to Y)$ 与潜变量对角线 $d$ | `complete_diagonal_topological_settlement` | 对角见证暴露非空分离赤字，并入后严格精化观测拓扑 |
-| **反身预测与公开博弈** | 单状态空间 $\operatorname{OneState}$ 上的翻转响应 $\operatorname{actual}$ | `bool_not_no_correct_public_predictor` | 存在对抗翻转时，任何公开预测器均无法实现自反不动点闭合 |
+| **反身预测与公开博弈** | 公开预测 $p$ 与回应 $r$ 下的实际行动 $\operatorname{actual}(p, r, s) = r(p(s))$ | `bool_not_no_correct_public_predictor`、`no_correct_public_predictor`、`exists_correct_public_predictor_of_fixed_point` | 回应无不动点时任何公开预测器都无法处处正确；回应有不动点时常值预测即可自我实现 |
 
 ::: {.remark #rem-oph-ch03-s01-lawvere-fichte-nishida-self-awareness title="费希特自我设定、西田几多郎“自觉与场所”及有限语言表达不完备性的形式统一"}
 

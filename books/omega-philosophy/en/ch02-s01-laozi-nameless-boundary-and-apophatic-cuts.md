@@ -94,6 +94,22 @@ In the Lean 4 kernel, the following three theorems hold regarding blind-kernel r
 3. Applying clause (2) to the identity decoder catalog on $C \to V$ produces, for any fixed latent concept $L$, the diagonal target $T_{\mathrm{diag}}$ escaping factorization through $L$. The full proof is checked by the Lean kernel.
 :::
 
+The blind-kernel obstruction answers whether recovery is possible, but it does not say how the residual shrinks when one definition is adjoined, nor how blind spots combine when several targets are pursued at once. The next three results supply that finer accounting. Write the **defect relation** of a readout $q$ relative to a target $T$ as $\operatorname{defect}(q, T) := \{(x, y) \in X \times X \mid q(x) = q(y) \land T(x) \ne T(y)\}$; the blind residual $\operatorname{blindResidual}(\Gamma, q, T)$ consists exactly of the pairs in $\operatorname{defect}(q, T)$ on which every definition in $\Gamma$ agrees.
+
+::: {.theorem #thm-oph-ch02-s01-residual-join-and-multi-target-residual title="Defect Join Law, Defect Criterion for Latent Adequacy, and Union Law for Multi-Target Blind Residuals" lean="D5/S3/ConceptDynamics/DefinitionEscape/ResidualJoinLaw.residual_join_law D5/S3/ConceptDynamics/DefinitionEscape/LatentAdequacyCriterion.target_inadequate_iff_defect_nonempty D5/S3/ConceptDynamics/DefinitionEscape/MultiTargetBlindResidual.familyBlindResidual_eq_iUnion"}
+1. **Defect join law (`residual_join_law`)**: For any readout $q : X \to C$, single definition $d : X \to D$, and target $T : X \to V$,
+   $$\operatorname{defect}\big(\operatorname{conceptJoin}(q, d),\; T\big) = \operatorname{defect}(q, T) \cap \{(x, y) \mid d(x) = d(y)\}.$$
+2. **Defect criterion for adequacy (`target_inadequate_iff_defect_nonempty`)**: On a nonempty state space $X$ (`[Nonempty X]`), a target $T$ fails to factor through a latent readout $L$ ($\neg \operatorname{Refines}(T, L)$) if and only if $\operatorname{defect}(L, T)$ is nonempty.
+3. **Union law for multi-target blind residuals (`familyBlindResidual_eq_iUnion`)**: For a definition family $\Gamma$, a current readout $q$, and a family of targets $\{T_i\}_{i \in I}$, the blind residual of the joint target $(T_i)_{i \in I}$ is the union of the component blind residuals:
+   $$\operatorname{blindResidual}\big(\Gamma, q, (T_i)_{i \in I}\big) = \bigcup_{i \in I} \operatorname{blindResidual}(\Gamma, q, T_i).$$
+:::
+
+::: {.proof}
+Clause 1 unfolds pairwise: $(x, y)$ lies on the left exactly when $(q(x), d(x)) = (q(y), d(y))$ and $T(x) \ne T(y)$, that is, when $(x, y) \in \operatorname{defect}(q, T)$ and $d(x) = d(y)$. In clause 2, a defect pair $(x, y)$ would force any factor $g$ to satisfy both $g(L(x)) = T(x)$ and $g(L(y)) = T(y)$ although $L(x) = L(y)$ and $T(x) \ne T(y)$, a contradiction; conversely, an empty defect makes $T$ constant on every fiber of $L$, and `Nonempty X` supplies representatives from which a factor is built. In clause 3, the joint target separates a pair exactly when some component target does. The full proof is checked by the Lean kernel.
+:::
+
+Clause 1 turns "adjoining a definition" into a single intersection: the residual can only be trimmed by the new definition's equality kernel, never enlarged. Clause 3 shows that blind spots accumulate rather than cancel when several targets are pursued together: as soon as one component target escapes, so does the joint target.
+
 ---
 
 ## 2.1.5 Finite Audit of Blind-Kernel Obstruction and Relative Semantic Diagonal Escape
@@ -108,7 +124,7 @@ Under the full profile $(q, d_1, d_2)$, states $s_2$ and $s_3$ yield the exact s
 $$(q(s_2), d_1(s_2), d_2(s_2)) = (0, 1, 0) = (q(s_3), d_1(s_3), d_2(s_3)).$$
 Compare a visible target $T_{\mathrm{vis}}$ against an escaping target $T_{\mathrm{esc}}$:
 
-- **Visible target $T_{\mathrm{vis}}$**: let $T_{\mathrm{vis}}(s_1) = 0$, $T_{\mathrm{vis}}(s_2) = T_{\mathrm{vis}}(s_3) = 1$, and $T_{\mathrm{vis}}(s_4) = 2$. Because $T_{\mathrm{vis}}(s_2) = 1 = T_{\mathrm{vis}}(s_3)$, the blind residual $\operatorname{blindResidual}(\Gamma, q, T_{\mathrm{vis}}) = \emptyset$; by `blind_kernel_obstruction`, clause (i), adjoining the single definition $\{d_1\}$ to $q$ recovers $T_{\mathrm{vis}}$ exactly.
+- **Visible target $T_{\mathrm{vis}}$**: let $T_{\mathrm{vis}}(s_1) = 0$, $T_{\mathrm{vis}}(s_2) = T_{\mathrm{vis}}(s_3) = 1$, and $T_{\mathrm{vis}}(s_4) = 2$. Because $T_{\mathrm{vis}}(s_2) = 1 = T_{\mathrm{vis}}(s_3)$, the blind residual $\operatorname{blindResidual}(\Gamma, q, T_{\mathrm{vis}}) = \emptyset$; by `blind_kernel_obstruction`, clause (i), the full language extension recovers $T_{\mathrm{vis}}$. In fact one definition already suffices: $\operatorname{defect}(q, T_{\mathrm{vis}}) = \{(s_1, s_2), (s_2, s_1), (s_1, s_3), (s_3, s_1)\}$, and $d_1$ takes different values on all four pairs, so clause 1 of [@thm-oph-ch02-s01-residual-join-and-multi-target-residual] gives $\operatorname{defect}(\operatorname{conceptJoin}(q, d_1), T_{\mathrm{vis}}) = \emptyset$, and clause 2 then factors $T_{\mathrm{vis}}$ through $(q(x), d_1(x)) \mapsto T_{\mathrm{vis}}(x)$.
 - **Escaping target $T_{\mathrm{esc}}$**: let $T_{\mathrm{esc}}(s_1) = 0$, $T_{\mathrm{esc}}(s_2) = 1$, **$T_{\mathrm{esc}}(s_3) = 2$**, and $T_{\mathrm{esc}}(s_4) = 3$. Now $(s_2, s_3)$ and $(s_3, s_2)$ inhabit the blind residual:
   $$\operatorname{blindResidual}(\Gamma, q, T_{\mathrm{esc}}) = \{(s_2, s_3),\; (s_3, s_2)\} \ne \emptyset.$$
   By `blind_kernel_obstruction`, clause (ii), no subset of $\Gamma$ ($\{d_1\}$, $\{d_2\}$, or $\{d_1, d_2\}$) can ever separate $s_2$ from $s_3$; $T_{\mathrm{esc}}$ escapes the definition catalog $\Gamma$ completely!

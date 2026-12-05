@@ -87,7 +87,33 @@ $$
 - **侵权可强制执行的日志细化充要条件（`violation_enforceability_criterion`）**：精确的仅凭审计日志的执法器 $\mathrm{enforcer} : \mathrm{Log} \to \mathrm{Bool}$ 存在，当且仅当侵权谓词 $\mathrm{violation}$ 通过审计日志 $\mathrm{auditLog}$ 分解；一旦合规事件与侵权事件产生相同日志（碰撞），任何执法器都必然在其中至少一端误判；
 - **权利冲突修复的最小冲突核碰集定理（`repair_hits_every_conflict_core`）**：当权利族的可满足性满足向下封闭（downward closed）时，任何能恢复可满足性的权利豁免或修订集 $\mathrm{modified}$，都必须与每一个不可满足的冲突核（conflict core）有非空交集（即构成冲突核族的 hitting set）。
 
-在**社会契约论**（霍布斯《利维坦》、洛克《政府论》、卢梭《社会契约论》、罗尔斯《正义论》与斯坎伦《我们彼此负有什么义务》）中，制度契约可以形式化为“假设集 $A \subseteq I$ — 保障集 $G \subseteq O$”对：若强契约接纳更大的输入境遇集（$A \subseteq A'$）并承诺更严格的保障集（$G' \subseteq G$），则履行强契约的制度实现必然自动履行弱契约（`strong_contract_refines_weak`）：
+在讨论契约如何精化之前，先看契约为什么必要。霍布斯《利维坦》（1651）第十三至十七章描述的自然状态，以及休谟《人性论》（第三卷第二部分第七节）中“两个邻人可以商定排干一片草地，一千个人却难以做到”的对比，都可以写成一个 $n$ 人公共物品博弈：每人决定是否贡献，一份贡献的成本 $c$ 由贡献者独自承担，它产出的收益 $b$ 却由全部 $n$ 人均分。
+
+::: {#thm-wphil-ch06-public-goods-dilemma-and-incentive-threshold .theorem lean="D5/S3/ConceptDynamics/DecisionValueScale/PublicGoodsDominanceWelfareContrast.public_goods_dominance_welfare_contrast D5/S3/ConceptDynamics/DecisionValue/ContributionIncentiveThreshold.contribution_incentive_threshold" title="公共物品困境与贡献激励阈值定理"}
+设 $n \ge 2$，实数 $b, c$ 满足 $c < b$（贡献对社会有益）且 $b / n < c$（贡献对个人有成本）。对行动组合 $a : \{1, \dots, n\} \to \mathrm{Bool}$（$a_j = \mathrm{true}$ 表示主体 $j$ 贡献）与补偿额 $s \in \mathbb{R}$，记主体 $i$ 的效用
+
+$$u_i^{s}(a) := \frac{b}{n} \sum_{j=1}^{n} [a_j] - c\,[a_i] + s\,[a_i],$$
+
+其中 $[a_j]$ 在 $a_j = \mathrm{true}$ 时取 $1$，否则取 $0$。
+
+1. **搭便车占优与福利对比**（`public_goods_dominance_welfare_contrast`）：在无补偿（$s = 0$）时，
+   - 对任一主体 $i$ 与任一行动组合 $a$，把 $a_i$ 改为不贡献所得效用严格高于改为贡献；
+   - 总福利满足 $\sum_i u_i^{0}(a) = (b - c) \sum_j [a_j]$；
+   - 总福利在全体贡献时取得最大值；
+   - 全体贡献的总福利严格大于全体不贡献的总福利。
+2. **贡献激励阈值**（`contribution_incentive_threshold`）：
+   - 贡献弱占优（对一切 $i$ 与 $a$，把 $a_i$ 改为贡献不劣于改为不贡献）当且仅当 $s \ge c - b / n$；
+   - 若 $s > c - b / n$，则贡献严格占优；
+   - $c - b / n$ 是使贡献弱占优的最小补偿额。
+:::
+
+::: {.proof}
+在他人行动不变时，主体 $i$ 从不贡献改为贡献，自身效用的变化为 $b / n - c + s$。第 1 项取 $s = 0$：由 $b / n < c$ 这一变化为负，故不贡献严格占优；对 $i$ 求和时，每份贡献给全体带来 $n \cdot (b / n) = b$ 的收益并耗费 $c$，得总福利 $(b - c) \sum_j [a_j]$，由 $c < b$ 知它在全体贡献时最大，且严格大于零贡献时的 $0$。第 2 项：贡献弱占优当且仅当 $b / n - c + s \ge 0$，严格占优当 $b / n - c + s > 0$，满足弱占优的最小补偿额即 $c - b / n$。完整证明由 Lean 内核检查。
+:::
+
+第 1 项是霍布斯自然状态的精确骨架：每个人都按自身利益行事的结局（全体不贡献，总福利为 $0$）严格劣于人人合作的结局（总福利 $n(b - c)$），而这一劣势不依赖任何人的恶意或非理性，只依赖“成本私有、收益公共”的结构。第 2 项给出了执行机构的最小职责：只要对每位贡献者给予不少于 $c - b / n$ 的净激励，贡献就成为占优策略（手工推导：对不贡献者处以同额罚款，效果相同）。这种激励应当由绝对主权者（霍布斯）、有限政府（洛克）还是公意（卢梭）来提供，属于定理之外的规范选择（`MODEL`）。
+
+一旦需要契约，问题就转向契约的内容。在**社会契约论**（霍布斯《利维坦》、洛克《政府论》、卢梭《社会契约论》、罗尔斯《正义论》与斯坎伦《我们彼此负有什么义务》）中，制度契约可以形式化为“假设集 $A \subseteq I$ — 保障集 $G \subseteq O$”对：若强契约接纳更大的输入境遇集（$A \subseteq A'$）并承诺更严格的保障集（$G' \subseteq G$），则履行强契约的制度实现必然自动履行弱契约（`strong_contract_refines_weak`）：
 
 $$
 (A \subseteq A' \land G' \subseteq G \land \forall i \in A',\ \mathrm{implementation}(i) \in G') \implies \forall i \in A,\ \mathrm{implementation}(i) \in G.

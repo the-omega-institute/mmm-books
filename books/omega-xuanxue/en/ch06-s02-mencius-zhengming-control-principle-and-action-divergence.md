@@ -73,6 +73,21 @@ These three results resolve two classical philosophical objections to rational a
 - **How to distill "proper fate" (*zhèngmìng*) from luck-contaminated outcomes (clauses (1) and (2))**: When a raw worldly evaluation $E$ separates virtuous agents who meet opposite external fortunes, the kernel join $\ker(E) \vee \ker(C)$ welds all states linked by identical control fibers into a single control-compatible equivalence class, yielding the finest evaluation that honors the Control Principle.
 - **Why external predictability never negates reflective autonomy (clause (3))**: That an observer can predict a principled agent's response from external cues $\mathrm{external}$ does not bypass the agent's agency; rather, the prediction factors through the agent's own internal reasons $\mathrm{reason} = \mathrm{factor} \circ \mathrm{external}$ and remains invariant and self-approved under reflection $\mathrm{reflect}$.
 
+Mencius also distinguishes two kinds of seeking: "Seek and you will get it, let go and you will lose it; here seeking helps getting, for what is sought lies within. Seek it by the right way, yet getting it depends on *Mìng*; here seeking does not help getting, for what is sought lies without." When does seeking not help getting? The theorem below gives a sufficient condition: if no action available now changes a certain concept readout, then the outcome computed from that concept is the same under every available action, and no other outcome can be reached by them.
+
+::: {.theorem #thm-xuan-ch06-s02-invariant-concept-precludes-remedy title="Invariant Concepts Preclude Outcome Remedy" lean="D5/S3/ConceptDynamics/Control/InvariantConceptPrecludesOutcomeRemedy.invariant_concept_precludes_outcome_remedy"}
+Let $\mathrm{allowed} \subseteq \mathrm{Action}$ be the set of available actions, $\mathrm{step} : \mathrm{Action} \to \mathrm{State} \to \mathrm{State}$ the action transition, $\mathrm{concept} : \mathrm{State} \to \mathrm{ConceptValue}$ a concept readout, $\mathrm{evaluate} : \mathrm{ConceptValue} \to \mathrm{Outcome}$ an outcome evaluation, and $\mathrm{actual} \in \mathrm{State}$ the actual state. If $\mathrm{concept}(\mathrm{step}(a, \mathrm{actual})) = \mathrm{concept}(\mathrm{actual})$ for every $a \in \mathrm{allowed}$, then:
+
+1. for every $a \in \mathrm{allowed}$, $\mathrm{evaluate}(\mathrm{concept}(\mathrm{step}(a, \mathrm{actual}))) = \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$;
+2. for every $\mathrm{desired} \neq \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$, there is no $a \in \mathrm{allowed}$ with $\mathrm{evaluate}(\mathrm{concept}(\mathrm{step}(a, \mathrm{actual}))) = \mathrm{desired}$.
+:::
+
+::: {.proof}
+Clause 1 follows by applying $\mathrm{evaluate}$ to both sides of the hypothesis. For clause 2, suppose an available action $a$ reaches $\mathrm{desired}$; by clause 1 that outcome equals $\mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$, contradicting $\mathrm{desired} \neq \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$. The full proof is checked by the Lean kernel.
+:::
+
+On this reading, "what lies without" is a concept that every available action leaves unchanged, and *Mìng* is the outcome it determines; for such an outcome, however hard one seeks, one only obtains the value already there. Reading Mencius's *Mìng* as such an invariant is an interpretive model (`MODEL`); the theorem itself says only that an outcome fixed through a readout that available actions cannot affect cannot be remedied by those actions.
+
 ---
 
 ## 6.2.3 Prudential Abstention, Minimum Safe Observation Alphabets, Non-Existence of Remedies Outside the Winning Region, and Four-Way Uncertainty
@@ -101,6 +116,23 @@ In the decision-with-abstention, safe-observation alphabet, control winning-regi
 ::: {.proof}
 For part 1 (`optimal_binary_answer_with_abstention`), comparing the posterior expected risks of $\mathrm{some\ false}$ (risk $p$), $\mathrm{none}$ (cost $\lambda$), and $\mathrm{some\ true}$ (risk $1 - p$) under $0 < \lambda < 1/2 < 1 - \lambda$ immediately partitions $[0, 1]$ into the three stated intervals. For part 2 (`supports_deterministic_safe_policy_iff_safe_compatible_partition`), a surjective readout onto $k$ symbols corresponds bijectively to a $k$-cell partition of $X$, and a deterministic policy $\pi$ assigns a valid action to each symbol if and only if each cell has a non-empty intersection of legal actions. For part 3 (`no_guaranteed_remedy_outside_winning_region`), since $\mathrm{winningRegion}(n)$ is characterized by the existence of a depth-$n$ bounded reachability strategy, exclusion from $\bigcup_n \mathrm{winningRegion}(n)$ directly rules out any bounded reachability strategy for every $n \in \mathbb{N}$ regardless of any counterfactual state in $\mathrm{goal}$. For part 4 (`four_uncertainties_have_all_truth_profiles`), the four uncertainty predicates are wired to orthogonal Boolean coordinates $\mathrm{profile}(0)$ through $\mathrm{profile}(3)$, realizing all $16$ truth combinations independently. The full proof is checked by the Lean kernel.
 :::
+
+Clause (2) of [@thm-xuan-ch06-s02-abstention-safe-partition-and-four-uncertainties] requires a legal action common to the whole fiber, not merely a legal action for each state. The difference is not pedantry: one who knows *Mìng* does not stand beneath a tottering wall precisely because he cannot tell whether it will fall, and so must choose an action that is safe in both cases. The theorem below gives the smallest counterexample showing that pointwise legality does not imply fiber safety.
+
+::: {.theorem #thm-xuan-ch06-s02-epistemic-compulsion-witness title="Epistemic Compulsion Witness: Pointwise Legality Does Not Imply Fiber Safety" lean="D5/S3/ConceptDynamics/Decision/EpistemicCompulsionWitness.epistemic_compulsion_witness"}
+There exist an observation readout $\mathrm{observation} : \mathrm{Bool} \to \mathrm{Unit}$, a legality relation $\mathrm{legal} : \mathrm{Bool} \to \mathrm{Bool} \to \mathrm{Prop}$, and an observation value $z \in \mathrm{Unit}$ such that:
+
+1. every state has at least one legal action: $\forall s,\; \exists a,\; \mathrm{legal}(s, a)$;
+2. $\mathrm{legal}(s, a) \iff a = s$;
+3. every state is observed as $z$;
+4. no action is legal throughout the fiber $\{s \mid \mathrm{observation}(s) = z\}$: $\neg\,\exists a,\; \forall s,\; \mathrm{observation}(s) = z \to \mathrm{legal}(s, a)$.
+:::
+
+::: {.proof}
+Take the constant observation $\mathrm{observation}(s) = ()$ and $\mathrm{legal}(s, a) :\iff a = s$. The first three clauses hold directly. If some action $a$ were legal on the whole fiber, then $a = \mathrm{false}$ and $a = \mathrm{true}$, a contradiction. The full proof is checked by the Lean kernel.
+:::
+
+The two states cannot be told apart by observation and their legal actions are exactly opposite, so the observer has no deterministic safe policy even though each state, taken alone, has a way forward. By clause (2) of [@thm-xuan-ch06-s02-abstention-safe-partition-and-four-uncertainties], the only remedy is to refine the observation so that the two states fall into different fibers.
 
 ---
 

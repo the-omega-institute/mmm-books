@@ -49,24 +49,39 @@ $$U_{\mathrm{new}} \setminus P = (U_{\mathrm{old}} \setminus P) \;\cup\; (U_{\ma
 
 下面的定理将道家视域中的命名边界、视域扩张下的相对否定分解，以及粗粒化满射投影下“表象之反面”与“反面之表象”重合的充要条件，封装为三条经过 Lean 4 内核验证的形式定律。
 
-::: {#thm-phil-ch02-dao-boundary-and-relative-complement .theorem lean="D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated" title="道名边界特化定理、相对否定视域扩张定理与直像补集纤维饱和充要条件"}
+::: {#thm-phil-ch02-dao-boundary-and-relative-complement .theorem lean="D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion D5/S3/ConceptDynamics/Negation/RelativeComplement.relativeComplement_domain_extension_disjoint D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated" title="道名边界特化定理、相对否定视域扩张定理与直像补集纤维饱和充要条件"}
 设 $X, B$ 为类型。在 Lean 4 形式化内核中，以下三项关于概念边界、相对否定与满射读出下补集保持的定理成立：
 
 1. **道名边界与非空相对余量充要定理（`concept_boundary_iff_nonempty_remainder`）**：对状态空间 $X$ 上的任意观察视域 $\operatorname{horizon} \subseteq X$ 与概念子集 $\operatorname{concept} \subseteq X$，该概念成为视域的真部分，当且仅当它包含于视域之内且在视域中留下非空的未名相对余量：
    $$\operatorname{concept} \subset \operatorname{horizon} \iff \operatorname{concept} \subseteq \operatorname{horizon} \;\land\; (\operatorname{horizon} \setminus \operatorname{concept}).\operatorname{Nonempty}.$$
-2. **视域扩张下的相对否定分解定理（`relative_complement_expansion`）**：设命题子集 $\operatorname{proposition} \subseteq X$ 包含于旧视域 $\operatorname{oldUniverse}$ 内（$\operatorname{proposition} \subseteq \operatorname{oldUniverse}$），且旧视域包含于扩张后的新视域 $\operatorname{newUniverse}$ 内（$\operatorname{oldUniverse} \subseteq \operatorname{newUniverse}$）。则该命题在新视域中的相对否定精确分解为它在旧视域中的相对否定与新准入区域的不交并：
+2. **视域扩张下的相对否定分解定理（`relative_complement_expansion`）**：设命题子集 $\operatorname{proposition} \subseteq X$ 包含于旧视域 $\operatorname{oldUniverse}$ 内（$\operatorname{proposition} \subseteq \operatorname{oldUniverse}$），且旧视域包含于扩张后的新视域 $\operatorname{newUniverse}$ 内（$\operatorname{oldUniverse} \subseteq \operatorname{newUniverse}$）。则该命题在新视域中的相对否定精确分解为它在旧视域中的相对否定与新准入区域之并：
    $$\operatorname{relativeNegation}(\operatorname{newUniverse},\; \operatorname{proposition}) = \operatorname{relativeNegation}(\operatorname{oldUniverse},\; \operatorname{proposition}) \;\cup\; (\operatorname{newUniverse} \setminus \operatorname{oldUniverse}).$$
+   并且这两部分互不相交（`relativeComplement_domain_extension_disjoint`）：对任意集合 $A, U, V \subseteq X$，旧相对补 $U \setminus A$ 与新准入区域 $V \setminus U$ 不交，故上式是一个不交并。
 3. **满射读出下直像与补集可交换的纤维饱和充要定理（`image_complement_iff_saturated`）**：设 $f : X \to B$ 为满射读出（$\operatorname{Function.Surjective} f$），$A \subseteq X$ 为任意状态子集。则 $A$ 的补集在 $f$ 下的直像等于 $A$ 的直像在 $B$ 中的补集，当且仅当 $A$ 是 $f$ 的若干完整读出纤维之并（即满足纤维饱和性 $A = f^{-1}(f(A))$）：
    $$f \mathbin{''} A^c = (f \mathbin{''} A)^c \iff A = f \mathbin{{}^{-1}\!'} (f \mathbin{''} A).$$
 :::
 
 ::: proof
 1. 在 `DaoConceptBoundarySpecialization.lean` 中，由真子集的集合论刻画 `Set.ssubset_iff_exists`，$\operatorname{concept} \subset \operatorname{horizon}$ 等价于 $\operatorname{concept} \subseteq \operatorname{horizon}$ 且存在见证点 $x \in \operatorname{horizon}$ 满足 $x \notin \operatorname{concept}$；而后者按差集与非空性的定义恰为 $(\operatorname{horizon} \setminus \operatorname{concept}).\operatorname{Nonempty}$。
-2. 在 `RelativeNegation.lean` 中，对任意点 $x \in X$ 检验成员关系：若 $x \in \operatorname{newUniverse} \setminus \operatorname{proposition}$，按排中律对 $x \in \operatorname{oldUniverse}$ 分情况讨论——若 $x \in \operatorname{oldUniverse}$ 则 $x \in \operatorname{oldUniverse} \setminus \operatorname{proposition}$，否则 $x \in \operatorname{newUniverse} \setminus \operatorname{oldUniverse}$；反之，若 $x$ 属于右端第一项，由 $\operatorname{oldUniverse} \subseteq \operatorname{newUniverse}$ 知 $x \in \operatorname{newUniverse} \setminus \operatorname{proposition}$；若 $x \in \operatorname{newUniverse} \setminus \operatorname{oldUniverse}$，由 $\operatorname{proposition} \subseteq \operatorname{oldUniverse}$ 知 $x \notin \operatorname{proposition}$，故同样属于左端。
+2. 在 `RelativeNegation.lean` 中，对任意点 $x \in X$ 检验成员关系：若 $x \in \operatorname{newUniverse} \setminus \operatorname{proposition}$，按排中律对 $x \in \operatorname{oldUniverse}$ 分情况讨论——若 $x \in \operatorname{oldUniverse}$ 则 $x \in \operatorname{oldUniverse} \setminus \operatorname{proposition}$，否则 $x \in \operatorname{newUniverse} \setminus \operatorname{oldUniverse}$；反之，若 $x$ 属于右端第一项，由 $\operatorname{oldUniverse} \subseteq \operatorname{newUniverse}$ 知 $x \in \operatorname{newUniverse} \setminus \operatorname{proposition}$；若 $x \in \operatorname{newUniverse} \setminus \operatorname{oldUniverse}$，由 $\operatorname{proposition} \subseteq \operatorname{oldUniverse}$ 知 $x \notin \operatorname{proposition}$，故同样属于左端。不交性只需注意 $U \setminus A \subseteq U$，而 $V \setminus U$ 与 $U$ 不交。
 3. 在 `DirectImageComplementSaturation.lean` 中，由于恒有 $A \subseteq f^{-1}(f(A))$（`Set.subset_preimage_image`），若 $f(A^c) = (f(A))^c$，对任意 $x \in f^{-1}(f(A))$（即 $f(x) \in f(A)$），假定 $x \notin A$ 则有 $f(x) \in f(A^c) = (f(A))^c$，与 $f(x) \in f(A)$ 矛盾，故 $x \in A$，证得 $A = f^{-1}(f(A))$。反之，若 $A = f^{-1}(f(A))$，则 $f(A^c) = f((f^{-1}(f(A)))^c) = \operatorname{Set.range}(f) \setminus f(A)$（`Set.image_compl_preimage`）；因 $f$ 满射，$\operatorname{Set.range}(f) = B$，故 $\operatorname{Set.range}(f) \setminus f(A) = (f(A))^c$。完整证明由 Lean 内核检查。
 :::
 
 定理 [@thm-phil-ch02-dao-boundary-and-relative-complement] 第 3 款（`image_complement_iff_saturated`）为理解《庄子·齐物论》提供了一个极其锋利的数学透镜：为什么在日常言语与争辩中，人们常常陷入“彼亦一是非，此亦一是非”的悖论？因为说话者所使用的语言读出 $f : X \twoheadrightarrow B$ 是粗粒化的！对任意底层状态集 $A \subseteq X$，由于 $f$ 满射，$(f(A))^c \subseteq f(A^c)$ 恒成立；但只要 $A$ **未能饱和 $f$ 的某一根读出纤维** $f^{-1}(b)$——即同一根表象纤维 $f^{-1}(b)$ 中既有属于 $A$（“是”）的底层状态 $x_1$，又有属于 $A^c$（“非/彼”）的底层状态 $x_2$——那么表象值 $b$ 就**同时属于正方表象 $f(A)$ 与反方表象 $f(A^c)$**！此时 $f(A) \cap f(A^c) \ne \emptyset$，$f(A^c)$ 严格大于 $(f(A))^c$：在粗读出 $f$ 的层面上，“是”的表象与“非”的表象在混合纤维 $b$ 处发生了不可分割的交叠。
+
+这一不对称值得单独写成定理：沿读出把视域与命题**拉回**到底层状态时，相对否定毫发无损；把底层命题**推出**为表象时，补集却可能失真。
+
+::: {#thm-phil-ch02-pullback-preserves-relative-negation .theorem lean="D5/S3/ConceptDynamics/Negation/RelativeComplement.preimage_relativeComplement D5/S3/ConceptDynamics/Negation/RelativeComplement.image_complement_counterexample" title="原像保持相对否定与直像补集失真反例"}
+1. **原像保持相对否定（`preimage_relativeComplement`）**：对任意映射 $q : X \to Y$ 与集合 $U, A \subseteq Y$，
+   $$q^{-1}(U \setminus A) = q^{-1}(U) \setminus q^{-1}(A).$$
+2. **直像不保持补集（`image_complement_counterexample`）**：取满射读出 $q = \operatorname{Prod.fst} : \operatorname{Bool} \times \operatorname{Bool} \to \operatorname{Bool}$ 与单点集 $A = \{(\mathtt{false}, \mathtt{false})\}$，则 $q(A^c) \ne (q(A))^c$。
+:::
+
+::: proof
+第 1 项逐点展开：$x \in q^{-1}(U \setminus A)$ 当且仅当 $q(x) \in U$ 且 $q(x) \notin A$，即 $x \in q^{-1}(U)$ 且 $x \notin q^{-1}(A)$。第 2 项中 $(\mathtt{false}, \mathtt{true}) \in A^c$ 而 $q(\mathtt{false}, \mathtt{true}) = \mathtt{false}$，故 $\mathtt{false} \in q(A^c)$；但 $\mathtt{false} = q(\mathtt{false}, \mathtt{false}) \in q(A)$，故 $\mathtt{false} \notin (q(A))^c$。这里的 $A$ 只占据纤维 $q^{-1}(\mathtt{false})$ 的一半，正是第 3 款所说的非饱和情形。完整证明由 Lean 内核检查。
+:::
+
+在“彼是”之争中，这意味着：只要争论双方回到同一组底层状态去核对（拉回），“非是”在任何视域内都有确定的所指；分歧只发生在把底层状态压缩成粗表象之后（推出）。
 
 ---
 

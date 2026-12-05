@@ -1,0 +1,30 @@
+{
+  "title": "The Crucial Suite: Two Tests, Three Models",
+  "title_zh": "关键实验套件：两项测试裁决三个模型",
+  "summary": "Three rival models, two yes-or-no tests: neither test alone is crucial, together their separated pairs cover every unresolved pair, and asking the likely question first cuts the expected cost to 1 + 2ε, as the Lean theorems of chapter 5 state.",
+  "summary_zh": "三个竞争模型、两项是非测试：单独哪一项都不是关键实验，合起来它们分开的模型对覆盖全部未决分歧；先问最可能的问题，期望成本降到 1 + 2ε，正如第五章的 Lean 定理所述。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:44",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a triangle of rival models, a pair cover, an early-stopping tree",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Experiment/FiniteExperimentCoverCriterion.finite_experiment_cover_criterion",
+    "D5/S3/ConceptDynamics/ExperimentDesign/StaticExactExperimentDesign.static_exact_design",
+    "D5/S3/ConceptDynamics/ExperimentDesign/ThreeStateAdaptiveEarlyStopping.three_state_adaptive_early_stopping_strict_advantage"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_crucial-suite_720p_narrated.mp4",
+    "cover": "western-philosophy_crucial-suite_cover.jpg"
+  }
+}

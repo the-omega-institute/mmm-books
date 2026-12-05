@@ -41,10 +41,10 @@ Let $A, Y, X, B, \operatorname{Current}, \operatorname{Target}$ be types.
 
 ## 3.2 Duality of Diagonal Landing Fixed Points and Fixed-Point-Free Escape
 
-The first part of Definition [@def-phil-ch03-carry-witness-and-dialectical-synthesis] yields an axiom-free constructive characterization of when self-reference lands at a fixed point and when it escapes every catalog row.
+The first part of Definition [@def-phil-ch03-carry-witness-and-dialectical-synthesis] yields a characterization, using only function evaluation and equational rewriting, of when self-reference lands at a fixed point and when it escapes every catalog row.
 
 ::: {#thm-phil-ch03-diagonal-landing-vs-escape .theorem lean="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint D5/S3/ConceptDynamics/Negation/ComplementSelectorDiagonal.avoidanceSelector_diagonal_escape" title="Diagonal Landing Fixed-Point Theorem, Lawvere Fixed-Point-Free Escape, and Avoidance-Selector Diagonal Escape"}
-Let $A, Y$ be arbitrary types (requiring no finiteness assumptions). In the Lean 4 kernel, the following four theorems hold regarding self-application catalogs $g : A \to A \to Y$ and output twists $f : Y \to Y$ (all four with axiom-free constructive proofs `axioms = []`):
+Let $A, Y$ be arbitrary types (requiring no finiteness assumptions). In the Lean 4 kernel, the following four theorems hold regarding self-application catalogs $g : A \to A \to Y$ and output twists $f : Y \to Y$ (the proofs use only function evaluation and equational rewriting; their axiom dependence is as recorded in the formalization ledger, and this book makes no separate axiom-free claim for them):
 
 1. **Diagonal Landing Fixed-Point Theorem (`diagonal_landing_fixed`)**: If a row $a_0 \in A$ of a catalog $g$ captures the twisted diagonal, then the self-application value at the diagonal entry $(a_0, a_0)$ is an exact fixed point of the twist $f$:
    $$g(a_0) = \operatorname{diagonal}(f, g) \implies f\big(g(a_0, a_0)\big) = g(a_0, a_0).$$

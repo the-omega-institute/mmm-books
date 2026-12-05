@@ -24,7 +24,7 @@
 设 $X, Y, C, D, T$ 为类型。
 
 1. **概念相对同一性（`ConceptRelativeIdentity`）**：给定概念读出 $q : \operatorname{Concept} X C$，状态空间 $X$ 上相对于概念 $q$ 的**概念同一关系**定义为 $x \equiv_q y :\iff q(x) = q(y)$（即读出等价核 $\operatorname{Setoid.ker}(q)$）。
-2. **针对目标的跨视角双解释（`TargetRelativeBiinterpretation`）**：设源系统 $(X, q_X, t_X)$ 与目标系统 $(Y, q_Y, t_Y)$ 分别配备概念读出与目标查询，且存在双向状态转换映射 $\Phi : X \to Y$ 与 $\Psi : Y \to X$。若 $\Phi$ 与 $\Psi$ 在各自读出与目标层面上满足**相互目标恢复假设（Mutual Target Recovery Hypotheses）**——即源目标与目标读出可通过转换映射彼此分解，则称两系统关于目标 $(t_X, t_Y)$ 构成**针对目标的双解释**。
+2. **针对目标的跨视角双解释（`TargetRelativeBiinterpretation`）**：设源系统 $X$ 配备目标族 $\{t_i : X \to V_i\}_{i}$，目标系统 $Y$ 配备目标族 $\{s_j : Y \to W_j\}_{j}$，且存在双向状态转换映射 $\Phi : X \to Y$ 与 $\Psi : Y \to X$。若每个源目标在往返 $\Psi \circ \Phi$ 下不变（$t_i \circ \Psi \circ \Phi = t_i$），且每个目标端目标在往返 $\Phi \circ \Psi$ 下不变（$s_j \circ \Phi \circ \Psi = s_j$），即满足**相互目标恢复假设（Mutual Target Recovery Hypotheses）**，则称两系统关于这两族目标构成**针对目标的双解释**。
 3. **描述性宣告条件化与互不干扰观察更新（Descriptive Announcement & Mutual Nondisturbance）**：
    - 给定准入状态集 $A \subseteq X$ 与描述性谓词 $P \subseteq X$，以 $P$ 对 $A$ 进行**描述性宣告条件化**定义为交集 $\operatorname{descriptiveCondition}(P, A) := A \cap P$。
    - 给定两个观察读出 $q_1 : X \to C_1$、$q_2 : X \to C_2$ 及对应的状态更新算子 $u_1, u_2 : X \to X$，称 $(u_1, u_2)$ 满足**互不干扰条件（Mutual Nondisturbance）**，若 $u_1$ 保持 $q_2$ 的读出不变（$q_2 \circ u_1 = q_2$）且 $u_2$ 保持 $q_1$ 的读出不变（$q_1 \circ u_2 = q_1$），同时各自在先后复合下的读出相容。
@@ -54,6 +54,21 @@
 4. 在 `PluralIdentityTheoryJudgments.lean` 中，对比常值布尔概念 $q_1(b) := \mathrm{true}$ 与恒等布尔概念 $q_2(b) := b$：$q_1(\mathrm{false}) = q_1(\mathrm{true})$ 给出了在视角 $q_1$ 下的同一性，而 $q_2(\mathrm{false}) \ne q_2(\mathrm{true})$ 给出了在视角 $q_2$ 下的相异性。完整证明由 Lean 内核检查。
 :::
 
+“彼是方生”还可以问得更尖锐：能否让“彼”始终是一个确定的**点**——每个“是” $x$ 都恰有唯一的“彼” $\neg x$，而一切异于 $x$ 者都正是这个 $\neg x$？下面的定理表明，这种逐点一一对待的否定只在二元世界中存在；世界一旦多于两点，“彼”就必然是一个区域而非一个点。称映射 $\neg : X \to X$ 为**原子否定**，若对一切 $x, y \in X$ 均有 $y \ne x \iff y = \neg x$。
+
+::: {.theorem #thm-oph-ch02-s02-atomic-negation-two-point-rigidity title="原子否定的二点刚性定理与单点相对补判据" lean="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.compl_singleton_eq_singleton D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.card_eq_two D5/S3/ConceptDynamics/InvolutionLogic/SingletonRelativeComplementCriterion.singleton_relative_complement_iff_two_point_universe"}
+1. **单点之补即否定之点（`compl_singleton_eq_singleton`）**：若 $\neg$ 是 $X$ 上的原子否定，则对一切 $x \in X$ 有 $\{x\}^c = \{\neg x\}$。
+2. **原子否定存在当且仅当二元（`nonempty_iff_equiv_bool`）**：在非空类型 $X$ 上，$X$ 容许某个原子否定，当且仅当存在等价 $X \simeq \operatorname{Bool}$。
+3. **有限情形的基数刚性（`card_eq_two`）**：若 $X$ 为非空有限类型且容许原子否定，则 $|X| = 2$。
+4. **视域内的单点相对补判据（`singleton_relative_complement_iff_two_point_universe`）**：设视域 $\Omega \subseteq X$ 且 $t \in \Omega$。则存在 $s \in \Omega$ 使 $s \ne t$ 且 $\Omega \setminus \{t\} = \{s\}$，当且仅当存在 $s \in \Omega$ 使 $s \ne t$ 且 $\Omega = \{t, s\}$。
+:::
+
+::: {.proof}
+第 1 项即原子否定定义的逐点改写：$y \in \{x\}^c \iff y \ne x \iff y = \neg x$。第 2 项中，任取一点 $x_0$，由第 1 项知 $X = \{x_0, \neg x_0\}$ 且两点相异，于是 $x_0 \mapsto \mathtt{false}$、$\neg x_0 \mapsto \mathtt{true}$ 给出等价 $X \simeq \operatorname{Bool}$；反之沿等价把布尔取反搬运到 $X$ 上即得原子否定。第 3 项由第 2 项与等价保持基数得出。第 4 项中，$\Omega \setminus \{t\} = \{s\}$ 与 $t \in \Omega$ 合起来即 $\Omega = \{t, s\}$，反向由 $s \ne t$ 直接验证。完整证明由 Lean 内核检查。
+:::
+
+于是“彼出于是，是亦因彼”中的“彼”只有在二元对待（如阴阳、是非两端）中才能被读作一个确定的对手；在任何多于两点的视域里，“非是”都是一整片余量 $\Omega \setminus \{t\}$，其内部还可以继续区分。这正是庄子拒绝把是非之争归结为两点对立的形式理由。
+
 ---
 
 ## 2.2.3 相对同一性商精化与“道枢”跨视角双解释传输
@@ -65,13 +80,13 @@
 
 1. **相对同一性精化的商空间唯一满射下降定理（`relative_identity_refinement`）**：若粗读出 $q_{\mathrm{coarse}}$ 通过细读出 $q_{\mathrm{fine}}$ 分解（即 $\operatorname{Refines}\;q_{\mathrm{coarse}}\;q_{\mathrm{fine}}$），则细等价核包含于粗等价核（$\operatorname{Setoid.ker}(q_{\mathrm{fine}}) \le \operatorname{Setoid.ker}(q_{\mathrm{coarse}})$），且从细商空间 $\operatorname{Quotient}(\operatorname{Setoid.ker} q_{\mathrm{fine}})$ 到粗商空间 $\operatorname{Quotient}(\operatorname{Setoid.ker} q_{\mathrm{coarse}})$ 存在**唯一**的满射下降映射 $\pi_{\mathrm{fine} \to \mathrm{coarse}}$，将每个状态 $x$ 的细同一类 $[x]_{\mathrm{fine}}$ 精确映为其粗同一类 $[x]_{\mathrm{coarse}}$。
 2. **针对目标的跨视角双解释传输可回答性定理（`target_relative_biinterpretation_transports_answerability`）**：
-   - (i) **可回答性的双向无损传输**：在相互目标恢复假设下，若源目标 $t_X$ 可由源读出 $q_X$ 回答（$\operatorname{Refines}\;t_X\;q_X$）当且仅当目标查询 $t_Y$ 可由目标读出 $q_Y$ 回答（$\operatorname{Refines}\;t_Y\;q_Y$），双向翻译映射 $\Phi : X \to Y$ 与 $\Psi : Y \to X$ 在两个视角之间无损传输目标可回答性；
+   - (i) **往返不变即可经翻译回答**：对任意转换映射 $\Phi : X \to Y$、$\Psi : Y \to X$ 及两端目标族 $\{t_i\}$、$\{s_j\}$，若每个源目标满足 $t_i \circ \Psi \circ \Phi = t_i$，则每个 $t_i$ 都经由 $\Phi$ 分解（$\operatorname{Refines}\;t_i\;\Phi$，即源问题可由翻译到 $Y$ 的像回答）；对称地，若每个 $s_j$ 满足 $s_j \circ \Phi \circ \Psi = s_j$，则每个 $s_j$ 都经由 $\Psi$ 分解；
    - (ii) **无需全局双射同构的两坐标具体见证**：存在一个显式的两坐标模型 $(\mathrm{Bool} \times \mathrm{Bool})$，其中双向转换映射 $\Phi, \Psi$ 完美满足针对第一坐标目标的相互恢复条件，但 **$\Phi$ 与 $\Psi$ 均不是双射，且两个双向复合 $\Psi \circ \Phi$ 与 $\Phi \circ \Psi$ 均不等于恒等映射**！
 :::
 
 ::: {.proof}
 1. 在 `RelativeIdentityRefinement.lean` 中，由 $q_{\mathrm{coarse}} = f \circ q_{\mathrm{fine}}$ 知 $q_{\mathrm{fine}}(x) = q_{\mathrm{fine}}(y) \implies q_{\mathrm{coarse}}(x) = q_{\mathrm{coarse}}(y)$；利用 `Quotient.lift` 将粗商投射沿细等价核提升为 $\pi_{\mathrm{fine} \to \mathrm{coarse}}$，由粗商投射的满射性知 $\pi_{\mathrm{fine} \to \mathrm{coarse}}$ 满射，且由商类型归纳法 `Quotient.ind` 保证任何满足 $\pi([x]_{\mathrm{fine}}) = [x]_{\mathrm{coarse}}$ 的映射必然唯一。
-2. 在 `TargetRelativeBiinterpretation.lean` 中，利用相互恢复方程将源端分解因子与转换映射复合，直接构造出目标端的分解因子（反之亦然），证得 (i)；在 $\mathrm{Bool} \times \mathrm{Bool}$ 上，令目标与有效读出仅依赖第一比特 $(b_1, b_2) \mapsto b_1$，而令转换映射 $\Phi(b_1, b_2) := (b_1, \mathrm{false})$、$\Psi(b_1, b_2) := (b_1, \mathrm{true})$，则两者皆保持第一比特目标与读出不变，但第二冗余比特被分别重置为常值 $\mathrm{false}$ 与 $\mathrm{true}$，故 $\Phi, \Psi$ 既非单射亦非满射，且 $\Psi(\Phi(b_1, \mathrm{true})) = (b_1, \mathrm{true})$、$\Phi(\Psi(b_1, \mathrm{false})) = (b_1, \mathrm{false})$ 均非全空间恒等映射。完整证明由 Lean 内核检查。
+2. 在 `TargetRelativeBiinterpretation.lean` 中，由 $t_i = (t_i \circ \Psi) \circ \Phi$ 知取因子 $t_i \circ \Psi$ 即得 $t_i$ 经由 $\Phi$ 分解，对称地 $s_j = (s_j \circ \Phi) \circ \Psi$，证得 (i)；在 $\mathrm{Bool} \times \mathrm{Bool}$ 上，令目标与有效读出仅依赖第一比特 $(b_1, b_2) \mapsto b_1$，而令转换映射 $\Phi(b_1, b_2) := (b_1, \mathrm{false})$、$\Psi(b_1, b_2) := (b_1, \mathrm{true})$，则两者皆保持第一比特目标与读出不变，但第二冗余比特被分别重置为常值 $\mathrm{false}$ 与 $\mathrm{true}$，故 $\Phi, \Psi$ 既非单射亦非满射，且 $\Psi(\Phi(b_1, \mathrm{true})) = (b_1, \mathrm{true})$、$\Phi(\Psi(b_1, \mathrm{false})) = (b_1, \mathrm{false})$ 均非全空间恒等映射。完整证明由 Lean 内核检查。
 :::
 
 定理 [@thm-oph-ch02-s02-quotient-refinement-and-target-biinterpretation]（第 (2)(ii) 款）是理解庄子“道枢”与跨传统对话的一把金钥匙：两个思想体系或两个观察视角 $X$ 与 $Y$ **根本不需要在所有细枝末节上达成字面的一一双射同构**（$\Psi \circ \Phi = \operatorname{id}$）！只要它们对无关紧要的静默背景坐标（如算例中的第二比特）各自折叠，而在核心关切的目标轴上满足相互恢复条件，站在“道枢”位置上的观察者就能在两个非同构的视角之间自由往返、无损传输一切关于核心目标的真知灼见。

@@ -1,0 +1,31 @@
+{
+  "title": "You Are Not the Fish",
+  "title_zh": "子非鱼",
+  "summary": "Four states on the Hao River: two of them look the same in public yet differ inside, a zombie witness. Bounded talk over the shared public readout cannot split them; one causally active probe does, and the report it yields recovers the inner value. Four Lean theorems of chapter 4 frame the hand computation.",
+  "summary_zh": "濠梁四态：两个状态公共读出相同、内在读出不同，构成僵尸见证。只凭共同公共读出的有界讨论分不开它们；一次因果活跃的探针却能分开，并由此给出可恢复内在值的真诚报告。第四章的四条 Lean 定理框定这一手算算例。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:13",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · four states, public lamps, an inner readout, one probe",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Reporting/PhenomenalSupervenience.supervenience_xor_zombie_witness",
+    "D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot",
+    "D5/S3/ConceptDynamics/Reporting/PublicCausalActivityCriterion.public_causal_activity_excludes_dynamic_equivalence",
+    "D5/S3/ConceptDynamics/Reporting/TruthfulReportBlocksInvertedSpectrum.truthful_public_report_forces_phenomenal_agreement"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_you-are-not-the-fish_720p_narrated.mp4",
+    "cover": "omega-philosophy_you-are-not-the-fish_cover.jpg"
+  }
+}

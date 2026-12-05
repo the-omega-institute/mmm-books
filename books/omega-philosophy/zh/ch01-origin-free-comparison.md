@@ -66,6 +66,18 @@
 
 定理 [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] 将两个深刻的认识论事实并置在一起：一方面，只要“绝对原点”处于一个没有内蕴标记的传递对称轨道上，任何尊重该对称性的观察者都**在数学上不可能**从内部读出中解码或复制出那个绝对原点；另一方面，观察者在状态空间内部所执行的一切有效区分——无论来自静态分类（`CUT`）、动态演化（`FLOW`）、边界准入（`ADMIT`）还是具体参照物（`ANCHOR`）——在形式上都完全等价于某一个商切分映射 $K.\operatorname{quotientCut}$ 的等值核！
 
+障碍定理只说了“不能”的一面。莱布尼茨的关系主义还有“能”的一面：既然对称性抹去了绝对位置，那么一份**随对称变换协同变换**（等变）而非保持不变的描述，又需要多少外部输入才能被完全固定？答案是：只需一个锚点。
+
+::: {#thm-phil-ch01-equivariant-description-fixed-by-one-anchor .theorem lean="D5/S0/Diagonal/Equivariance/EquivariantExposure.equivariant_maps_eq_of_eq_at" title="单锚点决定等变描述定理"}
+设群 $G$ 同时作用于类型 $X$ 与 $Y$，且在 $X$ 上的作用预传递（`[MulAction.IsPretransitive G X]`）。若映射 $f, h : X \to Y$ 均为 $G$-等变，即对一切 $g \in G$ 与 $x \in X$ 有 $f(g \cdot x) = g \cdot f(x)$ 且 $h(g \cdot x) = g \cdot h(x)$，并且在某一基点 $x_0 \in X$ 处取值相同（$f(x_0) = h(x_0)$），则 $f = h$。
+:::
+
+::: proof
+对任意 $x \in X$，由预传递性取 $g \in G$ 使 $g \cdot x_0 = x$，于是 $f(x) = f(g \cdot x_0) = g \cdot f(x_0) = g \cdot h(x_0) = h(g \cdot x_0) = h(x)$。完整证明由 Lean 内核检查。
+:::
+
+两条定理合起来给出关系主义参照的完整账目：不变的读出在传递轨道上只能是常值，抹去一切位置信息；等变的描述则只差一个锚点，一旦在一处约定了取值（定义 [@def-phil-ch01-origin-free-comparison-and-cut] 中的 `ANCHOR`），它在整条轨道上就被唯一确定。绝对原点不可恢复，但相对坐标只需一次约定。
+
 ---
 
 ## 1.3 概念纤维分解、泛联合精化与概念—商核序对偶

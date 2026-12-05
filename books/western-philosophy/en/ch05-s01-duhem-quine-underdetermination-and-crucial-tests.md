@@ -80,6 +80,24 @@ Let $X$ be a state space, $\mathrm{baseline} : X \to B$ a baseline evidence map,
 Item 1 takes the contrapositive of fiber constancy with respect to $\mathrm{target}(x) = \mathrm{target}(y)$ and rewrites disequality of finite tuples over $\mathrm{selected}$ as existence of a separating experiment $e \in \mathrm{selected}$. In Item 2, injectivity of $\mathrm{jointReadout}$ embeds $X$ into the Cartesian product of the realized range subtypes $\prod_{p \in \mathrm{Protocol}} \mathrm{range}(\mathrm{readout}(p))$; taking finite cardinalities gives $|X| \le \prod_p \mathrm{outputCount}(p)$, and taking base-$2$ and base-$b$ logarithms under the uniform cap $\mathrm{outputCount}(p) \le b$ yields $\lceil \log_b |X| \rceil \le |\mathrm{Protocol}|$. The full proof is checked by the Lean 4 kernel.
 :::
 
+These criteria assume that every experimental readout is error-free. A real statistical test commits a Type I error at significance level $\alpha$, declaring two auxiliary bundles "separated" when they do not differ. If a researcher inspects $k$ such tests one by one and announces a successful crucial experiment as soon as one of them is "significant," the Popperian severity of the test erodes as $k$ grows. The next theorem states this erosion exactly.
+
+::: {.theorem #thm-wp-ch05-s01-multiple-testing-false-positive-inflation title="The Probability of at Least One False Positive under Multiple Testing" lean="D5/S3/ConceptDynamics/Experiment/MultipleTestingFalsePositive.at_least_one_false_positive"}
+Let $\mu$ be a probability measure, $k \in \mathbb{N}$, $0 \le \alpha \le 1$, and let $F_1, \dots, F_k$ be measurable events ($F_i$ means that the $i$-th test returns a false positive) with $\mu(F_i) = \alpha$ for every $i$. Then:
+
+1. If $F_1, \dots, F_k$ are mutually independent, then
+   - $\mu\big(\bigcap_i F_i^{c}\big) = (1 - \alpha)^k$ and $\mu\big(\bigcup_i F_i\big) = 1 - (1 - \alpha)^k$;
+   - for all $m \le n$, $1 - (1 - \alpha)^m \le 1 - (1 - \alpha)^n$;
+   - if $k \ge 2$ and $0 < \alpha < 1$, then $\alpha < \mu\big(\bigcup_i F_i\big)$.
+2. With or without independence, $\mu\big(\bigcup_i F_i\big) \le k\alpha$.
+:::
+
+::: {.proof}
+For Clause 1, independence of the events gives independence of their complements, so the probability that no test errs is the product $(1 - \alpha)^k$, and taking complements gives the probability of the union; since $0 \le 1 - \alpha \le 1$, the power $(1 - \alpha)^n$ is nonincreasing in $n$, which gives monotonicity; and when $k \ge 2$ and $0 < \alpha < 1$ we have $(1 - \alpha)^k < 1 - \alpha$, that is, $1 - (1 - \alpha)^k > \alpha$. Clause 2 is the subadditivity of measures (Boole's inequality). The full proof is checked by the Lean kernel.
+:::
+
+Take $\alpha = 0.05$ (`NUM`): for $k = 14$ we get $1 - 0.95^{14} \approx 0.512$, so running 14 independent tests on effects that do not exist already yields better-than-even odds of at least one "significant" result. Clause 2 underwrites the Bonferroni correction: if each test's false-positive rate is set to $\alpha / k$, the probability of at least one false positive is at most $\alpha$, with no independence assumption. For the Duhem–Quine problem, this means the verdict of a crucial experiment depends not only on whether the suite cuts the observational equivalence kernel, but also on how many attempts were made to find the one "success"; the "garden of forking paths" of the replication crisis (Andrew Gelman and Eric Loken, 2013) is this theorem at work in research practice.
+
 ## 5.1.3 Pearl's Causal Ladder and Deep Counterfactual Underdetermination
 
 When underdetermination is extended from observational protocols to causal inference, Pierre Duhem's insight that empirical readouts cannot by themselves pin down latent structural mechanisms receives its sharpest validation on Judea Pearl's causal hierarchy. Across deterministic Boolean structural causal models, three nested equivalence kernels govern empirical inquiry:

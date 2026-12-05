@@ -32,6 +32,21 @@ $$
 
 一旦允许 $y = x$ 且 $z = x$，由相等关系的对称性与传递性将立即推出 $y = z$ 的矛盾。因此，帕菲特主张“在分裂中重要的不是数值同一性，而是心理连续性与关联性（Relation R）”，这在形式上对应于放弃单值相等而改用多值关系或商类追踪。
 
+同一论证也击中了洛克（John Locke）《人类理解论》（第二版，1694，第二卷第二十七章）的记忆标准：“能把意识回溯到多远，人格就延伸到多远”。伯纳德·威廉姆斯（Bernard Williams, 1956）的复制论证指出，记忆继承在逻辑上允许两个后继者同等地继承同一前驱的记忆，因而不能拿来定义同一性。这一论证的数学骨架只需要关系的“右唯一性”：
+
+::: {#thm-wphil-ch04-branching-memory-not-identity .theorem lean="D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_memory_is_not_equality D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_not_right_unique" title="可分支的记忆继承关系不是数值同一定理"}
+设 $M$ 为类型 $\mathrm{Person}$ 上的任意二元关系（$M(a, b)$ 读作“$b$ 继承 $a$ 的记忆”）。称 $M$ **允许分支**，若存在 $x, y, z$ 使 $M(x, y)$、$M(x, z)$ 且 $y \neq z$。若 $M$ 允许分支，则：
+
+1. **记忆继承与数值同一不重合**（`branching_memory_is_not_equality`）：$\neg\big(\forall a, b,\ M(a, b) \leftrightarrow a = b\big)$；
+2. **记忆继承不是右唯一的**（`branching_not_right_unique`）：并非对一切 $a, b, c$ 都有 $M(a, b) \land M(a, c) \implies b = c$。
+:::
+
+::: {.proof}
+第 2 项把右唯一性施于分支见证，得到 $y = z$，与 $y \neq z$ 矛盾。第 1 项：若 $M$ 与相等重合，则 $M(a, b)$ 与 $M(a, c)$ 分别给出 $a = b$ 与 $a = c$，从而 $b = c$，即 $M$ 右唯一，与第 2 项矛盾。完整证明由 Lean 内核检查。
+:::
+
+定理 [@thm-wphil-ch04-branching-memory-not-identity] 只否定“记忆继承就是同一”，并不否定记忆继承可以作为同一性的证据，也不否定帕菲特所说的心理连续性才是“重要的东西”；后两点属于哲学诠释（`MODEL`），而不是这条定理的结论。
+
 同理，在物理主义与特殊科学（心理学、生物学、社会学）的层际还原争论中（普特南 Hilary Putnam 与福多 Jerry Fodor 的多重可实现性论证），若高层状态空间 $S_j$ 向低层读出空间 $S_i$ 的投影 $p : S_j \to S_i$ 不是单射，则 $p$ 绝不存在左逆恢复映射 $r : S_i \to S_j$（$r \circ p = \mathrm{id}_{S_j}$）。更进一步，在任何包含两个相异规范值 $n_1 \neq n_2$ 的规范空间 $\mathrm{Norm}$ 上，必定存在两个各自在 $p$-纤维上逐点恒定（fiber-constant）却彼此相异的规范赋值 $q_1 \neq q_2$。
 
 ## 4.2 蒯因操作本体论、依值纤维属性束与局部层粘合阻断

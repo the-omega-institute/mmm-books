@@ -1,0 +1,42 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Zhuangzi": "Jwahng-dzuh", "Huizi": "Hway-dzuh", "Hao": "How"},
+  "music": {"bpm": 78, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "HAO RIVER", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["On a bridge over the Hao River, Zhuangzi said: the minnows swim at ease; that is the joy of fish.", "濠梁之上，庄子说：鲦鱼出游从容，是鱼之乐也。"],
+      ["Huizi replied: you are not a fish, so how do you know its joy?", "惠子答：子非鱼，安知鱼之乐？"],
+      ["Give every state two readouts: a public one that anyone can see, and a phenomenal one felt only from inside.", "给每个状态两种读出：人人看得见的公共读出，和只能从内部感受的现象读出。"]
+    ]},
+    {"id": "table", "name": "FOUR STATES", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.0, 0.3], "lines": [
+      ["Take four states. The public readout records two outward bits; the inner readout is one for joy and zero for none.", "取四个状态。公共读出记录两位外在比特；内在读出有乐记 1，无乐记 0。"],
+      ["States zero and one look exactly alike in public, yet one is joyful and the other is not.", "状态 0 与状态 1 在公共读出上一模一样，一个有乐，一个无乐。"],
+      ["Such a pair is a zombie witness: the same public value, a different inner value.", "这样的一对就是僵尸见证：公共值相同，内在值不同。"]
+    ]},
+    {"id": "xor", "name": "SUPERVENIENCE", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Supervenience says: no public difference, no inner difference.", "附随性是说：没有公共差异，就没有内在差异。"],
+      ["Lean proves it holds exactly when no zombie witness exists.", "Lean 证明：附随性成立，当且仅当不存在僵尸见证。"],
+      ["Here we count two such pairs, so the inner readout cannot be computed from the public one.", "这里数出两对，所以内在读出无法由公共读出算出。"]
+    ], "cues": [{"line": 1, "at": 1.0, "kind": "stamp"}]},
+    {"id": "talk", "name": "BOUNDED TALK", "lead": 0.5, "tail": 0.7, "music": [0.8, 0.7, 0.9, 0.5, 0.5], "lines": [
+      ["Now let Zhuangzi and Huizi argue, round after round, using only what both of them can see.", "现在让庄子与惠子一轮又一轮地辩论，只用两人都看得见的东西。"],
+      ["Every message is a function of that shared public readout, so it takes the same value on states zero and one.", "每条消息都是这份共同公共读出的函数，所以在状态 0 与状态 1 上取值相同。"],
+      ["Lean proves that talk bounded this way never removes the joint blind spot.", "Lean 证明：如此受限的讨论，永远无法消除共同盲区。"]
+    ], "cues": [{"line": 2, "at": 1.2, "kind": "chime"}]},
+    {"id": "probe", "name": "PROBE", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.7, 0.6], "lines": [
+      ["Zhuangzi asked to go back to the root: to the river itself. So we act on it with a probe.", "庄子说“请循其本”，回到濠水本身。于是我们对它施加一次探针。"],
+      ["Under the probe, state zero stays where it is, while state one moves to state three.", "探针之下，状态 0 原地不动，状态 1 跃迁到状态 3。"],
+      ["Their public readouts now differ, so the pair is publicly causally active, and Lean proves it cannot be dynamically equivalent.", "两者的公共读出由此分开：这一对是公共因果活跃的，Lean 证明它不可能动态等价。"]
+    ], "cues": [{"line": 1, "at": 2.2, "kind": "impact"}]},
+    {"id": "report", "name": "TRUTHFUL REPORT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Report the static reading together with the reading after the probe: all four reports are different.", "把静态读出和探针后的读出一起报告：四份报告两两不同。"],
+      ["The inner value can be read straight off the report: joy exactly when the probe lights both bits.", "内在值可以直接从报告中读出：探针后两位都亮，恰好就是有乐。"],
+      ["A report that recovers the inner readout is truthful, and Lean proves that equal truthful reports force equal inner values.", "能恢复内在读出的报告是真诚的；Lean 证明，真诚报告相同，内在值必然相同。"]
+    ], "cues": [{"line": 2, "at": 2.0, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["In this model, talk alone keeps the blind spot, while one causally active probe opens it.", "在这个模型里，单靠言辞留下盲区，一次因果活跃的探针便打开了它。"],
+      ["Observers, Self-Reference, and Comparative Philosophy, chapter four.", "《观察者、自指与东西比较哲学》· 第四章"]
+    ], "cues": [{"line": 1, "at": 0.3, "kind": "chime"}]}
+  ]
+}

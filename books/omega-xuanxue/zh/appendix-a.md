@@ -50,7 +50,7 @@
 ::: {#rem-xuan-appa-verification-contract .remark title="形式化证据分级与零自定义公理审计契约"}
 本专著在证据标注上严格执行以下三项核验纪律：
 
-1. **Lean 内核验证（`LEAN ✓`）**：全书 12 个定理环境所引用的 30 条唯一冻结声明在 `trureturing.lock.json` 所钉提交上均满足 `kind == "theorem"`，由 Lean 4 内核完成完整类型检查，不依赖任何未证假设（`sorryAx` 为零）或领域自定义公理。
+1. **Lean 内核验证（`LEAN ✓`）**：全书各定理环境所引用的唯一冻结声明（数目以 A.1 的自动统计为准）在 `trureturing.lock.json` 所钉提交上均满足 `kind == "theorem"`，由 Lean 4 内核完成完整类型检查，不依赖任何未证假设（`sorryAx` 为零）或领域自定义公理。
 2. **有限算术手算核验（`NUM`）与结构解释模型（`MODEL`）的透明区分**：对于具体有限表（如四象异或表、八卦 $R^3=\mathrm{id}$ 轨道表、五行 $K_5$ 共轭表、六十甲子六旬表、洛书八线幻和与 $\mathbb{F}_3^2$ 正交拉丁方表、双主体期望损失与孟子四历史表），均在各章 `example` 环境中给出可逐项复核的初等算术验算；而将上述代数定理与《周易》《尚书·洪范》《孙子算经》《大戴礼记》《孟子》《论衡》等古典文献范畴相连接的桥梁，则统一在 `definition` 与 `remark` 中界定为解释模型（`MODEL`）。
 3. **开放问题诚实标定**：凡属尚未在形式化库中建立定理的算法信息论与统计过拟合阈值问题（如 [@prob-xuan-coda-combinatorial-divination-overfitting-horizon]），一律使用不带 `lean` 属性的 `problem` 环境（红色开放问题徽章），绝不以定性比喻冒充已证定理。
 :::

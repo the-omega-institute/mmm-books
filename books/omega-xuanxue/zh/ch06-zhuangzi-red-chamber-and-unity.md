@@ -45,11 +45,11 @@ $$
 1. **有限未来轨道窗口的最小充分性（`finite_future_window_minimal_sufficiency`）**：对任意演化映射 $F : X \to X$、读出映射 $q : X \to B$ 及视界 $n \in \mathbb{N}$，有限未来窗口 $W_n = \mathrm{futureOrbitWindow}(F, q, n)$ 满足：
    - **完备捕获性**：对每一时间拍 $i \in \mathrm{Fin}(n+1)$，$W_n$ 均捕获第 $i$ 步未来读出 $x \mapsto q(F^{[i]}(x))$；
    - **最小充分泛性质**：对任意能够同时捕获全部 $i \in \mathrm{Fin}(n+1)$ 步未来读出的候选映射 $r : X \to C$，$r$ 必然捕获整个未来窗口 $W_n$（即 $W_n$ 可通过 $r$ 分解，$\mathrm{Captures}(r, W_n)$）。
-2. **同一预测律下不同损失尺度的相反唯一最优行动（`same_prediction_opposite_unique_optima`）**：在同一预测律（`sharedPrediction`）下，存在两套不同的价值损失函数 `lossA` 与 `lossB`，使得在 `lossA` 下行动 $\mathrm{false}$ 是严格唯一最优解（期望损失严格小于 $\mathrm{true}$），而在 `lossB` 下行动 $\mathrm{true}$ 是严格唯一最优解（期望损失严格小于 $\mathrm{false}$）。
+2. **同一预测接口下不同损失函数的相反唯一最优行动（`same_prediction_opposite_unique_optima`）**：存在以布尔值为状态、以单点类型 $\mathrm{Unit}$ 为结果的预测 PMF 接口 $p : \mathrm{Bool} \to \mathrm{PMF}(\mathrm{Unit})$，以及两个损失函数 $L_{\mathrm{false}}, L_{\mathrm{true}} : \mathrm{Bool} \to \mathrm{Unit} \to \mathbb{R}$，使得对每一个状态 $s$，期望损失 $a \mapsto \int L(a)\,\mathrm{d}p(s)$ 的极小化行动集在 $L = L_{\mathrm{false}}$ 时恰为 $\{\mathrm{false}\}$，在 $L = L_{\mathrm{true}}$ 时恰为 $\{\mathrm{true}\}$。
 :::
 
 ::: proof
-第 1 项中，对任意 $i \in \mathrm{Fin}(n+1)$，投影函数 $\pi_i : (\mathrm{Fin}(n+1) \to B) \to B,\, w \mapsto w(i)$ 满足 $\pi_i(W_n(x)) = q(F^{[i]}(x))$，故 $W_n$ 捕获每一步读出；反之，若候选摘要 $r : X \to C$ 捕获每一步读出，即对每个 $i \in \mathrm{Fin}(n+1)$ 均存在解码函数 $g_i : C \to B$ 使得 $q(F^{[i]}(x)) = g_i(r(x))$，则定义联合解码映射 $G : C \to (\mathrm{Fin}(n+1) \to B)$ 为 $G(c)(i) := g_i(c)$，立得对一切 $x \in X$ 有 $G(r(x)) = W_n(x)$，证得 $\mathrm{Captures}(r, W_n)$。第 2 项通过在共享预测权重下显式构造非对称损失表 `lossA` 与 `lossB`，直接核验 `expectedLoss sharedPrediction lossA false < expectedLoss sharedPrediction lossA true` 与 `expectedLoss sharedPrediction lossB true < expectedLoss sharedPrediction lossB false` 同时成立，从而在零额外假设下证明同一预测绝不唯一决定最优行动。完整证明由 Lean 内核检查。
+第 1 项中，对任意 $i \in \mathrm{Fin}(n+1)$，投影函数 $\pi_i : (\mathrm{Fin}(n+1) \to B) \to B,\, w \mapsto w(i)$ 满足 $\pi_i(W_n(x)) = q(F^{[i]}(x))$，故 $W_n$ 捕获每一步读出；反之，若候选摘要 $r : X \to C$ 捕获每一步读出，即对每个 $i \in \mathrm{Fin}(n+1)$ 均存在解码函数 $g_i : C \to B$ 使得 $q(F^{[i]}(x)) = g_i(r(x))$，则定义联合解码映射 $G : C \to (\mathrm{Fin}(n+1) \to B)$ 为 $G(c)(i) := g_i(c)$，立得对一切 $x \in X$ 有 $G(r(x)) = W_n(x)$，证得 $\mathrm{Captures}(r, W_n)$。第 2 项取常值预测 $p(s) = \delta_{()}$（单点结果上的狄拉克分布），并取 $L_{\mathrm{false}}(a, \cdot) = \mathbf{1}[a = \mathrm{true}]$、$L_{\mathrm{true}}(a, \cdot) = \mathbf{1}[a = \mathrm{false}]$。狄拉克分布下的期望损失就是损失值本身：在 $L_{\mathrm{false}}$ 下 $\mathrm{false}$ 的期望损失为 $0$、$\mathrm{true}$ 为 $1$，极小化集恰为 $\{\mathrm{false}\}$；$L_{\mathrm{true}}$ 对称地给出 $\{\mathrm{true}\}$。两组损失面对的是同一个预测接口，故预测本身不唯一决定最优行动。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -98,7 +98,7 @@ $$
 | 古典命理与心性哲学命题 | 代表文献与核心论断 | 概念动力学与决策控制形式化结构 | 核心充要判据与定理锚点 |
 | :--- | :--- | :--- | :--- |
 | **推步窗口（大运／流年）** | 干支岁运推步、《周易》观象玩占 | 有限未来轨道窗口 $W_n(x) = (q(F^i x))_{i=0}^n$ | 捕获 $0\dots n$ 拍观测的最小充分统计量（`finite_future_window_minimal_sufficiency`） |
-| **同占异断（知命而后择义）** | 《周易·系辞》“君子动则观其变而玩其占” | 同一预测分布下异损函数的期望损失极小化 | 同一预测律下 `lossA` 与 `lossB` 导出相反唯一最优行动（`same_prediction_opposite_unique_optima`） |
+| **同占异断（知命而后择义）** | 《周易·系辞》“君子动则观其变而玩其占” | 同一预测分布下异损函数的期望损失极小化 | 同一预测接口下 $L_{\mathrm{false}}$ 与 $L_{\mathrm{true}}$ 导出相反唯一最优行动（`same_prediction_opposite_unique_optima`） |
 | **不立危墙（审时知止）** | 《孟子·尽心上》“知命者不立乎严墙之下” | 粗粒化观测映射 $\mathrm{obs} : S \to O$ 上的确定性安全策略 $\pi$ | 存在安全策略 $\pi$ 当且仅当每个观察纤维 $\mathrm{obs}^{-1}(o)$ 具公共合法行动（`deterministic_safe_policy_exists_iff`） |
 | **修身以俟（多步鲁棒立命）** | 《孟子》“修身以俟之”、《了凡四训》改命之学 | 对抗／随机环境分支下的有限视界必胜域 $\mathrm{winRegion}(n)$ | $s \in \mathrm{winRegion}(n) \iff$ 存在应付一切允许后继的 $n$ 步可达策略（`finite_horizon_reachability`） |
 | **求在我者 vs 求在外者** | 《孟子》义命之辨、王充《论衡》操行与遭遇 | 控制边界 $c : H \to C$、行动分解 $a = f \circ d$ 与评价下降 $e = \bar{e} \circ c$ | 道德运气在单射行动下不可消除（`boundary_relative_agency`）；评价下降 $\iff$ 同控制同评价（`moral_luck_descent_iff`） |

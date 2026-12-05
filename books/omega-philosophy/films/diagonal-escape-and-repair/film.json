@@ -1,0 +1,24 @@
+{
+  "title": "Diagonal Escape and Minimal Repair",
+  "title_zh": "对角逃逸与最小修复",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "0:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · deterministic canvas",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_diagonal-escape-and-repair_720p_narrated.mp4",
+    "cover": "omega-philosophy_diagonal-escape-and-repair_cover.jpg"
+  }
+}

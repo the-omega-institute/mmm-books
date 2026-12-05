@@ -86,9 +86,9 @@ $$\operatorname{finiteWindow}(q, F, n)(x) := \big(q(x),\; q(F(x)),\; \dots,\; q(
 
 在概念动力学的有限修复终止模块与反例审计模块中，以下两项核心定理成立：
 
-1. **有限状态空间上严格辩证修复的必然终止与步数上界定理**（[`finite_strict_repairs_stabilize`](lean:D5/S1/FixedPoints/FiniteRepairTermination.finite_strict_repairs_stabilize) 与 [`one_step_closure_fivefold_equivalence`](lean:D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence)）：在具有可判定相等性的有限状态类型 $X$（`[Fintype X] [DecidableEq X]`）上，任何每一步后继都严格精化前驱的分区序列（对应于存在进位见证时触发的严格商核收缩 $\operatorname{depthOneKernel} < \operatorname{depthZeroKernel}$）必然在有限步内到达不动点并稳定；且发生严格精化的总步数 $\operatorname{strictSteps}$ 受到状态总数减去初始分区块数 $|B_0|$ 的硬性上界约束：
+1. **有限状态空间上严格辩证修复的必然终止与步数上界定理**（[`finite_strict_repairs_stabilize`](lean:D5/S1/FixedPoints/FiniteRepairTermination.finite_strict_repairs_stabilize) 与 [`one_step_closure_fivefold_equivalence`](lean:D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence)）：在具有可判定相等性的有限状态类型 $X$（`[Fintype X] [DecidableEq X]`）上，任何每一步后继都精化（细于或等于）前驱的分区序列 $(B_n)_{n \in \mathbb{N}}$（$B_{n+1} \le B_n$；其中真正发生变化的一步对应于存在进位见证时触发的严格商核收缩 $\operatorname{depthOneKernel} < \operatorname{depthZeroKernel}$）必然从某一步 $N$ 起保持不变；且分区真正发生变化的步数 $\#\{n \mid B_{n+1} \ne B_n\}$ 受到状态总数减去初始分区块数 $|B_0|$ 的硬性上界约束：
 
-   $$\operatorname{strictSteps} \;\le\; \operatorname{Fintype.card}(X) - |B_0|.$$
+   $$\#\{n \in \mathbb{N} \mid B_{n+1} \ne B_n\} \;\le\; \operatorname{Fintype.card}(X) - |B_0|.$$
 
    一旦在步数 $n$ 达到核稳定，由 `one_step_closure_fivefold_equivalence` 知，该阶时间窗读出的当前核立即等于其无穷步完备轨迹核（$\operatorname{Setoid.ker}(W_n) = \operatorname{Setoid.ker}(\operatorname{completeItinerary} F W_n)$）。
 2. **反例诊断与静态修复方向的欠决定性定理**（[`countermodel_diagnosis_is_underdetermined`](lean:D5/S3/ConceptDynamics/Audits/CountermodelRepairUnderdetermination.countermodel_diagnosis_is_underdetermined)）：设模型类型 $\operatorname{Model}$ 上的假设集 $\operatorname{assumptions}$ 与结论集 $\operatorname{conclusion}$ 存在反例 $m \in \operatorname{assumptions} \setminus \operatorname{conclusion}$。则仅凭该反例的存在，修复方向在“收缩假设”与“扩张结论”之间是严格欠决定的——两种单向操作都能严格缩小反例集：
@@ -101,7 +101,7 @@ $$\operatorname{finiteWindow}(q, F, n)(x) := \big(q(x),\; q(F(x)),\; \dots,\; q(
 
 ::: {.proof}
 
-第 (1) 款在 `FiniteRepairTermination.lean` 中通过分区块数（等价类个数）的单调严格递增性证出：在有限集 $X$ 上，每一次严格分区精化（由 `one_step_closure_fivefold_equivalence` 中存在进位见证 $\iff \operatorname{depthOneKernel} < \operatorname{depthZeroKernel}$ 所触发）都至少将一个等价类分裂为两个非空子类，使分区块数至少增加 $1$；而分区块数的绝对上界是单点划分下的状态总数 $\operatorname{Fintype.card}(X)$。因此，严格精化至多发生 $\operatorname{Fintype.card}(X) - |B_0|$ 步即告终止，此后一步核与当前核相等，五重闭合条件全部生效。
+第 (1) 款在 `FiniteRepairTermination.lean` 中通过分区块数（等价类个数）的单调严格递增性证出：在有限集 $X$ 上，每一次严格分区精化（由 `one_step_closure_fivefold_equivalence` 中存在进位见证 $\iff \operatorname{depthOneKernel} < \operatorname{depthZeroKernel}$ 所触发）都至少将一个等价类分裂为两个非空子类，使分区块数至少增加 $1$；而分区块数的绝对上界是单点划分下的状态总数 $\operatorname{Fintype.card}(X)$。因此，分区真正发生变化的步数至多为 $\operatorname{Fintype.card}(X) - |B_0|$，此后序列保持不变，此后一步核与当前核相等，五重闭合条件全部生效。
 
 第 (2) 款在 `CountermodelRepairUnderdetermination.lean` 中通过集合论包含与差集严格性证出：由于 $m \in \operatorname{assumptions}$ 且 $m \notin \operatorname{conclusion}$，从 $\operatorname{assumptions}$ 中删去 $m$ 得到真子集 $\operatorname{assumptions}_{-\!m} \subsetneq \operatorname{assumptions}$，向 $\operatorname{conclusion}$ 中并入 $m$ 得到真超集 $\operatorname{conclusion} \subsetneq \operatorname{conclusion}_{+\!m}$；在这两种对称操作下，反例 $m$ 均从差集 $\operatorname{assumptions} \setminus \operatorname{conclusion}$ 中被移除，而其余反例保持不变，故差集在两个方向上均严格缩小。完整证明由 Lean 内核检查。
 

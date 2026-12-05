@@ -1,0 +1,31 @@
+{
+  "title": "The Rope and the Snake",
+  "title_zh": "绳与蛇：二谛的两层读出",
+  "summary": "A coiled shape at dusk: rope, snake, stick or water. The outline readout gives rope, snake and water one name, so no decoder recovers the thing and more than one verdict fits; a lamp adds an action that shrinks what cannot be told apart, and the joint readout's kernel is the intersection of the two. Four Lean theorems; the Madhyamaka and Advaita readings are argued.",
+  "summary_zh": "暮色中的一团盘曲之物：绳、蛇、枯枝还是水迹。轮廓读出让绳、蛇、水迹同名，所以没有解码器能还原原物，同一轮廓也容得下不同判断；提灯近前增加审察动作，缩小不可分辨的范围，联合读出的等价核就是两核之交。四条 Lean 定理；中观与不二论的诠释属于论证。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "0:30",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · rope and snake, fibres of a readout, indistinguishability matrices, kernel partitions",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Identity/ConceptRelativeIdentity.concept_identity_strictly_coarser_than_equality",
+    "D5/S3/ConceptDynamics/Identity/MultilayerIdentityInsufficiency.noninjective_layer_cannot_recover",
+    "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishabilityLaw.action_expansion_indistinguishability_law",
+    "D5/S3/ConceptDynamics/Refinement/LeastCommonReadoutRefinement.least_common_readout_refinement"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-religion_rope-and-snake_720p_narrated.mp4",
+    "cover": "omega-religion_rope-and-snake_cover.jpg"
+  }
+}

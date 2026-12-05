@@ -15,9 +15,9 @@
 ::: {.definition #def-oph-ch01-s01-relational-frames-and-observer-quotients title="相对参照系转移上边缘、观察者联合读出商与划分拓扑（Transition Coboundary, Observer Quotient & Partition Topology）"}
 设 $X, V, G, C, D$ 为类型，其中 $G$ 为乘法群（`[Group G]`）。
 
-1. **相对参照转换与上边缘条件（Transition Data & Coboundary）**：在索引集 $I$ 上，一组群值相对转移数据 $T : I \to I \to G$ 若满足存在局部标架单位族 $u : I \to G$ 使得对一切 $i, j \in I$ 均有
-   $$T(i, j) = u(i)^{-1} \cdot u(j),$$
-   则称 $T$ 是一个**转移上边缘（Transition Coboundary）**；若存在全局标架系数 $f : I \to G$ 使得一切局部坐标沿 $T(i, j)$ 兼容传输（$f(j) = f(i) \cdot T(i, j)$），则称该参照族容许**相容全局参照系（Compatible Global Frame）**。
+1. **相对参照转换与上边缘条件（Transition Data & Coboundary）**：在索引集 $I$ 与基点类型 $B$ 上，给定重叠谓词 $\operatorname{overlap} : I \to I \to B \to \mathrm{Prop}$ 与群值相对转移数据 $T : I \to I \to B \to G$。若存在局部标架单位族 $u : I \to B \to G$，使得在一切重叠 $\operatorname{overlap}(i, j, x)$ 处均有
+   $$T(i, j, x) = u(i, x)^{-1} \cdot u(j, x),$$
+   则称 $T$ 是一个**转移上边缘（Transition Coboundary）**；若存在全局标架系数 $g : I \to B \to G$，使得在一切重叠处局部坐标沿 $T$ 兼容传输（$g(i, x) = T(i, j, x) \cdot g(j, x)$），则称该参照族容许**相容全局参照系（Compatible Global Frame）**。
 2. **连通树状参照系上的路径传输（Tree Coordinate Transport）**：设 $\mathcal{T} = (V, E)$ 为以选定顶点 $r \in V$ 为根的有限或无限树图（每对顶点间存在唯一无折返路径），在每个顶点 $v \in V$ 处附着局部纤维 $F(v)$，且每条有向边 $e : u \to v$ 配备满足反向互逆条件的局部等价映射 $\tau_{u \to v} : F(u) \simeq F(v)$。沿从根 $r$ 到任意顶点 $v$ 的唯一树路径复合各边等价，得到**根坐标传输等价** $\Phi_v : F(r) \simeq F(v)$。
 3. **一般观察者模型与联合读出商（Observer Model & Joint-Readout Quotient）**：状态空间 $X$ 上的一个**观察者结构** $\mathcal{O}$ 由准入谓词 $\operatorname{admit} : X \to \mathrm{Prop}$、参照锚点 $a \in X$ 以及索引读出坐标族 $\{q_i : X \to B_i\}_{i \in \mathcal{I}}$ 组成。其**联合读出等价核** $\ker(\mathcal{O})$ 将所有在每个坐标通道 $i \in \mathcal{I}$ 上读出完全一致的状态对 $(x, y)$ 视为观察等价：$x \sim_{\mathcal{O}} y \iff \forall i \in \mathcal{I},\; q_i(x) = q_i(y)$。
 4. **概念诱导的划分拓扑与有界资源精化（Partition Topology & Resource Refinement）**：
@@ -34,14 +34,14 @@
 ::: {.theorem #thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization title="全局参照系上边缘充要判据、树状参照坐标平凡化与跨命名自然不变量定理" lean="D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary D5/S3/ConceptDynamics/Fibers/ConfigurationPathTransport.tree_coordinate_trivialization D5/S0/Naming/NaturalInvariant.naming_natural_invariant_iff_and_integer_witness"}
 在 Lean 4 形式化内核中，关于局部参照系粘合、树路径坐标传输与跨命名范畴不变量的以下三项定理成立：
 
-1. **全局参照系存在性的上边缘充要准则（`global_frame_iff_transition_coboundary`）**：对于群值的相对参照转移数据 $T : I \to I \to G$，系统存在相容的全局参照标架系数，当且仅当转移数据 $T$ 可表为某族局部单位标架的上边缘（即 $T(i, j) = u(i)^{-1} u(j)$）。
-2. **树状参照网络上的根坐标平凡化定理（`tree_coordinate_trivialization`）**：给定任意树图 $\mathcal{T}$、选定根参照点 $r$ 以及满足反向边互逆关系的边纤维等价族 $\{\tau_{u \to v} : F(u) \simeq F(v)\}$，必然存在从根纤维 $F(r)$ 到每一个顶点纤维 $F(v)$ 的典范坐标等价 $\{\Phi_v : F(r) \simeq F(v)\}_{v \in V}$，使得每一条有向边上的局部传输 $\tau_{u \to v}$ 在拉回至根坐标 $F(r)$ 后都严格化为恒等映射：
+1. **全局参照系存在性的上边缘充要准则（`global_frame_iff_transition_coboundary`）**：对于重叠谓词 $\operatorname{overlap}$ 上的群值相对参照转移数据 $T : I \to I \to B \to G$，存在全局标架系数 $g$ 使得在一切重叠 $(i, j, x)$ 处 $g(i, x) = T(i, j, x) \cdot g(j, x)$，当且仅当存在局部单位族 $u$ 使得在一切重叠处 $T(i, j, x) = u(i, x)^{-1} u(j, x)$。
+2. **树状参照网络上的根坐标平凡化定理（`tree_coordinate_trivialization`）**：给定任意树图 $\mathcal{T}$、选定根参照点 $r$ 以及满足反向边互逆关系的边纤维等价族 $\{\tau_{u \to v} : F(u) \simeq F(v)\}$，必然存在从根纤维 $F(r)$ 到每一个顶点纤维 $F(v)$ 的一族坐标等价 $\{\Phi_v : F(r) \simeq F(v)\}_{v \in V}$，使得每一条有向边上的局部传输 $\tau_{u \to v}$ 在拉回至根坐标 $F(r)$ 后都严格化为恒等映射：
    $$\forall (u \to v) \in E,\qquad \Phi_v^{-1} \circ \tau_{u \to v} \circ \Phi_u = \operatorname{id}_{F(r)}.$$
 3. **跨命名范畴的自然不变量充要判据与整数常数见证（`naming_natural_invariant_iff_and_integer_witness`）**：对于任意命名范畴 $\mathcal{N}$ 与取值于类型的量值函子 $Q : \mathcal{N} \to \mathrm{Type}$，一族坐标赋值 $\{s_c \in Q(c)\}_{c \in \operatorname{Obj}(\mathcal{N})}$ 构成跨命名不变的自然截面（Section），当且仅当范畴中的每一个重命名态射 $f : c \to d$ 都将源命名下的值精确搬运为目标命名下的值（$Q(f)(s_c) = s_d$）；特别地，取值为整数集 $\mathbb{Z}$ 的常值函子恒具有将每一命名坐标统一赋为 $1 \in \mathbb{Z}$ 的非平凡自然不变量截面。
 :::
 
 ::: {.proof}
-1. 在 `GlobalFrameCoboundaryCriterion.lean` 中，若存在相容全局标架 $f : I \to G$ 满足 $f(j) = f(i) \cdot T(i, j)$，取局部单位 $u(i) := f(i)$，左乘 $u(i)^{-1}$ 即得 $T(i, j) = u(i)^{-1} u(j)$；反之若 $T(i, j) = u(i)^{-1} u(j)$，定义全局标架系数 $f(i) := u(i)$，由群乘法结合律与逆元消去律知 $f(i) \cdot T(i, j) = u(i) u(i)^{-1} u(j) = u(j) = f(j)$。
+1. 在 `GlobalFrameCoboundaryCriterion.lean` 中，若全局标架 $g$ 在重叠处满足 $g(i, x) = T(i, j, x) \cdot g(j, x)$，取局部单位 $u(i, x) := g(i, x)^{-1}$，右乘 $g(j, x)^{-1}$ 即得 $T(i, j, x) = g(i, x)\, g(j, x)^{-1} = u(i, x)^{-1} u(j, x)$；反之若在重叠处 $T(i, j, x) = u(i, x)^{-1} u(j, x)$，定义 $g(i, x) := u(i, x)^{-1}$，由结合律与逆元消去律知 $T(i, j, x) \cdot g(j, x) = u(i, x)^{-1} u(j, x) u(j, x)^{-1} = g(i, x)$。
 2. 在 `ConfigurationPathTransport.lean` 中，由于树图 $\mathcal{T}$ 中从根 $r$ 到任意顶点 $v$ 的无折返路径唯一，定义 $\Phi_v : F(r) \simeq F(v)$ 为沿该唯一路径的边等价复合。对任意有向边 $e : u \to v$，树路径唯一性意味着：要么从 $r$ 到 $v$ 的唯一路径由从 $r$ 到 $u$ 的路径尾接边 $e$ 而成（此时 $\Phi_v = \tau_{u \to v} \circ \Phi_u$），要么从 $r$ 到 $u$ 的路径尾接反向边 $e^{-1}$ 而成（利用反向边互逆性 $\tau_{v \to u} = \tau_{u \to v}^{-1}$ 仍得 $\Phi_v = \tau_{u \to v} \circ \Phi_u$）。两边左复合 $\Phi_v^{-1}$ 即得 $\Phi_v^{-1} \circ \tau_{u \to v} \circ \Phi_u = \operatorname{id}_{F(r)}$。
 3. 在 `NaturalInvariant.lean` 中，截面条件按定义展开即为对所有态射 $f : c \to d$ 的自然性传递方程 $Q(f)(s_c) = s_d$；当 $Q$ 为常值整数函子（对所有态射取恒等映射 $\operatorname{id}_{\mathbb{Z}}$）时，常值族 $s_c := 1$ 显然满足 $\operatorname{id}_{\mathbb{Z}}(1) = 1$。完整证明由 Lean 内核检查。
 :::

@@ -24,7 +24,7 @@ In our formalized matroid potential theory, even without presupposing coordinate
 (**MODEL**) On the Nine-Palace point set $P = \mathrm{Fin}(9) \cong (\mathrm{ZMod}(3))^2$ and the integer lattice $\mathbb{Z} \times \mathbb{Z}$, we define four algebraic and graph-theoretic structures:
 
 1. **Anchored Ternary Potential Space and Zero-Sum Omission Triples**: For a finite point set $P$ equipped with a family $\mathcal{L}$ of injectively listed triples having at most one triple through each distinct pair, the $d$-dimensional anchored ternary potential evaluation $\mathrm{eval} : P \to (\mathrm{ZMod}(3))^d$ maps every triple $\{x, y, z\} \in \mathcal{L}$ to a zero-sum triple $\mathrm{eval}(x) + \mathrm{eval}(y) + \mathrm{eval}(z) = 0$. When $d = 2$ and $|P| = 9$, $\mathcal{L}$ consists of the $12$ affine lines of $\operatorname{AG}(2,3)$.
-2. **Base-$3$ Orthogonal Latin Representation of the Lo Shu Magic Square**: In centered coordinates $(i, j) \in \{-1, 0, +1\}^2 \cong (\mathrm{ZMod}(3))^2$, define the high-digit Latin functional $A(i, j) := (i - j + 1) \bmod 3 \in \{0, 1, 2\}$ and the low-digit Latin functional $B(i, j) := (i + j + 1) \bmod 3 \in \{0, 1, 2\}$, so that each Lo Shu entry is the integer
+2. **Base-$3$ Orthogonal Latin Representation of the Lo Shu Magic Square**: In centered coordinates $(i, j) \in \{-1, 0, +1\}^2 \cong (\mathrm{ZMod}(3))^2$ (with $i$ the row offset, $i = -1$ for the top row, and $j$ the column offset, $j = -1$ for the left column), define the high-digit Latin functional $A(i, j) := (1 - i + j) \bmod 3 \in \{0, 1, 2\}$ and the low-digit Latin functional $B(i, j) := (1 - i - j) \bmod 3 \in \{0, 1, 2\}$, so that each Lo Shu entry is the integer
 
    $$
    L(i, j) := 3 A(i, j) + B(i, j) + 1 \;\in\; \{1, 2, \dots, 9\}.
@@ -78,8 +78,8 @@ For part 1 (`exists_lifted_omission_family`), each affine zero-sum triple $u + v
 
 In the spatial geometry of the Nine Palaces, the eight outer palaces around Center $5$ divide naturally into two orbits under the dihedral group $D_4$:
 
-- **The Four Cardinal Palaces (*Sìzhèng* 四正宫: North *Kǎn* $1$, East *Zhèn* $3$, West *Duì* $7$, South *Lí* $9$)**: at Manhattan distance $1$ from Center $(0, 0)$, corresponding to orthogonal `squareAdj` steps (`neighbors`) on $\mathbb{Z} \times \mathbb{Z}$;
-- **The Four Corner Palaces (*Sìwéi* 四维宫: Southeast *Xùn* $4$, Southwest *Kūn* $2$, Northeast *Gèn* $8$, Northwest *Qián* $6$)**: at Chebyshev distance $1$ and Manhattan distance $2$ from Center $(0, 0)$, which together with the four cardinal steps form the eight-neighbor king adjacency graph `kingAdj`.
+- **The Four Cardinal Palaces (*Sìzhèng*: North *Kǎn* $1$, East *Zhèn* $3$, West *Duì* $7$, South *Lí* $9$)**: at Manhattan distance $1$ from Center $(0, 0)$, corresponding to orthogonal `squareAdj` steps (`neighbors`) on $\mathbb{Z} \times \mathbb{Z}$;
+- **The Four Corner Palaces (*Sìwéi*: Southeast *Xùn* $4$, Southwest *Kūn* $2$, Northeast *Gèn* $8$, Northwest *Qián* $6$)**: at Chebyshev distance $1$ and Manhattan distance $2$ from Center $(0, 0)$, which together with the four cardinal steps form the eight-neighbor king adjacency graph `kingAdj`.
 
 The lattice-routing theorem below establishes two exact algebraic bridges between these adjacencies: first, the $45^\circ$-scaled affine rotation-reflection $\mathrm{rotate}(x, y) = (x + y + 25,\, x - y + 1705)$ transports `squareAdj` on $\mathbb{Z} \times \mathbb{Z}$ bijectively onto `kingAdj` on its image; second, on any finite $n \times m$ grid (including the $3 \times 3$ Nine-Palace grid), the **strong product** of two path graphs $\mathrm{pathGraph}(n) \boxtimes \mathrm{pathGraph}(m)$ is equivalent to `kingAdj` on the integer coordinate representatives.
 
@@ -123,8 +123,8 @@ In the worked example below, we audit all $12$ affine lines of $\operatorname{AG
    | (Slope $+1$) | $i - j \equiv +1$ | *Zhèn* $3$, *Kǎn* $1$, *Kūn* $2$ | $(0,2),(0,0),(0,1)$ | $(0,0)$ | $3+1+2 = 6 \neq 15$ | **No** (Broken, $\mathbf{A}\equiv 0$) |
    | | $i - j \equiv -1$ | *Lí* $9$, *Duì* $7$, *Gèn* $8$ | $(2,2),(2,0),(2,1)$ | $(0,0)$ | $9+7+8 = 24 \neq 15$ | **No** (Broken, $\mathbf{A}\equiv 2$) |
    | **Anti-Diagonal Pencil** | $i + j \equiv 0$ | *Kūn* $2$, Center $5$, *Gèn* $8$ | $(0,1),(1,1),(2,1)$ | $(0,0)$ | $2+5+8 = 15$ | **Yes** (Anti-diagonal) |
-   | (Slope $-1$) | $i + j \equiv -1$ | *Xùn* $4$, *Duì* $7$, *Kǎn* $1$ | $(1,0),(2,0),(0,0)$ | $(0,0)$ | $4+7+1 = 12 \neq 15$ | **No** (Broken, $\mathbf{B}\equiv 0$) |
-   | | $i + j \equiv +1$ | *Lí* $9$, *Zhèn* $3$, *Qián* $6$ | $(2,2),(0,2),(1,2)$ | $(0,0)$ | $9+3+6 = 18 \neq 15$ | **No** (Broken, $\mathbf{B}\equiv 2$) |
+   | (Slope $-1$) | $i + j \equiv +1$ | *Xùn* $4$, *Duì* $7$, *Kǎn* $1$ | $(1,0),(2,0),(0,0)$ | $(0,0)$ | $4+7+1 = 12 \neq 15$ | **No** (Broken, $\mathbf{B}\equiv 0$) |
+   | | $i + j \equiv -1$ | *Lí* $9$, *Zhèn* $3$, *Qián* $6$ | $(2,2),(0,2),(1,2)$ | $(0,0)$ | $9+3+6 = 18 \neq 15$ | **No** (Broken, $\mathbf{B}\equiv 2$) |
 
    Every single one of the $12$ affine lines satisfies the mod-$3$ zero-sum criterion $(A_1+A_2+A_3, B_1+B_2+B_3) \equiv (0, 0) \pmod 3$ of [@thm-xuan-ch05-s01-ternary-point-potential-and-zero-sum-line]; however, the $4$ non-central broken diagonals lie along level sets where either $A \equiv 0, 2$ or $B \equiv 0, 2$ is constant, shifting their integer sums away from $15$ by $\pm 9$ or $\pm 3$. Furthermore, by [@thm-xuan-ch05-s01-lifted-omission-family-and-lifting-obstruction], clause (1), setting $d = 2$ and $s = 1$ gives $6|\mathcal{T}| = 3^2(3^2 - 1)\cdot 1^2 = 72$, corresponding to the $|\mathcal{T}| = 12$ undirected affine lines ($72$ ordered collinear triples), while the integral lifting-obstruction quotient $(\mathrm{Fin}(9) \to \mathrm{ZMod}(9)) \times (\mathrm{Fin}(2) \to \mathrm{ZMod}(3))$ in clause (2) captures the exact torsion obstruction separating mod-$3$ zero-sum lines from integral potentials.
 2. **Complete Enumeration of the $8$ Normal Order-Three Magic Squares under $D_4$**:
@@ -139,7 +139,7 @@ In the worked example below, we audit all $12$ affine lines of $\operatorname{AG
    - $r^3$ ($90^\circ$ clockwise rotation): `834 / 159 / 672`;
    - $sr^3$ (Anti-diagonal transpose): `672 / 159 / 834`.
 
-   Direct inspection confirms that any $3 \times 3$ arrangement of $\{1, \dots, 9\}$ whose eight row, column, and main-diagonal sums equal $15$ belongs to this single $8$-element $D_4$ orbit.
+   Direct inspection confirms that these $8$ matrices are pairwise distinct and are all normal $3 \times 3$ magic squares (`NUM`). Conversely, every $3 \times 3$ arrangement of $\{1, \dots, 9\}$ whose eight row, column, and main-diagonal sums equal $15$ belongs to this $D_4$ orbit, so the normal $3 \times 3$ magic square is unique up to $D_4$: this is a classical result that can be rechecked by exhausting the $9!$ arrangements, and it is a literature result, not formalized in this book.
 :::
 
 ::: {.remark #rem-xuan-ch05-s01-mingtang-zhengxuan-and-affine-matroids title="Historical Notes: The Da Dai Liji '2-9-4' Orientation, Cardinal-Corner Partition, and Affine Matroids"}

@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Yijing": "Yee-jing"},
+  "music": {"bpm": 82, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "CUBE", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.3, 0.0, 0.1], "lines": [
+      ["Write yin as zero and yang as one, reading the lines from the bottom up.", "把阴记作 0、阳记作 1，自下而上读爻。"],
+      ["The eight trigrams become the corners of a cube, and changing one line walks along an edge.", "八卦就成了立方体的八个顶点，变一爻就是沿一条棱走一步。"]
+    ]},
+    {"id": "cube", "name": "SIX LINES", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.3, 0.3], "lines": [
+      ["Stack two trigrams and you get the sixty-four hexagrams, the corners of a six-dimensional cube.", "两个三画卦相叠，就得到六十四卦：六维立方体的六十四个顶点。"],
+      ["Each hexagram has six neighbours, one per line, and Lean counts the edges: six times thirty-two, one hundred and ninety-two.", "每卦有六个邻卦，每爻一个；Lean 证明了棱数公式：6 × 32 = 192。"],
+      ["Seen from one hexagram, the rest sit in shells of one, six, fifteen, twenty, fifteen, six and one.", "从任一卦看出去，各卦按相差的爻数分层：1、6、15、20、15、6、1。"]
+    ], "cues": [{"line": 1, "at": 3.4, "kind": "stamp"}]},
+    {"id": "pairs", "name": "TWO TURNS", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Two classic moves pair the hexagrams: flip every line, or turn the figure upside down.", "两种经典变换把卦两两配对：错卦，六爻全变；综卦，上下颠倒。"],
+      ["Do either move twice and you are back where you started.", "任一变换做两次，都回到原处。"],
+      ["That is why a list of pairs is enough to recover the move.", "正因如此，只凭配对清单就能还原出变换本身。"],
+      ["A three-cycle and its reverse share one orbit, so orbits cannot tell them apart.", "三元轮换与它的逆轮换共用一条轨道，轨道分辨不出二者。"],
+      ["Lean proves the general rule: the orbits pin down a permutation exactly when its square is the identity.", "Lean 证明了一般规律：轨道能唯一确定一个置换，当且仅当它的平方是恒等。"]
+    ], "cues": [{"line": 4, "at": 4.0, "kind": "stamp"}]},
+    {"id": "triangle", "name": "XOR TRIANGLE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.9, 0.5, 0.5], "lines": [
+      ["Now a different move. Write a trigram in a row and take the exclusive or of each neighbouring pair.", "再看另一种变换：把三爻排成一行，对每一对相邻爻取异或。"],
+      ["Repeat until one bit is left, then read the right edge from the top corner down to the apex.", "重复到只剩一位，再从右上角沿右边一路读到顶点。"],
+      ["For Mountain, zero zero one, the right edge reads one one one, which is Heaven.", "艮卦 001 的右边读出 111，也就是乾卦。"]
+    ]},
+    {"id": "orbits", "name": "THREE TURNS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
+      ["Do this for all eight trigrams. Earth and Water stay put; the other six move in two cycles of three.", "对全部八卦都这样做：坤与坎不动，其余六卦组成两个三元循环。"],
+      ["Three turns always bring a row back. Lean proves it for every list of bits, of any length.", "转三次必回原样。Lean 对任意长度的比特列表证明了这一点。"],
+      ["So this move has period three, not two, and its orbits alone could never recover it.", "所以这个变换的周期是三而不是二，单凭轨道永远还原不出它。"]
+    ], "cues": [{"line": 1, "at": 3.0, "kind": "stamp"}]},
+    {"id": "model", "name": "READING", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.5, 0.4, 0.2, 0.2], "lines": [
+      ["The names of the figures, and any meaning read into these moves, belong to the tradition: they are readings, not theorems.", "卦名，以及赋予这些变换的义理，都属于传统：它们是诠释，不是定理。"],
+      ["What is proved is plain: pairs come from moves of period two, and the triangle turns with period three.", "被证明的事很朴素：配对来自周期为二的变换，而三角形以周期三转动。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency. Chapter two.", "《阴阳对合、周易超立方、干支余数与知命立命》· 第二章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

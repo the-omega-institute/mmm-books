@@ -37,7 +37,7 @@
 ::: {#thm-wphil-ch02-gettier-and-modal-knowledge-laws .theorem lean="D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_iff D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_concrete_examples D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws D5/S3/ConceptDynamics/Epistemic/PartitionKnowledgeNegativeIntrospection.partition_knowledge_negative_introspection D5/S3/ConceptDynamics/Epistemic/PartitionAndGeneralNegativeIntrospectionContrast.partition_and_general_negative_introspection_contrast D5/S3/ConceptDynamics/Epistemic/FiberInteriorEquivalence.fiber_interior_equivalence" title="盖梯尔纤维见证、S5 模态知识定律与拓扑内部对比定理"}
 在状态—证据读出框架下，以下六项认识论定理成立：
 
-1. **盖梯尔状态的充要分解**（`gettier_iff`，无公理 `[]`）：锚点 $x_0 \in X$ 构成盖梯尔状态，当且仅当 JTB 三条件在 $x_0$ 成立，且同一证据纤维内存在容许反例见证 $w$：
+1. **盖梯尔状态的充要分解**（`gettier_iff`）：锚点 $x_0 \in X$ 构成盖梯尔状态，当且仅当 JTB 三条件在 $x_0$ 成立，且同一证据纤维内存在容许反例见证 $w$：
 
    $$\mathrm{gettier}(P, e, \mathrm{belief}, \mathrm{justified}, \mathrm{admissible}, x_0) \iff P(x_0) \land \mathrm{belief}(e, P, x_0) \land \mathrm{justified}(e(x_0), P) \land \big(\exists w,\, \mathrm{admissible}(w) \land e(w) = e(x_0) \land \neg P(w)\big).$$
 
@@ -66,6 +66,12 @@
 
 第 5 项对比具有极高的哲学价值：在当代知识论争论中，威廉姆森（Timothy Williamson）等哲学家强烈质疑负内省公理（$5$: $\neg K P \to K \neg K P$），指出主体在边界情形下未必知道自己不知道。我们的形式定理精确指出了原因：**公理 $4$（正内省）只需要拓扑内部算子的幂等性（这对任意拓扑空间皆成立，对应 S4 模态逻辑），而公理 $5$（负内省）则要求开集的补集仍为开集（即既开又闭的等价划分拓扑，对应 S5 模态逻辑）**。一旦证据具有类似 Sierpiński 空间的非对称半可判定性（真时可确证为开集 $\{\mathrm{True}\}$、假时无法与未决分离），负内省便立即失效。
 
+::: {.film src="evidence-fibers-and-revision-order"}
+动画：证据值 $7$ 把现实世界 $0$ 与容许世界 $1$ 放进同一条证据纤维，世界 $0$ 处真、信、辩护三条件全部成立却构成盖梯尔见证；纤维知识 $K(P)$ 只收整条纤维都落在 $P$ 内的世界；在 $\mathrm{Fin}\, 3$ 上从信念 $\{0\}$ 出发，先 $P$ 后 $Q$ 得 $\{1\}$，先 $Q$ 后 $P$ 得 $\{1, 2\}$（[@thm-wphil-ch02-gettier-and-modal-knowledge-laws]、[@thm-wphil-ch02-bounded-knowledge-announcement-and-revision]）。
+:::
+
+视频中的两世界纤维与三世界修正路径正是下文算例一与算例二；片中另在六个世界的全部 $64$ 个子集与 $4096$ 对子集上逐一复算了 $K(P) \subseteq P$、$K(K(P)) = K(P)$ 与 $K(P \cap Q) = K(P) \cap K(Q)$。
+
 ## 三、 资源有界知识、公共宣告共同知识与 AGM 信念修正非交换律
 
 接下来，我们解决逻辑全知难题，并转向多主体公共宣告、信念修正与证据提炼的动态定律（`LEAN ✓`）。
@@ -78,15 +84,15 @@
    $$r \le s \implies \big(\mathrm{boundedKnowledge}(\mathrm{programs}, A, e, P, x_0, r) \implies \mathrm{boundedKnowledge}(\mathrm{programs}, A, e, P, x_0, s)\big).$$
 
 2. **有界知识蕴涵结构知识**（`bounded_knowledge_implies_structural_knowledge`）：任意预算 $r$ 下的有界知识必蕴涵忽略资源限制的结构知识：$\mathrm{boundedKnowledge}(\mathrm{programs}, A, e, P, x_0, r) \implies \mathrm{structuralKnowledge}(A, e, P, x_0)$。
-3. **结构知识不蕴涵有界知识（反逻辑全知定理）**（`structural_knowledge_not_bounded_counterexample`，无公理 `[]`）：存在具体状态空间与命题（如 $\mathrm{Bool}$ 上的恒真命题 $\top$），使得主体在信息结构上完全可识别该命题（`structuralKnowledge` 成立），但在受限程序预算下（如零预算程序集为空 $\emptyset$）**不具备**有界知识（`boundedKnowledge` 不成立）。
+3. **结构知识不蕴涵有界知识（反逻辑全知定理）**（`structural_knowledge_not_bounded_counterexample`）：存在具体状态空间与命题（如 $\mathrm{Bool}$ 上的恒真命题 $\top$），使得主体在信息结构上完全可识别该命题（`structuralKnowledge` 成立），但在受限程序预算下（如零预算程序集为空 $\emptyset$）**不具备**有界知识（`boundedKnowledge` 不成立）。
 4. **真实公共宣告生成共同知识**（`true_public_announcement_is_common_knowledge`）：若被宣告的事实谓词 $P$ 在现实状态 $x_0$ 为真（$P(x_0)$），则 $x_0$ 可嵌入宣告后子模型 $\mathrm{announcedModel}(P)$ 为锚点 $\hat{x}_0$，且从 $\hat{x}_0$ 沿任意主体可达关系的任意有限步路径（$\mathrm{Relation.ReflTransGen}$）到达的一切状态 $t$ 均满足 $P(t.1)$。
-5. **容许域上的公共宣告共同知识定理**（`true_public_announcement_is_common_knowledge_on_admitted_domain`，无公理 `[]`）：在已受先验容许域 $A \subseteq \mathrm{State}$ 限制的模型中，只要现实锚点满足 $x_0 \in A$ 且 $x_0 \in P$，则限制在描述性条件更新域 $A \cap P$ 上的一切多主体有限步可达状态均满足 $P$。
+5. **容许域上的公共宣告共同知识定理**（`true_public_announcement_is_common_knowledge_on_admitted_domain`）：在已受先验容许域 $A \subseteq \mathrm{State}$ 限制的模型中，只要现实锚点满足 $x_0 \in A$ 且 $x_0 \in P$，则限制在描述性条件更新域 $A \cap P$ 上的一切多主体有限步可达状态均满足 $P$。
 6. **AGM 冲突信念修正的顺序非交换定理**（`revision_conflict_noncommutation`）：在三状态空间 $\mathrm{Fin}\, 3 = \{0, 1, 2\}$ 上，取先验信念集 $A = \{0\}$、新证据 $P = \{1, 2\}$ 与 $Q = \{0, 1\}$，则两次序贯修正的结果严格依赖于证据到达的先后次序：
 
    $$\mathrm{revision}(Q, \mathrm{revision}(P, A)) = \{1\} \neq \{1, 2\} = \mathrm{revision}(P, \mathrm{revision}(Q, A)).$$
 
 7. **状态演化与证据条件化的非交换定理**（`evolution_and_conditioning_do_not_commute`）：存在状态空间 $X$、集合演化算子 $F : \mathcal{P}(X) \to \mathcal{P}(X)$、证据集 $P$ 与先验集 $A$，使得“先条件化过滤再演化”与“先演化再条件化过滤”严格不等：$F(A \cap P) \neq F(A) \cap P$。
-8. **实际证据提炼下的稳定性与分岔消解**（`actual_evidence_refinement_stability`，无公理 `[]`）：若精细证据 $e'$ 提炼粗糙证据 $e$（$\mathrm{Refines}(e, e')$）且锚点 $x_0$ 容许，则粗糙证据纤维上的稳定真（或稳定假）在提炼后的精细纤维上严格保持；若粗糙纤维内同时存在真见证 $w_+$ 与假见证 $w_-$，则并入针对性判别读出 $(x = w_+)$ 或 $(x = w_-)$ 可分别在对应锚点处消除未决性，而并入常值冗余读出则保持混合未决状态。
+8. **实际证据提炼下的稳定性与分岔消解**（`actual_evidence_refinement_stability`）：若精细证据 $e'$ 提炼粗糙证据 $e$（$\mathrm{Refines}(e, e')$）且锚点 $x_0$ 容许，则粗糙证据纤维上的稳定真（或稳定假）在提炼后的精细纤维上严格保持；若粗糙纤维内同时存在真见证 $w_+$ 与假见证 $w_-$，则并入针对性判别读出 $(x = w_+)$ 或 $(x = w_-)$ 可分别在对应锚点处消除未决性，而并入常值冗余读出则保持混合未决状态。
 9. **有限经典证据纤维的四相唯一分类定律**（`finite_classical_four_phase_law`）：对任意有限证据纤维 $F \in \mathrm{Finset}\, X$ 与可判定谓词 $P : X \to \mathrm{Prop}$，在 $\{\mathrm{impossible}, \mathrm{stableTrue}, \mathrm{stableFalse}, \mathrm{undecided}\}$ 四相中，存在且仅存在唯一一个相 $\mathrm{phase}$ 使得 $\mathrm{PhaseHolds}(F, P, \mathrm{phase})$ 成立。
 :::
 
@@ -127,7 +133,7 @@
 ::: {#rem-wphil-ch02-plato-gettier-hintikka-agm-literature .remark title="从柏拉图与克利福德证据主义到动态认知逻辑的形式边界"}
 本章的十五条形式化定理为四个长期争论的认识论议题划定了清晰的逻辑边界（`文献结果` / `OPEN`）：
 
-1. **外在主义安全性（Safety）与无假前提要求**：后盖梯尔知识论提出了“无假引理”（no false lemmas）、诺齐克（Robert Nozick）的敏感性（Sensitivity）与索萨（Ernest Sosa）、威廉姆森的安全性（Safety：在邻近可能世界中不轻易犯错）。本章的 `fiberKnowledge` 与 `actual_evidence_refinement_stability`（无公理 `[]`）给出了安全性在证据纤维上的精确表达：真知识要求在当前证据所能锁定的一切容许可能世界上命题恒真；一旦纤维处于 `undecided` 混合相，无论主观辩护多强，都存在被格蒂尔化的风险。
+1. **外在主义安全性（Safety）与无假前提要求**：后盖梯尔知识论提出了“无假引理”（no false lemmas）、诺齐克（Robert Nozick）的敏感性（Sensitivity）与索萨（Ernest Sosa）、威廉姆森的安全性（Safety：在邻近可能世界中不轻易犯错）。本章的 `fiberKnowledge` 与 `actual_evidence_refinement_stability`给出了安全性在证据纤维上的精确表达：真知识要求在当前证据所能锁定的一切容许可能世界上命题恒真；一旦纤维处于 `undecided` 混合相，无论主观辩护多强，都存在被格蒂尔化的风险。
 2. **克利福德与科尼—费尔德曼的证据主义（Evidentialism）**：克利福德（W. K. Clifford, 1877）主张“在证据不足时相信任何事情在任何时候都是错误的”，科尼与费尔德曼（Conee & Feldman, 1985）主张认知态度（相信、拒斥或悬置判断）应当严格契合证据。定理 `finite_classical_four_phase_law` 为这一规范要求提供了定性分类基石：在有限容许纤维上，每一命题唯一地处于**不可能相**、**稳定真相**（支持相信）、**稳定假相**（支持拒斥）或**未决混合相**（要求悬置判断或寻求提炼证据）。
 3. **摩尔句（Moore Sentences）与动态公共宣告的边界**：在 `true_public_announcement_is_common_knowledge` 中，被宣告的 `predicate : State → Prop` 是关于客观世界状态的**描述性（外延固定）谓词**，宣告后必然成为共同知识。然而在普拉萨的完整 PAL 文献中，若宣告的是包含认知算子的摩尔句“$p$ 为真，但你还不知道 $p$”（$p \land \neg K_b p$），该句在宣告前为真，但恰恰因为它的公开宣告消除了所有 $\neg p$ 世界、使听者知道了 $p$，该摩尔句本身在宣告后的更新模型中反而变为**假**！区分**状态描述性谓词的宣告稳定性**与**高阶认知公式的自挫性（self-defeating announcement）**，是连接本章定理与动态认知逻辑文献的关键桥梁。
 :::

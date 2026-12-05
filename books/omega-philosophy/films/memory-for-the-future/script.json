@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Husserl": "Hoo-serl", "Bergson": "Bairg-sohn", "Zhuangzi": "Jwahng-dzuh"},
+  "music": {"bpm": 76, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "RETENTION", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Locke tied a person to memory; Husserl saw every present trailing what has just passed.", "洛克把人格同一系于记忆；胡塞尔看到，每个当下都拖着刚刚逝去之物的滞留。"],
+      ["But why keep the past at all? This chapter gives a precise answer: memory is kept for the future.", "可是，为什么要保留过去？本章给出一个精确的回答：记忆为未来而存。"]
+    ]},
+    {"id": "three", "name": "THREE STATES", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.0, 0.3], "lines": [
+      ["Take three states. The process sends zero to itself, and sends both one and two to two.", "取三个状态。过程把 0 送回自身，把 1 和 2 都送到 2。"],
+      ["We only see a coarse reading: zero and one both read A, and two reads B.", "我们只看得到粗读出：0 与 1 都读作 A，2 读作 B。"],
+      ["Zero and one look the same now, yet one step later zero still reads A while one reads B.", "0 与 1 此刻看起来相同，可下一步 0 仍读 A，1 却读 B。"],
+      ["So no rule on A and B alone predicts the next reading. Lean checks this three-state counterexample.", "所以，只凭 A 与 B 的任何规则都预测不了下一步读出。Lean 检验了这个三态反例。"]
+    ], "cues": [{"line": 3, "at": 2.6, "kind": "stamp"}]},
+    {"id": "witness", "name": "EARLIEST WITNESS", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Read each state forward in time: zero gives A, A, A; one gives A, B, B; two gives B, B, B.", "沿时间往后读：0 给出 A, A, A；1 给出 A, B, B；2 给出 B, B, B。"],
+      ["Zero and one first disagree at step one, so one step of memory is exactly what tells them apart.", "0 与 1 在第 1 步首次分歧，所以恰好一步记忆就能把它们分开。"],
+      ["Lean proves the general law: for two states that agree now, the memory distance is their earliest future mismatch.", "Lean 证明一般规律：两个当下相同的状态，记忆距离就是最早的未来分歧时刻。"]
+    ], "cues": [{"line": 2, "at": 1.0, "kind": "chime"}]},
+    {"id": "clock", "name": "CLOCK AND DEPTH", "lead": 0.5, "tail": 0.7, "music": [0.8, 0.7, 0.9, 0.5, 0.5], "lines": [
+      ["Bergson said clock time is not lived time. A one-state system can tick a hundred times, and its depth stays zero.", "柏格森说，钟表时间不是体验的时间。单态系统可以走一百步，深度始终为零。"],
+      ["A four-state cycle with a single visible flash is different: its first two states agree for two steps before they split.", "只有一次可见闪光的四态循环则不同：它的前两个状态要过两步才分开。"],
+      ["Lean proves this cycle needs a completion depth of at least two, so clock time does not fix depth.", "Lean 证明这个循环的完备深度至少为 2：钟表时间决定不了深度。"]
+    ], "cues": [{"line": 2, "at": 1.4, "kind": "chime"}]},
+    {"id": "forget", "name": "FORGETTING", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.7, 0.6], "lines": [
+      ["Now forget: one step merges state one into state zero and keeps state two.", "现在来遗忘：一步更新把状态 1 并入状态 0，状态 2 保留。"],
+      ["Start from one quarter, one quarter, one half. The entropy falls from three halves log two to log two.", "从 1/4、1/4、1/2 出发，熵从 (3/2) ln 2 降到 ln 2。"],
+      ["Lean proves the drop equals the entropy of the forgotten past, here half of log two.", "Lean 证明：熵降恰等于被遗忘过去的条件熵，这里是 (1/2) ln 2。"],
+      ["It is zero exactly when no two states of positive probability merge.", "只有不合并任何两个正概率状态时，熵降才为零。"]
+    ], "cues": [{"line": 2, "at": 2.0, "kind": "stamp"}]},
+    {"id": "zuowang", "name": "SITTING IN FORGETFULNESS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.7, 0.6, 0.4, 0.3], "lines": [
+      ["The price: the merged state can no longer say whether its next reading will be A or B.", "代价是：合并后的状态，再也说不出下一步会读 A 还是读 B。"],
+      ["Zhuangzi's sitting in forgetfulness lets distinctions go on purpose; this model counts what each one costs.", "庄子的“坐忘”有意放下分别；这个模型算出每放下一个分别的代价。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Observers, Self-Reference, and Comparative Philosophy, chapter five.", "《观察者、自指与东西比较哲学》· 第五章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

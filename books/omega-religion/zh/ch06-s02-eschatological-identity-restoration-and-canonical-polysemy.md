@@ -4,7 +4,7 @@
 
 在基督教末世论史上，从保罗《哥林多前书》15:42–54 对复活身体“所种的是必朽坏的，复活的是不朽坏的”之连续性与转化张力的论述，到俄利根（Origen，《论首要原理》*De Principiis*）与尼撒的格列高利（Gregory of Nyssa，《论灵魂与复活》*De Anima et Resurrectione*）对“万物复原（*apokatastasis*）”的哲学省思，再到托马斯·阿奎那（*Summa Theologiae*, Suppl. q. 79, a. 1–2）对复活者在数上保持个体同一（*identitas secundum numerum*）而非仅仅制造一个相似替代品的严密辩护，核心难题始终在于：任何单一的世俗概念读出都严格粗于存在论同一性；甚至单纯的“记忆继承关系（Memory Inheritance）”一旦允许分叉（同一个前驱记忆复制到两个互异的后继主体上），就会立即违背同一性的传递与单值结构。与此同时，奥古斯丁（《上帝之城》第 19 卷）、阿奎那（*ST* I-II, q. 1–5）与康德（《实践理性批判》辩证论）所追寻的**终极至善（*Summum Bonum*）**——即德行与福乐、历史过程与终极目的的完备合一——在概念动力学中恰恰对应于向基线历史读出添加规范终极目标的**目标闭包算子（Target Closure Operator）**。
 
-而在圣典诠释学维度，从俄利根的三重灵意解经、约翰·卡西安（John Cassian，《教父谈话录》*Conlationes* XIV.8）对“耶路撒冷”四重意义的经典剖析，到阿奎那在《神学大全》开篇（*ST* I, q. 1, a. 10）与但丁（Dante Alighieri，《飨宴》*Convivio* II.1 及《致康格兰德亲王书》*Epistola XIII*）系统确立的**四重释经法（*Quadriga*）**——字面/历史义（*sensus litteralis*）、寓意/基督论义（*sensus allegoricus*）、道德/劝善义（*sensus tropologicus*）与奥义/末世上导义（*sensus anagogicus*）——以及天台宗智顗在《法华玄义》中提出的“四悉檀（世界、为人、对治、第一义）”，各大传统均承认正典具有内禀的**规范多义性（Canonical Polysemy）**。本节用十条零公理内核验证定理，将多指标同一性复原、至善目标闭包、四重语境不动点选择、客观诠释的共同因子要求以及灵意对字面基础的定义保守性熔铸为一个完整的形式化体系。
+而在圣典诠释学维度，从俄利根的三重灵意解经、约翰·卡西安（John Cassian，《教父谈话录》*Conlationes* XIV.8）对“耶路撒冷”四重意义的经典剖析，到阿奎那在《神学大全》开篇（*ST* I, q. 1, a. 10）与但丁（Dante Alighieri，《飨宴》*Convivio* II.1 及《致康格兰德亲王书》*Epistola XIII*）系统确立的**四重释经法（*Quadriga*）**——字面/历史义（*sensus litteralis*）、寓意/基督论义（*sensus allegoricus*）、道德/劝善义（*sensus tropologicus*）与奥义/末世上导义（*sensus anagogicus*）——以及天台宗智顗在《法华玄义》中提出的“四悉檀（世界、为人、对治、第一义）”，各大传统均承认正典具有内禀的**规范多义性（Canonical Polysemy）**。本节用十条经 Lean 内核验证的定理，将多指标同一性复原、至善目标闭包、四重语境不动点选择、客观诠释的共同因子要求以及灵意对字面基础的定义保守性熔铸为一个完整的形式化体系。
 
 ---
 
@@ -55,7 +55,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款对联合读出 $J = \mathrm{jointReadout}(\mathrm{readout})$ 应用非空域目标恢复准则：由函数外延性 `funext`，$J(x) = J(y)$ 等价于 $\forall i \in I,\, \mathrm{readout}(i, x) = \mathrm{readout}(i, y)$，故纤维恒定即 $\mathrm{LocallyStable}$，进而与 $\mathrm{defectRelation}(J, \mathrm{target}) = \emptyset$ 及存在恢复函数 $\mathrm{target} = \mathrm{recover} \circ J$ 三重等价。第 (2) 款正向由 `congrArg q` 立即得出，反向在 $\mathrm{Bool}$ 上由 `Unit.ext` 与 `Bool.false_ne_true` 给出。第 (3) 款用反证法：若 $\forall u, v,\, M(u, v) \iff u = v$，则由 $M(x, y_1)$ 得 $x = y_1$，由 $M(x, y_2)$ 得 $x = y_2$，传递消去 $x$ 得 $y_1 = y_2$，与分叉假设 $y_1 \neq y_2$ 矛盾。第 (4) 款注意到 $q_C$ 恒精化于概念并 $\mathrm{targetClosure}(q_C, T)$；若两者相互等价，则 $\mathrm{targetClosure}(q_C, T)$ 精化于 $q_C$，结合第二投影精化关系即得 $\mathrm{canonicalTargetReadout}(T)$ 精化于 $q_C$（即 $\mathrm{TargetSufficient}(q_C, T)$）；反之若 $\mathrm{TargetSufficient}(q_C, T)$ 成立，由概念并泛性质 `concept_join_universal` 知 $\mathrm{targetClosure}(q_C, T)$ 精化于 $q_C$。完整证明由 Lean 4 内核检查。
+第 (1) 款对联合读出 $J = \mathrm{jointReadout}(\mathrm{readout})$ 应用非空域目标恢复准则：由函数外延性 `funext`，$J(x) = J(y)$ 等价于 $\forall i \in I,\, \mathrm{readout}(i, x) = \mathrm{readout}(i, y)$，故纤维恒定即 $\mathrm{LocallyStable}$，进而与 $\mathrm{defectRelation}(J, \mathrm{target}) = \emptyset$ 及存在恢复函数 $\mathrm{target} = \mathrm{recover} \circ J$ 三重等价。第 (2) 款正向由 `congrArg q` 立即得出，反向在 $\mathrm{Bool}$ 上由 `Unit.ext` 与 `Bool.false_ne_true` 给出。第 (3) 款用反证法：若 $\forall u, v,\, M(u, v) \iff u = v$，则由 $M(x, y_1)$ 得 $x = y_1$，由 $M(x, y_2)$ 得 $x = y_2$，传递消去 $x$ 得 $y_1 = y_2$，与分叉假设 $y_1 \neq y_2$ 矛盾。第 (4) 款注意到 $q_C$ 恒精化于概念并 $\mathrm{targetClosure}(q_C, T)$；若两者相互等价，则 $\mathrm{targetClosure}(q_C, T)$ 精化于 $q_C$，结合第二投影精化关系即得 $\mathrm{canonicalTargetReadout}(T)$ 精化于 $q_C$（即 $\mathrm{TargetSufficient}(q_C, T)$）；反之若 $\mathrm{TargetSufficient}(q_C, T)$ 成立，由概念并泛性质 `concept_join_universal` 知 $\mathrm{targetClosure}(q_C, T)$ 精化于 $q_C$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -85,7 +85,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款由相对诠释不动点的合取定义直接构造。第 (2) 款在二元语境载体上显式代入共享文本与规则但准入、背景、目标取值为 $\mathrm{false}$ 与 $\mathrm{true}$ 的两组参数，直接求值得两不动点输出分别为 $(\mathrm{false}, \mathrm{false}, \mathrm{false})$ 与 $(\mathrm{true}, \mathrm{true}, \mathrm{true})$ 并核验其不等。第 (3) 款提取 `ObjectiveInterpretationClaim` 结构中携带的不变量字段 `commonFactor` 及其跨语境等式证明 `invariantFactor`。第 (4) 款分别在 $\mathcal{P}(\mathrm{Unit})$ 与 $\mathcal{P}(\mathrm{Bool})$ 上核验补集映射、常值空集映射、与 $\{\mathrm{false}\}$ 求交映射及并空集映射的不动点集合，并由 `Set.empty_ne_univ` 证明唯一不动点 $\emptyset \notin \{\mathrm{Set.univ}\}$。完整证明由 Lean 4 内核检查。
+第 (1) 款由相对诠释不动点的合取定义直接构造。第 (2) 款在二元语境载体上显式代入共享文本与规则但准入、背景、目标取值为 $\mathrm{false}$ 与 $\mathrm{true}$ 的两组参数，直接求值得两不动点输出分别为 $(\mathrm{false}, \mathrm{false}, \mathrm{false})$ 与 $(\mathrm{true}, \mathrm{true}, \mathrm{true})$ 并核验其不等。第 (3) 款提取 `ObjectiveInterpretationClaim` 结构中携带的不变量字段 `commonFactor` 及其跨语境等式证明 `invariantFactor`。第 (4) 款分别在 $\mathcal{P}(\mathrm{Unit})$ 与 $\mathcal{P}(\mathrm{Bool})$ 上核验补集映射、常值空集映射、与 $\{\mathrm{false}\}$ 求交映射及并空集映射的不动点集合，并由 `Set.empty_ne_univ` 证明唯一不动点 $\emptyset \notin \{\mathrm{Set.univ}\}$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -111,7 +111,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款对扩展语言中的严格推导树 $\mathrm{StrictDerivation}_{\mathrm{Extended}}$ 作结构归纳：将推导树中的每一个扩展节点 $e \in \mathrm{Extended}$ 用 $\mathrm{expand}(e) \in \mathrm{Base}$ 替换，扩展公理与扩展规则按定义直接还原为基础公理 $\mathrm{axioms}(\mathrm{expand}(e))$ 与基础规则 $\mathrm{rule}$，从而在根节点 $\mathrm{embed}(s)$ 处得到 $\mathrm{expand}(\mathrm{embed}(s))$ 的基础严格推导；最后应用截面还原律 $\mathrm{expand}(\mathrm{embed}(s)) = s$ 即得 $s$ 的基础严格推导。第 (2) 款证明原族 $\Gamma \subseteq \mathrm{DefinitionClosure}(\Gamma)$ 与定义闭包中的每个派生读出均在 $\Gamma$ 联合纤维上恒定，故两者的家族联合读出具有完全相同的等价核，从而诱导完全相同的拉回划分拓扑。完整证明由 Lean 4 内核检查。
+第 (1) 款对扩展语言中的严格推导树 $\mathrm{StrictDerivation}_{\mathrm{Extended}}$ 作结构归纳：将推导树中的每一个扩展节点 $e \in \mathrm{Extended}$ 用 $\mathrm{expand}(e) \in \mathrm{Base}$ 替换，扩展公理与扩展规则按定义直接还原为基础公理 $\mathrm{axioms}(\mathrm{expand}(e))$ 与基础规则 $\mathrm{rule}$，从而在根节点 $\mathrm{embed}(s)$ 处得到 $\mathrm{expand}(\mathrm{embed}(s))$ 的基础严格推导；最后应用截面还原律 $\mathrm{expand}(\mathrm{embed}(s)) = s$ 即得 $s$ 的基础严格推导。第 (2) 款证明原族 $\Gamma \subseteq \mathrm{DefinitionClosure}(\Gamma)$ 与定义闭包中的每个派生读出均在 $\Gamma$ 联合纤维上恒定，故两者的家族联合读出具有完全相同的等价核，从而诱导完全相同的拉回划分拓扑。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -144,7 +144,7 @@
 
 1. **末世复原（*Apokatastasis*）与阿奎那复活数值同一性**：俄利根（《论首要原理》III.6）与尼撒的格列高利提出了万物复原的末世图景，而正统教父与经院神学（特别是阿奎那 *Summa Theologiae*, Suppl. q. 79, a. 1–2）则着力确保复活者不是被另一位“相似替代物”所掉包，而是保持数值上的个体同一性（*eadem numero*）。[@thm-rel-ch06-s02-indexed-identity-and-memory-branching]（第 (1)–(3) 款）严格证明了为何单一粗粒概念与分叉记忆复制均不足以担保个体同一，唯有零联合缺陷的多指标完备读出才能支撑真正的同一性复原。
 2. **至善（*Summum Bonum*）的目标闭包结构**：从奥古斯丁《上帝之城》第 19 卷对尘世和平与终极至善的对比、阿奎那《神学大全》（I-II, q. 1–5）对人终极目的的论证，到康德《实践理性批判》将“德福一致的至善”立为纯粹实践理性的悬设，其共同形式结构由 [@thm-rel-ch06-s02-indexed-identity-and-memory-branching]（第 (4) 款）的 `target_closure_equivalent_iff_target_sufficient` 给出：只要经验历史读出 $q_C$ 尚未内蕴终极善目标 $T$，形成目标闭包 $\mathrm{targetClosure}(q_C, T)$ 就是不可省略的超验完备化算子。
-3. **四重释经法（*Quadriga*）、天台四悉檀与形式化边界**：俄利根、卡西安（*Conlationes* XIV.8）、阿奎那（*ST* I, q. 1, a. 10）与但丁（《致康格兰德亲王书》）的四重释经法，以及大乘佛教《大智度论》与天台智顗《法华玄义》依不同众生机宜施设的“四悉檀（世界、为人、对治、第一义）”，均体现了同一经典在多元语境参数下的多不动点结构（`context_parameters_can_select_distinct_fixed_points`）、一以贯之的实相/救恩共同因子（`objective_claim_requires_invariant_common_factor`）以及灵意对字面基础的定义保守性（`definitional_conservativity`）。在 Lean 4 内核中，本节引用的十条定理均为零公理的纯数学定理；将其映射于末世复活论、至善哲学与比较经学，构成本书的形式化宗教哲学模型（**MODEL**）。
+3. **四重释经法（*Quadriga*）、天台四悉檀与形式化边界**：俄利根、卡西安（*Conlationes* XIV.8）、阿奎那（*ST* I, q. 1, a. 10）与但丁（《致康格兰德亲王书》）的四重释经法，以及大乘佛教《大智度论》与天台智顗《法华玄义》依不同众生机宜施设的“四悉檀（世界、为人、对治、第一义）”，均体现了同一经典在多元语境参数下的多不动点结构（`context_parameters_can_select_distinct_fixed_points`）、一以贯之的实相/救恩共同因子（`objective_claim_requires_invariant_common_factor`）以及灵意对字面基础的定义保守性（`definitional_conservativity`）。本节引用的十条定理均为经 Lean 内核检查的纯数学定理；将其映射于末世复活论、至善哲学与比较经学，构成本书的形式化宗教哲学模型（**MODEL**）。
 
 :::
 

@@ -36,7 +36,7 @@
 
    $$\{x\}^c = \{\mathrm{neg}(x)\}.$$
 
-2. **谓词翻转与轨道横截集充要等价律**（`propFlip_iff_orbitTransversal`，无公理 `[]`）：对任意自映射 $f : X \to X$ 与谓词 $P : X \to \mathrm{Prop}$，$P$ 沿 $f$ 逐点翻转真值，当且仅当 $P$ 的外延真值集 $\{x \in X \mid P(x)\}$ 构成 $f$ 的一个轨道横截集：
+2. **谓词翻转与轨道横截集充要等价律**（`propFlip_iff_orbitTransversal`）：对任意自映射 $f : X \to X$ 与谓词 $P : X \to \mathrm{Prop}$，$P$ 沿 $f$ 逐点翻转真值，当且仅当 $P$ 的外延真值集 $\{x \in X \mid P(x)\}$ 构成 $f$ 的一个轨道横截集：
 
    $$\mathrm{PropFlip}(f, P) \iff \mathrm{OrbitTransversal}\big(f, \{x \in X \mid P(x)\}\big).$$
 
@@ -63,7 +63,7 @@
 ::: {.theorem #thm-wp-ch01-s01-demorgan-relative-negation-and-syllogistic-cuts title="德摩根对偶实例、相对否定论域扩张与三段论问题代数对偶定理" lean="D5/S3/ConceptDynamics/ZfcSyntax/FormulaOne.instDeMorgan D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion D5/S3/ConceptDynamics/DefinitionEscape/QuestionAlgebraDuality.effective_refinement_iff_question_inclusion D5/S3/ConceptDynamics/Refinement/RefinementTransitivity.refinement_transitive"}
 关于一阶语法对偶、论域扩张与概念读出切分，以下四项定理成立：
 
-1. **一阶否定范式半公式的德摩根代数实例**（`FormulaOne.instDeMorgan`，无公理 `[]`）：一阶半公式类型 $\mathrm{Semiformula}(\mathcal{L}, \xi, n)$ 严格构成德摩根逻辑联结词代数（`LogicalConnective.DeMorgan`），其语法否定满足定义级德摩根互换律：
+1. **一阶否定范式半公式的德摩根代数实例**（`FormulaOne.instDeMorgan`）：一阶半公式类型 $\mathrm{Semiformula}(\mathcal{L}, \xi, n)$ 严格构成德摩根逻辑联结词代数（`LogicalConnective.DeMorgan`），其语法否定满足定义级德摩根互换律：
 
    $$\sim\top = \bot,\quad \sim\bot = \top,\quad \sim(\varphi \curlywedge \psi) = (\sim\varphi) \curlyvee (\sim\psi),\quad \sim(\varphi \curlyvee \psi) = (\sim\varphi) \curlywedge (\sim\psi),\quad (\varphi \to \psi) = (\sim\varphi) \curlyvee \psi.$$
 
@@ -75,7 +75,7 @@
 
    $$\mathrm{EffectiveRefines}(q_{\mathrm{coarse}}, q_{\mathrm{fine}}) \iff \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{coarse}}) \subseteq \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{fine}}).$$
 
-4. **三段论切分提炼的传递合成律**（`refinement_transitive`，无公理 `[]`）：对载体 $X$ 上的任意三个读出概念 $q : X \to \alpha$、$q' : X \to \beta$ 与 $q'' : X \to \gamma$，若中间词项读出 $q'$ 可经小词项读出 $q''$ 分解（$\mathrm{Refines}(q', q'')$），且大词项读出 $q$ 可经中间词项读出 $q'$ 分解（$\mathrm{Refines}(q, q')$），则大词项读出 $q$ 必然可经小词项读出 $q''$ 直接分解：
+4. **三段论切分提炼的传递合成律**（`refinement_transitive`）：对载体 $X$ 上的任意三个读出概念 $q : X \to \alpha$、$q' : X \to \beta$ 与 $q'' : X \to \gamma$，若中间词项读出 $q'$ 可经小词项读出 $q''$ 分解（$\mathrm{Refines}(q', q'')$），且大词项读出 $q$ 可经中间词项读出 $q'$ 分解（$\mathrm{Refines}(q, q')$），则大词项读出 $q$ 必然可经小词项读出 $q''$ 直接分解：
 
    $$\mathrm{Refines}(q', q'') \land \mathrm{Refines}(q, q') \implies \mathrm{Refines}(q, q'').$$
 

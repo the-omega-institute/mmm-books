@@ -26,7 +26,7 @@ $$
 \operatorname{upset}(\mathrm{relation}, x) = \{y \in V \mid \mathrm{relation}(x, y)\}, \qquad \operatorname{downset}(\mathrm{relation}, x) = \{y \in V \mid \mathrm{relation}(y, x)\}.
 $$
 
-形式化声明 `upset_isOpen`（**`LEAN ✓`**）直接根据传递性证明：对任意 $x \in V$，主上集 $\operatorname{upset}(\mathrm{relation}, x)$ 恒为依赖拓扑中的开邻域（且是包含 $x$ 的最小开集）；与之对偶，单点集 $\{x\}$ 的拓扑闭包恰好等于其逆向因缘下集 $\overline{\{x\}} = \operatorname{downset}(\mathrm{relation}, x)$。这意味着：在依赖拓扑中，任何包含果法 $x$ 的开集都必须回溯性地容纳其上游依赖条件，而从条件 $x$ 生起的全部下游效应则构成一个完整的开集扇区。
+形式化声明 `upset_isOpen`（**`LEAN ✓`**）直接根据传递性证明：对任意 $x \in V$，主上集 $\operatorname{upset}(\mathrm{relation}, x)$ 恒为依赖拓扑中的开邻域。[第 1.1 节](ch01-s01-pratityasamutpada-dependency-posets-and-minimal-cutsets.md)进一步证明它是包含 $x$ 的最小开集；与之对偶，单点集 $\{x\}$ 的拓扑闭包恰好等于其逆向因缘下集 $\overline{\{x\}} = \operatorname{downset}(\mathrm{relation}, x)$（[@thm-rel-ch01-s01-acyclic-reachability-and-alexandrov-specialization]）。这意味着：在依赖拓扑中，任何包含果法 $x$ 的开集都必须回溯性地容纳其上游依赖条件，而从条件 $x$ 生起的全部下游效应则构成一个完整的开集扇区。
 
 当我们将视野从离散节点转向认识论上的**概念读出（Concept Readout）**——即把对底层状态空间 $X$ 的某种观察、分类或名言施设表示为映射 $q_A : X \to A$——“概念 $q_B$ 依待于概念 $q_A$ 而立”在数学上就被精确表述为**精化与因式分解（Refinement by Factorization）**：
 
@@ -89,6 +89,8 @@ $$
 
 如上表所示，`sameLaw` 与 `differentLaw` 在所有单节点交叠投影上都等于全集 $\{\mathrm{false}, \mathrm{true}\}$（局部边缘分布百分之百一致），但没有任何一个全局三元组 $(x_1, x_2, x_3) \in \mathrm{Bool}^3$ 能同时满足这三条局部律！这一上同调式的**局部律粘合阻断（Local-Law Gluing Obstruction）**为华严法界论划定了不可或缺的数学护栏：因陀罗网的“相即相入、重重无尽”，之所以不会坍缩为自相矛盾的悖论网，恰恰因为华严宗的各颗宝珠是同一全局法界（或无环树宽交叠结构）的投影纤维，而非任意拼凑的局部二元约束。
 
+同一现象可以换成群值转移数据来叙述。设各宝珠在交叠处以群元 $t_{ij}$ 相互换算，形式化定理 `global_frame_iff_transition_coboundary`（**`LEAN ✓`**）证明：存在与全部转移相容的整体系数 $g$（$g_i = t_{ij}\,g_j$）当且仅当转移数据是某组局部单位的上边缘 $t_{ij} = u_i^{-1}u_j$。上边缘沿闭环相乘必然抵消为单位元，所以只要某条闭环上的转移乘积不是单位元，整体标架就不存在；这一步是由上边缘形式直接相乘得到的手工推导，下文算例二给出三宝珠的具体核算。
+
 ## 1.4 形式化定义、核心定理、手算算例与文献考据
 
 我们将本章建立的缘起拓扑、支集割集对偶与因陀罗网粘合模型凝聚为以下形式化定义、两座核心验证定理、一则具体算例与一则文献考据注记。
@@ -125,8 +127,8 @@ $$
 第四，在 `source_cutset_hitting_duality` 中，若 $\mathrm{removed}$ 是源割集，则任何极小支集 $S$ 都不可能完全包含于剩余集 $\mathrm{univ} \setminus \mathrm{removed}$（否则由单调性知剩余集仍可证），故 $S \cap \mathrm{removed} \neq \emptyset$；反之，若剩余集仍可证，用 `Nat.find` 在 $\mathrm{univ} \setminus \mathrm{removed}$ 内部取基数最小的可证子集 $S_{\min}$，则 $S_{\min}$ 必为极小证明支集且与 $\mathrm{removed}$ 不相交，与全命中假设矛盾。由双向等价对基数集合取下确界 `sInf`，即得 `proofResilience` 与 `minimumHittingCardinality` 相等。完整证明由 Lean 内核检查。
 :::
 
-::: {#thm-relig-ch01-dependent-fiber-and-gluing-obstruction .theorem lean="D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence.whole_dependent_fiber_form D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state" title="规范依值纤维分解与局部相容律全局粘合阻断定理"}
-关于局部读出纤维与全局状态重构，以下两项互补定理成立：
+::: {#thm-relig-ch01-dependent-fiber-and-gluing-obstruction .theorem lean="D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence.whole_dependent_fiber_form D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary" title="规范依值纤维分解、局部相容律全局粘合阻断与整体标架上边缘判据定理"}
+关于局部读出纤维与全局状态重构，以下三项定理成立：
 
 1. **规范依值纤维等价的记录与恢复律（`whole_dependent_fiber_form`）**：对于任意状态类型 $X$、读出目标类型 $B$ 与概念读出 $q : X \to B$，规范依值纤维等价映射 $\operatorname{canonicalDependentFiberEquiv}(q) : X \simeq \Sigma_{b:B}\operatorname{ConceptFiber}(q, b)$ 将任意状态 $x \in X$ 映射为其读出与自身纤维位置的依值对，而其逆映射则抹去读出记录并无损恢复原状态：
    $$
@@ -136,11 +138,17 @@ $$
    $$
    \Big(\pi_2''(\mathrm{sameLaw}) = \pi_1''(\mathrm{sameLaw}) \land \pi_1''(\mathrm{sameLaw}) = \pi_1''(\mathrm{differentLaw}) \land \pi_2''(\mathrm{sameLaw}) = \pi_2''(\mathrm{differentLaw})\Big) \ \wedge\ \neg\exists (s_1, s_2, s_3) \in \mathrm{Bool}^3,\ (s_1, s_2) \in \mathrm{sameLaw} \land (s_2, s_3) \in \mathrm{sameLaw} \land (s_1, s_3) \in \mathrm{differentLaw}.
    $$
+3. **整体标架存在当且仅当转移数据为上边缘（`global_frame_iff_transition_coboundary`）**：对任意指标类型 $\mathrm{Index}$、底类型 $\mathrm{Base}$、群 $G$、交叠谓词 $\mathrm{overlap} : \mathrm{Index} \to \mathrm{Index} \to \mathrm{Base} \to \mathrm{Prop}$ 与转移数据 $t : \mathrm{Index} \to \mathrm{Index} \to \mathrm{Base} \to G$，下列两条等价：
+   $$
+   \Big(\exists g,\ \forall i, j, x,\ \mathrm{overlap}(i, j, x) \to g_i(x) = t_{ij}(x)\, g_j(x)\Big) \iff \Big(\exists u,\ \forall i, j, x,\ \mathrm{overlap}(i, j, x) \to t_{ij}(x) = u_i(x)^{-1}\, u_j(x)\Big),
+   $$
+   其中 $g, u : \mathrm{Index} \to \mathrm{Base} \to G$。
 :::
 
 ::: proof
-在 `whole_dependent_fiber_form` 中，`canonicalDependentFiberEquiv` 由 Mathlib 的无选择公理原语 `Equiv.sigmaFiberEquiv` 构造，其正向映射 `toFun x` 与逆映射 `invFun z` 在定义上直接化简为 $\langle q(x), \langle x, \mathrm{rfl}\rangle\rangle$ 与第一纤维分量 $z.2.1$，故两款等式均由定义自反性 `rfl` 直接证毕（零公理）。
-在 `compatible_local_laws_can_lack_global_state` 中，对任意布尔值 $v \in \mathrm{Bool}$，由于 $(v, v) \in \mathrm{sameLaw}$ 且 $(v, \neg v), (\neg v, v) \in \mathrm{differentLaw}$（由 `Bool.not_ne_self` 保证），故 $\mathrm{sameLaw}$ 与 $\mathrm{differentLaw}$ 在 $\mathrm{Prod.fst}$ 与 $\mathrm{Prod.snd}$ 下的像集均等于全集 $\mathrm{Set.univ}$，三个边缘相等子句成立；另一方面，若存在全局三元组 $(s_1, s_2, s_3)$ 同时满足 $s_1 = s_2$、$s_2 = s_3$ 与 $s_1 \neq s_3$，则由等号传递性 `sameFirst.trans sameSecond` 得 $s_1 = s_3$，与 `differentOuter` 直接矛盾。完整证明由 Lean 内核检查。
+在 `whole_dependent_fiber_form` 中，`canonicalDependentFiberEquiv` 由 Mathlib 的原语 `Equiv.sigmaFiberEquiv` 构造，其正向映射 `toFun x` 与逆映射 `invFun z` 在定义上直接化简为 $\langle q(x), \langle x, \mathrm{rfl}\rangle\rangle$ 与第一纤维分量 $z.2.1$，故两款等式均由定义自反性 `rfl` 直接证毕。
+在 `compatible_local_laws_can_lack_global_state` 中，对任意布尔值 $v \in \mathrm{Bool}$，由于 $(v, v) \in \mathrm{sameLaw}$ 且 $(v, \neg v), (\neg v, v) \in \mathrm{differentLaw}$（由 `Bool.not_ne_self` 保证），故 $\mathrm{sameLaw}$ 与 $\mathrm{differentLaw}$ 在 $\mathrm{Prod.fst}$ 与 $\mathrm{Prod.snd}$ 下的像集均等于全集 $\mathrm{Set.univ}$，三个边缘相等子句成立；另一方面，若存在全局三元组 $(s_1, s_2, s_3)$ 同时满足 $s_1 = s_2$、$s_2 = s_3$ 与 $s_1 \neq s_3$，则由等号传递性 `sameFirst.trans sameSecond` 得 $s_1 = s_3$，与 `differentOuter` 直接矛盾。
+在 `global_frame_iff_transition_coboundary` 中，两个方向都是取逆换元：由相容整体系数 $g$ 取 $u_i(x) = g_i(x)^{-1}$，在 $g_i = t_{ij}\,g_j$ 两边右乘 $g_j^{-1}$ 即得 $t_{ij} = u_i^{-1}u_j$；反之由 $u$ 取 $g_i(x) = u_i(x)^{-1}$，代入 $t_{ij} = u_i^{-1}u_j$ 后用群的结合律与消去律化简即得相容条件。完整证明由 Lean 内核检查。
 :::
 
 ::: {#ex-relig-ch01-twelve-links-cutset-and-three-jewel-gluing .example title="手算算例：四条件缘起支集的断灭最小命中集与三宝珠奇环粘合阻断"}
@@ -160,11 +168,11 @@ $$
      $$
      这从组合数学上解释了为何佛教十二缘起论不以“物理消灭一切外境接触（$c_1$）”为解脱道，而将灭谛精准锚定于截断所有苦果支集的公共命中点——“无明灭则行灭……乃至爱灭则取灭、有灭”。
 2. **算例二（三宝珠网络中树状粘合与奇环粘合阻断的对比）**：
-   在三颗布尔宝珠 $(x_1, x_2, x_3) \in \mathbb{F}_2^3$ 上，若仅在开链 $(x_1, x_2)$ 与 $(x_2, x_3)$ 上施加局部律 $x_1 - x_2 = 0$ 与 $x_2 - x_3 = 0$（无环树结构），则由边缘相容性立即粘合出两个全局法界状态 $(0,0,0)$ 与 $(1,1,1)$。但一旦在首尾宝珠 $(x_1, x_3)$ 之间闭合一条反相约束 $x_1 - x_3 = 1 \pmod 2$（即 `differentLaw`），沿环路求和的边缘上链障碍（Coboundary Obstruction）为：
+   在三颗布尔宝珠 $(x_1, x_2, x_3) \in \mathbb{F}_2^3$ 上，若仅在开链 $(x_1, x_2)$ 与 $(x_2, x_3)$ 上施加局部律 $x_1 - x_2 = 0$ 与 $x_2 - x_3 = 0$（无环树结构），则由边缘相容性立即粘合出两个全局法界状态 $(0,0,0)$ 与 $(1,1,1)$。但一旦在首尾宝珠 $(x_1, x_3)$ 之间闭合一条反相约束 $x_1 - x_3 = 1 \pmod 2$（即 `differentLaw`），三条边上规定的差值 $c_{12} = 0$、$c_{23} = 0$、$c_{13} = 1$ 沿环路的代数和（环路障碍）为：
    $$
-   \omega(\mathcal{C}_3) = (x_1 - x_2) + (x_2 - x_3) + (x_3 - x_1) \equiv 0 + 0 + 1 = 1 \neq 0 \pmod 2.
+   \omega(\mathcal{C}_3) = c_{12} + c_{23} - c_{13} \equiv 0 + 0 - 1 \equiv 1 \neq 0 \pmod 2.
    $$
-   非零的环路障碍 $\omega(\mathcal{C}_3) = 1$ 直接阻断了任何全局截面 $(x_1, x_2, x_3)$ 的存在，直观复现了 `compatible_local_laws_can_lack_global_state` 的证明。
+   任何全局状态都满足恒等式 $(x_1 - x_2) + (x_2 - x_3) - (x_1 - x_3) = 0$，故非零的环路障碍 $\omega(\mathcal{C}_3) = 1$ 直接阻断了任何全局截面 $(x_1, x_2, x_3)$ 的存在，复现了 `compatible_local_laws_can_lack_global_state` 的反例。换成乘法写法（`手工推导`）：取群 $\{+1, -1\}$、单点底空间与转移 $t_{12} = t_{23} = +1$、$t_{13} = -1$。若存在上边缘 $t_{ij} = u_i^{-1}u_j$，则 $t_{12}\,t_{23} = u_1^{-1}u_2\,u_2^{-1}u_3 = u_1^{-1}u_3 = t_{13}$，即 $+1 = -1$，矛盾；由 `global_frame_iff_transition_coboundary`，与这组转移相容的整体系数 $g$ 不存在。
 :::
 
 ::: {#rem-relig-ch01-fazang-pratityasamutpada-literature .remark title="文献考据：阿含缘起公式与法藏《华严五教章》《华严金师子章》的因陀罗网原典"}

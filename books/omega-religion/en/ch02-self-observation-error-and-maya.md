@@ -89,8 +89,8 @@ Under [Definition 2.1](#def-relig-ch02-conventional-readout-and-dependent-design
 
 ::: proof
 The three clauses are established directly by the three frozen declarations.
-First, in `concept_identity_equivalence`, $\operatorname{ConceptIdentity}(q, x, y)$ is definitionally $q(x) = q(y)$, so `(Setoid.ker q).iseqv` directly supplies reflexivity, symmetry, and transitivity with zero axioms.
-Second, in `concept_identity_strictly_coarser_than_equality`, if $x = y$, substitution (`subst y`) and `rfl` yield $q(x) = q(y)$; for the second conjunct, taking $q = (\mathrm{fun}\ \_ : \mathrm{Bool} \Rightarrow ())$, $x = \mathrm{false}$, and $y = \mathrm{true}$ yields $q(\mathrm{false}) = () = q(\mathrm{true})$ by `rfl` while $\mathrm{false} \neq \mathrm{true}$ holds by `Bool.false_ne_true`, again with zero axioms.
+First, in `concept_identity_equivalence`, $\operatorname{ConceptIdentity}(q, x, y)$ is definitionally $q(x) = q(y)$, so `(Setoid.ker q).iseqv` directly supplies reflexivity, symmetry, and transitivity.
+Second, in `concept_identity_strictly_coarser_than_equality`, if $x = y$, substitution (`subst y`) and `rfl` yield $q(x) = q(y)$; for the second conjunct, taking $q = (\mathrm{fun}\ \_ : \mathrm{Bool} \Rightarrow ())$, $x = \mathrm{false}$, and $y = \mathrm{true}$ yields $q(\mathrm{false}) = () = q(\mathrm{true})$ by `rfl` while $\mathrm{false} \neq \mathrm{true}$ holds by `Bool.false_ne_true`.
 Third, in `action_expansion_indistinguishability_law`, forward inclusion follows from `action_expansion_shrinks_indistinguishability`; if a new action $a \in \mathrm{expanded} \setminus \mathrm{original}$ separates a pair `pair.1` that nevertheless remained in the expanded intersection, `Set.mem_iInter₂.mp` would evaluate at $a \in \mathrm{expanded}$ to give equal observations, contradicting separation; finally, the witness $\mathrm{counterOriginal} = \emptyset \subsetneq \{()\} = \mathrm{counterExpanded}$ on $\mathrm{Bool}$ with $\mathrm{counterAct} = (\mathrm{fun}\ \_ \Rightarrow \mathrm{id})$ and $\mathrm{counterObserve} = \mathrm{id}$ separates $(\mathrm{false}, \mathrm{true})$. The full proof is checked by the Lean kernel.
 :::
 
@@ -112,7 +112,7 @@ Concerning multilayer downward projections and multi-readout synthesis, the foll
 
 ::: proof
 In `noninjective_layer_cannot_recover`, `Function.not_injective_iff.mp hp` extracts a colliding pair $a, b \in S_j$ with $p(a) = p(b)$ and $a \neq b$; any left inverse $r$ would force $p$ to be injective by `hr.injective`, contradicting `hp`; meanwhile, the two constant maps $q_1 = (\mathrm{fun}\ \_ \Rightarrow n_1)$ and $q_2 = (\mathrm{fun}\ \_ \Rightarrow n_2)$ are trivially fiber-constant on $p$ and satisfy $q_1(a) = n_1 \neq n_2 = q_2(a)$, so $q_1 \neq q_2$.
-In `least_common_readout_refinement`, the two component refinements and the universal factorization property for any common refinement $q_E$ are supplied directly by `concept_join_universal q_J q_K`, while the kernel-meet equation is supplied by `(concept_kernel_order_duality X).2.2.1 q_J q_K` with zero axioms. The full proof is checked by the Lean kernel.
+In `least_common_readout_refinement`, the two component refinements and the universal factorization property for any common refinement $q_E$ are supplied directly by `concept_join_universal q_J q_K`, while the kernel-meet equation is supplied by `(concept_kernel_order_duality X).2.2.1 q_J q_K`. The full proof is checked by the Lean kernel.
 :::
 
 ::: {#ex-relig-ch02-rope-snake-and-two-tier-readout .example title="Hand Calculation: The Rope-and-Snake Analogy as Fiber Collision, Action Expansion, and Kernel Intersection"}

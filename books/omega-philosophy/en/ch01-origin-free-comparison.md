@@ -66,6 +66,18 @@ In the Lean 4 formalization, the following three results hold regarding invarian
 
 Theorem [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] juxtaposes two foundational epistemological facts: whenever a putative "absolute origin" lies on an unmarked transitive symmetry orbit, no symmetry-respecting internal observer can ever decode or duplicate that origin; conversely, every concrete distinction an observer makes inside the state space—whether via static classification (`CUT`), dynamical evolution (`FLOW`), domain admission (`ADMIT`), or a pointed standard (`ANCHOR`)—is canonically represented by the equality kernel of a quotient cut $K.\operatorname{quotientCut}$.
 
+The obstruction theorem records only what cannot be done. Leibnizian relationalism also has a constructive side: once symmetry has erased absolute position, how much outside input does it take to pin down a description that moves *along with* the symmetry (an equivariant description) instead of staying invariant? A single anchor suffices.
+
+::: {#thm-phil-ch01-equivariant-description-fixed-by-one-anchor .theorem lean="D5/S0/Diagonal/Equivariance/EquivariantExposure.equivariant_maps_eq_of_eq_at" title="One Anchor Fixes an Equivariant Description"}
+Let a group $G$ act on types $X$ and $Y$, with the action on $X$ pretransitive (`[MulAction.IsPretransitive G X]`). If maps $f, h : X \to Y$ are both $G$-equivariant, that is, $f(g \cdot x) = g \cdot f(x)$ and $h(g \cdot x) = g \cdot h(x)$ for all $g \in G$ and $x \in X$, and they agree at some base point $x_0 \in X$ ($f(x_0) = h(x_0)$), then $f = h$.
+:::
+
+::: proof
+For any $x \in X$, pretransitivity provides $g \in G$ with $g \cdot x_0 = x$, so $f(x) = f(g \cdot x_0) = g \cdot f(x_0) = g \cdot h(x_0) = h(g \cdot x_0) = h(x)$. The full proof is checked by the Lean kernel.
+:::
+
+Together the two theorems balance the relational ledger. An invariant readout on a transitive orbit must be constant and erases all positional information; an equivariant description is missing exactly one anchor, and once its value is fixed at a single point (the `ANCHOR` role of Definition [@def-phil-ch01-origin-free-comparison-and-cut]) it is determined uniquely along the whole orbit. The absolute origin cannot be recovered, but relative coordinates need only one convention.
+
 ---
 
 ## 1.3 Concept Fiber Decomposition, Universal Join Refinement, and Concept-Kernel Order Duality

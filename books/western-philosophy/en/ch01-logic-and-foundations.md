@@ -96,6 +96,12 @@ Clauses 1 and 2 exploit the unique-distinct-alternative condition: fixing a base
 
 Clause 2 (`nonempty_iff_equiv_bool`) isolates the exact structural premise behind Aristotelian and Fregean bivalence: the moment one demands that every truth value possess a *unique* distinct alternative, any nonempty truth carrier collapses to the two-point Boolean domain $\mathrm{Bool}$. Conversely, multi-valued Heyting algebras and Kripke frames evade bivalence precisely by allowing multiple distinct non-true states. Meanwhile, Clause 5 (`escaped_of_fixedPointFree`, axiom-free `[]`) shows that diagonal escape requires no Boolean involution at all—**fixed-point avoidance alone suffices to defeat any purported complete catalog**.
 
+::: {.film src="diagonal-escape"}
+Animation: the twisted diagonal $d(a) = \neg g(a,a)$ of a $2 \times 2$ Boolean catalog escapes every row; a fixed-point-free twist escapes every catalog, a landing row forces a fixed point, and $\mathrm{Bool}$ cannot encode all four of its own endomaps ([@thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal], [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape], [@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier]).
+:::
+
+The $2 \times 2$ catalog in the film is exactly the catalog of Calculation 2 below; the film also works through all $16$ two-address Boolean catalogs and all $16$ evaluators on $\mathrm{Bool}$ one by one, and every twisted diagonal lands outside its catalog.
+
 ## 4. Worked Examples: A Two-World Kripke Countermodel and a $2 \times 2$ Diagonal Table
 
 We illustrate these theorems with two concrete finite calculations (`Worked Derivation`).
@@ -131,7 +137,7 @@ Instantiating the parameters $(A, Y, g, f)$ of `escaped_of_fixedPointFree` recov
 | **Goedel's First Incompleteness** (1931) | Codes of unary arithmetical formulas | Formula classes modulo $T$-provable equivalence | Diagonal substitution $\varphi(\ulcorner \psi \urcorner)$ | Unprovability prefix $\neg \mathrm{Prov}_T(\cdot)$ | Any consistent, sufficiently strong recursively axiomatized theory $T$ is incomplete |
 | **Tarski's Undefinability** (1933) | Goedel numbers of formulas | Arithmetical truth $\{\mathrm{F}, \mathrm{T}\}$ | Truth of formula $a$ at code $b$ | Boolean negation $\neg$ | Arithmetical truth in the standard model cannot be defined inside the object language |
 
-**Boundary of the formalization**: In the formal proof kernel, `escaped_of_fixedPointFree` verifies the set- and type-theoretic diagonal escape law in full generality, while `theory_iff_consequence_fixedPoint` characterizes deductive theories as fixed points of an abstract consequence operator $\mathrm{Cn}$. Deriving Goedel's incompleteness or Tarski's undefinability inside a concrete first-order arithmetic requires combining this diagonal skeleton with Goedel numbering (arithmetization) and the object-language diagonal lemma. Keeping the universal categorical skeleton distinct from the arithmetical coding is a prime example of the precision demanded by a type-theoretic proof kernel.
+**Boundary of the formalization**: In the formal proof kernel, `escaped_of_fixedPointFree` verifies the set- and type-theoretic diagonal escape law in full generality, while `theory_iff_consequence_fixedPoint` characterizes deductive theories as fixed points of an abstract consequence operator $\mathrm{Cn}$. Deriving Goedel's incompleteness or Tarski's undefinability inside a concrete first-order arithmetic requires combining this diagonal skeleton with Goedel numbering (arithmetization) and the object-language diagonal lemma. The abstract core of the Cantor and Russell rows is frozen in Theorem [@thm-wp-ch01-s02-cantor-russell-and-boolean-negation-uniqueness] of [Section 1.2](ch01-s02-cantor-diagonal-and-lawvere-fixed-points.md); the counterpart of the Goedel row for partial recursive programs, namely the Rogers fixed point and Rice's undecidability, is Theorem [@thm-wp-ch01-s02-rogers-fixed-point-and-rice-undecidability], while the theorems of Goedel and Tarski inside arithmetic itself remain unformalized in this book. Keeping the universal categorical skeleton distinct from the arithmetical coding is a prime example of the precision demanded by a type-theoretic proof kernel.
 :::
 
 ## 6. Subchapter Roadmap

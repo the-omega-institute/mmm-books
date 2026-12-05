@@ -1,0 +1,40 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Frege": "Fray-guh", "Quine": "Kwine", "abc": "ay bee see", "acb": "ay see bee", "bac": "bee ay see", "cab": "see ay bee"},
+  "music": {"bpm": 78, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "SENSE", "lead": 1.8, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["In 1892, Frege asked why 'Hesperus is Hesperus' tells us nothing, while 'Hesperus is Phosphorus' was a discovery.", "1892 年弗雷格问：“暮星是暮星”不足道，“暮星是晨星”却是发现，为何？"],
+      ["Both names refer to Venus. Frege's answer: the reference is the same, but the sense, the way the object is given, differs.", "两个名字都指金星。弗雷格答：指称相同，涵义不同，即对象被给出的方式不同。"]
+    ]},
+    {"id": "graph", "name": "THE GRAPH", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.6, 0.5, 0.0, 0.2], "lines": [
+      ["Model naming as a map from names to objects. Hesperus and Phosphorus go to the second planet, and Mars to the fourth.", "把命名看作名字到对象的映射：暮星与晨星都到第二颗行星，“火星”到第四颗。"],
+      ["The fifth planet has no name here. Read the graph by rows: each name's row marks the object it names.", "这里第五颗行星没有名字。按行读图：每个名字的行标出它所指的对象。"],
+      ["The rows of Hesperus and Phosphorus are identical, so the graph alone cannot tell the two names apart.", "暮星与晨星两行完全相同：单凭这张图谱分不开这两个名字。"]
+    ], "cues": [{"line": 2, "at": 1.2, "kind": "stamp"}]},
+    {"id": "columns", "name": "COLUMNS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.7, 0.3, 0.3], "lines": [
+      ["Now read by columns: each object's column marks the names that name it. The fifth planet's column is empty.", "再按列读：每个对象的列标出指向它的名字；第五颗行星那一列是空的。"],
+      ["One empty column is harmless. Add an unnamed sixth planet, and two empty columns collide.", "一列空白无妨；再添一颗无名的第六颗行星，两列空白就撞在一起。"],
+      ["Lean proves the exact criterion: rows and columns both separate if and only if no two names share an object, and at most one object is unnamed.", "Lean 证明：行列皆分离，当且仅当无两名共指，且无名对象至多一个。"]
+    ], "cues": [{"line": 1, "at": 2.4, "kind": "stamp"}, {"line": 2, "at": 0.4, "kind": "chime"}]},
+    {"id": "every", "name": "EVERY MAP", "lead": 0.5, "tail": 0.6, "music": [1.0, 0.7, 0.8, 0.4, 0.4], "lines": [
+      ["Check every map. From three names to three objects, six of the twenty-seven pass, exactly the one-to-one pairings.", "逐一检查：三名到三物的 27 个映射中恰有 6 个通过，正是一一对应。"],
+      ["From two names to four objects, none of the sixteen pass, since two objects always stay unnamed.", "两名到四物的 16 个映射无一通过：总有两个对象没有名字。"],
+      ["So whatever tells Hesperus from Phosphorus is not in the graph. Frege located it in sense.", "所以区分暮星与晨星的东西不在图谱里；弗雷格把它放进了涵义。"]
+    ]},
+    {"id": "tolerance", "name": "TOLERANCE", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.7, 0.6, 0.3, 0.3], "lines": [
+      ["Quine turned to translation, where small shifts in meaning are tolerated. Take three-word sentences and reorder their words.", "蒯因转向翻译：意义的微小偏移可以容忍。取三个词的句子，重排词序。"],
+      ["Let abc, acb and bac mean zero, and cab mean one. Set the tolerance to zero.", "令 abc、acb、bac 的意义为 0，cab 的意义为 1；容差取 0。"],
+      ["At abc, swapping the last two words gives acb, and swapping the first two gives bac. Both keep meaning zero, so both swaps are tolerated.", "在 abc 处换后两词得 acb，换前两词得 bac：意义仍为 0，两者都被容许。"]
+    ]},
+    {"id": "drift", "name": "DRIFT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.9, 0.6, 0.5], "lines": [
+      ["Now chain them. Swap the last two to get acb, then the first two to get cab. The meaning jumps from zero to one.", "现在接连施行：先换后两词得 acb，再换前两词得 cab，意义从 0 跳到 1。"],
+      ["The second swap was tolerated at abc, but here it acts on acb, where that ticket says nothing.", "第二次对换只在 abc 处被容许，这里它却作用在 acb 上，那张通行证管不到。"],
+      ["Of the twenty-five pairs of tolerated reorderings, four escape. Tolerance is not closed under composition, and Lean checks it.", "25 对被容许的重排中有 4 对逃逸：容差在复合下不封闭，Lean 核验了这一点。"]
+    ], "cues": [{"line": 0, "at": 4.6, "kind": "stamp"}, {"line": 2, "at": 1.0, "kind": "chime"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Formalized Western Philosophy, chapter three: language, reference and interpretation.", "《形式化西方哲学》· 第三章 语言、指称与解释"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

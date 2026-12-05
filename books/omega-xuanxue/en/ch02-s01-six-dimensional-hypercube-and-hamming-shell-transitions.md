@@ -92,6 +92,22 @@ For clause (1) (`directions_card`), $i \mapsto \mathrm{flip}(x, i)$ restricts to
 
 Clauses (2) and (3) of Theorem `[@thm-xuan-ch02-s01-boundary-directions-and-partial-shell-adjacency]` reveal a striking $\mathbb{F}_2$ parity-interference phenomenon on $Q_6$: when $|S| = s$ active lines are perturbed and propagated by one adjacency step, all $\binom{s}{2}$ two-line changes lying purely inside the active set $S$ cancel out by two-path symmetry ($(i,j)$ vs. $(j,i)$), leaving only the $s(6-s)$ mixed active-passive two-line changes plus the center parity $(s \bmod 2)$.
 
+Clause (1) counts the directions in which one hexagram reaches into a region. Turning the question around, take a whole group of hexagrams $W$ (say, a class a diviner cares about): how many single-line edges at least separate it from all other hexagrams? The edge expansion theorem below gives a lower bound that does not depend on the shape of $W$: at least the size of the smaller of $W$ and its complement.
+
+::: {#thm-xuan-ch02-s01-hypercube-edge-expansion .theorem lean="D5/S3/Combinatorics/Graph/Hypercube/EdgeExpansion.edge_expansion" title="Edge Expansion Lower Bound for the Boolean Hypercube"}
+Let $\mathrm{Vertex}(n)$ be the vertex set of the $n$-dimensional Boolean cube built coordinate by coordinate ($\mathrm{Vertex}(0)$ is a single point and $\mathrm{Vertex}(n+1) = \mathrm{Bool} \times \mathrm{Vertex}(n)$, so there are $2^n$ vertices), where two vertices are adjacent exactly when they differ in exactly one coordinate. For every vertex subset $W \subseteq \mathrm{Vertex}(n)$, let $\partial W$ be the set of ordered vertex pairs $(x, y)$ with $x$ adjacent to $y$, $x \in W$, and $y \notin W$. Then
+
+$$
+\min\bigl(|W|,\; 2^n - |W|\bigr) \;\le\; |\partial W|.
+$$
+:::
+
+::: proof
+Split the cube along its first coordinate into two $(n-1)$-dimensional halves, and split $W$ accordingly into $W_0$ and $W_1$. The boundary edges of $W$ fall into three parts: the boundary edges of $W_0$ inside the lower half, those of $W_1$ inside the upper half, and the matching edges between the halves that have exactly one end in $W$; the last part has $|W_0 \,\Delta\, W_1|$ edges. Applying the induction hypothesis to both halves and combining the three parts with a matching inequality for the symmetric difference of two finite sets gives the bound in dimension $n$. The full proof is checked by the Lean kernel.
+:::
+
+On the sixty-four hexagrams $Q_6$ the bound can be attained: if $W$ consists of the $32$ hexagrams whose first line is Yang, each of them leaves $W$ only by flipping the first line, so $|\partial W| = 32 = \min(32, 32)$. For the single hexagram *Qian*, $|\partial W| = 6$, well above the bound $1$ (`NUM`).
+
 ---
 
 ## 2.1.4 Worked Example: The *Qian* Palace Eight-Hexagram Walk, Shi-Ying Distance, and Partial Open Shells on $Q_6$

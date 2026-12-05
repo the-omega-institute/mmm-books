@@ -1,0 +1,44 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Fazang": "Fah-dzahng", "Indra's": "Indruh's"},
+  "music": {"bpm": 76, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "ARISING", "lead": 2.2, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["When this is, that is; when this ceases, that ceases.", "此有故彼有，此灭故彼灭。"],
+      ["This chapter reads the old formula of dependent origination as finite mathematics: supports, cuts and gluing.", "本章把这条古老的缘起公式读成有限数学：支集、割集与粘合。"]
+    ]},
+    {"id": "supports", "name": "SUPPORTS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.0, 0.2], "lines": [
+      ["Take four conditions: ignorance, contact, proliferation and craving.", "取四个条件：无明、触、妄想分别、爱取。"],
+      ["In the chapter's model, a painful result arises when the conditions present contain one of two supports.", "在本章的模型中，只要现有条件包含两组支集之一，苦果就会生起。"],
+      ["Ignorance, contact and craving; or ignorance, proliferation and craving.", "无明、触、爱取；或者无明、妄想分别、爱取。"],
+      ["Of all sixteen subsets, three are enough, and exactly two are minimal.", "十六个子集中只有三个足以生起苦果，恰有两个是极小支集。"]
+    ]},
+    {"id": "cuts", "name": "CESSATION", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["To make the result cease, remove some conditions.", "要让苦果止息，就要移除一些条件。"],
+      ["Avoiding contact alone fails: proliferation still completes the second support.", "只回避外境接触不够：妄想分别仍然补全第二组支集。"],
+      ["Removing contact and proliferation works, but it costs two.", "同时断除触与妄想分别可以奏效，但要移除两个条件。"],
+      ["Removing ignorance alone works, and so does craving alone: each lies in both supports.", "单断无明即可，单断爱取亦可：二者都同时属于两组支集。"]
+    ], "cues": [{"line": 3, "at": 1.2, "kind": "chime"}]},
+    {"id": "duality", "name": "CUT = HIT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Lean proves the general law behind this table.", "这张表背后的一般定律已由 Lean 证明。"],
+      ["In any finite monotone system, a removal stops the result exactly when it hits every minimal support.", "在任何有限单调系统中，移除集能止息果法，当且仅当它命中每一组极小支集。"],
+      ["So the smallest cut has the size of the smallest hitting set. Here, that size is one.", "因此最小割集的大小等于最小命中集的大小；在这里，它是一。"]
+    ], "cues": [{"line": 1, "at": 2.0, "kind": "stamp"}]},
+    {"id": "net", "name": "INDRA'S NET", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.7, 0.9, 0.3, 0.4], "lines": [
+      ["Now Indra's net. Three jewels, each pair held by a local law.", "再看因陀罗网：三颗宝珠，每一对都受一条局部法则约束。"],
+      ["The first two agree, the last two agree, but the outer pair must differ.", "前两颗相同，后两颗相同，首尾两颗却必须不同。"],
+      ["Seen from any single jewel, every law allows both values, so all overlaps match.", "从任何一颗宝珠看，每条法则都允许两种取值，交叠处处相容。"],
+      ["Yet none of the eight global states satisfies all three. Lean has checked this obstruction.", "然而八个全局状态没有一个同时满足三条法则；这一阻断已由 Lean 检验。"]
+    ], "cues": [{"line": 3, "at": 2.6, "kind": "impact"}]},
+    {"id": "gold", "name": "ONE GOLD", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.5, 0.5, 0.2, 0.2], "lines": [
+      ["Drop the third law, and the open chain glues into two global states.", "去掉第三条法则，开链就能粘合出两个全局状态。"],
+      ["In the book's reading, Fazang's jewels mirror one another without contradiction, because all are readouts of one body.", "按本书的诠释，法藏的宝珠重重互映而不矛盾，因为它们都读自同一本体。"],
+      ["His golden lion gives the image: one gold, shown in every hair.", "他的金师子正是此意：同一金体，现于每一毛头。"],
+      ["That reading is argued, not proved: the theorem only says that local agreement alone is not enough.", "这是论证而非证明：定理只说明，仅有局部相容并不足够。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration. Chapter one.", "《缘起、二谛、否定神学与盟约复原》· 第一章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Mohist": "Moe-ist"},
+  "music": {"bpm": 80, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "TWO WORLDS", "lead": 2.6, "tail": 0.6, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["Shift the whole universe three feet to the right, and every distance between things stays exactly the same.", "把整个宇宙向右平移三尺，万物之间的距离分毫不变。"],
+      ["Leibniz asked whether anyone inside could ever tell the two worlds apart.", "莱布尼茨追问：身处其中的人，能否分辨这两个世界？"]
+    ]},
+    {"id": "orbit", "name": "NO ORIGIN", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.2, 0.2], "lines": [
+      ["Treat the integers as candidate origins, and let every shift act on them.", "把整数看作候选原点，让一切平移作用其上。"],
+      ["Any two origins are a single shift apart, so a readout that ignores shifts gives them all the same value.", "任意两个原点只差一次平移，所以不受平移影响的读出，只能给它们同一个值。"],
+      ["No decoder can recover the origin, and no process can copy it. Lean has checked all of this.", "没有解码器能找回原点，也没有过程能复制它。这些结论都已由 Lean 检验。"]
+    ], "cues": [{"line": 2, "at": 3.4, "kind": "stamp"}]},
+    {"id": "diff", "name": "DIFFERENCE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.8, 0.4, 0.4], "lines": [
+      ["Pairs, though, carry something that survives every shift: the difference x minus y.", "成对的状态却保有一样经得起平移的东西：差值 x − y。"],
+      ["Shift the pair two and one by three, and you get five and four. The difference is still one.", "把数对 (2, 1) 整体平移 3，得到 (5, 4)，差值仍是 1。"],
+      ["Each difference is a fiber: a diagonal of pairs that differ only by a shift no one can see.", "每个差值是一根纤维：一条对角线上的数对，彼此只差一次无人能见的平移。"]
+    ]},
+    {"id": "cuts", "name": "TWO CUTS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.9, 0.9, 0.6, 0.5], "lines": [
+      ["Now take four states, two bits each, from zero zero to one one.", "现在取四个状态，每个两比特，从 00 到 11。"],
+      ["The first cut reads the first bit, and splits them into two fibers of two.", "第一把刀读第一个比特，把它们切成两根纤维，每根两个状态。"],
+      ["The second cut reads the second bit, and splits them the other way.", "第二把刀读第二个比特，从另一个方向切开。"],
+      ["Either way, every state lies in exactly one fiber: four is two plus two.", "无论怎么切，每个状态都恰好落在一根纤维里：4 = 2 + 2。"]
+    ], "cues": [{"line": 1, "at": 1.6, "kind": "chime"}, {"line": 2, "at": 1.6, "kind": "chime"}]},
+    {"id": "join", "name": "JOIN", "lead": 0.5, "tail": 0.6, "music": [1.0, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Read both bits at once. The joint cut keeps together only what both cuts keep together.", "同时读两个比特：联合切分只把两把刀都归在一起的状态归在一起。"],
+      ["Its kernel is the intersection: four fibers of one, nothing left unseen.", "它的核是两核之交：四根单点纤维，不留未分辨的余量。"],
+      ["Any cut that refines both must refine the join. It is the least common refinement.", "任何同时精化两者的切分，都必然精化这个联合：它是最小公共精化。"]
+    ], "cues": [{"line": 2, "at": 2.6, "kind": "stamp"}]},
+    {"id": "coarse", "name": "COARSENING", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Now go the other way, and merge whatever either cut merges.", "反过来，凡是任一把刀归在一起的，都合并起来。"],
+      ["Zero zero links to zero one, zero one to one one, and one one to one zero. The chain catches all four.", "00 连 01，01 连 11，11 再连 10：一条链串起全部四个状态。"],
+      ["So the common coarsening sees no difference at all. Finer cuts mean smaller kernels, and Lean has checked this duality.", "所以共同粗化什么差别也分不出。切分越细，核越小：这条对偶已由 Lean 检验。"],
+      ["The Mohist canon puts it plainly: same and different are always relative to a standard.", "《墨经》说得明白：同与异，总是相对于某个“法”而言。"]
+    ], "cues": [{"line": 1, "at": 4.2, "kind": "impact"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Observers, Self-Reference, and Comparative Philosophy. Chapter one.", "《观察者、自指与东西比较哲学》· 第一章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

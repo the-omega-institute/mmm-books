@@ -1,0 +1,31 @@
+{
+  "title": "Memory for the Future",
+  "title_zh": "记忆为未来而存",
+  "summary": "Three states, one coarse readout: states zero and one read the same now but split one step later, so no rule on the readout alone predicts the next reading, and their memory distance is exactly that earliest future mismatch. A one-state clock and a four-state cycle show that clock time does not fix refinement depth; a forgetting step that merges two states lowers entropy by exactly the entropy of the forgotten past. Four Lean theorems of chapter 5 frame the hand computation.",
+  "summary_zh": "三态一读出：状态 0 与 1 此刻读出相同、一步之后分开，因此只凭读出的规则无法预测下一步，二者的记忆距离恰是最早的未来分歧时刻。单态时钟与四态循环说明钟表时间决定不了精化深度；合并两个状态的遗忘一步，使熵恰好降低被遗忘过去的条件熵。第五章的四条 Lean 定理框定这一手算算例。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:11",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · three states, future itineraries, a delayed flash, one forgetting step",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ObserverMemory/FiniteCountermodels/MinimalMacroFactorizationCounterexample.deterministic_three_state_process_has_no_macro_factorization",
+    "D5/S3/ObserverMemory/PredictionCertificates/EarliestFutureWitness.memory_is_earliest_future_witness",
+    "D5/S3/ObserverMemory/PredictionCertificates/ClockTimeVersusRefinementDepth.clock_time_does_not_determine_refinement_depth",
+    "D5/S3/Entropy/Forgetting/DeterministicEntropyStep.deterministic_entropy_step"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_memory-for-the-future_720p_narrated.mp4",
+    "cover": "omega-philosophy_memory-for-the-future_cover.jpg"
+  }
+}

@@ -73,6 +73,21 @@
 - **如何从混杂运气的世俗成败中提炼“正命”（第 (1)、(2) 款）**：当世俗评价 $E$ 将同属“尽道守义”控制纤维的颜回与显达者区别对待时，等价核并运算 $\ker(E) \vee \ker(C)$ 自动将所有通过相同控制纤维相连的状态黏合为同一个“正命”等价类，给出了不违背控制原则的最精细有效评价。
 - **为何可被预测不等于丧失主体自由（第 (3) 款）**：一位君子“见义必为”虽然可被旁观者根据外部情境 $\mathrm{external}$ 准确预测，但该预测恰恰是通过其内在道义理由 $\mathrm{reason} = \mathrm{factor} \circ \mathrm{external}$ 传导实现的，且在主体自我反思 $\mathrm{reflect}$ 下完全自洽、自主核准！
 
+孟子又区分两类追求：“求则得之，舍则失之，是求有益于得也，求在我者也；求之有道，得之有命，是求无益于得也，求在外者也。”什么情形下“求无益于得”？下面的定理给出一个充分条件：若当下每一个可行行动都不改变某个概念读出，那么由这个概念算出的结果对一切可行行动保持不变，任何别的结果都无法靠可行行动达到。
+
+::: {.theorem #thm-xuan-ch06-s02-invariant-concept-precludes-remedy title="不变概念排除结果补救定理" lean="D5/S3/ConceptDynamics/Control/InvariantConceptPrecludesOutcomeRemedy.invariant_concept_precludes_outcome_remedy"}
+设 $\mathrm{allowed} \subseteq \mathrm{Action}$ 为可行行动集，$\mathrm{step} : \mathrm{Action} \to \mathrm{State} \to \mathrm{State}$ 为行动转移，$\mathrm{concept} : \mathrm{State} \to \mathrm{ConceptValue}$ 为概念读出，$\mathrm{evaluate} : \mathrm{ConceptValue} \to \mathrm{Outcome}$ 为结果评价，$\mathrm{actual} \in \mathrm{State}$ 为实际状态。若对每个 $a \in \mathrm{allowed}$ 都有 $\mathrm{concept}(\mathrm{step}(a, \mathrm{actual})) = \mathrm{concept}(\mathrm{actual})$，则：
+
+1. 对每个 $a \in \mathrm{allowed}$，$\mathrm{evaluate}(\mathrm{concept}(\mathrm{step}(a, \mathrm{actual}))) = \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$；
+2. 对每个 $\mathrm{desired} \neq \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$，不存在 $a \in \mathrm{allowed}$ 使 $\mathrm{evaluate}(\mathrm{concept}(\mathrm{step}(a, \mathrm{actual}))) = \mathrm{desired}$。
+:::
+
+::: {.proof}
+第 1 款把假设两边同时代入 $\mathrm{evaluate}$ 即得。第 2 款设有可行行动 $a$ 达到 $\mathrm{desired}$，由第 1 款，该结果就等于 $\mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$，与 $\mathrm{desired}$ 不等于它矛盾。完整证明由 Lean 内核检查。
+:::
+
+在这一读法下，“在外者”是所有可行行动都保持不变的概念，“命”是由它决定的结果；对这样的结果，再努力的“求”也只能得到原来的值。把孟子的“命”读作这种不变量，属诠释模型（`MODEL`）；定理本身只说明，结果若只经由一个不受可行行动影响的读出而定，就不可能用这些行动补救。
+
 ---
 
 ## 6.2.3 审慎弃权区间、最小安全观测字母表、必胜域外无补救与四重不确定性独立
@@ -101,6 +116,23 @@
 ::: {.proof}
 第 1 项（`optimal_binary_answer_with_abstention`）比较三种行动的后验错误风险：选 $\mathrm{some\ false}$ 的期望风险为 $p$，选 $\mathrm{some\ true}$ 的期望风险为 $1 - p$，选弃权 $\mathrm{none}$ 的固定代价为 $\lambda \in (0, 1/2)$；由于 $\lambda < 1 - \lambda$，在 $[0, \lambda]$ 上 $p \le \lambda < 1 - p$，在 $(\lambda, 1 - \lambda)$ 上 $\lambda < \min(p, 1 - p)$，在 $[1 - \lambda, 1]$ 上 $1 - p \le \lambda < p$，直接导出三区间最优解。第 2 项（`supports_deterministic_safe_policy_iff_safe_compatible_partition`）利用满射读出 $O : X \to \mathrm{Fin}(k)$ 与状态空间 $k$-分划的双射对应：每个纤维 $O^{-1}(i)$ 拥有公共合法行动 $\pi(i) \in \bigcap_{x \in O^{-1}(i)} \mathrm{legal}(x)$ 当且仅当对应的 $k$-分划是安全相容的。第 3 项（`no_guaranteed_remedy_outside_winning_region`）由有限视界可达定理（$s \in \mathrm{winningRegion}(n) \iff \mathrm{BoundedReachStrategy}(n, s)$）对一切 $n \in \mathbb{N}$ 取反即得，且反事实目标状态的存在性无法改变当前状态 $s$ 的不可达性。第 4 项（`four_uncertainties_have_all_truth_profiles`）将四个维度的构造相互解耦（证据映射仅依赖 $\mathrm{profile}(0)$，未来多结果支撑仅依赖 $\mathrm{profile}(1)$，双模型预测分歧仅依赖 $\mathrm{profile}(2)$，双学说偏好反转仅依赖 $\mathrm{profile}(3)$），从而对全部 $16$ 个布尔向量逐项验证等价。完整证明由 Lean 内核检查。
 :::
+
+[@thm-xuan-ch06-s02-abstention-safe-partition-and-four-uncertainties] 第 (2) 款要求的是“纤维内有公共合法行动”，而不只是“每个状态各有合法行动”。两者的差别并非吹毛求疵：知命者之所以不立危墙之下，正因为他分不清墙会不会倒，只能选一个在两种情形下都安全的行动。下面的定理给出最小的反例，说明逐点合法推不出纤维安全。
+
+::: {.theorem #thm-xuan-ch06-s02-epistemic-compulsion-witness title="认知强制见证：逐点合法不蕴含纤维安全" lean="D5/S3/ConceptDynamics/Decision/EpistemicCompulsionWitness.epistemic_compulsion_witness"}
+存在观察读出 $\mathrm{observation} : \mathrm{Bool} \to \mathrm{Unit}$、合法关系 $\mathrm{legal} : \mathrm{Bool} \to \mathrm{Bool} \to \mathrm{Prop}$ 与观察值 $z \in \mathrm{Unit}$，使得：
+
+1. 每个状态都至少有一个合法行动：$\forall s,\; \exists a,\; \mathrm{legal}(s, a)$；
+2. $\mathrm{legal}(s, a) \iff a = s$；
+3. 每个状态的观察值都是 $z$；
+4. 不存在在整个纤维 $\{s \mid \mathrm{observation}(s) = z\}$ 上处处合法的行动：$\neg\,\exists a,\; \forall s,\; \mathrm{observation}(s) = z \to \mathrm{legal}(s, a)$。
+:::
+
+::: {.proof}
+取常值观察 $\mathrm{observation}(s) = ()$ 与 $\mathrm{legal}(s, a) :\iff a = s$。前三款直接成立。若有行动 $a$ 在整个纤维上合法，则 $a = \mathrm{false}$ 且 $a = \mathrm{true}$，矛盾。完整证明由 Lean 内核检查。
+:::
+
+两种状态在观察上无从区分，各自的合法行动又恰好相反，于是观察者手中没有任何确定性安全策略，尽管每个状态单独看都有路可走。由 [@thm-xuan-ch06-s02-abstention-safe-partition-and-four-uncertainties] 第 (2) 款，补救之道只能是加细观察、把这两个状态分进不同的纤维。
 
 ---
 

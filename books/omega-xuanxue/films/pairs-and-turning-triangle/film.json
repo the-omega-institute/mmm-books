@@ -1,0 +1,31 @@
+{
+  "title": "Pairs and the Turning Triangle",
+  "title_zh": "成对之卦与三转三角",
+  "summary": "Writing yin as 0 and yang as 1 puts the sixty-four hexagrams on the corners of the six-dimensional cube, where Lean proves every vertex has degree six and there are 6 · 2⁵ = 192 edges. Complement and reversal pair the hexagrams because each has period two, and Lean proves that the orbits determine a permutation exactly when its square is the identity. The XOR triangle's right-edge map instead turns the trigrams in cycles of three, and Lean proves that applying it three times returns every list of bits.",
+  "summary_zh": "把阴记作 0、阳记作 1，六十四卦就是六维立方体的顶点；Lean 证明每个顶点恰有六个邻点、共有 6 · 2⁵ = 192 条棱。错卦与综卦之所以能把卦两两配对，是因为它们的周期为二；Lean 证明轨道能唯一确定一个置换，当且仅当它的平方是恒等。异或三角形的右边映射则让八卦按三元循环转动，Lean 证明它作用三次使任意比特列表复原。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:06",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · hexagram cube, complement and reversal, XOR triangle of period three",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Combinatorics/Graph/Hypercube.hypercube_regular",
+    "D5/S3/Combinatorics/Graph/Hypercube.hypercube_edge_count",
+    "D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics.orbit_relation_determines_iff",
+    "D5/S3/Combinatorics/XorTriangle/ReversibleSideMap.rightEdge_cube"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-xuanxue_pairs-and-turning-triangle_720p_narrated.mp4",
+    "cover": "omega-xuanxue_pairs-and-turning-triangle_cover.jpg"
+  }
+}

@@ -54,8 +54,20 @@ For self-referential governance rules, dual-rule constitutional deadlock, and th
 :::
 
 ::: proof
-Item 1 checks $\mathrm{status} \neq \neg\mathrm{status}$ on $\mathrm{false}$ and $\mathrm{true}$ with an empty axiom closure (`axioms = []`). Item 2 unfolds the set-theoretic definitions of `Deadlocked` and `JointAllowed`. In Item 3, because every branch output factors through the singleton source $\{s_0\}$, controlling $\{s_0\}$ suffices to determine all branch outputs, yielding capture number $1$. In Item 4, any source set sufficient to determine all branch outputs must contain each branch's uniquely necessary source $s(b)$; injectivity of $s$ forces its cardinality to be at least $\mathrm{Fintype.card}(\mathrm{Branch})$. The full proof is checked by the Lean kernel.
+Item 1 checks $\mathrm{status} \neq \neg\mathrm{status}$ on $\mathrm{false}$ and $\mathrm{true}$. Item 2 unfolds the set-theoretic definitions of `Deadlocked` and `JointAllowed`. In Item 3, because every branch output factors through the singleton source $\{s_0\}$, controlling $\{s_0\}$ suffices to determine all branch outputs, yielding capture number $1$. In Item 4, any source set sufficient to determine all branch outputs must contain each branch's uniquely necessary source $s(b)$; injectivity of $s$ forces its cardinality to be at least $\mathrm{Fintype.card}(\mathrm{Branch})$. The full proof is checked by the Lean kernel.
 :::
+
+Item 1 shows that a rule cannot certify itself by flipping its own certification status. Where, then, does a chain of certification lead if the certification relation admits no cycles at all? H. L. A. Hart's answer in Chapter 6 of *The Concept of Law* (1961) is that the chain of validity in a legal system ends in an "ultimate rule of recognition," whose existence is a social fact (its actual acceptance by officials) rather than something certified by a higher rule; Hans Kelsen's "basic norm" plays a similar role. In the finite case this conclusion has an exact graph-theoretic form.
+
+::: {#thm-wphil-coda-finite-acyclic-validation-has-root .theorem lean="D5/S3/ConceptDynamics/Governance/FiniteAcyclicJudgingGraphRoot.finite_acyclic_judging_graph_has_root" title="Every Finite Acyclic Certification Graph Has an Uncertified Root"}
+Let $V$ be a finite nonempty type and $\mathrm{judges} : V \to V \to \mathrm{Prop}$ a certification relation (read $\mathrm{judges}(j, r)$ as "$j$ certifies $r$"). If $\mathrm{judges}$ has no directed cycle, that is, no $v \in V$ can return to itself through one or more $\mathrm{judges}$ steps, then there is $\mathrm{root} \in V$ such that no $j \in V$ satisfies $\mathrm{judges}(j, \mathrm{root})$.
+:::
+
+::: proof
+On a finite type, a transitive closure without self-loops is a well-founded relation, so $\mathrm{judges}$ itself is well-founded; a well-founded relation has a minimal element in every nonempty set, and that element is a root certified by no vertex. The full proof is checked by the Lean kernel.
+:::
+
+Together, the two theorems leave a finite certification system two options. Either there is a certification cycle (for example, a constitutional clause certifies the amendment procedure, which in turn certifies that clause), in which case the system's validity rests at least partly on self-reference, and Item 1 reminds us that self-reference of the flipping kind cannot be consistent at all; or there is no cycle, in which case Theorem [@thm-wphil-coda-finite-acyclic-validation-has-root] guarantees a root rule certified by no rule inside the system. The question *quis custodiet ipsos custodes* ("who will guard the guardians?") therefore has no answer inside the system. The legitimacy of the root rule can only come from outside it, for example from acceptance by officials in Hart's sense or from the assent of citizens in a democratic procedure; that is a philosophical judgment, not a conclusion of the theorem.
 
 ## 3. The Boundary Between Formal Verification and Philosophical Judgment
 

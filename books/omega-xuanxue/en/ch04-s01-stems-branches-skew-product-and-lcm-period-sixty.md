@@ -60,16 +60,32 @@ Clause (1) (`generator_order`) follows directly from `ZMod.addOrderOf_one m`. Fo
 
 Theorem [@thm-xuan-ch04-s01-cyclic-step-orders-and-torsion-rigidity], clause (2), captures an essential mathematical distinction in historical chronology: while the quotient projection from cumulative linear years $\mathbb{Z}$ onto the sexagenary cycle $\operatorname{ZMod}\,60$ is a surjective homomorphism $\mathbb{Z} \twoheadrightarrow \operatorname{ZMod}\,60$, no non-zero additive homomorphism can map in the reverse direction $\operatorname{ZMod}\,60 \to_+ \mathbb{Z}$! Reconstructing an absolute linear year from a cyclic *Jiazi* timestamp always requires specifying a non-homomorphic epoch quotient (the classical "Grand Epoch accumulation of years," *shàngyuán jīnián*).
 
-Next, we state the periodic return equivalence for two-component modular state dynamics.
+The periods of the stems and of the branches are fixed by the orders of their generators. Running the two side by side, that is, applying $g_{10} \times g_{12}$ on the product space, turns the return question into a counting question: after $t$ steps, how many stem-branch pairs are back where they started? The next theorem says that the number of $t$-step fixed points of a product map is the product of the numbers for its two factors.
+
+::: {.theorem #thm-xuan-ch04-s01-product-fixed-point-count lean="D5/S1/Dynamics/PeriodicOrbits/ProductClosure.fixed_count_prodMap" title="Multiplicativity of Fixed-Point Counts for Product Dynamics"}
+Let $X, Y$ be finite types, let $f : X \to X$ and $g : Y \to Y$, and write $\operatorname{fixedCount}(h, n) := \#\{z \mid h^{[n]}(z) = z\}$. Then for every $n \in \mathbb{N}$,
+
+$$
+\operatorname{fixedCount}\bigl(\operatorname{Prod.map}(f, g),\, n\bigr) = \operatorname{fixedCount}(f, n) \cdot \operatorname{fixedCount}(g, n).
+$$
+:::
+
+::: {.proof}
+The $n$-th iterate of a product map acts componentwise, so $(x, y)$ is fixed by $\operatorname{Prod.map}(f, g)^{[n]}$ exactly when $x$ is fixed by $f^{[n]}$ and $y$ is fixed by $g^{[n]}$. This gives an explicit bijection between the $n$-step fixed points of the product map and the product of the $n$-step fixed-point sets of the two factors, and counting both sides yields the product law. The full proof is checked by the Lean kernel.
+:::
+
+Apply the theorem to $f = g_{10}$ and $g = g_{12}$ (each adding $1$): $g_{10}^{[t]}$ has $10$ fixed points on $\mathbb{Z}/10\mathbb{Z}$ when $10 \mid t$ and none otherwise, and likewise for the branches. So the synchronized step has $120$ fixed points after $t$ steps when $60 \mid t$ and none otherwise, and all $120$ stem-branch pairs share the minimal return period $60$ (hand derivation).
+
+Next, we state the periodic return equivalence for the Fibonacci pair step on the modular plane $\operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$. It is not the stem-branch step itself, but another formalized instance of the principle that the global period is fixed by the return time of a single initial state.
 
 ::: {.theorem #thm-xuan-ch04-s01-periodic-return-and-companion-order lean="D5/S3/Arith/PisanoMatrixBridge.period_iff_return D5/S3/Arith/PisanoMatrixBridge.pisanoPeriod_eq_matrix_order" title="Equivalence of Global Modular Periodicity and Initial-State Return and Companion Matrix Order Theorem"}
-In the modular periodic dynamics module `PisanoMatrixBridge`, let $n \in \mathbb{N}$ be a modulus and let $\operatorname{step} : \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n \to \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ be the pair-step operator. The following two theorems hold:
+In the modular periodic dynamics module `PisanoMatrixBridge`, let $n \in \mathbb{N}$ be a modulus and let $\operatorname{step} : \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n \to \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ be the Fibonacci pair step $\operatorname{step}(a, b) = (b,\, a + b)$. The following two theorems hold:
 
-1. **Equivalence of Global Shift Periodicity and Initial-Pair Return (`period_iff_return`)**: For any natural numbers $n$ and $k$, the modular recurrence sequence satisfies $\operatorname{fib}(m + k) \bmod n = \operatorname{fib}(m) \bmod n$ at all times $m \in \mathbb{N}$ if and only if $k$ is a periodic return time of the initial state pair $(0, 1) \in \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ under $\operatorname{step}$:
+1. **Equivalence of Global Shift Periodicity and Initial-Pair Return (`period_iff_return`)**: For any natural numbers $n$ and $k$, the Fibonacci sequence modulo $n$ satisfies $\operatorname{fib}(m + k) \bmod n = \operatorname{fib}(m) \bmod n$ at all times $m \in \mathbb{N}$ if and only if $k$ is a periodic return time of the initial state pair $(0, 1) \in \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ under $\operatorname{step}$:
    $$
    \bigl(\forall m \in \mathbb{N},\; \operatorname{fib}(m + k) \bmod n = \operatorname{fib}(m) \bmod n\bigr) \;\Longleftrightarrow\; \operatorname{Function.IsPeriodicPt}\bigl(\operatorname{step},\, k,\, (0, 1)\bigr).
    $$
-2. **Equality of Minimal Modular Period and Companion Matrix Order (`pisanoPeriod_eq_matrix_order`)**: For every modulus $n > 1$, the minimal positive period $\operatorname{pisanoPeriod}(n)$ equals the multiplicative order of the $2 \times 2$ companion matrix $Q = \begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix} \in \operatorname{Matrix}(\operatorname{Fin}\,2, \operatorname{Fin}\,2, \operatorname{ZMod}\,n)$:
+2. **Equality of Minimal Modular Period and Companion Matrix Order (`pisanoPeriod_eq_matrix_order`)**: For every modulus $n > 1$, the minimal positive period of the Fibonacci sequence modulo $n$ (the Pisano period) $\operatorname{pisanoPeriod}(n)$ equals the multiplicative order of the $2 \times 2$ companion matrix $Q = \begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix} \in \operatorname{Matrix}(\operatorname{Fin}\,2, \operatorname{Fin}\,2, \operatorname{ZMod}\,n)$:
    $$
    \forall n > 1, \qquad \operatorname{pisanoPeriod}(n) = \operatorname{orderOf}\!\begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix}.
    $$
@@ -79,7 +95,7 @@ In the modular periodic dynamics module `PisanoMatrixBridge`, let $n \in \mathbb
 For clause (1) (`period_iff_return`), the lemma `iterate_fib` establishes that $\operatorname{step}^{[k]}(0, 1) = (\operatorname{fib}(k) \bmod n,\, \operatorname{fib}(k+1) \bmod n)$. In the forward direction, evaluating $\operatorname{fib}(m+k) \equiv \operatorname{fib}(m) \pmod n$ at $m = 0$ and $m = 1$ yields $\operatorname{step}^{[k]}(0, 1) = (0, 1)$; in the reverse direction, $\operatorname{step}^{[k]}(0, 1) = (0, 1)$ implies $\operatorname{step}^{[m+k]}(0, 1) = \operatorname{step}^{[m]}(\operatorname{step}^{[k]}(0, 1)) = \operatorname{step}^{[m]}(0, 1)$ for all $m$, whose first component gives $\operatorname{fib}(m+k) \equiv \operatorname{fib}(m) \pmod n$. For clause (2) (`pisanoPeriod_eq_matrix_order`), the injective ring homomorphism `goldenMatrixHom` embeds consecutive state pairs into $2 \times 2$ matrices over $\operatorname{ZMod}\,n$, showing that $\operatorname{step}^{[k]}(0, 1) = (0, 1)$ holds if and only if $Q^k = I_2$ (`hstep_matrix`), so anti-symmetry of divisibility (`Nat.dvd_antisymm`) equates the minimal return period with $\operatorname{orderOf}(Q)$. The full proof is checked by the Lean kernel.
 :::
 
-Together with the skew-product minimal period theorem of the parent chapter ([@thm-xuan-ch04-skew-period-and-chinese-remainder], clause (1), `skew_minimalPeriod_zmod`), Theorem [@thm-xuan-ch04-s01-periodic-return-and-companion-order] demonstrates that across both commutative translation products $(\mathbb{Z}/10\mathbb{Z}) \times (\mathbb{Z}/12\mathbb{Z})$ and matrix-driven modular recurrences, global periodic invariance is completely governed by the return order of the initial state pair.
+Together with the skew-product minimal period theorem of the parent chapter ([@thm-xuan-ch04-skew-period-and-chinese-remainder], clause (1), `skew_minimalPeriod_zmod`), Theorem [@thm-xuan-ch04-s01-periodic-return-and-companion-order] demonstrates that across both commutative translation products $(\mathbb{Z}/10\mathbb{Z}) \times (\mathbb{Z}/12\mathbb{Z})$ and the Fibonacci companion-matrix recurrence, global periodic invariance is completely governed by the return order of the initial state pair. The two facts come from different theorems; presenting them as one principle is a structural analogy (`MODEL`).
 
 ---
 
@@ -97,7 +113,7 @@ We now perform an explicit hand calculation verifying the $\operatorname{lcm}(10
    \end{cases}
    \;\Longleftrightarrow\; \operatorname{lcm}(10, 12) \mid t.
    $$
-   Since $10 = 2 \times 5$ and $12 = 2^2 \times 3$, we have $\gcd(10, 12) = 2$ and $\operatorname{lcm}(10, 12) = \frac{10 \times 12}{2} = 60$. Cross-checking via `skew_minimalPeriod_zmod` with base period $p = 10$, fiber modulus $q = 12$, and one-decade fiber sum $S = 10 \times 1 = 10 \pmod{12}$ gives the identical period $p \cdot \frac{q}{\gcd(q, S)} = 10 \times \frac{12}{\gcd(12, 10)} = 10 \times 6 = 60$.
+   Since $10 = 2 \times 5$ and $12 = 2^2 \times 3$, we have $\gcd(10, 12) = 2$ and $\operatorname{lcm}(10, 12) = \frac{10 \times 12}{2} = 60$. Cross-checking via `skew_minimalPeriod_zmod` with base period $p = 10$, fiber modulus $q = 12$, and one-decade fiber sum $S = 10 \times 1 = 10 \pmod{12}$ gives the identical period $p \cdot \frac{q}{\gcd(q, S)} = 10 \times \frac{12}{\gcd(12, 10)} = 10 \times 6 = 60$. A count by [@thm-xuan-ch04-s01-product-fixed-point-count] confirms it: at $t = 30$ the stem factor has $10$ fixed points and the branch factor $0$, so the product is $0$; at $t = 60$ they have $10$ and $12$, so the product is $120$ and every stem-branch pair returns at once.
 
 2. **The $60 + 60$ Parity Coset Partition of All $120$ Ordered Pairs**:
    Splitting the $10$ Stems into $5$ even Yang stems and $5$ odd Yin stems, and the $12$ Branches into $6$ even Yang branches and $6$ odd Yin branches, partitions $G_{120} = (\mathbb{Z}/10\mathbb{Z}) \times (\mathbb{Z}/12\mathbb{Z})$ into four blocks of size $5 \times 6 = 30$:

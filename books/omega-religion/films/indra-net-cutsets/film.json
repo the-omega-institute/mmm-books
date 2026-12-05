@@ -1,0 +1,29 @@
+{
+  "title": "Cutsets of Arising and Indra's Net",
+  "title_zh": "缘起割集与因陀罗网",
+  "summary": "Four conditions, two minimal supports and the removals that make a painful result cease: a removal is a cut exactly when it hits every minimal support, so here one condition suffices. Then three jewels of Indra's net whose local laws agree on every overlap yet admit no global state. Both laws are Lean theorems; the Buddhist and Huayan readings are argued.",
+  "summary_zh": "四个条件、两组极小支集，以及哪些断除能让苦果止息：移除集是割集当且仅当它命中每一组极小支集，此处断一个条件即足。再看因陀罗网的三颗宝珠：局部法则在每处交叠都相容，却没有全局状态。两条定律都是 Lean 定理；佛教与华严的诠释属于论证。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:11",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · support hypergraph, removal cuts, three-jewel gluing obstruction",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Provenance/SourceCutsetHittingDuality.source_cutset_hitting_duality",
+    "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-religion_indra-net-cutsets_720p_narrated.mp4",
+    "cover": "omega-religion_indra-net-cutsets_cover.jpg"
+  }
+}

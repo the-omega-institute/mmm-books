@@ -66,6 +66,12 @@ Clause 1 unfolds `gettier` definitionally; Clause 2 verifies $P(0)$, $\mathrm{ju
 
 Clause 5 provides a sharp mathematical diagnosis of why contemporary epistemologists such as Timothy Williamson accept S4-like principles while rejecting Axiom $5$ ($\neg K P \to K \neg K P$): **positive introspection ($K K P = K P$) requires only the idempotence of topological interior ($\mathrm{interior}(\mathrm{interior}(P)) = \mathrm{interior}(P)$), which holds in every topological space, whereas negative introspection requires that the complement of an open knowledge set also be open**. Whenever evidence is asymmetric or semi-decidable—modeled topologically by the Sierpinski space where truth $\{\mathrm{True}\}$ is open/verifiable but falsehood $\{\mathrm{False}\}$ is not open—an agent at $\mathrm{False}$ fails to know $\{\mathrm{True}\}$ without being able to verify that they do not know it.
 
+::: {.film src="evidence-fibers-and-revision-order"}
+Animation: the evidence value $7$ puts the actual world $0$ and the admissible world $1$ into one evidence fiber, so truth, belief and justification all hold at world $0$ and yet form a Gettier witness; fiber knowledge $K(P)$ keeps only the worlds whose whole fiber lies inside $P$; on $\mathrm{Fin}\, 3$, starting from the belief $\{0\}$, revising by $P$ then $Q$ gives $\{1\}$, while $Q$ then $P$ gives $\{1, 2\}$ ([@thm-wphil-ch02-gettier-and-modal-knowledge-laws], [@thm-wphil-ch02-bounded-knowledge-announcement-and-revision]).
+:::
+
+The two-world fiber and the three-world revision paths in the film are exactly Calculations 1 and 2 below; the film also recomputes $K(P) \subseteq P$, $K(K(P)) = K(P)$ and $K(P \cap Q) = K(P) \cap K(Q)$ on all $64$ subsets and all $4096$ pairs of subsets of six worlds.
+
 ## 3. Bounded Rationality, Public Announcements, and Belief Revision Non-Commutativity
 
 We now turn to resource-bounded solutions to logical omniscience, common knowledge after public announcements, order sensitivity in AGM belief revision, and the four-phase law of evidence (`LEAN ✓`).

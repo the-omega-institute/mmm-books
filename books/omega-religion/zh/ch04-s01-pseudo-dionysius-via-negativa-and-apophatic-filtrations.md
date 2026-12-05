@@ -16,7 +16,7 @@ $$
 q_S = \operatorname{conceptJoin}\!\Big(q,\ \operatorname{jointReadout}\big((i \in S) \mapsto D_i\big)\Big).
 $$
 
-当词库沿着增链 $S_0 \subseteq S_1 \subseteq \cdots \subseteq S_k \subseteq \cdots \subseteq \Gamma$ 逐步扩充时，定理 `escape_refinement_antitone`（**`LEAN ✓`**）证明其目标敏感缺陷集构成一条严格的反单调递减滤链（Antitone Filtration）：
+当词库沿着增链 $S_0 \subseteq S_1 \subseteq \cdots \subseteq S_k \subseteq \cdots \subseteq \Gamma$ 逐步扩充时，定理 `escape_refinement_antitone`（**`LEAN ✓`**）证明其目标敏感缺陷集构成一条反单调（逐层不增）的滤链（Antitone Filtration）：
 
 $$
 \operatorname{defectRelation}(q_{S_0}, \mathrm{target}) \supseteq \operatorname{defectRelation}(q_{S_1}, \mathrm{target}) \supseteq \cdots \supseteq \operatorname{defectRelation}\!\big(\operatorname{languageExtension}(q, \Gamma),\ \mathrm{target}\big) = \operatorname{blindResidual}(\Gamma, q, \mathrm{target}).

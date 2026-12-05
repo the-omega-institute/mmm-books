@@ -53,8 +53,20 @@ $$
 :::
 
 ::: proof
-第 1 项对 $\mathrm{status} \in \{\mathrm{false}, \mathrm{true}\}$ 逐一检验 $\mathrm{status} \neq \neg\mathrm{status}$（空公理闭包 `axioms = []`）。第 2 项由 `Deadlocked` 与 `JointAllowed` 的集合论交集定义直接等价展开。第 3 项中，由于非空分支族的一切输出均通过单点源集 $\{s_0\}$ 的信道分解，控制 $\{s_0\}$ 即控制全部分支输出，故最小俘获集基数为 $1$。第 4 项中，任何能决定全部分支输出的源子集必须包含每个分支 $b$ 唯一必需的独立源 $s(b)$，由 $s$ 的单射性知该俘获集基数至少为 $|\mathrm{Branch}|$。完整证明由 Lean 内核检查。
+第 1 项对 $\mathrm{status} \in \{\mathrm{false}, \mathrm{true}\}$ 逐一检验 $\mathrm{status} \neq \neg\mathrm{status}$。第 2 项由 `Deadlocked` 与 `JointAllowed` 的集合论交集定义直接等价展开。第 3 项中，由于非空分支族的一切输出均通过单点源集 $\{s_0\}$ 的信道分解，控制 $\{s_0\}$ 即控制全部分支输出，故最小俘获集基数为 $1$。第 4 项中，任何能决定全部分支输出的源子集必须包含每个分支 $b$ 唯一必需的独立源 $s(b)$，由 $s$ 的单射性知该俘获集基数至少为 $|\mathrm{Branch}|$。完整证明由 Lean 内核检查。
 :::
+
+第 1 项说明，一条规则不能靠翻转自身的认证状态来认证自己。那么，如果认证关系根本不允许循环，认证链会走向何处？哈特在《法律的概念》（*The Concept of Law*, 1961）第六章给出的回答是：法律体系的效力链终止于一条“终极承认规则”，它的存在是一个社会事实（官员的实际接受），而不再由更高的规则认证；凯尔森（Hans Kelsen）的“基础规范”扮演相似的角色。在有限情形下，这一结论有精确的图论形式。
+
+::: {#thm-wphil-coda-finite-acyclic-validation-has-root .theorem lean="D5/S3/ConceptDynamics/Governance/FiniteAcyclicJudgingGraphRoot.finite_acyclic_judging_graph_has_root" title="有限无环认证图必有不被认证的根定理"}
+设 $V$ 为有限非空类型，$\mathrm{judges} : V \to V \to \mathrm{Prop}$ 为认证关系（$\mathrm{judges}(j, r)$ 读作“$j$ 认证 $r$”）。若 $\mathrm{judges}$ 没有有向环，即对一切 $v \in V$，$v$ 不能经过一步或多步 $\mathrm{judges}$ 回到自身，则存在 $\mathrm{root} \in V$，使得没有任何 $j \in V$ 满足 $\mathrm{judges}(j, \mathrm{root})$。
+:::
+
+::: proof
+在有限类型上，无自环的传递闭包是良基关系，因而 $\mathrm{judges}$ 本身也是良基的；良基关系在非空集合上必有极小元，它就是一个不被任何顶点认证的根。完整证明由 Lean 内核检查。
+:::
+
+两条定理合起来给有限的认证体系留下两种选择。或者存在认证循环（例如宪法条款认证修宪程序，修宪程序又认证该条款），这时体系的效力至少部分依赖自指，而第 1 项提醒我们，翻转式的自指根本无法自洽；或者不存在循环，这时定理 [@thm-wphil-coda-finite-acyclic-validation-has-root] 保证必有一条不被体系内任何规则认证的根规则。“谁来监督监督者”（*quis custodiet ipsos custodes*）因此没有体系内部的答案。根规则的正当性只能来自体系之外，例如哈特所说的官员接受，或民主程序中的公民认可；这是哲学判断，不是定理的结论。
 
 ## 3. 形式化证明与实质哲学判断的边界
 

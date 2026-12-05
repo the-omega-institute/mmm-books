@@ -41,10 +41,10 @@
 
 ## 3.2 对角线着陆不动点与无不动点逃逸的对偶定理
 
-定义 [@def-phil-ch03-carry-witness-and-dialectical-synthesis] 的第一部分让我们能够以零公理的纯粹构造逻辑，严格刻画自指在何时收敛为不动点、何时发散为对角逃逸。
+定义 [@def-phil-ch03-carry-witness-and-dialectical-synthesis] 的第一部分让我们能够只凭函数求值与等式改写，严格刻画自指在何时收敛为不动点、何时发散为对角逃逸。
 
 ::: {#thm-phil-ch03-diagonal-landing-vs-escape .theorem lean="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint D5/S3/ConceptDynamics/Negation/ComplementSelectorDiagonal.avoidanceSelector_diagonal_escape" title="对角线着陆不动点定理、Lawvere 无不动点普遍逃逸定理与回避选择器对角逃逸定理"}
-设 $A, Y$ 为任意类型（无需任何有穷性假设）。在 Lean 4 形式化内核中，关于自应用目录 $g : A \to A \to Y$ 与输出扭转 $f : Y \to Y$ 的以下四项定理成立（且全部具有零公理纯构造证明 `axioms = []`）：
+设 $A, Y$ 为任意类型（无需任何有穷性假设）。在 Lean 4 形式化内核中，关于自应用目录 $g : A \to A \to Y$ 与输出扭转 $f : Y \to Y$ 的以下四项定理成立（证明只用函数求值与等式改写；其公理依赖以形式化账本为准，本书不为其另作无公理声明）：
 
 1. **对角线着陆不动点定理（`diagonal_landing_fixed`）**：若目录 $g$ 中的某一行 $a_0 \in A$ 恰好捕获了扭转对角线，则在该行的自指对角坐标 $(a_0, a_0)$ 处，自应用输出值必然是扭转算子 $f$ 的严格不动点：
    $$g(a_0) = \operatorname{diagonal}(f, g) \implies f\big(g(a_0, a_0)\big) = g(a_0, a_0).$$

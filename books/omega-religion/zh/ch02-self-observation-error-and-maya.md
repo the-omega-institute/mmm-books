@@ -89,8 +89,8 @@ $$
 
 ::: proof
 定理的三项结论由三条冻结声明直接给出。
-第一，在 `concept_identity_equivalence` 中，$\operatorname{ConceptIdentity}(q, x, y)$ 定义为 $q(x) = q(y)$，直接复用 Mathlib 映射核等价构造 `(Setoid.ker q).iseqv` 即得自反性、对称性与传递性（零公理）。
-第二，在 `concept_identity_strictly_coarser_than_equality` 中，当 $x = y$ 时由代入替换 `subst y` 与 `rfl` 立即得到 $q(x) = q(y)$；而在 $\mathrm{Bool}$ 上取常值映射 $q = (\mathrm{fun}\ \_ \Rightarrow ())$ 及 $x = \mathrm{false}$、$y = \mathrm{true}$，则 $q(\mathrm{false}) = () = q(\mathrm{true})$ 由 `rfl` 成立，而 $\mathrm{false} \neq \mathrm{true}$ 由 `Bool.false_ne_true` 给出（零公理）。
+第一，在 `concept_identity_equivalence` 中，$\operatorname{ConceptIdentity}(q, x, y)$ 定义为 $q(x) = q(y)$，直接复用 Mathlib 映射核等价构造 `(Setoid.ker q).iseqv` 即得自反性、对称性与传递性。
+第二，在 `concept_identity_strictly_coarser_than_equality` 中，当 $x = y$ 时由代入替换 `subst y` 与 `rfl` 立即得到 $q(x) = q(y)$；而在 $\mathrm{Bool}$ 上取常值映射 $q = (\mathrm{fun}\ \_ \Rightarrow ())$ 及 $x = \mathrm{false}$、$y = \mathrm{true}$，则 $q(\mathrm{false}) = () = q(\mathrm{true})$ 由 `rfl` 成立，而 $\mathrm{false} \neq \mathrm{true}$ 由 `Bool.false_ne_true` 给出。
 第三，在 `action_expansion_indistinguishability_law` 中，正向包含直接调用 `action_expansion_shrinks_indistinguishability`（在全称交集上缩小指标集则集合放大，放大指标集则交集收缩）；对于新增动作 $a \in \mathrm{expanded} \setminus \mathrm{original}$，若状态对 `pair.1` 仍属于扩张后的不可分辨交集，则由 `Set.mem_iInter₂.mp` 可提取出它在动作 $a$ 下的观察相等，与分离假设矛盾；最后取 $\mathrm{counterOriginal} = \emptyset \subsetneq \{()\} = \mathrm{counterExpanded}$、$\mathrm{counterAct} = (\mathrm{fun}\ \_ \Rightarrow \mathrm{id})$、$\mathrm{counterObserve} = \mathrm{id}$ 及 $(\mathrm{false}, \mathrm{true})$，化简即证反向包含不成立。完整证明由 Lean 内核检查。
 :::
 
@@ -112,7 +112,7 @@ $$
 
 ::: proof
 在 `noninjective_layer_cannot_recover` 中，首先由 `Function.not_injective_iff.mp hp` 提取出碰撞对 $a, b \in S_j$（满足 $p(a) = p(b)$ 且 $a \neq b$）；若存在左逆 $r : S_i \to S_j$，则由 `hr.injective` 知 $p$ 必为单射，与 `hp` 矛盾；其次构造两个常值商指派 $q_1 = (\mathrm{fun}\ \_ \Rightarrow n_1)$ 与 $q_2 = (\mathrm{fun}\ \_ \Rightarrow n_2)$，两者在任何纤维上显然常值（`FiberConstant`），且在碰撞点 $a$ 处取值 $q_1(a) = n_1 \neq n_2 = q_2(a)$，故 $q_1 \neq q_2$。
-在 `least_common_readout_refinement` 中，前三项泛性质子句直接由 `concept_join_universal q_J q_K` 的左右投影与通用态射唯一分解给出；第四项等价核交集等式则调用 `concept_kernel_order_duality X` 中的核交集恒等式，证得 $(q_J(x), q_K(x)) = (q_J(y), q_K(y)) \iff (q_J(x) = q_J(y) \land q_K(x) = q_K(y))$（零公理）。完整证明由 Lean 内核检查。
+在 `least_common_readout_refinement` 中，前三项泛性质子句直接由 `concept_join_universal q_J q_K` 的左右投影与通用态射唯一分解给出；第四项等价核交集等式则调用 `concept_kernel_order_duality X` 中的核交集恒等式，证得 $(q_J(x), q_K(x)) = (q_J(y), q_K(y)) \iff (q_J(x) = q_J(y) \land q_K(x) = q_K(y))$。完整证明由 Lean 内核检查。
 :::
 
 ::: {#ex-relig-ch02-rope-snake-and-two-tier-readout .example title="手算算例：经典“绳蛇之喻”的粗读出纤维碰撞、近前审察动作分裂与双层精化"}

@@ -128,10 +128,26 @@
    $$
    I_5 + P + P^2 + P^3 + P^4 = J_5, \qquad (P + P^4) + (P^2 + P^3) = J_5 - I_5 = A(K_5),
    $$
-   其中 $A_{\text{生}} = P + P^4$ 是无向相生五边形圈 $C_5^{(1)}$ 的邻接矩阵，$A_{\text{克}} = P^2 + P^3$ 是无向相克五角星圈 $C_5^{(2)}$ 的邻接矩阵。两者特征值在实二次域 $\mathbb{Q}(\sqrt{5})$ 上由黄金分割比 $\varphi = \frac{1+\sqrt{5}}{2}$ 给出（分别具有非平凡特征值 $2\cos\frac{2\pi}{5} = \varphi - 1$ 与 $2\cos\frac{4\pi}{5} = -\varphi$），并在伽罗瓦自同构 $\sqrt{5} \mapsto -\sqrt{5}$（即群自同构 $A_2 : P \mapsto P^2$）下精确互换！
+   其中 $A_{\text{生}} = P + P^4$ 是无向相生五边形圈 $C_5^{(1)}$ 的邻接矩阵，$A_{\text{克}} = P^2 + P^3$ 是无向相克五角星圈 $C_5^{(2)}$ 的邻接矩阵。两者特征值在实二次域 $\mathbb{Q}(\sqrt{5})$ 上由黄金分割比 $\varphi = \frac{1+\sqrt{5}}{2}$ 给出：两者的谱相同，都是 $\{2,\; \varphi - 1,\; \varphi - 1,\; -\varphi,\; -\varphi\}$（其中 $2\cos\frac{2\pi}{5} = \varphi - 1$，$2\cos\frac{4\pi}{5} = -\varphi$）。区别在于同一个傅里叶模 $\chi_1(x) = e^{2\pi i x/5}$ 上，$A_{\text{生}}$ 取 $\varphi - 1$，$A_{\text{克}}$ 取 $-\varphi$；群自同构 $A_2 : P \mapsto P^2$ 把这两种分配互换，在特征值上表现为伽罗瓦自同构 $\sqrt{5} \mapsto -\sqrt{5}$（`NUM`）。
 :::
 
 算例 [@ex-xuan-ch03-s01-wuxing-cayley-automorphism-audit] 清晰表明，传统术数的“五亲（十神）”范畴并非随意拼凑的民俗标签，而是五阶循环群环 $\mathbb{Z}[\mathbb{Z}/5\mathbb{Z}]$ 在五维置换表示下的五个标准基底幂 $\{I_5, P, P^2, P^3, P^4\}$。
+
+算例第 3 款中的黄金特征值是数值手算。它们有一个不依赖小数近似的推论可以交给 Lean 检查：给相生五边形的每条边加权 $t$，问加权矩阵 $I_5 + t A_{\text{生}}$ 何时半正定。
+
+::: {.theorem #thm-xuan-ch03-s01-pentagon-circulant-semidefinite title="五边形循环矩阵半正定的多项式判据" lean="D5/S3/FiniteGroups/GroupAlgebra/PentagonCirculant.pentagonCirculant_posSemidef_iff"}
+设 $R$ 为带平凡星运算的严格有序交换环（例如 $\mathbb{Q}$ 或 $\mathbb{R}$），$t \in R$。记 $\operatorname{pentagonCirculant}(t)$ 为首行 $(1, t, 0, 0, t)$ 的 $5 \times 5$ 循环矩阵。则
+
+$$
+\operatorname{pentagonCirculant}(t) \text{ 半正定} \iff 0 \le 1 + 2t \;\wedge\; t^2 + t \le 1.
+$$
+:::
+
+::: {.proof}
+必要性用两个试验向量：全 $1$ 向量给出二次型值 $5(1 + 2t) \ge 0$；向量 $(-1, 1, -t, 0, t)$ 的二次型值经化简给出 $t^2 + t \le 1$。充分性先由矩阵对称得到厄米性，再把二次型乘以正数 $25(2 - t)$，写成五个平方项、$(1 - t - t^2)$ 乘一个平方和、以及 $5(2 - t)(1 + 2t)$ 乘坐标和平方之和；在两个条件下每一项都非负。完整证明由 Lean 内核检查。
+:::
+
+首行 $(1, t, 0, 0, t)$ 的循环矩阵正是 $I_5 + t(P + P^4) = I_5 + t A_{\text{生}}$。由算例第 3 款的谱，它的特征值是 $1 + 2t$ 与 $1 + t(\varphi - 1)$、$1 - t\varphi$（后两者各重两次），而 $t^2 + t \le 1$ 恰等价于 $-\varphi \le t \le \varphi^{-1}$（`手工推导`）。于是定理的阈值 $t = \varphi^{-1}$ 正是相生五边形最小特征值 $-\varphi$ 的痕迹。相克五角星 $A_{\text{克}} = P^2 + P^3$ 由置换 $A_2$ 共轭得到，$I_5 + t A_{\text{克}}$ 服从同一判据（`手工推导`）。
 
 
 ::: {.remark #rem-xuan-ch03-s01-hongfan-chunqiu-fanlu-history title="文献考据：从《尚书·洪范》“水火木金土”到《春秋繁露》生胜闭合圈的代数演进"}

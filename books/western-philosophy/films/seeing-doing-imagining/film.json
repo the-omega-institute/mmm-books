@@ -1,0 +1,30 @@
+{
+  "title": "Seeing, Doing, Imagining: Two Gaps in the Causal Ladder",
+  "title_zh": "看见、动手、想象：因果阶梯的两道裂缝",
+  "summary": "Two units, one switch, four tiny causal models: equal observations do not fix interventions, and equal interventions do not fix counterfactuals, as the Lean theorems of chapter 4 on Pearl's causal ladder state.",
+  "summary_zh": "两个个体、一个开关、四个微型因果模型：观察相同不能确定干预，干预相同也不能确定反事实，正如第四章关于珀尔因果阶梯的 Lean 定理所述。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:36",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · Boolean outcome tables, a three-rung causal ladder",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_intervention_counterfactual_chain",
+    "D5/S3/ConceptDynamics/Causal/ObservationInterventionCounterfactualChain.observation_kernel_strictness_witness",
+    "D5/S3/ConceptDynamics/Interventions/InterventionCounterfactualSeparation.intervention_strictly_weaker_than_counterfactual"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_seeing-doing-imagining_720p_narrated.mp4",
+    "cover": "western-philosophy_seeing-doing-imagining_cover.jpg"
+  }
+}

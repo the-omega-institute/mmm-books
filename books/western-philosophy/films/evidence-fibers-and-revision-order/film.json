@@ -1,0 +1,31 @@
+{
+  "title": "Evidence Fibers and the Order of Revision",
+  "title_zh": "证据纤维与修正次序",
+  "summary": "Why is knowledge more than justified true belief? Two worlds with the same evidence give an exact Gettier witness; knowledge is the part of P whose whole evidence fiber lies in P; and on three worlds, reset-on-conflict revision gives {1} or {1, 2} depending on the order of the evidence, as four Lean theorems of chapter 2 state.",
+  "summary_zh": "知识为何不只是得到辩护的真信念？证据相同的两个世界给出精确的盖梯尔见证；知识是整条证据纤维都落在 P 内的那部分；在三个世界上，冲突重置修正依证据次序得到 {1} 或 {1, 2}，正如第二章的四条 Lean 定理所述。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:59",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · two Gettier worlds in one evidence fiber, fiber knowledge on six worlds, revision paths on three worlds",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_iff",
+    "D5/S3/ConceptDynamics/Epistemic/GettierWitness.gettier_concrete_examples",
+    "D5/S3/ConceptDynamics/EpistemicOperators/FiberModalOperatorLaws.fiber_knowledge_and_possibility_operator_laws",
+    "D5/S3/ConceptDynamics/Revision/RevisionConflictNoncommutation.revision_conflict_noncommutation"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_evidence-fibers-and-revision-order_720p_narrated.mp4",
+    "cover": "western-philosophy_evidence-fibers-and-revision-order_cover.jpg"
+  }
+}

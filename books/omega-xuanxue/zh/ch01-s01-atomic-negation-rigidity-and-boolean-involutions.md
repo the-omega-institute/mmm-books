@@ -102,6 +102,20 @@ $$
 - 根据第 (3) 款，一旦状态空间从二元论域 $\Omega_{\mathrm{old}} = \{0, 1\}$ 扩张为包含新状态的 $\Omega_{\mathrm{new}}$（即 $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}} \neq \varnothing$），任何单点 $P = \{t\}$ 的相对否定都会额外吸纳新增区域 $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}}$，从而不再是单点集；
 - 根据第 (1) 款，任何包含 $3$ 个或更多状态的单一扁平集合都无法维持全局单点补集否定。因此，为了在多态系统中继续保持二元阴阳极性的完备对待，系统**不能**靠在同一个一维集合中简单堆砌第 $3, 4, \dots$ 个扁平状态，而**必须**采用笛卡尔乘积（张量积）$\mathrm{Bool} \times \mathrm{Bool} \times \cdots \times \mathrm{Bool} = \mathbb{F}_2^n$——让每一个独立的坐标轴（每一爻）各自维持严格的二元原子否定！这正是“太极生两仪，两仪生四象，四象生八卦”在代数上必须走 $2^1 \to 2^2 \to 2^3$ 乘积幂次阶梯的根本原因。
 
+第 (2) 款只说明翻转一步不会停在原处。若把阴阳互易看作逐拍推进的演化，还需要知道它回到原态要走几步：两步之内必然复归，而且两步已是最短的回归时间。
+
+::: {#thm-xuan-ch01-s01-boolean-flip-minimal-period-two .theorem lean="D5/S1/Dynamics/PeriodicOrbits/BooleanReversal.boolean_reversal_has_minimal_period_two" title="布尔翻转演化的精确最小周期二定理"}
+对任意布尔状态 $\mathrm{state} \in \mathrm{Bool}$，布尔否定映射 $\mathrm{Bool.not}$ 在该点的最小正周期恰为 $2$：
+
+$$
+\operatorname{Function.minimalPeriod}(\mathrm{Bool.not},\, \mathrm{state}) = 2.
+$$
+:::
+
+::: proof
+先对 $\mathrm{state} \in \{\mathrm{false}, \mathrm{true}\}$ 逐一计算，得到 $\mathrm{Bool.not}^{[2]}(\mathrm{state}) = \mathrm{state}$，即该点是 $2$-周期点，因而最小周期为正。若最小周期等于 $1$，该点就是 $\mathrm{Bool.not}$ 的不动点，与 $\mathrm{Bool.not}(b) \neq b$ 矛盾。最小周期整除 $2$、为正且不等于 $1$，故等于 $2$。完整证明由 Lean 内核检查。
+:::
+
 ---
 
 ## 1.1.4 二元两仪与三元集合上的单点补集对比手工算例
@@ -146,6 +160,6 @@ $$
 周敦颐在《太极图说》中写道：“太极动而生阳，动极而静，静而生阴，静极复动。一动一静，互为其根；分阴分阳，两仪立焉。”朱熹在《太极图说解》中注云：“静者为主而动者为客，动静无端，阴阳无始。”借助本节的形式化定理，我们可以清晰地解读这段经典话语中的三层代数意涵：
 
 1. **“动而生阳，静而生阴”与无不动点律（`neg_ne`、`bool_flip_has_no_fixed_point`）**：在现象分化层面，状态永远处于动（阳）或静（阴）的极性之中，不存在一个停留在二元状态空间内部的静止不动点（$\neg\exists b \in \mathrm{Bool},\, b = !b$）。
-2. **“动极而静，静极复动，互为其根”与自动对合律（`involutive`）**：阳之极限（否定）即是阴，阴之极限（再否定）复归于阳（$\mathrm{neg}(\mathrm{neg}(x)) = x$）。两仪并非两个孤立的实体，而是同一个对合算子 $\mathrm{neg}$ 相互生成的闭环。
+2. **“动极而静，静极复动，互为其根”与自动对合律（`involutive`）**：阳之极限（否定）即是阴，阴之极限（再否定）复归于阳（$\mathrm{neg}(\mathrm{neg}(x)) = x$）；由 [@thm-xuan-ch01-s01-boolean-flip-minimal-period-two]，这一“复动”的最短回归时间恰为两拍。两仪并非两个孤立的实体，而是同一个对合算子 $\mathrm{neg}$ 相互生成的闭环。
 3. **“分阴分阳，两仪立焉”与二元基数刚性（`card_eq_two`、`no_singletonComplementing_of_three_distinct`）**：由于唯独二元集合 $\{t, s\}$ 能够使“非动即静、非静即动”（$\Omega \setminus \{t\} = \{s\}$）严丝合缝地成立，两仪的“二”不是人为挑选的经验数字，而是单元素相对补集公理在逻辑上的唯一不动基数。
 :::

@@ -1,0 +1,31 @@
+{
+  "title": "The Only Opposite",
+  "title_zh": "唯一的对立",
+  "summary": "If every state has exactly one other state, there are exactly two states: the axiom of atomic negation forces an involution and a copy of the Booleans. On the four images, flipping both lines pairs the states into two orbits, the flipping readings are the orbit transversals, and the exclusive or of two flipping readings never changes, as the Lean theorems of chapter 1 state.",
+  "summary_zh": "若每个状态恰有一个异于自身的状态，就恰好只有两个状态：原子否定公理迫使否定成为对合，并使状态空间与布尔集一一对应。在四象上，两爻全变把状态配成两条轨道，翻转读数恰是轨道横截，两个翻转读数的异或保持不变，正如第一章的 Lean 定理所述。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:06",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · one opposite, two modes, four images, orbit transversals",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.involutive",
+    "D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool",
+    "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal",
+    "D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-xuanxue_only-opposite_720p_narrated.mp4",
+    "cover": "omega-xuanxue_only-opposite_cover.jpg"
+  }
+}
