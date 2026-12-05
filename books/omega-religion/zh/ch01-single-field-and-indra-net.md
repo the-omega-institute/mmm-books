@@ -93,7 +93,7 @@ $$
 讲解视频：取无明、触、妄想分别、爱取四个条件，十六个子集中恰有两组极小支集；单断触不够，同断触与妄想分别要移除两个，单断无明或爱取一个即足，因为移除集是割集当且仅当它命中每一组极小支集；再看三颗宝珠，三条局部法则在每处交叠都相容，八个全局状态却没有一个同时满足（[@thm-relig-ch01-alexandrov-dependency-and-support-realization]，[@thm-relig-ch01-dependent-fiber-and-gluing-obstruction]）。把宝珠互映读作同一本体的读出是诠释，不是定理。
 :::
 
-同一现象可以换成群值转移数据来叙述。设各宝珠在交叠处以群元 $t_{ij}$ 相互换算，形式化定理 `global_frame_iff_transition_coboundary`（**`LEAN ✓`**）证明：存在与全部转移相容的整体系数 $g$（$g_i = t_{ij}\,g_j$）当且仅当转移数据是某组局部单位的上边缘 $t_{ij} = u_i^{-1}u_j$。上边缘沿闭环相乘必然抵消为单位元，所以只要某条闭环上的转移乘积不是单位元，整体标架就不存在；这一步是由上边缘形式直接相乘得到的手工推导，下文算例二给出三宝珠的具体核算。
+同一现象可以换成群值转移数据来叙述。设各宝珠在交叠处以群元 $t_{ij}$ 相互换算，形式化定理 `global_frame_iff_transition_coboundary`（**`LEAN ✓`**）证明：存在与全部转移相容的整体系数 $g$（$g_i = t_{ij}\,g_j$）当且仅当转移数据是某组局部单位的上边缘 $t_{ij} = u_i^{-1}u_j$。固定一个底点 $x$，把在 $x$ 处的每个交叠 $(i, j)$ 读作一支从宝珠 $i$ 指向宝珠 $j$、增益为 $t_{ij}(x)$ 的箭头，上边缘条件就成了这张箭图上的势函数条件（这一步读法是`手工推导`）。形式化定理 `exists_potential_iff_closed_zigzag_holonomy_eq_one`（**`LEAN ✓`**）证明：势函数存在，当且仅当每条允许逆着箭头行走的闭合折线，其沿途转移之积（和乐，逆走一步取逆元）都是单位元。所以只要某个底点处有一条闭合折线的和乐不是单位元，整体标架就不存在；底空间只有一点时，全部闭合折线的和乐平凡也足以保证整体标架存在。下文算例二给出三宝珠的具体核算。
 
 ## 1.4 形式化定义、核心定理、手算算例与文献考据
 
@@ -131,8 +131,8 @@ $$
 第四，在 `source_cutset_hitting_duality` 中，若 $\mathrm{removed}$ 是源割集，则任何极小支集 $S$ 都不可能完全包含于剩余集 $\mathrm{univ} \setminus \mathrm{removed}$（否则由单调性知剩余集仍可证），故 $S \cap \mathrm{removed} \neq \emptyset$；反之，若剩余集仍可证，用 `Nat.find` 在 $\mathrm{univ} \setminus \mathrm{removed}$ 内部取基数最小的可证子集 $S_{\min}$，则 $S_{\min}$ 必为极小证明支集且与 $\mathrm{removed}$ 不相交，与全命中假设矛盾。由双向等价对基数集合取下确界 `sInf`，即得 `proofResilience` 与 `minimumHittingCardinality` 相等。完整证明由 Lean 内核检查。
 :::
 
-::: {#thm-relig-ch01-dependent-fiber-and-gluing-obstruction .theorem lean="D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence.whole_dependent_fiber_form D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary" title="规范依值纤维分解、局部相容律全局粘合阻断与整体标架上边缘判据定理"}
-关于局部读出纤维与全局状态重构，以下三项定理成立：
+::: {#thm-relig-ch01-dependent-fiber-and-gluing-obstruction .theorem lean="D5/S3/ConceptDynamics/Fibers/CanonicalDependentFiberEquivalence.whole_dependent_fiber_form D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary D5/S3/ConceptDynamics/Gluing/ZigzagHolonomyCoboundaryCriterion.potential_iff_forall_weight_eq_inv_mul D5/S3/ConceptDynamics/Gluing/ZigzagHolonomyCoboundaryCriterion.exists_potential_iff_closed_zigzag_holonomy_eq_one" title="规范依值纤维分解、局部相容律全局粘合阻断、整体标架上边缘判据与闭合折线和乐判据定理"}
+关于局部读出纤维与全局状态重构，以下五项定理成立：
 
 1. **规范依值纤维等价的记录与恢复律（`whole_dependent_fiber_form`）**：对于任意状态类型 $X$、读出目标类型 $B$ 与概念读出 $q : X \to B$，规范依值纤维等价映射 $\operatorname{canonicalDependentFiberEquiv}(q) : X \simeq \Sigma_{b:B}\operatorname{ConceptFiber}(q, b)$ 将任意状态 $x \in X$ 映射为其读出与自身纤维位置的依值对，而其逆映射则抹去读出记录并无损恢复原状态：
    $$
@@ -147,12 +147,21 @@ $$
    \Big(\exists g,\ \forall i, j, x,\ \mathrm{overlap}(i, j, x) \to g_i(x) = t_{ij}(x)\, g_j(x)\Big) \iff \Big(\exists u,\ \forall i, j, x,\ \mathrm{overlap}(i, j, x) \to t_{ij}(x) = u_i(x)^{-1}\, u_j(x)\Big),
    $$
    其中 $g, u : \mathrm{Index} \to \mathrm{Base} \to G$。
+4. **折线伸缩律（`potential_iff_forall_weight_eq_inv_mul`）**：设 $V$ 为任意箭图，每支箭头 $e : a \to b$ 带有群 $G$ 中的增益 $\gamma(e)$。折线是允许逆着箭头行走的路径：顺走箭头 $e$ 记增益 $\gamma(e)$，逆走记 $\gamma(e)^{-1}$（`signedGain`），折线 $p$ 的和乐 $\operatorname{hol}(p)$ 是沿途增益按行走次序之积。对任意 $f : V \to G$，下列两条等价：
+   $$
+   \Big(\forall (e : a \to b),\ \gamma(e) = f(a)^{-1} f(b)\Big) \iff \Big(\forall a, b \in V,\ \forall p : a \rightsquigarrow b,\ \operatorname{hol}(p) = f(a)^{-1} f(b)\Big).
+   $$
+5. **闭合折线和乐判据（`exists_potential_iff_closed_zigzag_holonomy_eq_one`）**：沿用第 4 项的记号，存在 $f : V \to G$ 使每支箭头满足 $\gamma(e) = f(a)^{-1} f(b)$，当且仅当每条闭合折线的和乐都是单位元：
+   $$
+   \Big(\exists f : V \to G,\ \forall (e : a \to b),\ \gamma(e) = f(a)^{-1} f(b)\Big) \iff \Big(\forall a \in V,\ \forall p : a \rightsquigarrow a,\ \operatorname{hol}(p) = 1\Big).
+   $$
 :::
 
 ::: proof
 在 `whole_dependent_fiber_form` 中，`canonicalDependentFiberEquiv` 由 Mathlib 的原语 `Equiv.sigmaFiberEquiv` 构造，其正向映射 `toFun x` 与逆映射 `invFun z` 在定义上直接化简为 $\langle q(x), \langle x, \mathrm{rfl}\rangle\rangle$ 与第一纤维分量 $z.2.1$，故两款等式均由定义自反性 `rfl` 直接证毕。
 在 `compatible_local_laws_can_lack_global_state` 中，对任意布尔值 $v \in \mathrm{Bool}$，由于 $(v, v) \in \mathrm{sameLaw}$ 且 $(v, \neg v), (\neg v, v) \in \mathrm{differentLaw}$（由 `Bool.not_ne_self` 保证），故 $\mathrm{sameLaw}$ 与 $\mathrm{differentLaw}$ 在 $\mathrm{Prod.fst}$ 与 $\mathrm{Prod.snd}$ 下的像集均等于全集 $\mathrm{Set.univ}$，三个边缘相等子句成立；另一方面，若存在全局三元组 $(s_1, s_2, s_3)$ 同时满足 $s_1 = s_2$、$s_2 = s_3$ 与 $s_1 \neq s_3$，则由等号传递性 `sameFirst.trans sameSecond` 得 $s_1 = s_3$，与 `differentOuter` 直接矛盾。
-在 `global_frame_iff_transition_coboundary` 中，两个方向都是取逆换元：由相容整体系数 $g$ 取 $u_i(x) = g_i(x)^{-1}$，在 $g_i = t_{ij}\,g_j$ 两边右乘 $g_j^{-1}$ 即得 $t_{ij} = u_i^{-1}u_j$；反之由 $u$ 取 $g_i(x) = u_i(x)^{-1}$，代入 $t_{ij} = u_i^{-1}u_j$ 后用群的结合律与消去律化简即得相容条件。完整证明由 Lean 内核检查。
+在 `global_frame_iff_transition_coboundary` 中，两个方向都是取逆换元：由相容整体系数 $g$ 取 $u_i(x) = g_i(x)^{-1}$，在 $g_i = t_{ij}\,g_j$ 两边右乘 $g_j^{-1}$ 即得 $t_{ij} = u_i^{-1}u_j$；反之由 $u$ 取 $g_i(x) = u_i(x)^{-1}$，代入 $t_{ij} = u_i^{-1}u_j$ 后用群的结合律与消去律化简即得相容条件。
+在 `potential_iff_forall_weight_eq_inv_mul` 中，正向对折线长度归纳：顺走箭头 $e : b \to c$ 乘上 $f(b)^{-1} f(c)$，逆走箭头 $e : c \to b$ 乘上 $\bigl(f(c)^{-1} f(b)\bigr)^{-1} = f(b)^{-1} f(c)$，相邻的 $f(b)$ 与 $f(b)^{-1}$ 抵消，从 $a$ 出发的累积和乐始终等于 $f(a)^{-1}$ 乘以当前终点处的 $f$ 值；反向把单支箭头看成长度为 1 的折线即得。在 `exists_potential_iff_closed_zigzag_holonomy_eq_one` 中，正向由伸缩律在闭合时取 $b = a$ 得 $f(a)^{-1} f(a) = 1$；反向在每个弱连通分量中取一个基点 $r$，令 $f(a)$ 为从 $r$ 到 $a$ 的某条折线的和乐，两条这样的折线拼成一条闭合折线，和乐为 $1$，所以 $f(a)$ 与所选折线无关，再沿箭头 $e : a \to b$ 延长一步即得 $f(b) = f(a)\, \gamma(e)$。完整证明由 Lean 内核检查。
 :::
 
 ::: {#ex-relig-ch01-twelve-links-cutset-and-three-jewel-gluing .example title="手算算例：四条件缘起支集的断灭最小命中集与三宝珠奇环粘合阻断"}
@@ -176,7 +185,7 @@ $$
    $$
    \omega(\mathcal{C}_3) = c_{12} + c_{23} - c_{13} \equiv 0 + 0 - 1 \equiv 1 \neq 0 \pmod 2.
    $$
-   任何全局状态都满足恒等式 $(x_1 - x_2) + (x_2 - x_3) - (x_1 - x_3) = 0$，故非零的环路障碍 $\omega(\mathcal{C}_3) = 1$ 直接阻断了任何全局截面 $(x_1, x_2, x_3)$ 的存在，复现了 `compatible_local_laws_can_lack_global_state` 的反例。换成乘法写法（`手工推导`）：取群 $\{+1, -1\}$、单点底空间与转移 $t_{12} = t_{23} = +1$、$t_{13} = -1$。若存在上边缘 $t_{ij} = u_i^{-1}u_j$，则 $t_{12}\,t_{23} = u_1^{-1}u_2\,u_2^{-1}u_3 = u_1^{-1}u_3 = t_{13}$，即 $+1 = -1$，矛盾；由 `global_frame_iff_transition_coboundary`，与这组转移相容的整体系数 $g$ 不存在。
+   任何全局状态都满足恒等式 $(x_1 - x_2) + (x_2 - x_3) - (x_1 - x_3) = 0$，故非零的环路障碍 $\omega(\mathcal{C}_3) = 1$ 直接阻断了任何全局截面 $(x_1, x_2, x_3)$ 的存在，复现了 `compatible_local_laws_can_lack_global_state` 的反例。换成乘法写法：取群 $\{+1, -1\}$、单点底空间与转移 $t_{12} = t_{23} = +1$、$t_{13} = -1$，把三个交叠读作箭头 $1 \to 2$、$2 \to 3$、$1 \to 3$（`手工推导`）。先顺走 $1 \to 2 \to 3$，再逆走箭头 $1 \to 3$ 回到宝珠 $1$，得到一条闭合折线，其和乐为 $t_{12}\,t_{23}\,t_{13}^{-1} = (+1)(+1)(-1) = -1 \neq +1$（`NUM`）。由 `exists_potential_iff_closed_zigzag_holonomy_eq_one`，这组转移不是上边缘；等价地，若有上边缘 $t_{ij} = u_i^{-1}u_j$，把 `potential_iff_forall_weight_eq_inv_mul` 用于折线 $1 \to 2 \to 3$ 得 $t_{12}\,t_{23} = u_1^{-1}u_3 = t_{13}$，即 $+1 = -1$，矛盾。再由 `global_frame_iff_transition_coboundary`，与这组转移相容的整体系数 $g$ 不存在。
 :::
 
 ::: {#rem-relig-ch01-fazang-pratityasamutpada-literature .remark title="文献考据：阿含缘起公式与法藏《华严五教章》《华严金师子章》的因陀罗网原典"}

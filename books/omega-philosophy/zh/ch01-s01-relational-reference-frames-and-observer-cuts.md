@@ -31,26 +31,33 @@
 
 定义 [@def-oph-ch01-s01-relational-frames-and-observer-quotients] 揭示了关系主义参照系的第一条核心法则：局部观察者无需诉诸任何外部绝对坐标，只要局部参照系之间的相对转换满足上边缘闭路无挠性（或者参照网络构成一棵连通树），局部比较就能严丝合缝地拼接为全局一致的相对坐标体系。
 
-::: {.theorem #thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization title="全局参照系上边缘充要判据、树状参照坐标平凡化与跨命名自然不变量定理" lean="D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary D5/S3/ConceptDynamics/Fibers/ConfigurationPathTransport.tree_coordinate_trivialization D5/S0/Naming/NaturalInvariant.naming_natural_invariant_iff_and_integer_witness"}
-在 Lean 4 形式化内核中，关于局部参照系粘合、树路径坐标传输与跨命名范畴不变量的以下三项定理成立：
+::: {.theorem #thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization title="全局参照系上边缘充要判据、树状参照坐标平凡化、跨命名自然不变量、闭合折线和乐判据与势函数分类定理" lean="D5/S3/ConceptDynamics/Gluing/GlobalFrameCoboundaryCriterion.global_frame_iff_transition_coboundary D5/S3/ConceptDynamics/Fibers/ConfigurationPathTransport.tree_coordinate_trivialization D5/S0/Naming/NaturalInvariant.naming_natural_invariant_iff_and_integer_witness D5/S3/ConceptDynamics/Gluing/ZigzagHolonomyCoboundaryCriterion.exists_potential_iff_closed_zigzag_holonomy_eq_one D5/S3/ConceptDynamics/Gluing/ZigzagHolonomyCoboundaryCriterion.potentials_eq_range_component_mul_and_injective"}
+在 Lean 4 形式化内核中，关于局部参照系粘合、树路径坐标传输、跨命名范畴不变量、闭合折线和乐与全局标架剩余自由度的以下五项定理成立：
 
 1. **全局参照系存在性的上边缘充要准则（`global_frame_iff_transition_coboundary`）**：对于重叠谓词 $\operatorname{overlap}$ 上的群值相对参照转移数据 $T : I \to I \to B \to G$，存在全局标架系数 $g$ 使得在一切重叠 $(i, j, x)$ 处 $g(i, x) = T(i, j, x) \cdot g(j, x)$，当且仅当存在局部单位族 $u$ 使得在一切重叠处 $T(i, j, x) = u(i, x)^{-1} u(j, x)$。
 2. **树状参照网络上的根坐标平凡化定理（`tree_coordinate_trivialization`）**：给定任意树图 $\mathcal{T}$、选定根参照点 $r$ 以及满足反向边互逆关系的边纤维等价族 $\{\tau_{u \to v} : F(u) \simeq F(v)\}$，必然存在从根纤维 $F(r)$ 到每一个顶点纤维 $F(v)$ 的一族坐标等价 $\{\Phi_v : F(r) \simeq F(v)\}_{v \in V}$，使得每一条有向边上的局部传输 $\tau_{u \to v}$ 在拉回至根坐标 $F(r)$ 后都严格化为恒等映射：
    $$\forall (u \to v) \in E,\qquad \Phi_v^{-1} \circ \tau_{u \to v} \circ \Phi_u = \operatorname{id}_{F(r)}.$$
 3. **跨命名范畴的自然不变量充要判据与整数常数见证（`naming_natural_invariant_iff_and_integer_witness`）**：对于任意命名范畴 $\mathcal{N}$ 与取值于类型的量值函子 $Q : \mathcal{N} \to \mathrm{Type}$，一族坐标赋值 $\{s_c \in Q(c)\}_{c \in \operatorname{Obj}(\mathcal{N})}$ 构成跨命名不变的自然截面（Section），当且仅当范畴中的每一个重命名态射 $f : c \to d$ 都将源命名下的值精确搬运为目标命名下的值（$Q(f)(s_c) = s_d$）；特别地，取值为整数集 $\mathbb{Z}$ 的常值函子恒具有将每一命名坐标统一赋为 $1 \in \mathbb{Z}$ 的非平凡自然不变量截面。
+4. **闭合折线和乐判据（`exists_potential_iff_closed_zigzag_holonomy_eq_one`）**：设 $V$ 为任意箭图，每支箭头 $e : a \to b$ 记录一次直接比较，带有群 $G$ 中的增益 $\gamma(e)$。折线是允许逆着箭头行走的路径：顺走箭头 $e$ 记增益 $\gamma(e)$，逆走记 $\gamma(e)^{-1}$（`signedGain`），折线 $p$ 的和乐 $\operatorname{hol}(p)$ 是沿途增益按行走次序之积。则存在顶点势函数 $f : V \to G$ 使每支箭头满足 $\gamma(e) = f(a)^{-1} f(b)$，当且仅当每条闭合折线的和乐都是单位元：
+   $$\Big(\exists f : V \to G,\ \forall (e : a \to b),\ \gamma(e) = f(a)^{-1} f(b)\Big) \iff \Big(\forall a \in V,\ \forall p : a \rightsquigarrow a,\ \operatorname{hol}(p) = 1\Big).$$
+5. **势函数的分量左乘分类（`potentials_eq_range_component_mul_and_injective`）**：沿用第 4 项的记号，设 $f$ 是一个势函数，$\pi_0(V)$ 为 $V$ 的弱连通分量集合，$[a]$ 为顶点 $a$ 所在的分量。对 $c : \pi_0(V) \to G$ 令 $\Phi(c)(a) := c([a])\, f(a)$。则全体势函数恰为 $\Phi$ 的像，且 $\Phi$ 是单射：
+   $$\{f' \mid \forall (e : a \to b),\ \gamma(e) = f'(a)^{-1} f'(b)\} = \{\Phi(c) \mid c : \pi_0(V) \to G\},\qquad \Phi \text{ 为单射}.$$
 :::
 
 ::: {.proof}
 1. 在 `GlobalFrameCoboundaryCriterion.lean` 中，若全局标架 $g$ 在重叠处满足 $g(i, x) = T(i, j, x) \cdot g(j, x)$，取局部单位 $u(i, x) := g(i, x)^{-1}$，右乘 $g(j, x)^{-1}$ 即得 $T(i, j, x) = g(i, x)\, g(j, x)^{-1} = u(i, x)^{-1} u(j, x)$；反之若在重叠处 $T(i, j, x) = u(i, x)^{-1} u(j, x)$，定义 $g(i, x) := u(i, x)^{-1}$，由结合律与逆元消去律知 $T(i, j, x) \cdot g(j, x) = u(i, x)^{-1} u(j, x) u(j, x)^{-1} = g(i, x)$。
 2. 在 `ConfigurationPathTransport.lean` 中，由于树图 $\mathcal{T}$ 中从根 $r$ 到任意顶点 $v$ 的无折返路径唯一，定义 $\Phi_v : F(r) \simeq F(v)$ 为沿该唯一路径的边等价复合。对任意有向边 $e : u \to v$，树路径唯一性意味着：要么从 $r$ 到 $v$ 的唯一路径由从 $r$ 到 $u$ 的路径尾接边 $e$ 而成（此时 $\Phi_v = \tau_{u \to v} \circ \Phi_u$），要么从 $r$ 到 $u$ 的路径尾接反向边 $e^{-1}$ 而成（利用反向边互逆性 $\tau_{v \to u} = \tau_{u \to v}^{-1}$ 仍得 $\Phi_v = \tau_{u \to v} \circ \Phi_u$）。两边左复合 $\Phi_v^{-1}$ 即得 $\Phi_v^{-1} \circ \tau_{u \to v} \circ \Phi_u = \operatorname{id}_{F(r)}$。
-3. 在 `NaturalInvariant.lean` 中，截面条件按定义展开即为对所有态射 $f : c \to d$ 的自然性传递方程 $Q(f)(s_c) = s_d$；当 $Q$ 为常值整数函子（对所有态射取恒等映射 $\operatorname{id}_{\mathbb{Z}}$）时，常值族 $s_c := 1$ 显然满足 $\operatorname{id}_{\mathbb{Z}}(1) = 1$。完整证明由 Lean 内核检查。
+3. 在 `NaturalInvariant.lean` 中，截面条件按定义展开即为对所有态射 $f : c \to d$ 的自然性传递方程 $Q(f)(s_c) = s_d$；当 $Q$ 为常值整数函子（对所有态射取恒等映射 $\operatorname{id}_{\mathbb{Z}}$）时，常值族 $s_c := 1$ 显然满足 $\operatorname{id}_{\mathbb{Z}}(1) = 1$。
+4. 在 `ZigzagHolonomyCoboundaryCriterion.lean` 中，正向来自折线伸缩律 `potential_iff_forall_weight_eq_inv_mul`：若 $\gamma(e) = f(a)^{-1} f(b)$，逆走一步的增益为 $f(b)^{-1} f(a)$，沿折线逐步相乘时相邻的 $f$ 两两抵消，得 $\operatorname{hol}(p) = f(a)^{-1} f(b)$，闭合时为 $1$。反向在每个弱连通分量中取一个基点 $r$，令 $f(a)$ 为从 $r$ 到 $a$ 的某条折线的和乐；两条这样的折线拼成一条闭合折线，其和乐为 $1$，所以 $f(a)$ 与所选折线无关，再沿箭头 $e : a \to b$ 延长一步即得 $f(b) = f(a)\, \gamma(e)$。
+5. 由第 4 项的伸缩等式，两个势函数 $f, f'$ 沿任一条从 $a$ 到 $b$ 的折线给出 $f(a)^{-1} f(b) = f'(a)^{-1} f'(b)$，即 $f'(a)\, f(a)^{-1} = f'(b)\, f(b)^{-1}$，所以 $a \mapsto f'(a)\, f(a)^{-1}$ 在每个弱连通分量上取常值，记为 $c([a])$，于是 $f' = \Phi(c)$；反之，箭头两端同属一个分量，因子 $c([a])$ 在 $\Phi(c)(a)^{-1}\, \Phi(c)(b)$ 中抵消，故 $\Phi(c)$ 仍是势函数。单射性：对分量 $K$ 中任一顶点 $a$，$c(K) = \Phi(c)(a)\, f(a)^{-1}$ 由 $\Phi(c)$ 唯一确定。完整证明由 Lean 内核检查。
 :::
 
-定理 [@thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization] 把“关系参照系如何取代绝对原点”拆解为三个紧密咬合的步骤：
+定理 [@thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization] 把“关系参照系如何取代绝对原点”拆解为四个紧密咬合的步骤：
 
 - 在任意无环的**参照生成树** $\mathcal{T}$ 上，观察者只需任意选定一个内部节点作为根点 $r$（类似于《墨经》中工匠选定一件基准母规），`tree_coordinate_trivialization` 就保证一切局部边转移在拉回根纤维后都化为恒等映射；
-- 当参照网络中出现**闭合比较回路**时，是否存在全局一致的相对坐标不再是一个形而上学猜测，而是由 `global_frame_iff_transition_coboundary` 完全归约为检验转移算子 $T(i, j)$ 是否构成无挠上边缘 $u(i)^{-1} u(j)$；
-- 一旦跨参照系的态射映射 $Q(f)$ 确定，`naming_natural_invariant_iff_and_integer_witness` 进一步刻画了哪些量值能够在一切命名变换下保持为自然截面不变量。
+- 当参照网络中出现**闭合比较回路**时，是否存在全局一致的相对坐标不再是一个形而上学猜测，而是由 `global_frame_iff_transition_coboundary` 完全归约为检验转移算子 $T(i, j)$ 是否构成无挠上边缘 $u(i)^{-1} u(j)$；把固定点处的重叠关系读作以参照系为顶点的箭图（`手工推导`），`exists_potential_iff_closed_zigzag_holonomy_eq_one` 又把这项检验化为逐条核对闭合折线的和乐是否为单位元；
+- 一旦跨参照系的态射映射 $Q(f)$ 确定，`naming_natural_invariant_iff_and_integer_witness` 进一步刻画了哪些量值能够在一切命名变换下保持为自然截面不变量；
+- 全局标架即使存在也不唯一：`potentials_eq_range_component_mul_and_injective` 表明，势函数的全部自由恰是在每个弱连通分量上整体左乘一个群元，且不同的左乘给出不同的势函数。把这一结论读作莱布尼茨在与克拉克的通信中“整个宇宙整体平移不可观测”论证的代数模型（`MODEL`）：在同一张连通的比较网络内，可观测的只是相对坐标 $f(a)^{-1} f(b)$，绝对零点的选取不携带可观测内容。
 
 ---
 
@@ -109,12 +116,12 @@
 
 ::: {.example #ex-oph-ch01-s01-three-frame-coboundary-and-observer-quotient title="三观察站 Z/4Z 参照转移上边缘检验、树坐标平凡化与单向密码置换的视角不对称核算"}
 **第一部分：三个局部观察站在模 4 循环群 $G = (\mathbb{Z}/4\mathbb{Z}, +)$ 上的参照系粘合（定理 [@thm-oph-ch01-s01-frame-coboundary-and-tree-trivialization]）。**
-设索引集 $I = \{1, 2, 3\}$ 代表三个局部观察站，相对相位转移数据 $T(i, j) \in \mathbb{Z}/4\mathbb{Z}$（加法记号下上边缘条件为 $T(i, j) = u(j) - u(i)$）分两种情形给出：
+设索引集 $I = \{1, 2, 3\}$ 代表三个局部观察站，相对相位转移数据 $T(i, j) \in \mathbb{Z}/4\mathbb{Z}$（加法记号下上边缘条件为 $T(i, j) = u(j) - u(i)$；引用第 4、5 项时，把 $\mathbb{Z}/4\mathbb{Z}$ 读作乘法群 $\operatorname{Multiplicative}(\mathbb{Z}/4\mathbb{Z})$，把每条比较边 $(i, j)$ 读作增益为 $T(i, j)$ 的箭头 $i \to j$，这一步读法是`手工推导`）分两种情形给出：
 
 1. **相容参照网络（树路径延伸为无挠闭路）**：设沿生成树 $1 \to 2 \to 3$ 的局部相对位移为 $T_{\mathrm{coh}}(1, 2) = \bar{1}$，$T_{\mathrm{coh}}(2, 3) = \bar{2}$，且闭路边取 $T_{\mathrm{coh}}(1, 3) = \bar{3}$。选定根点 $r = 1$ 的根坐标基准 $u(1) = \bar{0}$，按 `tree_coordinate_trivialization` 沿唯一树路径积分得：
    $$u(1) = \bar{0}, \qquad u(2) = u(1) + T_{\mathrm{coh}}(1, 2) = \bar{1}, \qquad u(3) = u(2) + T_{\mathrm{coh}}(2, 3) = \bar{3}.$$
-   检验闭路边：$u(3) - u(1) = \bar{3} - \bar{0} = \bar{3} = T_{\mathrm{coh}}(1, 3)$，所有 $T_{\mathrm{coh}}(i, j) = u(j) - u(i)$ 均成立。根据 `global_frame_iff_transition_coboundary`，尽管系统没有外部绝对零点，三个观察站仍能完美粘合为全局一致的相对参照系，且拉回至根点 $r = 1$ 后各树边传输皆化为恒等映射 $\bar{0}$。
-2. **受挫参照网络（非上边缘挠率障碍）**：若保持 $T_{\mathrm{frust}}(1, 2) = \bar{1}$，$T_{\mathrm{frust}}(2, 3) = \bar{2}$，但直接比对边测得 $T_{\mathrm{frust}}(1, 3) = \bar{0} \ne \bar{3}$，则沿三角形回路 $1 \to 2 \to 3 \to 1$ 的净相位和为 $\bar{1} + \bar{2} - \bar{0} = \bar{3} \ne \bar{0}$。因为任何上边缘沿闭合回路的伸缩和必为 $\bar{0}$，`global_frame_iff_transition_coboundary` 立即判定该网络不存在全局相容标架。
+   检验闭路边：$u(3) - u(1) = \bar{3} - \bar{0} = \bar{3} = T_{\mathrm{coh}}(1, 3)$，所有 $T_{\mathrm{coh}}(i, j) = u(j) - u(i)$ 均成立。根据 `global_frame_iff_transition_coboundary`，尽管系统没有外部绝对零点，三个观察站仍能完美粘合为全局一致的相对参照系，且拉回至根点 $r = 1$ 后各树边传输皆化为恒等映射 $\bar{0}$。三站同属一个弱连通分量，由 `potentials_eq_range_component_mul_and_injective`，满足 $T_{\mathrm{coh}}(i, j) = u(j) - u(i)$ 的全部 $u$ 恰为整体平移 $u + \bar{c}$（$\bar{c} \in \mathbb{Z}/4\mathbb{Z}$），共 4 组，分别对应根点基准 $u(1)$ 的 4 种取法。
+2. **受挫参照网络（非上边缘挠率障碍）**：若保持 $T_{\mathrm{frust}}(1, 2) = \bar{1}$，$T_{\mathrm{frust}}(2, 3) = \bar{2}$，但直接比对边测得 $T_{\mathrm{frust}}(1, 3) = \bar{0} \ne \bar{3}$，则沿三角形回路 $1 \to 2 \to 3 \to 1$ 的净相位和为 $\bar{1} + \bar{2} - \bar{0} = \bar{3} \ne \bar{0}$。这条回路先顺走箭头 $1 \to 2$、$2 \to 3$，再逆走箭头 $1 \to 3$，是一条和乐为 $\bar{3} \neq \bar{0}$ 的闭合折线。由 `exists_potential_iff_closed_zigzag_holonomy_eq_one`，这组转移不是上边缘；再由 `global_frame_iff_transition_coboundary`，该网络不存在全局相容标架。
 
 **第二部分：四状态空间 $X = \{0, 1, 2, 3\}$ 上的观察者等价核、划分拓扑与有界资源非对称性（定理 [@thm-oph-ch01-s01-observer-readout-and-cut-reconstruction] 与 [@thm-oph-ch01-s01-partition-topology-and-resource-asymmetry]）。**
 在 $X = \{0, 1, 2, 3\}$ 上考察四个概念/观察者：模 2 奇偶读出 $q_{\mathrm{par}}(x) = x \bmod 2$，半区读出 $q_{\mathrm{half}}(x) = \lfloor x / 2 \rfloor$，联合读出 $q_{\mathrm{join}} = \operatorname{conceptJoin}(q_{\mathrm{par}}, q_{\mathrm{half}})$，以及轮换置换读出 $\pi(x) = (x + 1) \bmod 4$（设正向步进代价 $\operatorname{cost}(\pi) = 1$，而逆向回退需连走三步 $\operatorname{cost}(\pi^{-1}) = 3$，预算取 $B = 1$）：
