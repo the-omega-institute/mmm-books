@@ -137,9 +137,9 @@ function selfLoop(cx, cy, col, a, lw = 2.5) {
 const CW = 62;
 function cell(cx, cy, v, a, o = {}) {
   if (a <= 0.003) return;
-  const col = o.col || (v ? C.cyan : C.dim);
-  box(cx - CW / 2 + 4, cy - CW / 2 + 4, CW - 8, CW - 8, col, a * (v || o.col ? 1 : 0.5), o.col ? 2.5 : 1.5, v ? rgba(o.col || C.cyan, 0.2) : null);
-  txt(String(v), cx, cy + 10, { size: 26, fam: F.mono, w: 700, align: 'center', c: v ? C.white : C.dim, a });
+  const col = o.col || (v ? C.cyan : C.dim), w = o.w || CW;
+  box(cx - w / 2 + 4, cy - w / 2 + 4, w - 8, w - 8, col, a * (v || o.col ? 1 : 0.5), o.col ? 2.5 : 1.5, v ? rgba(o.col || C.cyan, 0.2) : null);
+  txt(String(v), cx, cy + 10 * w / CW, { size: 26 * w / CW, fam: F.mono, w: 700, align: 'center', c: v ? C.white : C.dim, a });
 }
 /* a partition of the four states as a row of boxes; classes joined by a bracket */
 const STRIP = { x0: 700, w: 200, gap: 26 };
@@ -156,7 +156,7 @@ function strip(y, classes, a, label, sub, o = {}) {
       stLabel(SP.byKey(k), pos(k) + STRIP.w / 2, y + 8, 26, a);
     });
     if (cl.length > 1) {
-      const xs = cl.map(k => pos(k) + STRIP.w / 2), yb = y + 42;
+      const xs = cl.map(k => pos(k) + STRIP.w / 2), yb = y + 40 + 12 * ci;
       line(Math.min(...xs), yb, Math.max(...xs), yb, col, a, 3);
       xs.forEach(px => line(px, y + 26, px, yb, col, a, 3));
     }
@@ -193,7 +193,7 @@ SCENES.open = S => {
   txt('≠', 960, 690, { size: 54, fam: F.math, w: 700, align: 'center', c: C.mag, a: next });
   const b = Q(S, 1, 'Mandukya Upanishad', 0.6) * out;
   runs([['Māṇḍūkya: jāgrat · svapna · suṣupti   ', F.math], ['醒 · 梦 · 熟睡', F.zh]], W / 2, 790, { size: 24, align: 'center', c: C.argued, a: b });
-  runs([['Yogācāra: bīja   ', F.math], ['唯识 · 种子', F.zh]], W / 2, 836, { size: 24, align: 'center', c: C.argued, a: Q(S, 1, 'hidden seeds', 0.6) * out });
+  runs([['Yogācāra: bīja   ', F.math], ['唯识 · 种子', F.zh]], W / 2, 836, { size: 24, align: 'center', c: C.argued, a: Q(S, 1, 'Yogacara explains', 0.6) * out });
 };
 
 /* ---------- the model: seed gives rise to surface, both perfume the seed ---------- */
@@ -220,12 +220,12 @@ SCENES.model = S => {
   box(X1 - 55, T1 - 50, 110, 100, C.cyan, g, 2, rgba(C.cyan, 0.12));
   txt('e′', X1, T1 + 14, { size: 40, fam: F.math, w: 700, align: 'center', c: C.cyan, a: g });
   arrow(X0 + 40, T0 + 56, X1 - 40, T1 - 56, C.white, g, 2.5);
-  txt('生起 · gives rise', 470, 470, { size: 18, fam: F.zh, w: 700, c: C.white, a: g });
+  txt('生起 · gives rise', X1 + 20, T1 - 84, { size: 18, fam: F.zh, w: 700, c: C.white, a: g });
   arrow(X0, T0 + 56, X0, T1 - 92, C.mag, pf, 2.5);
   arrow(X1 - 30, T0 + 56, X0 + 22, T1 - 92, C.mag, pf * 0.8, 2);
   ring(X0, T1 - 74, 16, C.mag, pf, 2);
   txt('⊕', X0, T1 - 66, { size: 24, fam: F.math, w: 700, align: 'center', c: C.mag, a: pf });
-  txt('熏习 · perfumes', X0 - 150, T1 - 110, { size: 18, fam: F.zh, w: 700, c: C.mag, a: pf });
+  txt('熏习 · perfumes', X0 - 24, T1 - 110, { size: 18, fam: F.zh, w: 700, align: 'right', c: C.mag, a: pf });
   txt('F(s, e) = (s ⊕ e, s)', 700, T1 + 12, { size: 34, fam: F.math, w: 700, c: C.white, a: pf });
   /* the update table, computed */
   const x = 1100, tb = Q(S, 1, 'perfume the next seed', 0.6, 0.6) * out;
@@ -252,9 +252,9 @@ SCENES.itinerary = S => {
   const u = S.u, out = fadeOut(S);
   badgeQ(S, [[0, null, 'computed'], [3, 'Lean proves', 'lean']]);
   const a0 = clamp(u / 0.6) * out, x0 = 330, y0 = 320, dy = 84;
-  txt('n', 220, y0 - 76, { size: 22, fam: F.math, w: 700, align: 'center', c: C.dim, a: a0 });
-  txt('itin x (n) = q(Fⁿ x)', x0 - 30, 228, { size: 26, fam: F.math, w: 700, c: C.white, a: a0 });
-  for (let n = 0; n < SP.N; n++) txt(String(n), x0 + n * CW, y0 - 76, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.dim, a: a0 });
+  txt('n', 220, y0 - 50, { size: 22, fam: F.math, w: 700, align: 'center', c: C.dim, a: a0 });
+  txt('itin x (n) = q(Fⁿ x)', x0 - 30, 212, { size: 26, fam: F.math, w: 700, c: C.white, a: a0 });
+  for (let n = 0; n < SP.N; n++) txt(String(n), x0 + n * CW, y0 - 50, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.dim, a: a0 });
   const focus = Q(S, 1, 'one, one, zero', 0.5) * out, shift = Q(S, 2, 'Step once first', 0.5) * out;
   SP.X.forEach((x, k) => {
     const y = y0 + k * dy, it = SP.itin(x), hot = SP.key(x) === '11' ? focus : SP.key(x) === '01' ? shift : 0;
@@ -266,17 +266,17 @@ SCENES.itinerary = S => {
   /* the shift, cell by cell */
   const px = 1080, pa = shift;
   panel(px, 230, 660, 420, pa, C.cyan, 'SHIFT · 移位');
-  const c0 = px + 150, it11 = SP.itin([1, 1]), it01 = SP.itin([0, 1]), rm = Q(S, 2, 'minus its first entry', 0.5) * out;
-  txt('itin (1,1)', px + 24, 330, { size: 20, fam: F.mono, w: 700, c: C.white, a: pa });
-  it11.slice(0, 8).forEach((v, n) => cell(c0 + n * 62, 320, v, pa, n === 0 && rm > 0 ? { col: C.mag } : {}));
-  if (rm > 0) { line(c0 - 22, 298, c0 + 22, 342, C.mag, rm, 3); line(c0 - 22, 342, c0 + 22, 298, C.mag, rm, 3); }
-  txt('tail', px + 24, 450, { size: 20, fam: F.mono, w: 700, c: C.mag, a: rm });
-  it11.slice(1, 8).forEach((v, n) => cell(c0 + n * 62, 440, v, rm));
-  txt('itin F(1,1)', px + 24, 560, { size: 20, fam: F.mono, w: 700, c: C.white, a: rm });
-  txt('= itin (0,1)', px + 24, 586, { size: 18, fam: F.mono, w: 700, c: C.dim, a: rm });
-  it01.slice(0, 7).forEach((v, n) => cell(c0 + n * 62, 560, v, rm));
+  const c0 = px + 210, sw = 56, it11 = SP.itin([1, 1]), it01 = SP.itin([0, 1]), rm = Q(S, 2, 'minus its first entry', 0.5) * out;
+  txt('itin (1,1)', px + 24, 328, { size: 20, fam: F.mono, w: 700, c: C.white, a: pa });
+  it11.slice(0, 8).forEach((v, n) => cell(c0 + n * sw, 320, v, pa, n === 0 && rm > 0 ? { col: C.mag, w: 52 } : { w: 52 }));
+  if (rm > 0) { line(c0 - 18, 302, c0 + 18, 338, C.mag, rm, 3); line(c0 - 18, 338, c0 + 18, 302, C.mag, rm, 3); }
+  txt('tail', px + 24, 433, { size: 20, fam: F.mono, w: 700, c: C.mag, a: rm });
+  it11.slice(1, 8).forEach((v, n) => cell(c0 + n * sw, 425, v, rm, { w: 52 }));
+  txt('itin F(1,1)', px + 24, 528, { size: 20, fam: F.mono, w: 700, c: C.white, a: rm });
+  txt('= itin (0,1)', px + 24, 556, { size: 18, fam: F.mono, w: 700, c: C.dim, a: rm });
+  it01.slice(0, 7).forEach((v, n) => cell(c0 + n * sw, 530, v, rm, { w: 52 }));
   const ok = at(S, 2, 0.5, 1.6) * out;
-  txt(`equal at all ${SP.N - 1} places checked here`, px + 24, 628, { size: 18, fam: F.mono, w: 700, c: C.cyan, a: ok });
+  txt('equal entry by entry · computed here', px + 24, 616, { size: 18, fam: F.mono, w: 700, c: C.cyan, a: ok });
   const l = at(S, 3, 0.5) * out;
   txt('itin (F x) = tail (itin x)', px, 740, { size: 30, fam: F.math, w: 700, c: C.white, a: l });
   leanChip(px, 800, GID.shift, Q(S, 3, 'Lean proves', 0.5, 0.2) * out, 22);
@@ -293,9 +293,9 @@ SCENES.kernel = S => {
   });
   const now = Q(S, 0, 'right now both surfaces', 0.5) * out, part = Q(S, 1, 'they part', 0.5) * out;
   box(x0 - CW / 2, ys[0] - CW / 2 - 6, CW, ys[1] - ys[0] + CW + 12, C.now, now, 2.5);
-  txt('same now', x0, ys[1] + 66, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.now, a: now });
+  txt('same now', x0 - CW / 2, ys[1] + 66, { size: 18, fam: F.mono, w: 700, c: C.now, a: now });
   box(x0 + CW / 2, ys[0] - CW / 2 - 6, CW, ys[1] - ys[0] + CW + 12, C.mag, part, 2.5);
-  txt('part', x0 + CW, ys[1] + 66, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.mag, a: part });
+  txt('part', x0 + CW, ys[0] - 46, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.mag, a: part });
   const sd = Q(S, 1, 'Only the hidden seed', 0.5) * out;
   txt('seed 0  vs  seed 1 · 种子不同', x0 + 6 * CW, ys[1] + 66, { size: 18, fam: F.zh, w: 700, c: C.mag, a: sd });
   /* the partitions */
@@ -303,12 +303,12 @@ SCENES.kernel = S => {
   strip(580, SP.ker1, Q(S, 2, 'pulled back one step', 0.5) * out, '(F × F)⁻¹ ker q', '下一刻 · next');
   const both = Q(S, 4, 'split all four', 0.5) * out;
   if (both > 0) line(150, 650, 1600, 650, C.dim, both, 1.5);
-  strip(710, SP.ker01, both, '∩', '两核之交 · both', { single: true });
+  strip(710, SP.ker01, both, 'both · 两核之交', 'ker q ∩ (F × F)⁻¹ ker q', { single: true });
   txt(`${SP.ker01.length} classes of 1 · computed here`, 1600, 800, { size: 20, fam: F.mono, w: 700, align: 'right', c: C.cyan, a: both });
   /* the theorem */
   const l = at(S, 3, 0.5) * out;
-  txt('ker (itin) = ⋂ₙ (Fⁿ × Fⁿ)⁻¹ ker q', 1060, 270, { size: 30, fam: F.math, w: 700, c: C.white, a: l });
-  leanChip(1060, 336, GID.kernel, Q(S, 3, 'Lean proves', 0.5, 0.2) * out, 20);
+  txt('ker (itin) = ⋂ₙ (Fⁿ × Fⁿ)⁻¹ ker q', 990, 270, { size: 30, fam: F.math, w: 700, c: C.white, a: l });
+  leanChip(990, 336, GID.kernel, Q(S, 3, 'Lean proves', 0.5, 0.2) * out, 19);
 };
 
 /* ---------- no beginning: periodic points and predecessor chains ---------- */
@@ -327,14 +327,14 @@ SCENES.cycle = S => {
   });
   SP.X.forEach(x => node(x, ...FPOS[SP.key(x)], a0, C.white));
   const back = Q(S, 1, 'traced back forever', 0.6) * out;
-  runs([['(0,1) ← (1,1) ← (1,0) ← (0,1) ← (1,1) ← ⋯', F.math]], 180, 740, { size: 26, c: C.white, a: back });
-  txt(`periodic: ${SP.periodic(SP.F).length} of 4 · computed here`, 180, 782, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: back });
+  runs([['(0,1) ← (1,1) ← (1,0) ← (0,1) ← (1,1) ← ⋯', F.math]], 180, 716, { size: 26, c: C.white, a: back });
+  txt(`periodic: ${SP.periodic(SP.F).length} of 4 · computed here`, 180, 756, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: back });
   const l = Q(S, 2, 'exactly when it is periodic', 0.5) * out;
-  txt('endless predecessor chain  ⇔  periodic   (finite Y)', 180, 830, { size: 24, fam: F.math, w: 700, c: C.white, a: l });
-  leanChip(180, 880, GID.chain, Q(S, 2, 'Lean proves', 0.5, 0.2) * out, 20);
+  txt('endless predecessor chain  ⇔  periodic   (finite Y)', 180, 802, { size: 24, fam: F.math, w: 700, c: C.white, a: l });
+  leanChip(180, 852, GID.chain, Q(S, 2, 'Lean proves', 0.5, 0.2) * out, 20);
   /* the forgetful rule */
   const g = Q(S, 3, 'forgetful rule', 0.6) * out;
-  if (g > 0) line(980, 260, 980, 860, C.dim, g * 0.6, 1.5);
+  if (g > 0) line(980, 260, 980, 840, C.dim, g * 0.6, 1.5);
   txt('G(s, e) = (0, s) · 会遗忘的规则', 1060, 236, { size: 28, fam: F.zh, w: 700, c: C.white, a: g });
   SP.X.forEach(x => {
     const k = SP.key(x), [cx, cy] = GPOS[k], [tx, ty] = GPOS[SP.key(SP.G(x))];
@@ -343,13 +343,13 @@ SCENES.cycle = S => {
   });
   const np = Q(S, 3, 'no predecessor', 0.5) * out;
   SP.X.forEach(x => node(x, ...GPOS[SP.key(x)], g, SP.key(x) === '11' ? C.mag : C.white, { hot: SP.key(x) === '11' && np > 0 }));
-  txt('no predecessor', 1150, 690, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.mag, a: np });
+  txt('no predecessor', 1150, 684, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.mag, a: np });
   const br = Q(S, 4, 'breaks after one step', 0.5) * out;
-  runs([['layer 1 of (0,1) = {(1,0), (1,1)}', F.math]], 1060, 760, { size: 22, c: C.white, a: br });
-  runs([['layer 2 of (0,1) = ∅', F.math]], 1060, 796, { size: 22, c: C.mag, a: br });
+  runs([['layer 1 of (0,1) = {(1,0), (1,1)}', F.math]], 1060, 732, { size: 22, c: C.white, a: br });
+  runs([['layer 2 of (0,1) = ∅', F.math]], 1060, 768, { size: 22, c: C.mag, a: br });
   const np2 = Q(S, 4, 'Neither is periodic', 0.5) * out;
-  txt(`periodic: only (0,0) · computed here`, 1060, 832, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: np2 });
-  leanChip(1060, 880, GID.layer, np2, 20);
+  txt(`periodic: only (0,0) · computed here`, 1060, 804, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: np2 });
+  leanChip(1060, 852, GID.layer, np2, 20);
 };
 
 /* ---------- the reading: argued ---------- */
@@ -373,6 +373,12 @@ SCENES.reading = S => {
     txt('↔', x + 250, y, { size: 22, fam: F.math, w: 700, c: C.dim, a: ra });
     runs(r, x + 290, y, { size: 22, c: C.argued, a: ra });
   });
+  /* reprise: the surface kernel is coarser than the itinerary kernel; the gap is the seed */
+  const rp = clamp(u / 0.6) * (1 - at(S, 1, 0.5)) * out;
+  txt(`ker q: ${SP.ker0.length} classes`, 180, 320, { size: 30, fam: F.math, w: 700, c: C.cyan, a: rp });
+  txt(`ker (itin): ${SP.kerItin.length} classes`, 180, 376, { size: 30, fam: F.math, w: 700, c: C.white, a: rp });
+  txt('computed here', 180, 414, { size: 18, fam: F.mono, w: 700, c: C.dim, a: rp });
+  runs([['the gap is the seed · 差别在种子 · ', F.zh], ['ālaya', F.math]], 180, 490, { size: 26, c: C.argued, a: Q(S, 0, 'store consciousness', 0.5) * (1 - at(S, 1, 0.5)) * out });
   /* the verse */
   const v = Q(S, 1, 'realm without beginning', 0.6) * out;
   panel(180, 230, 760, 330, v, C.argued, 'QUOTED BY ASAṄGA · 无著《摄大乘论》引');
