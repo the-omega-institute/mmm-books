@@ -31,7 +31,7 @@
     ], "cues": [{"line": 0, "at": 3.4, "kind": "chime"}]},
     {"id": "context", "name": "CONTEXTS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
       ["Traditions still read one classic differently.", "各传统读同一部经典，仍会读出不同的意义。"],
-      ["Lean exhibits two contexts with the same text and the same rule whose fixed meanings differ, because reader, background and goal differ.", "Lean 给出两个语境：文本与规则都相同，读者、背景与目标不同，不动意义也就不同。"],
+      ["Lean exhibits two contexts with the same text and the same rule whose fixed meanings differ, because reader, background and goal differ.", "Lean 给出两个语境：文本、规则相同，读者、背景、目标不同，不动意义也不同。"],
       ["By definition in Lean, an objective claim must supply a common factor that every contextual fixed meaning maps to.", "按 Lean 中的定义，客观断言须给出共同因子，各语境的不动意义都映到它。"],
       ["Read this way, the Confucian swap, Mohist impartial care and Kant's universal law share one factor: a rule that sees only orbits.", "如此读来，儒家对调、墨家兼爱与康德的普遍法则共享一个因子：只看轨道的规则。"]
     ]},

@@ -303,7 +303,7 @@ SCENES.strip = S => {
   badgeQ(S, [[0, null, 'computed'], [2, 'Lean proves', 'lean']]);
   const q0 = clamp(u / 0.5) * out;
   txt('for each prime p in the list P:', 160, 236, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: q0 });
-  txt('while  p ∣ m  and  (m / p) · x ≡ 0,   m ← m / p', 160, 284, { size: 34, fam: F.math, w: 700, c: C.white, a: Q(S, 0, 'divide by a prime factor', 0.6) * out });
+  txt('while  p ∣ m  and  (m / p) · x ≡ 0,   m ← m / p', 160, 284, { size: 34, fam: F.math, w: 700, c: C.white, a: Q(S, 0, 'divide out a prime', 0.6) * out });
   const L1 = lineAt(S, 1), q1 = at(S, 1, 0.5) * out;
   txt(`x = ${PEEL.x} in ℤ/${PEEL.m}   ·   P = [${PEEL.P.join(', ')}], the primes of ${PEEL.m}`, 160, 360, { size: 24, fam: F.mono, w: 700, c: C.dim, a: q1 });
   const vals = [PEEL.m].concat(PEEL.tests.map(z => z.to)), xs = vals.map((_, i) => 260 + i * 340), y = 450;

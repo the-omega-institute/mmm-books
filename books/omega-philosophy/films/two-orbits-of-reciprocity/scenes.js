@@ -244,7 +244,7 @@ SCENES.swaps = S => {
   const u = S.u, O = ORB, out = clamp((S.d - u) / 0.5);
   badgeFrom(S, [[0, null, 'computed'], [2, 'Lean proves', 'lean']]);
   const a = at(S, 0, 0.6) * out;
-  O.SW.forEach((s, k) => chip(660 + k * 300, 220, 220, 50, s.name, SWC[k], a * clamp((u - phraseAt(S, 0, 'three swaps') - 0.3 * k) / 0.4), 24));
+  O.SW.forEach((s, k) => chip(660 + k * 300, 220, 220, 50, s.name, SWC[k], a * clamp((u - lineAt(S, 0).s - 0.8 - 0.7 * k) / 0.4), 24));
   /* the swap graph: even permutations left, odd right; each swap joins them */
   const ga = Q(S, 1, 'Composing swaps', 0.6) * out, lx = 760, rx = 1160, ys = [330, 460, 590];
   const pos = {};
@@ -257,11 +257,11 @@ SCENES.swaps = S => {
   const reach = Q(S, 1, 'reaches all six permutations', 0.5);
   Object.entries(pos).forEach(([k, [x, y]]) => {
     const d = O.depth.get(k), shown = reach > 0 ? 1 : d === 0 ? 1 : 0.35;
-    node(x, y, k, ga * shown, d === 0 ? C.now : C.white, 42, 24);
+    node(x, y, k, a * shown, d === 0 ? C.now : C.white, 42, 24);
     txt(`depth ${d}`, x + (x < 960 ? -100 : 100), y + 8, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.dim, a: ga * reach });
   });
-  txt('even', lx, 270, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.dim, a: ga });
-  txt('odd', rx, 270, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.dim, a: ga });
+  txt('even', lx, 276, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.dim, a });
+  txt('odd', rx, 276, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.dim, a });
   txt(`reached ${O.depth.size} = 3!`, 1480, 470, { size: 30, fam: F.mono, w: 700, align: 'center', c: C.now, a: reach * out });
   /* the chain of equivalences */
   const la = at(S, 2, 0.6) * out;

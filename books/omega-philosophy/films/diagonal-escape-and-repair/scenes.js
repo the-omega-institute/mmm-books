@@ -190,7 +190,7 @@ SCENES.diagonal = S => {
   /* each row disagrees with the twisted diagonal at its own entry */
   const { x0, y0, c } = CG;
   DG.A.forEach(r => ring(x0 + r * c + c / 2, y0 + r * c + c / 2, c * 0.42, C.mag, hit * a0 * (0.5 + 0.5 * Math.sin(u * 4) ** 2), 3));
-  const rx = 900;
+  const rx = 930;
   txt(`diag g  =  ( g(0,0), g(1,1) )  =  ${pairW(d)}`, rx, 320, { size: 34, fam: F.math, w: 700, c: C.now, a: dg });
   txt('¬ 0 = 1,    ¬ 1 = 0', rx, 392, { size: 30, fam: F.math, w: 700, c: C.white, a: tw0 * out });
   txt(`diagonal(¬, g)  =  ( ¬ ${d[0]}, ¬ ${d[1]} )  =  ${pairW(t)}`, rx, 464, { size: 34, fam: F.math, w: 700, c: C.mag, a: tw0 * out });
@@ -220,7 +220,7 @@ function miniTile(g, x, y, a, hl) {
 SCENES.escape = S => {
   const u = S.u, out = clamp((S.d - u) / 0.6);
   badgeQ(S, [[0, null, 'computed'], [1, 'Lean has checked', 'lean']]);
-  const L0 = lineAt(S, 0), h0 = phraseAt(S, 0, 'every one of the sixteen');
+  const L0 = lineAt(S, 0), h0 = phraseAt(S, 0, 'all sixteen');
   let n = 0;
   DG.ALL.forEach((g, k) => {
     const c = k % 4, r = Math.floor(k / 4), x = TL4.x0 + c * (TL4.w + TL4.gx), y = TL4.y0 + r * (TL4.h + TL4.gy);
@@ -238,7 +238,7 @@ SCENES.escape = S => {
   line(rx, 284, rx + 640, 284, C.dim, tb, 1.2);
   [['¬ y = 1 − y', DG.TW.neg], ['id y = y', DG.TW.id], ['const 0', DG.TW.zero], ['const 1', DG.TW.one]].forEach(([name, f], k) => {
     const y = 326 + k * 42, fp = DG.fixedPoints(f), col = fp.length ? C.white : C.mag;
-    [name, fp.length ? fp.join(', ') : 'none', String(DG.nEscaped(f))].forEach((s, j) => txt(s, cols[j], y, { size: 26, fam: F.math, w: 700, c: col, a: tb * Q(S, 0, 'every one of the sixteen', 0.5, 0.25 * k) }));
+    [name, fp.length ? fp.join(', ') : 'none', String(DG.nEscaped(f))].forEach((s, j) => txt(s, cols[j], y, { size: 26, fam: F.math, w: 700, c: col, a: tb * Q(S, 0, 'all sixteen', 0.5, 0.25 * k) }));
   });
   const lc = Q(S, 1, 'Lean has checked', 0.5) * out;
   leanChip(rx, 580, 'D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree', lc);
@@ -251,8 +251,8 @@ SCENES.escape = S => {
 SCENES.landing = S => {
   const u = S.u, out = clamp((S.d - u) / 0.6);
   badgeQ(S, [[0, null, 'computed'], [1, 'Lean has checked', 'lean']]);
-  const a0 = at(S, 0, 0.6) * out, dg = Q(S, 0, 'The diagonal is zero, zero', 0.6) * out, cat = Q(S, 0, 'row zero catches it', 0.6) * out;
-  const fx = Q(S, 1, 'leaves the value fixed', 0.6) * out;
+  const a0 = at(S, 0, 0.6) * out, dg = Q(S, 0, 'the diagonal is zero, zero', 0.6) * out, cat = Q(S, 0, 'row zero catches it', 0.6) * out;
+  const fx = Q(S, 1, 'changes nothing', 0.6) * out;
   txt('twist  f = id,   catalog  g₀ ≡ 0', 230, 210, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: a0 });
   catalog(G0, a0, { diag: dg, name: 'g₀' });
   const d = DG.diag(DG.TW.id, G0), y = strip(d, dg, C.cyan, 'diagonal(id, g₀)');
@@ -262,10 +262,10 @@ SCENES.landing = S => {
   const P = t => [x0 - 16 - 120 * Math.sin(Math.PI * t), lerp(y + c / 2, y0 + c / 2, t)];
   curve(t => P(t * cat), 40, C.cyan, cat * 0.9, 2.5);
   if (cat > 0.95) { const [x1, y1] = P(0.95), [x2, y2] = P(1); arrow(x1, y1, x2, y2, C.cyan, cat, 2.5); }
-  txt('= g₀(0)', x0 - 146, y0 + c + 70, { size: 28, fam: F.math, w: 700, align: 'right', c: C.cyan, a: cat });
+  txt('= g₀(0)', x0 - 156, y0 + c + 70, { size: 28, fam: F.math, w: 700, align: 'right', c: C.cyan, a: cat });
   /* the fixed point at row 0's own entry */
   ring(x0 + c / 2, y0 + c / 2, c * 0.44, C.now, fx * 0.95, 4);
-  const rx = 900;
+  const rx = 930;
   txt('id : y ↦ y', rx, 320, { size: 30, fam: F.math, w: 700, c: C.white, a: a0 });
   txt(`diagonal(id, g₀)  =  ${pairW(d)}  =  g₀(0)`, rx, 392, { size: 34, fam: F.math, w: 700, c: C.cyan, a: cat });
   txt(`id( g₀(0, 0) )  =  ${DG.TW.id(G0[0][0])}  =  g₀(0, 0)`, rx, 470, { size: 34, fam: F.math, w: 700, c: C.now, a: fx, ab: 1 });
@@ -304,7 +304,7 @@ SCENES.carry = S => {
   /* the witness: same word now, different word next */
   outline(XS[0] - 92, SY - 62, XS[1] - XS[0] + 184, NY - SY + 112, C.mag, cw * 0.9, 3);
   txt(`q(s₀) = q(s₁) = ${CR.q[0]},   but   q(F s₀) = ${CR.qF[0]}  ≠  ${CR.qF[1]} = q(F s₁)`, W / 2, 750, { size: 32, fam: F.math, w: 700, align: 'center', c: C.white, a: sp });
-  stamp('CARRY WITNESS', 1420, 630, Q(S, 2, 'carry witness', 0.4) * out, C.mag, 30, -0.05);
+  stamp('CARRY WITNESS', W / 2, 836, Q(S, 2, 'carry witness', 0.4) * out, C.mag, 30, -0.03);
 };
 
 /* ---------- the synthesis (q, q ∘ F) ---------- */
@@ -357,12 +357,12 @@ SCENES.closure = S => {
   CR.X.forEach(x => chip(BX[x], DY, 130, 72, CR.K[x], C.cyan, ba, 34, F.disp));
   CR.X.forEach(x => txt(SL(x), BX[x], DY + 76, { size: 28, fam: F.math, w: 700, align: 'center', c: C.dim, a: ba }));
   txt(`carries: ${CR.carries(CR.K, CR.F, CR.K).length}`, 1000, 450, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 2, 'no carry either', 0.5) * out });
-  txt(`q_const(s₀) = q_const(s₂),  yet  q(s₀) = ${CR.q[0]} ≠ ${CR.q[2]} = q(s₂)`, 1000, 492, { size: 22, fam: F.mono, w: 700, c: C.mag, a: Q(S, 2, 'can no longer tell', 0.5) * out });
+  txt(`q_const(s₀) = q_const(s₂),  yet  q(s₀) = ${CR.q[0]} ≠ ${CR.q[2]} = q(s₂)`, 1000, 492, { size: 22, fam: F.mono, w: 700, c: C.mag, a: Q(S, 2, 'cannot tell', 0.5) * out });
   /* lower: the Lean rule, which gives way to the reading in line 3 */
   const arg = at(S, 3, 0.7), la = out * (1 - arg);
   const lc = Q(S, 1, 'Lean has checked', 0.5) * la;
   leanChip(300, 600, 'D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence', lc, 22);
-  txt('(∀ x y, ¬ carry)   ⟺   ker q = ker (q, q∘F)   ⟺   q ∘ F factors through q', 300, 668, { size: 28, fam: F.math, w: 700, c: C.white, a: Q(S, 1, 'one-step closure', 0.5) * la });
+  txt('(∀ x y, ¬ carry)   ⟺   ker q = ker (q, q∘F)   ⟺   (q x = q y → q (F x) = q (F y))', 300, 668, { size: 28, fam: F.math, w: 700, c: C.white, a: Q(S, 1, 'one-step closure', 0.5) * la });
   txt('(∃ carry)   ⟺   ker (q, q∘F)  <  ker q', 300, 728, { size: 28, fam: F.math, w: 700, c: C.white, a: Q(S, 1, 'strictly shrinks the kernel', 0.5) * la });
   txt(`here: ${fmtBlocks(CR.q)} → ${fmtBlocks(CR.syn)} · checked here for every q and F on three states`, 300, 784, { size: 21, fam: F.mono, c: C.dim, a: Q(S, 1, 'strictly shrinks the kernel', 0.5, 0.4) * la });
   /* the reading: argued, not checked */
@@ -388,18 +388,20 @@ SCENES.close = S => {
 
 /* ---------- poster ---------- */
 FILM.poster = () => {
-  const t = 40.0, si = 1;
+  const t = 40.0, si = 1, keep = Object.assign({}, CG);
   background(t, TL.scenes[si], si, 6);
+  Object.assign(CG, { x0: 300, y0: 200, c: 120 });
   catalog(G1, 1, { diag: 1 });
   strip(DG.diag(DG.TW.neg, G1), 1, C.mag, 'diagonal(¬, g)');
   DG.A.forEach(r => ring(CG.x0 + r * CG.c + CG.c / 2, CG.y0 + r * CG.c + CG.c / 2, CG.c * 0.42, C.mag, 0.9, 3));
-  txt(DATA.film.title_zh, 1270, 340, { size: 104, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
-  txt(DATA.film.title.toUpperCase(), 1270, 430, { size: 34, fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 3 });
-  txt('diagonal f g  ∉  range g', 1270, 540, { size: 42, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
-  txt(`${DATA.book.code} · FILM`, 1270, 620, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
+  Object.assign(CG, keep);
+  txt(DATA.film.title_zh, 1250, 300, { size: 96, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
+  txt(DATA.film.title.toUpperCase(), 1250, 380, { size: 28, fam: F.orb, w: 900, align: 'center', c: C.white, ab: 2, ls: 2 });
+  txt('diagonal f g  ∉  range g', 1250, 480, { size: 40, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
+  txt(`${DATA.book.code} · FILM`, 1250, 560, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
   bloom(0.55);
-  leanList(1270, 720, 1, { align: 'center', size: 19, gap: 38 });
-  txt(`${DATA.book.title.zh} · ${DATA.book.title.en}`, W / 2, 1000, { size: 28, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
+  leanList(W / 2, 740, 1, { align: 'center', size: 19, gap: 38 });
+  txt(`${DATA.book.title.zh} · ${DATA.book.title.en}`, W / 2, 960, { size: 28, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
   hud(t, 1200, si, TL.scenes[si]);
   post(3);
 };

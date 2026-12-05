@@ -25,16 +25,16 @@
     ], "cues": [{"line": 0, "at": 4.6, "kind": "stamp"}]},
     {"id": "fixed", "name": "NO FIXED PHASE", "lead": 0.5, "tail": 0.7, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
       ["Multiplying by two, three or four moves every phase except zero.", "乘 2、乘 3 或乘 4，都移动除 0 以外的每个相位。"],
-      ["Lean proves the general rule: in a group of prime order, an automorphism other than the identity fixes only the identity element.", "Lean 证明了一般规律：在素数阶群中，非恒等的自同构只固定单位元。"],
+      ["Lean proves the general rule: in a group of prime order, an automorphism other than the identity fixes only the identity.", "Lean 证明了一般规律：在素数阶群中，非恒等的自同构只固定单位元。"],
       ["Mod six, multiplying by five also fixes three, because six is not prime.", "模 6 时，乘 5 还会固定 3，因为 6 不是素数。"]
     ], "cues": [{"line": 1, "at": 3.0, "kind": "stamp"}]},
     {"id": "strip", "name": "PEEL THE PRIMES", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.9, 0.6, 0.5], "lines": [
-      ["To find an exact period, start from any time that brings an element back, and divide by a prime factor while it still comes back.", "要求精确周期：从任一使元素回到原点的时刻出发，只要仍能回到原点，就除去一个素因子。"],
+      ["To find an exact period, start from any return time and divide out a prime while the element still returns.", "要求精确周期：从任一回归时刻出发，只要元素仍能回归，就除去一个素因子。"],
       ["Take twelve in a cycle of sixty. Sixty, thirty, fifteen and five all bring it back to zero, but one does not, so its order is five.", "在六十步的循环中取 12：60、30、15、5 都使它回到 0，而 1 不行，所以它的阶是 5。"],
       ["Lean proves that when the list of primes covers every prime factor, the peeling always stops at the exact order.", "Lean 证明：只要素数清单覆盖全部素因子，剥离必定恰好停在精确的阶上。"]
     ], "cues": [{"line": 2, "at": 3.0, "kind": "stamp"}]},
     {"id": "model", "name": "READING", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.5, 0.4, 0.2, 0.2], "lines": [
-      ["Zero is wood only because we chose to start at wood, and the meanings given to feeding and overcoming belong to the tradition, not to the theorems.", "0 是木，只因我们选择从木开始；赋予相生相克的种种含义属于传统，而不属于定理。"],
+      ["Zero is wood only because we started there, and the meanings of feeding and overcoming belong to the tradition, not to the theorems.", "0 是木，只因我们从木开始数；相生相克的种种含义属于传统，而不属于定理。"],
       ["What is proved is the arithmetic: one cycle of five, seen in two ways.", "被证明的是算术：同一个五阶循环，两种看法。"]
     ]},
     {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
