@@ -146,6 +146,7 @@ const DRV = [
 const CARD_X = [180, 710, 1240], CW = 470, CY0 = 220, CH = 560;
 function car(x, y, col, a) {
   if (a <= 0) return;
+  fillBox(x - 44, y - 34, 88, 48, C.bg, a * 0.9);
   box(x - 44, y - 16, 88, 30, col, a, 2, rgba(col, 0.22));
   box(x - 24, y - 34, 44, 18, col, a, 1.6, rgba(col, 0.12));
   dot(x + 46, y - 2, 9, 'w', a * 0.9);
@@ -169,7 +170,7 @@ SCENES.drivers = S => {
     const a = show[i] * out, x0 = CARD_X[i], cx = x0 + CW / 2;
     if (a <= 0) return;
     panel(x0, CY0, CW, CH, a, ctrlCol(C0[i]), `DRIVER ${d.id} · 司机 ${d.id}`);
-    txt('BRAKE CHECK · 刹车检查', x0 + 30, CY0 + 92, { size: 20, fam: F.zh, w: 700, c: C.dim, a });
+    txt('BRAKES · 刹车', x0 + 30, CY0 + 92, { size: 22, fam: F.zh, w: 700, c: C.dim, a });
     chip(x0 + CW - 100, CY0 + 85, 150, 44, d.brake, ctrlCol(C0[i]), a * ctrl[i], 22);
     const cv = CV[C0[i]];
     chip(cx, CY0 + 160, 300, 54, `${cv.toUpperCase()} · ${ZH[cv]}`, ctrlCol(C0[i]), a * ctrl[i], 26, F.zh);
@@ -180,7 +181,7 @@ SCENES.drivers = S => {
     if (i === 1) {
       const px = x0 + 330, py = ry - 90 + 90 * eo(ped);
       dot(px, py, 13, 'w', a * clamp(ped * 3));
-      if (hit > 0) { ring(px - 30, ry, 20 + 70 * eo(hit), C.mag, a * (1 - hit * 0.6), 3); }
+      if (hit > 0) { ring(px - 30, ry, 16 + 44 * eo(hit), C.mag, a * (1 - hit * 0.6), 3); }
     }
     txt(`${d.outEn} · ${d.outZh}`, cx, CY0 + 410, { size: 26, fam: F.zh, w: 700, align: 'center', c: i === 1 ? C.mag : C.cyan, a: a * outA[i] });
     const v = LV[E0[i]];
@@ -261,7 +262,7 @@ SCENES.descent = S => {
   txt('from B', (GN.cx + GN.lx) / 2, (GN.cy[0] + GN.ly[1]) / 2 + 42, { size: 22, fam: F.mono, w: 700, align: 'center', c: C.mag, a: gB });
   if (bad > 0) box(GN.cx - 132, GN.cy[0] - 38, 264, 76, C.now, bad, 3);
   txt('g(Reckless) would need two values', 180, 770, { size: 26, fam: F.mono, w: 700, c: C.now, a: bad });
-  stamp('NO SUCH g', 640, 840, Q(S, 1, 'No such rule exists', 0.4, 0.3) * out, C.mag, 40, -0.05);
+  stamp('NO SUCH RULE', 600, 840, Q(S, 1, 'No such rule exists', 0.4, 0.3) * out, C.mag, 40, -0.05);
   /* line 2: the criterion */
   const pa = at(S, 2, 0.6) * out;
   if (pa > 0) {
@@ -305,19 +306,19 @@ SCENES.fair = S => {
     if (k === 2) return;   /* A–C is drawn as an arc */
     const x1 = NODE.x[p] + NODE.r + 8, x2 = NODE.x[q] - NODE.r - 8;
     if (joined[k]) line(x1, NODE.y, x2, NODE.y, C.mag, j, 4);
-    else dashed(x1, NODE.y, x2, NODE.y, C.dim, j * 0.8, 1.5);
+    else dashed(x1, NODE.y, x2, NODE.y, C.dim, j * 0.8 * (1 - 0.7 * Q(S, 1, 'C stays alone', 0.6)), 1.5);
   });
   const sameC = Q(S, 0, 'share a control', 0.6) * out;
   txt('same control', (NODE.x[0] + NODE.x[1]) / 2, NODE.y - 22, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.mag, a: sameC });
-  txt('no shared value', (NODE.x[1] + NODE.x[2]) / 2, NODE.y - 22, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.dim, a: sameC });
+  txt('no shared value', (NODE.x[1] + NODE.x[2]) / 2, NODE.y - 22, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.dim, a: sameC * (1 - Q(S, 1, 'C stays alone', 0.6)) });
   /* line 1: the two classes */
   const h1 = Q(S, 1, 'A and B fall', 0.6) * out, h2 = Q(S, 1, 'C stays alone', 0.6) * out;
   if (h1 > 0) box(NODE.x[0] - 110, NODE.y - 80, NODE.x[1] - NODE.x[0] + 220, 230, C.mag, h1, 2.5, rgba(C.mag, 0.05));
-  if (h2 > 0) box(NODE.x[2] - 110, NODE.y - 80, 220, 230, C.cyan, h2, 2.5, rgba(C.cyan, 0.05));
+  if (h2 > 0) box(NODE.x[2] - 90, NODE.y - 80, 180, 230, C.cyan, h2, 2.5, rgba(C.cyan, 0.05));
   const fa = XS.filter((_, i) => FAIR0[i] === FAIR0[0]), fc = XS.filter((_, i) => FAIR0[i] === FAIR0[2]);
   txt(`{${fa.join(', ')}} · ${CV[C0[0]]}`, (NODE.x[0] + NODE.x[1]) / 2, NODE.y + 196, { size: 26, fam: F.mono, w: 700, align: 'center', c: C.mag, a: h1 });
   txt(`{${fc.join(', ')}} · ${CV[C0[2]]}`, NODE.x[2], NODE.y + 196, { size: 26, fam: F.mono, w: 700, align: 'center', c: C.cyan, a: h2 });
-  txt(`${NCLASS} classes from ${XS.length} cases`, 180, 680, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 1, 'Two classes are left', 0.5) * out });
+  txt(`${NCLASS} classes from ${XS.length} cases`, 180, 668, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 1, 'Two classes are left', 0.5) * out });
   /* right: the relation, pair by pair */
   const ra = at(S, 0, 0.6, 0.2) * out;
   if (ra > 0) {
@@ -337,15 +338,15 @@ SCENES.fair = S => {
   if (ta > 0) {
     const x = 1130, y = 530;
     panel(x, y, 590, 230, ta, C.lean, 'FAIR QUOTIENT · 公正商');
-    txt('fair = h ∘ e  and  fair = g ∘ c', x + 30, y + 84, { size: 28, fam: F.math, w: 700, c: C.white, a: ta * Q(S, 2, 'this quotient', 0.5) });
-    txt(`g(${CV[0]}) = {${fa.join(', ')}} · g(${CV[1]}) = {${fc.join(', ')}}`, x + 30, y + 124, { size: 20, fam: F.mono, w: 700, c: C.dim, a: ta * Q(S, 2, 'this quotient', 0.5) });
-    txt("k = h′ ∘ e,  k = g′ ∘ c  ⇒  k = f ∘ fair", x + 30, y + 186, { size: 26, fam: F.math, w: 700, c: C.lean, a: ta * Q(S, 2, 'the finest coarsening', 0.5) });
+    txt('fair = h ∘ e  and  fair = r ∘ c', x + 30, y + 84, { size: 28, fam: F.math, w: 700, c: C.white, a: ta * Q(S, 2, 'this quotient', 0.5) });
+    txt(`r(${CV[0]}) = {${fa.join(', ')}} · r(${CV[1]}) = {${fc.join(', ')}}`, x + 30, y + 124, { size: 20, fam: F.mono, w: 700, c: C.dim, a: ta * Q(S, 2, 'this quotient', 0.5) });
+    txt("k = h′ ∘ e,  k = r′ ∘ c  ⇒  k = f ∘ fair", x + 30, y + 186, { size: 26, fam: F.math, w: 700, c: C.lean, a: ta * Q(S, 2, 'the finest coarsening', 0.5) });
   }
-  leanChip(1130, 820, GID.fair, Q(S, 2, 'Lean proves', 0.5, 0.4) * out);
+  leanChip(180, 850, GID.fair, Q(S, 2, 'Lean proves', 0.5, 0.4) * out);
   /* line 3: the Kantian reading is ours */
   const ma = Q(S, 3, 'Reading it as', 0.6) * out;
-  txt('MODEL · blame the reckless will, not the outcome', 180, 770, { size: 26, fam: F.mono, w: 700, c: C.argued, a: ma });
-  txt('模型诠释 · 追究鲁莽意愿本身，而非结果', 180, 812, { size: 24, fam: F.zh, w: 700, c: C.argued, a: ma });
+  txt('MODEL · blame the reckless will, not the outcome', 180, 736, { size: 26, fam: F.mono, w: 700, c: C.argued, a: ma });
+  txt('模型诠释 · 追究鲁莽意愿本身，而非结果', 180, 776, { size: 24, fam: F.zh, w: 700, c: C.argued, a: ma });
 };
 
 /* ---------- closing card ---------- */

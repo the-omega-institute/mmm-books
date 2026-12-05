@@ -1,15 +1,43 @@
 {
   "voice": "af_heart",
   "speed": 0.94,
-  "say": {},
-  "music": {"bpm": 80, "progression": "a-minor"},
+  "say": {"Lean": "Leen", "A A": "ay ay", "A B": "ay bee", "B B": "bee bee", "word A": "word ay", "word B": "word bee", "shows A": "shows ay", "shows B": "shows bee", "concept q": "concept cue", "Aufhebung": "owf-hay-boong"},
+  "music": {"bpm": 78, "progression": "a-minor"},
   "scenes": [
-    {"id": "open", "name": "OPEN", "lead": 1.5, "tail": 0.8, "lines": [
-      ["Diagonal Escape and Minimal Repair.", "对角逃逸与最小修复。"],
-      ["Replace these lines with the narration. Each pair is the English line and its Chinese subtitle.", "把这些句子换成旁白：每一对是英文旁白和对应的中文字幕。"]
+    {"id": "open", "name": "SELF-READING", "lead": 2.6, "tail": 0.6, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["A mind that catalogs all of its own judgments must sooner or later read the row about itself.", "一个为自己的全部判断编目的心智，迟早要读到描述它自己的那一行。"],
+      ["Does that self-reading land on a stable fixed point, or escape every catalog?", "这次自读会着陆为稳定的不动点，还是逃出一切目录？"]
     ]},
-    {"id": "close", "name": "LEDGER", "lead": 0.6, "tail": 2.5, "lines": [
-      ["Every result marked Lean is kernel-checked and frozen in trureturing.", "凡标 Lean 的结论，都已由内核检验并冻结在 trureturing 中。"]
-    ]}
+    {"id": "diagonal", "name": "TWIST", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.2, 0.2], "lines": [
+      ["Take two addresses, zero and one. Row zero of the catalog reads zero, zero, and row one reads one, one.", "取两个地址 0 与 1。目录 g 的第 0 行读作 (0, 0)，第 1 行读作 (1, 1)。"],
+      ["Read down the diagonal to get zero, one, then twist it with negation: one, zero.", "沿对角线读出 (0, 1)，再用否定扭转，得到 (1, 0)。"],
+      ["That row appears nowhere in the catalog. The twisted diagonal has escaped.", "目录里没有这一行：扭转对角线逃逸了。"]
+    ], "cues": [{"line": 2, "at": 2.4, "kind": "stamp"}]},
+    {"id": "escape", "name": "NO FIXED POINT", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.8, 0.8, 0.4, 0.4], "lines": [
+      ["This is no accident. Negation has no fixed point, and every one of the sixteen two-by-two catalogs escapes it.", "这不是巧合：否定没有不动点，16 张 2×2 目录无一不被它逃出。"],
+      ["Lean has checked the general law: a twist with no fixed point escapes every catalog, finite or not.", "Lean 已检验一般定律：没有不动点的扭转，逃出任何目录，无论有限与否。"]
+    ], "cues": [{"line": 1, "at": 0.4, "kind": "chime"}]},
+    {"id": "landing", "name": "FIXED POINT", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Now let the twist be the identity, and fill the catalog with zeros. The diagonal is zero, zero, and row zero catches it.", "现在让扭转取恒等，目录全填 0。对角线是 (0, 0)，被第 0 行接住。"],
+      ["Where that row reads itself, the twist leaves the value fixed. Lean has checked that a caught diagonal always lands on a fixed point.", "在这一行读自己的位置上，扭转让值保持不动。Lean 已检验：被接住的对角线必然着陆于不动点。"]
+    ], "cues": [{"line": 1, "at": 0.6, "kind": "chime"}]},
+    {"id": "carry", "name": "CARRY", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.9, 0.9, 0.6, 0.5], "lines": [
+      ["Now let the world move. State s zero flows to s one, s one flows to s two, and s two stays.", "现在让世界动起来：s₀ 流向 s₁，s₁ 流向 s₂，s₂ 停留。"],
+      ["A coarse concept q gives s zero and s one the word A, and gives s two the word B.", "粗概念 q 给 s₀ 与 s₁ 同一个词 A，给 s₂ 词 B。"],
+      ["One step on, s zero still shows A, but s one shows B. Same word now, different word next: that pair is a carry witness.", "一步之后，s₀ 仍显示 A，s₁ 却显示 B。此刻同词，下一刻异词：这一对就是进位见证。"]
+    ], "cues": [{"line": 2, "at": 5.2, "kind": "impact"}]},
+    {"id": "repair", "name": "SYNTHESIS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["The repair reads two words at once, now and next. s zero gets A A, s one gets A B, and s two gets B B.", "修复同时读两个词：此刻与下一步。s₀ 得 (A, A)，s₁ 得 (A, B)，s₂ 得 (B, B)。"],
+      ["It keeps the old cut and settles the next step, and Lean has checked that it is the least repair that does both.", "它保留旧切分，也决定了下一步；Lean 已检验，它是兼顾两者的最小修复。"]
+    ], "cues": [{"line": 1, "at": 4.6, "kind": "stamp"}]},
+    {"id": "closure", "name": "CLOSURE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Push the repaired concept one more step: A A goes to A B, A B to B B, and B B stays. No carry remains.", "再把修复后的概念推进一步：(A, A) 到 (A, B)，(A, B) 到 (B, B)，(B, B) 不动。不再有进位。"],
+      ["Lean has checked the general rule: no carry is one-step closure, and a carry exists exactly when the repair strictly shrinks the kernel.", "Lean 已检验一般法则：无进位即一步闭合；进位存在，当且仅当修复使核严格收缩。"],
+      ["A blind observer that gives every state one word has no carry either, but it can no longer tell s zero from s two.", "给每个状态同一个词的盲观察者同样没有进位，却再也分不清 s₀ 与 s₂。"],
+      ["Hegel called such a step Aufhebung: negate, preserve, lift. The Book of Changes says: at the limit, change; change brings passage, and passage lasts.", "黑格尔称之为扬弃：否定、保存、提升。《易传》则说：穷则变，变则通，通则久。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Observers, Self-Reference, and Comparative Philosophy. Chapter three.", "《观察者、自指与东西比较哲学》· 第三章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
   ]
 }

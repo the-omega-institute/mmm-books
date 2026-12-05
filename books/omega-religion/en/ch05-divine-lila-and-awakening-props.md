@@ -7,6 +7,10 @@ Whenever sacred covenants, monastic vows, and canonical scriptures are instantia
 1. **The Tension Between External Letter and Future Obligations (Letter versus Spirit)**: Why can no externally verifiable ritual interface, literal legal code, or rote lookup copying of past precedents (`tableCopy`) ever exhaust the true ethical and soteriological obligations that emerge in future contexts? This is the central question shared by Jeremiah 31:31-34 ("I will put my law within them, and I will write it on their hearts"), the Pauline contrast between the letter and the spirit, and the Buddhist **Parable of the Raft** in the *Alagaddūpama Sutta* (*Majjhima Nikāya* 22) and the *Diamond Sūtra* (*Vajracchedikā*).
 2. **The Transmission of Testimonial Faith and Epistemic Trust**: Along a multi-stage chain from prophetic or awakened realization to scriptural redaction, commentary, and communal reception, under what exact conditions do typed epistemic trust and historical reputation compose without losing the soteriological target?
 
+::: {.film src="letter-and-witness"}
+Animation: a vow read as an assumption-guarantee contract, where the stronger contract with a wider assumption and a tighter guarantee keeps every promise of the weaker one; on the four states of rite $a$ and sincerity $b$, each of the four contracts that read only the rite misjudges two states and none implements the sincerity target; along a chain of witness, the summary $\mathrm{reportC}(a, b) = a$ still recovers the outward scope but loses the inner target ([@thm-relig-ch05-contract-refinement-and-letter-incompleteness], [@thm-relig-ch05-testimonial-trust-composition-and-sufficiency]).
+:::
+
 This chapter brings the formal concept dynamics of **assumption-guarantee contract refinement**, **future obligation incompleteness**, **retrospective lookup non-anticipation failure**, and **typed trust composition and reputation sufficiency** to bear on comparative theology, establishing machine-verified models for covenant, the Parable of the Raft, and testimonial faith.
 
 ---

@@ -7,6 +7,10 @@
 1. **仪文字句与未来义务的张力（Letter versus Spirit）**：为什么仅凭外在可核验的礼仪动作、字面条文或既往判例查表拷贝（`tableCopy`），永远无法穷尽未来涌现的真实伦理与解脱义务？这正是《耶利米书》31:31–34“将律法写在心上”的新约神学、保罗“字句叫人死，精意叫人活”以及佛教《中部·蛇喻经》（*Alagaddūpama Sutta*, MN 22）与《金刚经》**“筏喻（Parable of the Raft）”**共同聚焦的结构性问题。
 2. **跨世代见证与信靠的传递（Testimonial Faith and Trust Composition）**：从先知、佛陀或祖师的亲证，到经典结集、注疏传译与信众信受，认知信靠（Epistemic Trust）与历史声誉（Reputation）在什么精确条件下才能沿多级报告链复合传递而不失落救度目标？
 
+::: {.film src="letter-and-witness"}
+动画：把誓愿看作假设—保证契约，放宽假设、收紧保证的强契约守住弱契约的每一项承诺；在礼仪 $a$ 与诚意 $b$ 的四个状态上，只读礼仪的四个契约各误判两个状态，没有一个实现诚意目标；见证链的简报 $\mathrm{reportC}(a, b) = a$ 仍能恢复外在范围，却丢失了内在目标（[@thm-relig-ch05-contract-refinement-and-letter-incompleteness]、[@thm-relig-ch05-testimonial-trust-composition-and-sufficiency]）。
+:::
+
 本章将概念动力学中的**契约精化（Contract Refinement）**、**未来义务不完备性**、**回溯查表非预见性破缺**以及**带类型信任复合与声誉充分性判据**引入比较神学，为盟约、筏喻与见证信靠建立经 Lean 内核验证的形式化模型。
 
 ---

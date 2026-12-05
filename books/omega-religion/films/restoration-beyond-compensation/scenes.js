@@ -26,7 +26,7 @@ const RB = (() => {
     p.rest = p.rows.filter(r => r.rest).length;
   });
   /* every repair map Bool → Bool, written as [r(false), r(true)] */
-  const REPAIRS = [[false, false], [true, true], [false, true], [true, false]].map(t => x => t[x ? 1 : 0]);
+  const REPAIRS = [[false, false], [true, true], [false, true], [true, false]].map(t => x => t[x ? 1 : 0]);   // all 2² maps
   const compensating = REPAIRS.filter(r => X.every(x => value(r(harm(x))) === value(x))).length;
   const restoring = REPAIRS.filter(r => X.every(x => identity(r(harm(x))) === identity(x))).length;
   const forward = REPAIRS.every(r => !X.every(x => identity(r(harm(x))) === identity(x)) || X.every(x => value(r(harm(x))) === value(x)));
@@ -41,7 +41,7 @@ const RB = (() => {
   const RECOVERS = [false, true];
   const recovering = RECOVERS.filter(c => X.every(x => identity(x) === c)).length;
   /* Φ(S) = S ∩ {false} on the subsets of Bool, a subset as [has false, has true] */
-  const SUBS = [[1, 0], [0, 0], [0, 1], [1, 1]];
+  const SUBS = [[0, 0], [1, 0], [0, 1], [1, 1]];
   const phi = s => [s[0], 0];
   const same = (s, t) => s[0] === t[0] && s[1] === t[1];
   const fixed = SUBS.filter(s => same(phi(s), s));
@@ -229,7 +229,7 @@ SCENES.plans = S => {
   const sa = a * Q(S, 1, 'only under plan B', 0.6, 0.4);
   txt(`compensation ${A.comp}/2  ·  restoration ${A.rest}/2`, (PX.ra + PX.ia) / 2, y0 + 345, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.now, a: sa });
   txt(`compensation ${B.comp}/2  ·  restoration ${B.rest}/2`, (PX.rb + PX.ib) / 2, y0 + 345, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.now, a: sa });
-  txt(`all ${4} repair maps Bool → Bool compensate: ${RB.compensating}  ·  restore: ${RB.restoring} (repair = ¬)`, 200, y0 + 395, { size: 20, fam: F.mono, c: C.cyan, a: sa * 0.9 });
+  txt(`repair maps Bool → Bool : 4  ·  compensating : ${RB.compensating}  ·  restoring : ${RB.restoring}  (repair = ¬)`, 200, y0 + 395, { size: 20, fam: F.mono, c: C.cyan, a: sa * 0.9 });
   const la = a * Q(S, 2, 'Lean proves', 0.6);
   leanChip(200, 690, 'D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel', la, 24);
   txt('Refines value identity  ∧  ∀x, identity(repair(harm x)) = identity x   ⇒   ∀x, value(repair(harm x)) = value x', 200, 770, { size: 19, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, 'restoring identity restores value', 0.6) });
@@ -273,7 +273,7 @@ SCENES.defect = S => {
 SCENES.fixed = S => {
   const a = fade(S);
   badgeQ(S, [[0, null, 'computed'], [2, null, 'lean']]);
-  const x0 = 170, y0 = 250, c1 = 240, c2 = 560, c3 = 800;
+  const x0 = 170, y0 = 250, c1 = 300, c2 = 580, c3 = 810;
   const ta = a * Q(S, 0, 'let an operator keep only false', 0.5);
   txt('S ⊆ {false, true}', c1, y0, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.cyan, a });
   txt('Φ(S) = S ∩ {false}', c2, y0, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.cyan, a: ta });
@@ -302,7 +302,7 @@ SCENES.fixed = S => {
   const ga = pa * Q(S, 2, 'even a unique one', 0.6);
   txt('ACTUALITY GAP', px + 36, py + 330, { size: 18, fam: F.mono, w: 700, c: C.lean, a: ga, ls: 3 });
   txt('Set Unit:  actual = {univ} ≠ ∅,  S ↦ ∅ fixes only ∅', px + 36, py + 372, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga });
-  txt('∅ ∉ actual :  the unique fixed point misses actuality', px + 36, py + 410, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga * Q(S, 2, 'what is actual', 0.5) });
+  txt('∅ ∉ actual :  the unique fixed point misses actuality', px + 36, py + 410, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga * Q(S, 2, 'can miss', 0.5) });
   leanChip(px + 10, 730, 'D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap', pa, 24);
 };
 
