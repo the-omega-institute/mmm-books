@@ -8,7 +8,7 @@
       ["A mind that catalogs its own judgments must sooner or later read the row about itself.", "一个为自己的判断编目的心智，迟早要读到描述它自己的那一行。"],
       ["Does that self-reading land on a stable fixed point, or escape every catalog?", "这次自读会着陆为稳定的不动点，还是逃出一切目录？"]
     ]},
-    {"id": "diagonal", "name": "TWIST", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.2, 0.2], "lines": [
+    {"id": "diagonal", "name": "TWIST", "lead": 0.5, "tail": 1.4, "music": [0.9, 0.6, 0.6, 0.2, 0.2], "lines": [
       ["Take two addresses, zero and one. Row zero reads zero, zero; row one reads one, one.", "取两个地址 0 与 1。目录 g 的第 0 行读作 (0, 0)，第 1 行读作 (1, 1)。"],
       ["Read down the diagonal to get zero, one, then twist it with negation: one, zero.", "沿对角线读出 (0, 1)，再用否定扭转，得到 (1, 0)。"],
       ["That row appears nowhere in the catalog. The twisted diagonal has escaped.", "目录里没有这一行：扭转对角线逃逸了。"]
