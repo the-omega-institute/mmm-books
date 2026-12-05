@@ -4,6 +4,10 @@
 
 从《约伯记》对无辜受苦者的叩问、奥古斯丁（Augustine）对恶之匮乏性的辨析，到莱布尼茨（G. W. Leibniz）1710 年《神义论》（*Essais de Théodicée*）中“一切可能世界中最优世界”的总体账本平衡，再到《哥林多前书》第 15 章的复活论、《启示录》21:1–5“看哪，我将一切都更新了”的**万物复原（*apokatastasis*）**以及佛教四圣谛中苦灭谛（*nirodha*）的解脱论，所有宗教传统在面对历史创伤与不可逆丧失时，都必须回答一个尖锐的结构性问题：**用一份具有同等功利效用分值的替代品去赔偿受苦者（功能补偿，Functional Compensation），与真正找回那位独一无二的逝去者或修复那段特定的破裂关系本身（同一性复原，Identity Restoration），在形式逻辑上究竟是否等价？**
 
+::: {.film src="restoration-beyond-compensation"}
+动画：创伤 $\mathrm{harm} = \neg$ 把两个不能彼此替代的状态 $\mathrm{false}$ 与 $\mathrm{true}$ 对调；只读一个点的价值账本在方案 A（$\mathrm{repair} = \mathrm{id}$）与方案 B（$\mathrm{repair} = \neg$）下都配平，却只有方案 B 复原身份；非空的缺陷关系 $\{(\mathrm{false}, \mathrm{true}), (\mathrm{true}, \mathrm{false})\}$ 说明账本为何无法恢复身份；诠释算子 $\Phi(S) = S \cap \{\mathrm{false}\}$ 有 $\emptyset$ 与 $\{\mathrm{false}\}$ 两个不动点，自洽既不保证唯一，也不保证触及实在（[@thm-relig-ch06-restoration-compensation-asymmetry-and-recovery]、[@thm-relig-ch06-hermeneutic-fixed-point-multiplicity]）。
+:::
+
 本章用概念动力学中的复原理论、完备化反射与诠释不动点理论给出严格回答。我们将证明：第一，当功能价值通过个体同一性读出因子分解时，**同一性复原必然蕴涵功能补偿，但反之严格不成立**——功能账本的配平可以在完全抹平或翻转个体独特同一性的情况下发生；第二，经历苦难或历史演化过程后，目标身份能否从过程读出中被无损恢复，严格等价于过程纤维上的目标恒定性与零缺陷关系，而添加目标区分的**目标闭包（Target Closure）**在一切目标充分概念中具有泛反射性质；第三，神学与教义诠释达到上下文相对不动点（自洽稳定）本身，并不能消除**不动点多重性（Fixed-Point Multiplicity）**，更不能自动跨过“唯一自洽教义不动点与真实实在（Actuality）相分离”的**实在性鸿沟（Actuality Gap）**。
 
 ---
