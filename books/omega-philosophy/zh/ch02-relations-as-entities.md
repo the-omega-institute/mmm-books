@@ -12,6 +12,10 @@
 
 第二个难题是**视域依赖的否定与粗粒化投影下的“是非混同”**：《庄子·齐物论》深刻指出，人们在争辩“是”与“彼（非）”时，往往忘记了“否定”总是相对于某个隐含的观察视域（Ambient Horizon）和特定的读出分辨率而言的。当观察视域从旧世界 $U_{\mathrm{old}}$ 扩张到更广阔的新世界 $U_{\mathrm{new}}$ 时，原本对一个命题 $P$ 的否定会发生什么变化？更有甚者，当两个观察者通过一个粗粒化的满射读出 $f : X \twoheadrightarrow B$ 去观察底层概念 $A \subseteq X$ 及其补集 $A^c$ 时，什么条件下“反面的表象” $f(A^c)$ 才会恰好等于“表象的反面” $(f(A))^c$？什么条件下两者又会相互重叠，从而在表象层面上呈现出庄子所谓的“彼亦一是非，此亦一是非”？
 
+::: {.film src="name-and-remainder"}
+动画：在三状态视域 $H$ 中，名 $C$ 是真部分当且仅当余量 $H \setminus C$ 非空；视域扩张、准入 $s_4$ 后，$P = \{s_1\}$ 的相对否定随之变大；三词读出把 $s_2, s_3$ 归入同一根混合纤维，于是 $A = \{s_1, s_2\}$ 的补集之像严格大于像之补，而十六个子集中恰有八个可观测事件（[@thm-phil-ch02-dao-boundary-and-relative-complement]、[@thm-phil-ch02-observable-event-algebra-duality]）。
+:::
+
 本章将运用形式概念动力学中的道名边界特化（`DaoConceptBoundarySpecialization`）、相对否定扩张（`RelativeNegation`）、直像补集饱和（`DirectImageComplementSaturation`）以及可观测事件布尔代数表示定理（`ObservableEventAlgebraRepresentation`），对上述两个问题给出经由 Lean 4 内核验证的精确解答。
 
 ---

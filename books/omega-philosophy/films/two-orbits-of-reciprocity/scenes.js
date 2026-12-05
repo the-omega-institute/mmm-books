@@ -310,6 +310,12 @@ SCENES.context = S => {
   badgeFrom(S, [[0, null, 'argued'], [1, 'Lean exhibits', 'lean'], [3, null, 'argued']]);
   txt('one classic · many readings', W / 2, 220, { size: 30, fam: F.disp, w: 600, align: 'center', c: C.argued, a: at(S, 0, 0.6) * (1 - at(S, 1, 0.5)) });
   const gone = 1 - at(S, 3, 0.5, -0.2), ca = at(S, 1, 0.6) * out * gone;
+  const ta = at(S, 0, 0.6) * (1 - at(S, 1, 0.5)) * out;
+  chip(960, 380, 340, 64, 'one text · one rule', C.white, ta, 24);
+  [[-380, C.cyan], [0, C.mag], [380, C.argued]].forEach(([dx, col], k) => {
+    arrow(960 + dx * 0.2, 418, 960 + dx * 0.9, 540, col, ta * clamp((u - lineAt(S, 0).s - 0.4 - 0.3 * k) / 0.4), 2);
+    chip(960 + dx, 580, 240, 56, `reading ${k + 1}`, col, ta * clamp((u - lineAt(S, 0).s - 0.6 - 0.3 * k) / 0.4), 22);
+  });
   const rows = [['text', 'text'], ['interpretation rule', 'rule'], ['reader admission', 'admission'], ['background', 'background'], ['evaluation goal', 'goal']];
   const cards = [[260, 'baseline context'], [1060, 'alternate context']];
   cards.forEach(([x0, title], k) => {

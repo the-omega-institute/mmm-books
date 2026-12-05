@@ -145,7 +145,7 @@ SCENES.open = S => {
   const ta = clamp(u / 0.5) * (1 - clamp((u - L0.s - 0.3) / 0.6));
   if (ta > 0) titleCard(u, ta);
   badgeQ(S, [[0, null, 'argued']]);
-  const cx = 960, cy = 480, r = 230;
+  const cx = 960, cy = 520, r = 210;
   const names = ['wood', 'fire', 'earth', 'metal', 'water'];
   const num = Q(S, 1, 'zero to four', 0.6) * out;
   FIVE.forEach(i => {
@@ -154,18 +154,19 @@ SCENES.open = S => {
   });
   const feeds = Q(S, 0, 'one feeds', 0.6) * out * (1 - 0.6 * num), beats = Q(S, 0, 'one overcomes', 0.6) * out * (1 - 0.6 * num);
   FIVE.forEach(i => { chord(i, FV.g(i), cx, cy, r, C.cyan, feeds * 0.7, { w: 2 }); chord(i, FV.k(i), cx, cy, r, C.mag, beats * 0.7, { w: 2 }); });
-  txt('feeds', 1330, 360, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: feeds });
-  txt('overcomes', 1330, 400, { size: 26, fam: F.mono, w: 700, c: C.mag, a: beats });
+  txt('feeds', 1400, 380, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: feeds });
+  txt('overcomes', 1400, 420, { size: 26, fam: F.mono, w: 700, c: C.mag, a: beats });
   const a1 = Q(S, 1, 'arithmetic mod five', 0.6) * out;
-  txt('ℤ/5 = {0, 1, 2, 3, 4}', cx, 820, { size: 40, fam: F.math, w: 700, align: 'center', c: C.white, a: a1 });
-  txt('numbered in the order of feeding: a choice of labels', cx, 770, { size: 22, fam: F.mono, w: 700, align: 'center', c: C.argued, a: num });
+  txt('ℤ/5 = {0, 1, 2, 3, 4}', 1400, 600, { size: 40, fam: F.math, w: 700, c: C.white, a: a1 });
+  txt('numbered in the order of feeding:', 1400, 650, { size: 22, fam: F.mono, w: 700, c: C.argued, a: num });
+  txt('a choice of labels', 1400, 680, { size: 22, fam: F.mono, w: 700, c: C.argued, a: num });
 };
 
 /* ---------- 2 · feeding is +1, overcoming is +2 ---------- */
 SCENES.cycles = S => {
   const u = S.u, out = fade(S);
   badge(clamp(u / 0.5) * out, 'computed');
-  const cx = 600, cy = 490, r = 240;
+  const cx = 600, cy = 520, r = 225;
   const a0 = clamp(u / 0.5) * out;
   FIVE.forEach(i => node(i, cx, cy, r, a0, { name: true }));
   const s0 = phraseAt(S, 0, 'adds one'), s1 = phraseAt(S, 1, 'adds two');
@@ -183,7 +184,7 @@ SCENES.cycles = S => {
   txt(KW.map(i => `${PH[i][0]}克${PH[FV.k(i)][0]}`).join(' · '), x, 564, { size: 24, fam: F.zh, w: 700, c: C.argued, a: Q(S, 1, 'wood overcomes earth', 0.5) * out });
   const q2 = at(S, 2, 0.6) * out;
   txt(`${PAIRS.side.length} sides + ${PAIRS.diag.length} diagonals = ${PAIRS.side.length + PAIRS.diag.length} = C(5, 2)`, x, 670, { size: 34, fam: F.math, w: 700, c: C.white, a: q2 });
-  txt('every pair of phases is joined by exactly one of the two', x, 712, { size: 22, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 2, 'exactly once', 0.5) * out });
+  txt('each pair of phases: exactly one of the two', x, 712, { size: 22, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 2, 'exactly once', 0.5) * out });
 };
 
 /* ---------- 3 · relabel by doubling ---------- */
@@ -215,7 +216,7 @@ SCENES.relabel = S => {
     [row.x, row.y, row.y1, row.out, row.k].forEach((v, j) => txt(String(v), cols[j], y, { size: 30, fam: F.mono, w: 700, align: 'center', c: j === 3 ? C.now : j === 4 ? C.mag : C.white, a: p }));
     txt(row.out === row.k ? '✓' : '✗', 1752, y, { size: 26, fam: F.math, w: 700, align: 'center', c: C.cyan, a: p });
   });
-  const qc = Q(S, 2, 'conjugate', 0.6) * out;
+  const qc = Q(S, 2, 'added two', 0.6) * out;
   txt('A ∘ g ∘ A⁻¹ = k', 1360, 720, { size: 50, fam: F.math, w: 700, align: 'center', c: C.white, a: qc, ab: 2 });
   txt('2(3x + 1) = 6x + 2 ≡ x + 2', 1360, 770, { size: 26, fam: F.math, w: 700, align: 'center', c: C.cyan, a: qc });
 };
@@ -329,7 +330,7 @@ SCENES.strip = S => {
   const q2 = at(S, 2, 0.6) * out;
   if (q2 > 0) {
     fillBox(140, 662, 1660, 178, 'rgba(4,10,24,0.9)', q2);
-    const f = 'xᵐ = 1,  P ⊇ primes of m   ⇒   M = stripFactors x P m:   0 < M,  M ∣ m,  xᴹ = 1,  M = orderOf x';
+    const f = '0 < m,  xᵐ = 1,  P ⊇ primes of m   ⇒   M = stripFactors x P m:   0 < M,  M ∣ m,  xᴹ = 1,  M = orderOf x';
     txt(f, 160, 712, { size: fit(f, 30, F.math, 700, 1620), fam: F.math, w: 700, c: C.white, a: q2 });
     leanChip(160, 778, GID.strip, Q(S, 2, 'Lean proves', 0.5, 0.3) * out, { maxW: 900, size: 24 });
   }

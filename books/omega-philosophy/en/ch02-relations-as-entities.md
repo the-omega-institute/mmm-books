@@ -12,6 +12,10 @@ The first problem concerns **the boundary of naming and the unnamed remainder**:
 
 The second problem concerns **horizon-dependent negation and the overlap of "this" and "that" under coarse projection**: In the *Qiwulun*, Zhuangzi observes that disputants arguing over affirmation ("this," *shi*) and negation ("that," *bi*) overlook the fact that negation always depends on an ambient horizon and a specific resolution of readout. When an observer's horizon expands from an old universe $U_{\mathrm{old}}$ to a wider universe $U_{\mathrm{new}}$, how does the negation of an existing proposition $P$ transform? Furthermore, when two observers view an underlying concept $A \subseteq X$ and its complement $A^c$ through a coarse surjective readout $f : X \twoheadrightarrow B$, under what exact condition does "the appearance of the opposite" $f(A^c)$ coincide with "the opposite of the appearance" $(f(A))^c$—and when do they overlap on a mixed fiber, producing the perspectival entanglement that Zhuangzi calls "that is also a this, and this is also a that"?
 
+::: {.film src="name-and-remainder"}
+Animation: in a horizon $H$ of three states, a name $C$ is a proper part exactly when the remainder $H \setminus C$ is nonempty; admitting $s_4$ enlarges the relative negation of $P = \{s_1\}$; a three-word readout puts $s_2, s_3$ in one mixed fiber, so the image of the complement of $A = \{s_1, s_2\}$ strictly exceeds the complement of its image, and exactly eight of the sixteen subsets are observable events ([@thm-phil-ch02-dao-boundary-and-relative-complement], [@thm-phil-ch02-observable-event-algebra-duality]).
+:::
+
 This chapter answers both questions using machine-verified theorems from Formal Concept Dynamics: the Dao-name boundary specialization (`DaoConceptBoundarySpecialization`), relative negation under universe expansion (`RelativeNegation`), direct-image complement saturation (`DirectImageComplementSaturation`), and the duality and Boolean representation of observable event algebras (`ObservableEventAlgebraRepresentation`).
 
 ---

@@ -13,6 +13,10 @@ Working with deterministic trajectory dynamics, iterated pullback kernel interse
 
 Why do two states of consciousness that exhibit the exact same immediate appearance at the present moment—for example, two minds resting in the quiescent silence of dreamless deep sleep, or displaying the same calm outward demeanor—diverge sharply in their subsequent dreams, waking reactions, and karmic trajectories?
 
+::: {.film src="seed-perfuming-orbits"}
+Explainer film: on the four states where a seed $s$ and a surface $e$ are each $0$ or $1$, take the update $F(s, e) = (s \oplus e, s)$; the states $(0,1)$ and $(1,1)$ both show surface $1$ now and part one step later, $0$ against $1$, stepping once yields the same itinerary minus its first entry, and the surface kernel met with its one-step pullback already separates all four states; $(0,0)$ rests on itself while the other three form a cycle of three, so every state has an endless chain of predecessors, whereas under the forgetful rule $G(s, e) = (0, s)$ the state $(1,1)$ has no predecessor and the chain from $(0,1)$ breaks after one step, so neither is periodic ([@thm-relig-ch03-itinerary-shift-and-completion-kernel], [@thm-relig-ch03-backward-chain-periodicity-and-record-recovery]). Reading the seeds as held in the store consciousness, and beginninglessness as periodicity, is interpretation, not theorem.
+:::
+
 In our formal comparative model (**`MODEL`**), let the full state space of consciousness be a coupled carrier $X$ in which each state $x = (s, e) \in X$ pairs a **latent seed configuration $s$ (*bīja*)** with a **currently manifest appearance $e$**. Let $F : X \to X$ be the single-step deterministic update map (modeling the mutual conditioning of seeds and manifest activity), while the immediately accessible surface readout is the projection $q : X \to B$ (for example, $q(s, e) = e$).
 
 | Consciousness & Yogacara Dimension | *Māṇḍūkya Upaniṣad* and Gauḍapāda Textual Locator | Yogācāra (*Mahāyānasaṃgraha*, *Triṃśikā*) Concept | Formal Trajectory and Memory Model (`MODEL`) |

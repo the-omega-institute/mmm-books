@@ -19,7 +19,7 @@
       ["In symbols: undo the doubling, add one, double again, and you have added two. The two cycles are conjugate.", "写成公式：先撤销加倍，加一，再加倍，结果就是加二。两条循环彼此共轭。"]
     ], "cues": [{"line": 1, "at": 4.2, "kind": "impact"}]},
     {"id": "order", "name": "ORDER FIVE", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.7, 0.8, 0.5, 0.5], "lines": [
-      ["Adding one reaches every phase and first returns after exactly five steps. Lean proves both facts mod any m.", "加一能走遍每个相位，并恰好在第五步首次回到起点。Lean 对任意模数 m 证明了这两件事。"],
+      ["Adding one reaches every phase and first returns after exactly five steps. Lean proves both facts mod any m.", "加一走遍五个相位，第五步才首次回到起点；Lean 对任意模数 m 都证明了。"],
       ["Doubling carries step one to two, then four, then three, so every nonzero step also has order five.", "加倍把步长 1 依次变成 2、4、3，所以每个非零步长的阶也都是 5。"],
       ["Mod six this fails: step two returns after three steps and never reaches an odd number.", "模 6 时就不成立了：步长 2 走三步便回来，永远到不了奇数。"]
     ], "cues": [{"line": 0, "at": 4.6, "kind": "stamp"}]},
