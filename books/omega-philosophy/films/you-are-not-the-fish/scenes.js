@@ -380,7 +380,7 @@ SCENES.report = S => {
     node(cx.s, y, i, ra, C.white, 28);
     lamps(cx.p, y, H.pub[i], ra);
     lamps(cx.f, y, H.after(i), ra, C.now);
-    const rk = H.rkey(i).replace('|', ' | ');
+    const rk = H.rkey(i).replaceAll('|', ' | ');
     txt(rk, cx.r, y + 10, { size: 28, fam: F.mono, w: 700, align: 'center', c: C.white, a: ra });
     const ka = reca * clamp((u - phraseAt(S, 1, 'read straight off the report') - 0.25 * i) / 0.4);
     txt(String(H.recover(H.report(i))), cx.rec, y + 11, { size: 32, fam: F.mono, w: 700, align: 'center', c: C.mag, a: ka });
