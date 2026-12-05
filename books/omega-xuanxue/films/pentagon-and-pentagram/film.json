@@ -1,12 +1,14 @@
 {
   "title": "Pentagon and Pentagram",
   "title_zh": "五边形与五角星",
+  "summary": "Numbering the five phases 0 to 4 in the order of feeding, feeding adds one and overcoming adds two mod 5: a pentagon and a pentagram that share the ten pairs of phases. Doubling relabels the pentagon into the star, so the two cycles are conjugate. Lean proves that 1 generates the integers mod m with order m, that a nontrivial automorphism of a group of prime order fixes only the identity, and that peeling prime factors from a return time stops at the exact order.",
+  "summary_zh": "把五行按相生次序编号为 0 到 4，相生就是模 5 加一，相克就是模 5 加二：一个五边形与一个五角星，平分五行之间的十对关系。乘 2 重新标号把五边形变成五角星，所以两条循环彼此共轭。Lean 证明了 1 生成模 m 整数且阶为 m，素数阶群的非平凡自同构只固定单位元，以及从回归时刻逐个剥去素因子必定停在精确的阶上。",
   "subject": "https://github.com/the-omega-institute/trureturing",
   "publication_basis": "pinned",
   "released": "2026-12-05",
   "duration": "0:30",
   "resolution": "1280x720@30",
-  "style": "trureturing cyberpunk · deterministic canvas",
+  "style": "trureturing cyberpunk · pentagon and pentagram, doubling conjugacy, prime order, prime peeling",
   "narration": {
     "language": "en",
     "engine": "Kokoro-82M v1.0 (onnx)",
@@ -16,7 +18,12 @@
     "zh",
     "en"
   ],
-  "lean": [],
+  "lean": [
+    "D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_generates",
+    "D5/S3/FiniteGroups/CyclicPrimePowerAction.generator_order",
+    "D5/S3/FiniteGroups/CyclicPrimePowerAction.prime_automorphism_fixedPointFree",
+    "D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"
+  ],
   "outputs": {
     "narrated_720p": "omega-xuanxue_pentagon-and-pentagram_720p_narrated.mp4",
     "cover": "omega-xuanxue_pentagon-and-pentagram_cover.jpg"

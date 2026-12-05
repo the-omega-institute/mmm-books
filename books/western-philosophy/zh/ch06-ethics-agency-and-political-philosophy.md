@@ -40,6 +40,10 @@ $$
 \mathrm{fairKernel}(\mathrm{evaluation}, \mathrm{control}) = \mathrm{EqvGen}\big(\{(x,y) \in X^2 \mid \mathrm{evaluation}(x) = \mathrm{evaluation}(y) \lor \mathrm{control}(x) = \mathrm{control}(y)\}\big).
 $$
 
+::: {.film src="reckless-drivers"}
+动画：三位司机 A、B、C 的控制读出 $c$ 为 $\mathtt{Reckless}, \mathtt{Reckless}, \mathtt{Careful}$，结果敏感评价 $e$ 为 $\mathtt{MinorFault}, \mathtt{SevereGuilt}, \mathtt{Blameless}$；A 与 B 控制相同而评价不同，构成道德运气见证，因此不存在规则 $g$ 使 $e = g \circ c$；对三种情形、两个控制值、三个评价值的全部 $216$ 张表穷举，控制原则成立恰好对应没有见证；“同评价或同控制”的等价闭包给出两个公正类 $\{A, B\}$ 与 $\{C\}$（[@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry]）。
+:::
+
 与此同时，从黄金律、康德普遍法则公式到黑尔（R. M. Hare）的普遍规定主义与罗尔斯的无知之幕，规范伦理学一再要求道德准入规则满足**角色对称性（role symmetry / impartiality）**：把施动者（actor）与受动者（recipient）的身份标签互换或任意重排，规范准入判定不应因纯粹的身份特权而改变。我们的角色轨道分解定理（`full_role_invariance_iff_orbit_factorization`, `role_swap_full_invariance_orbit_factorization`）证明了：准入谓词 $\mathrm{admission} : X \to U \to I \to I \to \mathrm{Prop}$ 在对称群 $\mathrm{Equiv.Perm}(I)$ 的全体角色置换下不变，当且仅当它完全通过角色轨道投影 $\mathrm{roleOrbitProjection}$ 分解；而在有限角色集 $I$ 上，**仅需检验一切成对角色对换（role swap）不变性**，即可等价推出全置换群下的完全公正性：
 
 $$

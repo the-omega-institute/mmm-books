@@ -1,12 +1,14 @@
 {
   "title": "Orbits of Seed Perfuming",
   "title_zh": "种子熏习的轨道",
+  "summary": "Two bits, a hidden seed and a visible surface, with the update F(s, e) = (s ⊕ e, s). Each state writes an endless itinerary; one step shifts it; two states that look the same now are told apart by the next step, and two kernels already separate all four; every state lies on a cycle and so has an endless chain of predecessors, which a forgetful rule destroys. Four Lean theorems; the Mandukya and Yogacara readings are argued.",
+  "summary_zh": "两个比特：潜藏的种子与可见的现行，更新为 F(s, e) = (s ⊕ e, s)。每个状态写出一条无尽的行程，走一步就移去首项；此刻看来相同的两个状态在下一步分岔，两个核就足以把四个状态全部分开；每个状态都在环上，因而有无尽的前驱链，换成会遗忘的规则后链就断了。四条 Lean 定理；《蛙氏奥义书》与唯识的诠释属于论证。",
   "subject": "https://github.com/the-omega-institute/trureturing",
   "publication_basis": "pinned",
   "released": "2026-12-05",
   "duration": "0:30",
   "resolution": "1280x720@30",
-  "style": "trureturing cyberpunk · deterministic canvas",
+  "style": "trureturing cyberpunk · two-bit seed and surface, itinerary cells, kernel partitions, update graphs",
   "narration": {
     "language": "en",
     "engine": "Kokoro-82M v1.0 (onnx)",
@@ -16,7 +18,12 @@
     "zh",
     "en"
   ],
-  "lean": [],
+  "lean": [
+    "D5/S3/ObserverMemory/Trajectories/FutureItineraryShift.future_itinerary_shift",
+    "D5/S3/ObserverMemory/Trajectories/CompletionKernelIntersection.completion_kernel_eq_iterated_pullback_intersection",
+    "D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic",
+    "D5/S3/ObserverMemory/BackwardChains/BackwardChainLayerPeriodicity.backward_chain_and_layer_iff_periodic"
+  ],
   "outputs": {
     "narrated_720p": "omega-religion_seed-perfuming-orbits_720p_narrated.mp4",
     "cover": "omega-religion_seed-perfuming-orbits_cover.jpg"

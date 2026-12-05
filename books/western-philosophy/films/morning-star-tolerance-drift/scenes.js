@@ -199,7 +199,7 @@ SCENES.open = S => {
   txt('Hesperus  =  Phosphorus', W / 2, 490, { size: 50, fam: F.math, w: 700, align: 'center', c: C.white, a: s2 });
   txt('a = b · a discovery · 一项发现', W / 2, 532, { size: 22, fam: F.zh, w: 700, align: 'center', c: C.now, a: s2 });
   /* two names, one planet */
-  const d = Q(S, 1, 'Both names refer to Venus', 0.6) * out;
+  const d = Q(S, 1, 'Both name Venus', 0.6) * out;
   if (d > 0) {
     txt('HESPERUS', 560, 640, { size: 30, fam: F.orb, w: 700, align: 'center', c: C.white, a: d });
     txt('evening star · 暮星', 560, 672, { size: 18, fam: F.zh, w: 700, align: 'center', c: C.dim, a: d });
@@ -208,8 +208,8 @@ SCENES.open = S => {
     arrow(640, 690, 880, 770, C.cyan, d, 2.6);
     arrow(1280, 690, 1040, 770, C.cyan, d, 2.6);
     txt('VENUS · 金星', W / 2, 808, { size: 32, fam: F.orb, w: 700, align: 'center', c: C.cyan, a: d });
-    txt('Bedeutung · same reference · 指称相同', W / 2, 848, { size: 20, fam: F.zh, w: 700, align: 'center', c: C.cyan, a: Q(S, 1, 'the reference is the same', 0.5) * out });
-    txt('Sinn · the sense differs · 涵义不同', W / 2, 648, { size: 24, fam: F.zh, w: 700, align: 'center', c: C.argued, a: Q(S, 1, 'the sense', 0.5) * out });
+    txt('Bedeutung · same reference · 指称相同', W / 2, 848, { size: 20, fam: F.zh, w: 700, align: 'center', c: C.cyan, a: Q(S, 1, 'the same reference', 0.5) * out });
+    txt('Sinn · the sense differs · 涵义不同', W / 2, 648, { size: 24, fam: F.zh, w: 700, align: 'center', c: C.argued, a: Q(S, 1, 'different sense', 0.5) * out });
   }
 };
 
@@ -218,9 +218,9 @@ SCENES.graph = S => {
   badgeQ(S, [[0, null, 'computed']]);
   const pa = clamp(u / 0.5) * out;
   const hp = Q(S, 0, 'Hesperus and Phosphorus', 0.5), mars = Q(S, 0, 'Mars to the fourth', 0.5);
-  namingPanel(pa, { names: [hp, hp, mars], noName: Q(S, 1, 'no name here', 0.5), hotNames: Q(S, 2, 'identical', 0.4) > 0 });
+  namingPanel(pa, { names: [hp, hp, mars], noName: Q(S, 1, 'no name', 0.5), hotNames: Q(S, 2, 'identical', 0.4) > 0 });
   txt('f(Hesperus) = f(Phosphorus) = planet 2', 200, 612, { size: 22, fam: F.mono, w: 700, c: C.now, a: pa * Q(S, 2, 'identical', 0.5) });
-  const ta = Q(S, 1, 'Read the graph by rows', 0.6) * out;
+  const ta = Q(S, 1, 'By rows', 0.6) * out;
   const rh = Q(S, 1, 'each name', 0.4), coll = Q(S, 2, 'identical', 0.5);
   graphTable(ta, {
     rowHot: [[0, coll > 0 ? C.mag : C.cyan, Math.max(rh * (1 - coll), coll)], [1, coll > 0 ? C.mag : C.cyan, Math.max(rh * (1 - coll), coll)], [2, C.cyan, rh * (1 - coll)]]
@@ -235,7 +235,7 @@ SCENES.columns = S => {
   badgeQ(S, [[0, null, 'computed'], [2, 'Lean proves', 'lean']]);
   const pa = clamp(u / 0.4) * out, six = Q(S, 1, 'Add an unnamed sixth planet', 0.6);
   namingPanel(pa * 0.9, { six });
-  const ch = Q(S, 0, 'by columns', 0.4), empty = Q(S, 0, 'is empty', 0.5), coll = Q(S, 1, 'two empty columns collide', 0.5);
+  const ch = Q(S, 0, 'By columns', 0.4), empty = Q(S, 0, 'is empty', 0.5), coll = Q(S, 1, 'two empty columns collide', 0.5);
   const crit = at(S, 2, 0.6) * out;
   graphTable(pa, {
     six,
@@ -246,7 +246,7 @@ SCENES.columns = S => {
   /* the criterion, then the Lean theorem */
   txt('rows separate  ∧  columns separate   ⟺   f injective  ∧  at most one unnamed object', W / 2, 718, { size: 30, fam: F.math, w: 700, align: 'center', c: C.white, a: crit });
   txt('行列皆分离  ⟺  无两名共指  ∧  无名对象至多一个', W / 2, 766, { size: 24, fam: F.zh, w: 700, align: 'center', c: C.dim, a: crit });
-  leanChip(160, 834, 'D5/S0/Naming/GraphPairingCriterion.graph_pairing_separating_iff', Q(S, 2, 'the exact criterion', 0.6) * out, { size: 22, maxW: 1500 });
+  leanChip(160, 834, 'D5/S0/Naming/GraphPairingCriterion.graph_pairing_separating_iff', Q(S, 2, 'the criterion', 0.6) * out, { size: 22, maxW: 1500 });
 };
 
 function mini(x, y, g, n, cell, a, pass, col) {
@@ -312,13 +312,13 @@ SCENES.tolerance = S => {
     txt(`| ${TOL.meaning(t)} − ${TOL.meaning(TOL.ABC)} | = ${dm} ≤ 0`, 900, y, { size: 30, fam: F.math, w: 700, c: C.white, a: a * Q(S, 2, 'Both keep meaning zero', 0.5) });
     tick(1400, y, dm <= 0, a * Q(S, 2, 'Both keep meaning zero', 0.5));
   });
-  txt('both swaps ∈ tol(abc)  ·  the identity 1 ∈ tol(abc) as well', 160, 780, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 2, 'both swaps are tolerated', 0.5) * out });
+  txt('both swaps ∈ tol(abc)  ·  the identity 1 ∈ tol(abc) as well', 160, 780, { size: 26, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 2, 'both are tolerated', 0.5) * out });
 };
 
 SCENES.drift = S => {
   const u = S.u, out = outOf(S);
   badgeQ(S, [[0, null, 'computed'], [2, 'Lean checks', 'lean']]);
-  const g1 = clamp(u / 0.5) * out, g2 = Q(S, 0, 'Swap the last two', 0.5) * out, g3 = Q(S, 0, 'then the first two', 0.5) * out;
+  const g1 = clamp(u / 0.5) * out, g2 = Q(S, 0, 'swap the last two', 0.5) * out, g3 = Q(S, 0, 'then the first two', 0.5) * out;
   const jump = Q(S, 0, 'jumps', 0.5) * out;
   const chain = [[TOL.ABC, 200, g1], [S1, 800, g2], [S2, 1400, g3]];
   chain.forEach(([s, x, a], k) => {
@@ -333,7 +333,7 @@ SCENES.drift = S => {
   txt('swapFirst (0 1)', 1240, 240, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.cyan, a: g3 });
   const dm = Math.abs(TOL.meaning(S2) - TOL.meaning(TOL.ABC));
   txt(`| m(cab) − m(abc) | = | ${TOL.meaning(S2)} − ${TOL.meaning(TOL.ABC)} | = ${dm} > 0`, 200, 504, { size: 30, fam: F.math, w: 700, c: C.mag, a: jump });
-  stamp('ESCAPED', 1540, 506, Q(S, 0, 'jumps', 0.45, 0.5) * out, C.mag, 36, -0.05);
+  stamp('ESCAPED', 1540, 490, Q(S, 0, 'jumps', 0.45, 0.5) * out, C.mag, 36, -0.05);
   /* the ticket was issued at abc, the step is taken at acb */
   const t1 = Q(S, 1, 'tolerated at abc', 0.5) * out, t2 = Q(S, 1, 'acts on acb', 0.5) * out;
   txt(`ticket, checked at abc :   swapFirst · abc = ${WORD(SB)}   m = ${TOL.meaning(SB)}`, 200, 590, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: t1 });

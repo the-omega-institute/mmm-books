@@ -15,7 +15,7 @@
     ], "cues": [{"line": 2, "at": 2.4, "kind": "stamp"}]},
     {"id": "escape", "name": "NO FIXED POINT", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.8, 0.8, 0.4, 0.4], "lines": [
       ["This is no accident. Negation has no fixed point, and every one of the sixteen two-by-two catalogs escapes it.", "这不是巧合：否定没有不动点，16 张 2×2 目录无一不被它逃出。"],
-      ["Lean has checked the general law: a twist with no fixed point escapes every catalog, finite or not.", "Lean 已检验一般定律：没有不动点的扭转，逃出任何目录，无论有限与否。"]
+      ["Lean has checked the general law: when the twist has no fixed point, the diagonal escapes every catalog, finite or not.", "Lean 已检验一般定律：只要扭转没有不动点，对角线就逃出任何目录，无论有限与否。"]
     ], "cues": [{"line": 1, "at": 0.4, "kind": "chime"}]},
     {"id": "landing", "name": "FIXED POINT", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
       ["Now let the twist be the identity, and fill the catalog with zeros. The diagonal is zero, zero, and row zero catches it.", "现在让扭转取恒等，目录全填 0。对角线是 (0, 0)，被第 0 行接住。"],
@@ -29,10 +29,10 @@
     {"id": "repair", "name": "SYNTHESIS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.5, 0.4], "lines": [
       ["The repair reads two words at once, now and next. s zero gets A A, s one gets A B, and s two gets B B.", "修复同时读两个词：此刻与下一步。s₀ 得 (A, A)，s₁ 得 (A, B)，s₂ 得 (B, B)。"],
       ["It keeps the old cut and settles the next step, and Lean has checked that it is the least repair that does both.", "它保留旧切分，也决定了下一步；Lean 已检验，它是兼顾两者的最小修复。"]
-    ], "cues": [{"line": 1, "at": 4.6, "kind": "stamp"}]},
+    ], "cues": [{"line": 1, "at": 4.6, "kind": "chime"}]},
     {"id": "closure", "name": "CLOSURE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
       ["Push the repaired concept one more step: A A goes to A B, A B to B B, and B B stays. No carry remains.", "再把修复后的概念推进一步：(A, A) 到 (A, B)，(A, B) 到 (B, B)，(B, B) 不动。不再有进位。"],
-      ["Lean has checked the general rule: no carry is one-step closure, and a carry exists exactly when the repair strictly shrinks the kernel.", "Lean 已检验一般法则：无进位即一步闭合；进位存在，当且仅当修复使核严格收缩。"],
+      ["Lean has checked the general rule: no carry is the same as one-step closure, and a carry exists exactly when the repair strictly shrinks the kernel.", "Lean 已检验一般法则：无进位等同于一步闭合；进位存在，当且仅当修复使核严格收缩。"],
       ["A blind observer that gives every state one word has no carry either, but it can no longer tell s zero from s two.", "给每个状态同一个词的盲观察者同样没有进位，却再也分不清 s₀ 与 s₂。"],
       ["Hegel called such a step Aufhebung: negate, preserve, lift. The Book of Changes says: at the limit, change; change brings passage, and passage lasts.", "黑格尔称之为扬弃：否定、保存、提升。《易传》则说：穷则变，变则通，通则久。"]
     ]},

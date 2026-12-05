@@ -14,14 +14,14 @@
       ["Weighted two to one, holding back costs three and expanding costs five, so the first holds back.", "按 2 : 1 加权，守的期望损失是 3，进是 5，所以甲选择守。"],
       ["The second loses four by holding back in a good year, one in a hard year, and two by expanding into a hard year.", "对乙：丰年守损 4，荒年守损 1；进则丰年损 0，荒年损 2。"],
       ["Now expanding costs two and holding back costs nine, so the second expands.", "这时进的期望损失是 2，守是 9，所以乙选择进。"],
-      ["Lean proves the general point: for any forecast at all, one loss makes holding back the unique best choice and another makes expanding unique.", "Lean 证明了一般情形：无论预测如何，总有两种损失分别使守与进成为唯一最优。"]
+      ["Lean proves it in general: for any forecast, one loss makes holding back uniquely best and another makes expanding uniquely best.", "Lean 证明：对任何预测，都有两种损失分别使守与进成为唯一最优。"]
     ], "cues": [{"line": 2, "at": 4.5, "kind": "chime"}, {"line": 4, "at": 3.5, "kind": "chime"}]},
     {"id": "signs", "name": "SIGNS", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
       ["Next, a sign may hide which state we are really in.", "再看：征兆可能掩盖我们真正所处的状态。"],
       ["In three hidden states, the safe actions are advance or hold, retreat or hold, and advance or retreat.", "三个隐态的安全行动分别是：进或守、退或守、进或退。"],
       ["If one sign covers the first two states, holding is safe in both, so a safe rule exists.", "若一个征兆同时对应前两个状态，守对两者都安全，于是存在安全策略。"],
       ["If one sign covers all three, no action is safe in every one of them, and no rule can be safe.", "若一个征兆混同全部三个状态，没有行动对三者都安全，任何策略都不安全。"],
-      ["Lean proves the exact test: a safe rule exists if and only if every sign leaves some action safe for all the states behind it.", "Lean 证明了精确判据：安全策略存在，当且仅当每个征兆背后的所有状态都有公共安全行动。"]
+      ["Lean proves the exact test: a safe rule exists if and only if every sign leaves some action safe for all the states behind it.", "Lean 证明：安全策略存在，当且仅当每个征兆背后的所有状态有公共安全行动。"]
     ], "cues": [{"line": 3, "at": 3.5, "kind": "glitch"}]},
     {"id": "luck", "name": "CONTROL", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.6, 0.5], "lines": [
       ["Finally, split each history into the conduct one controls and the luck one meets.", "最后，把每段经历分成自己掌控的操行与碰上的运气。"],

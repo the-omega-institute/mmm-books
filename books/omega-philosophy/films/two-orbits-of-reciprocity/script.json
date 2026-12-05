@@ -26,13 +26,14 @@
     ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
     {"id": "count", "name": "FOUR RULES", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.7, 0.6], "lines": [
       ["Count them. Of the 512 yes-or-no rules on nine pairs, exactly four pass every swap test.", "数一数：九个角色对上的 512 条是非规则中，恰有 4 条通过全部对换检验。"],
-      ["They are the four ways to answer once per orbit. The rule that only role one may act fails at the very first swap.", "它们正是每条轨道只作一次回答的四种方式。“只有角色 1 可以行动”的规则，在第一个对换就失败了。"]
+      ["They are the four ways to answer once per orbit.", "它们正是每条轨道只作一次回答的四种方式。"],
+      ["The rule that only role one may act fails at the very first swap.", "“只有角色 1 可以行动”的规则，在第一个对换就失败了。"]
     ], "cues": [{"line": 0, "at": 3.4, "kind": "chime"}]},
     {"id": "context", "name": "CONTEXTS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
       ["Traditions still read one classic differently.", "各传统读同一部经典，仍会读出不同的意义。"],
       ["Lean exhibits two contexts with the same text and the same rule whose fixed meanings differ, because reader, background and goal differ.", "Lean 给出两个语境：文本与规则都相同，读者、背景与目标不同，不动意义也就不同。"],
-      ["By definition in Lean, an objective claim must supply a common factor that every contextual fixed meaning maps to.", "按 Lean 中的定义，客观断言必须给出一个共同因子，让每个语境的不动意义都映到它。"],
-      ["Read this way, the Confucian swap, Mohist impartial care and Kant's universal law share one factor: a rule that sees only orbits.", "如此读来，儒家的对调、墨家的兼爱与康德的普遍法则共享一个因子：只看轨道的规则。"]
+      ["By definition in Lean, an objective claim must supply a common factor that every contextual fixed meaning maps to.", "按 Lean 中的定义，客观断言须给出共同因子，各语境的不动意义都映到它。"],
+      ["Read this way, the Confucian swap, Mohist impartial care and Kant's universal law share one factor: a rule that sees only orbits.", "如此读来，儒家对调、墨家兼爱与康德的普遍法则共享一个因子：只看轨道的规则。"]
     ]},
     {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
       ["Observers, Self-Reference, and Comparative Philosophy, chapter six.", "《观察者、自指与东西比较哲学》· 第六章"]

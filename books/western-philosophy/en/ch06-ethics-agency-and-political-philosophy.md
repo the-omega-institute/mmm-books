@@ -40,6 +40,10 @@ $$
 \mathrm{fairKernel}(\mathrm{evaluation}, \mathrm{control}) = \mathrm{EqvGen}\big(\{(x,y) \in X^2 \mid \mathrm{evaluation}(x) = \mathrm{evaluation}(y) \lor \mathrm{control}(x) = \mathrm{control}(y)\}\big).
 $$
 
+::: {.film src="reckless-drivers"}
+Animation: for three drivers A, B, C the control readout $c$ is $\mathtt{Reckless}, \mathtt{Reckless}, \mathtt{Careful}$ and the outcome-sensitive evaluation $e$ is $\mathtt{MinorFault}, \mathtt{SevereGuilt}, \mathtt{Blameless}$; A and B share a control value but not an evaluation, so they form a moral-luck witness and no rule $g$ gives $e = g \circ c$; over all $216$ tables with three cases, two control values and three evaluation values, the Control Principle holds exactly when there is no witness; the equivalence closure of "equal evaluation or equal control" leaves the two fair classes $\{A, B\}$ and $\{C\}$ ([@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry]).
+:::
+
 At the interpersonal level, the Golden Rule, Kant's Formula of Universal Law, R. M. Hare's universal prescriptivism, and Rawls's veil of ignorance all require normative rules to respect **role symmetry (impartiality)** under permutation of agent identities. Our orbit factorization theorems (`full_role_invariance_iff_orbit_factorization`, `role_swap_full_invariance_orbit_factorization`) prove that a two-place normative admission rule $\mathrm{admission} : X \to U \to I \to I \to \mathrm{Prop}$ is invariant under the full permutation group $\mathrm{Equiv.Perm}(I)$ acting simultaneously on actor and recipient if and only if it factors through the canonical role-orbit projection $\mathrm{roleOrbitProjection}$; and on any finite role carrier $I$, **invariance under pairwise role swaps (transpositions) is necessary and sufficient for full permutation invariance**:
 
 $$

@@ -1,47 +1,251 @@
 {
   "voice": "af_heart",
   "speed": 0.94,
-  "say": {"Lean": "Leen", "Yogacara": "Yoh-guh-chah-ruh", "Mandukya": "Mahn-dook-yuh", "Upanishad": "Oo-pah-nee-shahd", "alaya": "ah-lah-yuh", "Asanga": "Uh-sahn-guh", "(0,0)": "zero-zero", "(0,1)": "zero-one", "(1,0)": "one-zero", "(1,1)": "one-one"},
-  "music": {"bpm": 70, "progression": "a-minor"},
+  "say": {
+    "Lean": "Leen",
+    "Yogacara": "Yoh-guh-chah-ruh",
+    "Mandukya": "Mahn-dook-yuh",
+    "Upanishad": "Oo-pah-nee-shahd",
+    "alaya": "ah-lah-yuh",
+    "Asanga": "Uh-sahn-guh",
+    "(0,0)": "zero-zero",
+    "(0,1)": "zero-one",
+    "(1,0)": "one-zero",
+    "(1,1)": "one-one"
+  },
+  "music": {
+    "bpm": 70,
+    "progression": "a-minor"
+  },
   "scenes": [
-    {"id": "open", "name": "SLEEP", "lead": 2.2, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
-      ["In deep sleep, two minds can show exactly the same surface, and still wake into different days.", "熟睡之中，两个心识的表层可以完全相同，醒来却走进不同的一天。"],
-      ["The Mandukya Upanishad names waking, dream and deep sleep; Yogacara explains the difference by hidden seeds.", "《蛙氏奥义书》分醒、梦、熟睡；唯识学以潜藏种子解释其差别。"]
-    ]},
-    {"id": "model", "name": "SEED AND SURFACE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.5, 0.0, 0.2], "lines": [
-      ["The chapter's model has four states: a hidden seed s and a visible surface e, each zero or one.", "本章的模型只有四个状态：潜藏种子 s 与可见现行 e，各取 0 或 1。"],
-      ["We read only the surface. Each step, the seed brings forth the next surface,", "我们只读得到现行。每一步，种子生起下一刻的现行，"],
-      ["and seed and surface together perfume the next seed.", "种子与现行又一同熏成下一刻的种子。"],
-      ["In the book's reading, this is the Yogacara cycle: seeds give rise to manifestation, and manifestation perfumes seeds.", "按本书的诠释，这正是唯识所说的“种子生现行，现行熏种子”。"]
-    ]},
-    {"id": "itinerary", "name": "ITINERARY", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.3, 0.3], "lines": [
-      ["Read the surface at every step, and each state writes an endless itinerary.", "逐步读出现行，每个状态就写下一条无尽的行程。"],
-      ["From (1,1), the surface reads one, one, zero, and then repeats.", "从 (1,1) 出发，现行依次读作 1、1、0，然后循环。"],
-      ["Step once first, to (0,1), and you get the same itinerary with its first entry removed.", "先走一步到 (0,1)，得到的正是去掉首项的同一行程。"],
-      ["Lean proves this shift for every update and every readout.", "对任意更新与读出，这条移位律都已由 Lean 证明。"]
-    ], "cues": [{"line": 2, "at": 1.4, "kind": "chime"}]},
-    {"id": "kernel", "name": "HIDDEN SEED", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
-      ["Now compare (0,1) and (1,1). Right now their surfaces agree: both read one.", "比较 (0,1) 与 (1,1)：此刻两者的现行相同，都读作 1。"],
-      ["One step later they part, zero against one. Only the hidden seed differed.", "一步之后两者分岔，0 对 1。不同的只是潜藏的种子。"],
-      ["The surface kernel groups states by what shows now; pulled back one step, it groups them by what shows next.", "现行核按此刻的现行分组；拉回一步，便按下一刻的现行分组。"],
-      ["Lean proves that two states share their whole future exactly when every pulled-back kernel pairs them.", "Lean 证明：整个未来相同，当且仅当每一层拉回核都配对二者。"],
-      ["Here just two kernels already split all four states apart.", "在这里，仅两个核就已把四个状态全部分开。"]
-    ], "cues": [{"line": 1, "at": 0.8, "kind": "impact"}]},
-    {"id": "cycle", "name": "NO BEGINNING", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.7, 0.9, 0.3, 0.4], "lines": [
-      ["Follow the update arrows. (0,0) rests on itself; the other three turn in a cycle of three.", "沿更新箭头走：(0,0) 停在自身，其余三个状态绕成三元环。"],
-      ["So every state can be traced back forever, along an endless chain of predecessors.", "所以每个状态都能无限回溯，沿着一条无尽的前驱链。"],
-      ["On a finite space, Lean proves, a state has such a chain exactly when it is periodic.", "Lean 证明：有限空间里，状态有这种链当且仅当它是周期点。"],
-      ["Now swap in a forgetful rule whose next seed is always zero. Then (1,1) has no predecessor,", "换成会遗忘的规则，下一刻的种子恒为 0：(1,1) 便没有前驱，"],
-      ["and from (0,1) the chain breaks after one step back. Neither is periodic.", "从 (0,1) 回溯一步，链就断了。两者都不是周期点。"]
-    ], "cues": [{"line": 2, "at": 1.0, "kind": "chime"}]},
-    {"id": "reading", "name": "BEGINNINGLESS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.5, 0.5, 0.2, 0.2], "lines": [
-      ["In the book's reading, the seeds held in the store consciousness, alaya, are the coordinate the surface cannot show.", "按本书的诠释，阿赖耶识所藏种子，就是现行显不出的那一维。"],
-      ["A verse Asanga quotes speaks of a realm without beginning. On a finite space, a beginningless chain runs round a cycle.", "无著所引之偈说“无始时来界”。有限空间里，无始的链必在环上流转。"],
-      ["And transformation of the basis does not rewind the past; it changes the rule of the update itself.", "而转依不是倒带过去，而是改变更新的规则本身。"],
-      ["These readings are argued, not proved: the theorems speak only of maps and readouts.", "这些诠释是论证而非证明：定理只讲映射与读出。"]
-    ]},
-    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
-      ["Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration. Chapter three.", "《缘起、二谛、否定神学与盟约复原》· 第三章"]
-    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+    {
+      "id": "open",
+      "name": "SLEEP",
+      "lead": 2.2,
+      "tail": 0.6,
+      "music": [
+        1.0,
+        0.3,
+        0.2,
+        0.0,
+        0.1
+      ],
+      "lines": [
+        [
+          "In deep sleep, two minds can show the same surface, and still wake into different days.",
+          "熟睡之中，两个心识的表层可以完全相同，醒来却走进不同的一天。"
+        ],
+        [
+          "The Mandukya Upanishad names waking, dream and deep sleep; Yogacara explains the difference by hidden seeds.",
+          "《蛙氏奥义书》分醒、梦、熟睡；唯识学以潜藏种子解释其差别。"
+        ]
+      ]
+    },
+    {
+      "id": "model",
+      "name": "SEED AND SURFACE",
+      "lead": 0.5,
+      "tail": 0.6,
+      "music": [
+        0.9,
+        0.6,
+        0.5,
+        0.0,
+        0.2
+      ],
+      "lines": [
+        [
+          "The model has four states: a hidden seed s and a visible surface e, each zero or one.",
+          "模型只有四个状态：潜藏种子 s 与可见现行 e，各取 0 或 1。"
+        ],
+        [
+          "Each step, the seed brings forth the next surface, and seed and surface together perfume the next seed.",
+          "每一步，种子生起下一刻的现行，种子与现行又一同熏成新种子。"
+        ],
+        [
+          "In the book's reading, this is Yogacara's cycle: seeds give rise to manifestation, manifestation perfumes seeds.",
+          "按本书的诠释，这正是唯识所说的“种子生现行，现行熏种子”。"
+        ]
+      ]
+    },
+    {
+      "id": "itinerary",
+      "name": "ITINERARY",
+      "lead": 0.5,
+      "tail": 0.7,
+      "music": [
+        0.9,
+        0.8,
+        0.7,
+        0.3,
+        0.3
+      ],
+      "lines": [
+        [
+          "Read the surface at every step, and each state writes an endless itinerary.",
+          "逐步读出现行，每个状态就写下一条无尽的行程。"
+        ],
+        [
+          "From (1,1), the surface reads one, one, zero, and then repeats.",
+          "从 (1,1) 出发，现行依次读作 1、1、0，然后循环。"
+        ],
+        [
+          "Step once first, to (0,1), and you get the same itinerary minus its first entry.",
+          "先走一步到 (0,1)，得到的正是去掉首项的同一行程。"
+        ],
+        [
+          "Lean proves this shift for every update and every readout.",
+          "对任意更新与读出，这条移位律都已由 Lean 证明。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "at": 1.4,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "kernel",
+      "name": "HIDDEN SEED",
+      "lead": 0.5,
+      "tail": 0.8,
+      "music": [
+        1.0,
+        0.8,
+        0.7,
+        0.5,
+        0.4
+      ],
+      "lines": [
+        [
+          "Compare (0,1) and (1,1): right now both surfaces read one.",
+          "比较 (0,1) 与 (1,1)：此刻两者的现行都读作 1。"
+        ],
+        [
+          "One step later they part, zero against one. Only the hidden seed differed.",
+          "一步之后两者分岔，0 对 1。不同的只是潜藏的种子。"
+        ],
+        [
+          "The surface kernel groups states by what shows now; pulled back one step, by what shows next.",
+          "现行核按此刻的现行分组；拉回一步，便按下一刻的现行分组。"
+        ],
+        [
+          "Lean proves that two states share their whole future exactly when every pulled-back kernel pairs them.",
+          "Lean 证明：整个未来相同，当且仅当每一层拉回核都配对二者。"
+        ],
+        [
+          "Here, two kernels already split all four states apart.",
+          "在这里，两个核就已把四个状态全部分开。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "at": 0.8,
+          "kind": "impact"
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "name": "NO BEGINNING",
+      "lead": 0.5,
+      "tail": 0.8,
+      "music": [
+        0.9,
+        0.7,
+        0.9,
+        0.3,
+        0.4
+      ],
+      "lines": [
+        [
+          "(0,0) rests on itself; the other three states turn in a cycle of three.",
+          "(0,0) 停在自身，其余三个状态绕成三元环。"
+        ],
+        [
+          "So every state can be traced back forever through its predecessors.",
+          "所以每个状态都能沿着前驱无限回溯。"
+        ],
+        [
+          "On a finite space, Lean proves, a state has such a chain exactly when it is periodic.",
+          "Lean 证明：有限空间里，状态有这种链当且仅当它是周期点。"
+        ],
+        [
+          "Swap in a forgetful rule, whose next seed is always zero: now (1,1) has no predecessor,",
+          "换成会遗忘的规则，下一刻的种子恒为 0：此时 (1,1) 没有前驱，"
+        ],
+        [
+          "and from (0,1) the chain breaks after one step back. Neither is periodic.",
+          "从 (0,1) 回溯一步，链就断了。两者都不是周期点。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "at": 1.0,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "BEGINNINGLESS",
+      "lead": 0.5,
+      "tail": 0.8,
+      "music": [
+        1.0,
+        0.5,
+        0.5,
+        0.2,
+        0.2
+      ],
+      "lines": [
+        [
+          "In the book's reading, the seeds in the store consciousness, alaya, are what the surface cannot show.",
+          "按本书的诠释，阿赖耶识所藏的种子，就是现行显不出的东西。"
+        ],
+        [
+          "A verse Asanga quotes speaks of a realm without beginning; on a finite space, beginningless means periodic.",
+          "无著所引之偈说“无始时来界”；在有限空间里，无始即是周期。"
+        ],
+        [
+          "Transformation of the basis does not rewind the past; it changes the rule itself.",
+          "转依不是倒带过去，而是改变规则本身。"
+        ],
+        [
+          "These readings are argued, not proved: the theorems speak only of maps and readouts.",
+          "这些诠释是论证而非证明：定理只讲映射与读出。"
+        ]
+      ]
+    },
+    {
+      "id": "close",
+      "name": "LEDGER",
+      "lead": 0.5,
+      "tail": 3.2,
+      "music": [
+        1.0,
+        0.6,
+        0.5,
+        0.3,
+        0.2
+      ],
+      "lines": [
+        [
+          "Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration. Chapter three.",
+          "《缘起、二谛、否定神学与盟约复原》· 第三章"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "at": 0.3,
+          "kind": "chime"
+        }
+      ]
+    }
   ]
 }

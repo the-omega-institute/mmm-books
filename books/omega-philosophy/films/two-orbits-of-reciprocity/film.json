@@ -1,12 +1,14 @@
 {
   "title": "Two Orbits of Reciprocity",
   "title_zh": "恕道的两条轨道",
+  "summary": "Confucian reciprocity swaps two roles; Mohist impartial care renames everyone at once. A privilege tied to one name fails the renaming test. On three roles the nine actor-recipient pairs fall into two orbits, the three swaps generate all six permutations, and of the 512 yes-or-no rules on the nine pairs exactly four pass every swap test: the rules that answer once per orbit. Two interpretive contexts with the same text and rule still fix different meanings, so an objective comparison must name a common factor. Four Lean theorems of chapter 6 frame the hand computation.",
+  "summary_zh": "恕道只对调两个角色，兼爱让所有人同时换名。系于某一专名的特权经不起换名检验。三个角色时，九个施受角色对落入两条轨道，三个对换生成全部六个置换；九个角色对上的 512 条是非规则中，恰有 4 条通过全部对换检验，正是每条轨道只答一次的规则。文本与规则相同的两个诠释语境仍会选出不同的不动意义，因此客观比较必须指明共同因子。第六章的四条 Lean 定理框定这一手算算例。",
   "subject": "https://github.com/the-omega-institute/trureturing",
   "publication_basis": "pinned",
   "released": "2026-12-05",
   "duration": "0:30",
   "resolution": "1280x720@30",
-  "style": "trureturing cyberpunk · deterministic canvas",
+  "style": "trureturing cyberpunk · two roles renamed, nine role pairs, a swap graph, 512 rules, two contexts",
   "narration": {
     "language": "en",
     "engine": "Kokoro-82M v1.0 (onnx)",
@@ -16,7 +18,12 @@
     "zh",
     "en"
   ],
-  "lean": [],
+  "lean": [
+    "D5/S3/ConceptDynamics/NormativeOrbits/RoleSwapOrbitFactorization.role_swap_full_invariance_orbit_factorization",
+    "D5/S3/ConceptDynamics/NormativeStructure/UniversalValueRoleInvariance.named_privilege_is_not_universal",
+    "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points",
+    "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor"
+  ],
   "outputs": {
     "narrated_720p": "omega-philosophy_two-orbits-of-reciprocity_720p_narrated.mp4",
     "cover": "omega-philosophy_two-orbits-of-reciprocity_cover.jpg"

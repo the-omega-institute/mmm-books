@@ -73,6 +73,10 @@ Item 1 follows by quotient factorization on the image of $\mathrm{jointReadout}$
 
 When no single test resolves all competing hypotheses, how should an experimentalist design a test suite? Following David Blackwell's (1951, 1953) comparison of experiments and Abraham Wald's sequential analysis, we compare **static designs** (which execute a fixed menu of tests on every run) against **adaptive sequential designs** (which decide whether to stop early based on intermediate outcomes). The first two clauses of Theorem [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability] demonstrate both sides on a three-model space: two individually non-injective Boolean tests `changeX` and `changeY` form a minimal exact static design requiring both tests (cost $2$), whereas under a three-state prior $(1-2\varepsilon, \varepsilon, \varepsilon)$ with $0 < \varepsilon < 1/2$, an adaptive early-stopping protocol remains fully injective while strictly reducing the expected test count to $1 + 2\varepsilon < 2$.
 
+::: {.film src="crucial-suite"}
+Animation: three rival models $0, 1, 2$ leave three unresolved pairs; test X (is the model $1$?) and test Y (is the model $2$?) each separate only two pairs, together they cover all three, and every exact selection must contain both; under the prior $(1-2\varepsilon, \varepsilon, \varepsilon)$, asking first whether the model is $0$ and stopping when it is brings the expected number of tests to $1 + 2\varepsilon < 2$, which is $6/5$ at $\varepsilon = 1/10$ ([@thm-wphil-ch05-underdetermination-crucial-suite-and-induction], [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability]).
+:::
+
 In statistical data reduction, R. A. Fisher (1922) and Jerzy Neyman (1935) defined a statistic to be **sufficient** when no information about the parameter of interest is lost by compressing the raw sample into that statistic. Our **universal sufficiency factorization theorem** (`universal_sufficiency_factorization`) proves that a concept summary $q_C : X \to B$ is lossless for a target $T : X \to Y$ if and only if $T$ is constant along every fiber of $q_C$:
 
 $$

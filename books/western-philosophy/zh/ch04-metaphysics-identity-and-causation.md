@@ -103,6 +103,10 @@ $$
 - 一方面，**观察核严格弱于干预核**（`observation_kernel_strictness_witness`）证明了存在两个结构因果模型 $M, N$，它们在事实观察机制下给出完全相同的分布（$\mathrm{Obs}(M) = \mathrm{Obs}(N)$），但在施加主动干预后立即分离（$\mathrm{Int}(M) \neq \mathrm{Int}(N)$）；
 - 另一方面，一旦给定具有父节点优先拓扑序（topological order）的有限结构因果模型，任何外生状态与外科干预赋值都唯一决定整个系统的因果求值轨迹（`parent_ordered_structure_evaluation_semantics`）。
 
+::: {.film src="seeing-doing-imagining"}
+动画：两个个体、一个开关、四张布尔结果表：模型 A（结果恒为假）与模型 B（结果照抄开关）在事实处方 $X = \mathrm{false}$ 下观察相同，干预后分离；模型 C（$Y = u$）与模型 D（开关打开即翻转个体值）在每种干预下都给出一假一真，却在个体 $u = \mathrm{false}$ 的反事实上分离；穷举全部 $16$ 个布尔模型，反事实、干预、观察三层分别得到 $16$、$9$、$3$ 个等价类（[@thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions]）。
+:::
+
 20 世纪下半叶，分析形而上学与人工智能因果推理完成了决定性的合流。大卫·刘易斯在《因果性》（*Causation*, 1973）中用可能世界间的反事实依赖（“若原因 $C$ 未发生，则结果 $E$ 也不会发生”）定义因果；朱迪亚·珀尔在《因果性》（*Causality*, 2000）中将因果推理严格划分为三层阶梯（Causal Hierarchy / Ladder of Causation）：第一层是**观察（Seeing / $\mathrm{Obs}$）**，第二层是**干预（Doing / $\mathrm{Int}$）**，第三层是**反事实想象（Imagining / $\mathrm{CF}$）**；詹姆斯·伍德沃德则在《让事情发生》（*Making Things Happen*, 2003）中提出操纵主义因果论，指出因果解释的本质在于明确系统在理想外科干预序列下的不变量与响应商空间。
 
 以下定理给出了珀尔三层因果阶梯的完整包含链与双向严格分离证明，并确立了反事实查询可识别的纤维恒定充要条件以及伍德沃德实验商空间的泛性质。

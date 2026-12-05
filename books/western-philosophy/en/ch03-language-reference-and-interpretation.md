@@ -57,6 +57,12 @@ Clause 1 unfolds function extensionality on the row and column equality profiles
 
 Clause 1 (`graph_pairing_separating_iff`) makes precise why Frege had to introduce *Sinn* alongside *Bedeutung*: in a purely referential graph, co-referring names ($f(a_1) = f(a_2)$) produce identical row profiles $b \mapsto (f(a_i) = b)$, so their cognitive difference cannot be recovered from reference alone. Clauses 6, 7, and 8 resolve a classic tension between Gadamerian perspectivism and Davidsonian realism: holding the text and rule fixed while shifting the reader's horizon parameters can select distinct fixed points (Clause 6), and internal interpretive convergence—even to a *unique* fixed point—can still miss actual truth entirely (the actuality gap of Clause 8) unless an external world-anchoring constraint such as Davidson's Principle of Charity bridges internal coherence to actuality.
 
+::: {.film src="morning-star-tolerance-drift"}
+Animation: a naming map sends Hesperus and Phosphorus to the second planet, so their rows in the graph coincide; rows and columns separate together exactly when $f$ is injective and at most one object is unnamed, so $6$ of the $27$ maps from three names to three objects pass and none of the $16$ maps from two names to four objects does; on three-word sentences, two swaps that each keep zero error at $\mathrm{abc}$ compose to $\mathrm{cab}$, and the meaning jumps from $0$ to $1$ ([@thm-wphil-ch03-naming-translation-and-hermeneutic-fixed-points], [@ex-wphil-ch03-quine-tolerance-and-grice-four-profiles]).
+:::
+
+The three-word orders in the film are exactly the $S_3$ model of Calculation 1 below; the film also recomputes all $25$ pairs of tolerated reorderings at $\mathrm{abc}$, of which exactly $4$ compose to leave the zero-tolerance set, and checks both sides of the Clause 1 criterion on all $145$ maps from at most three names to at most four objects.
+
 ## 3. Definition Escape, Blind Kernel Obstruction, Gricean Pragmatics, and Erotetic Logic
 
 We next establish how conceptual revisions shrink defect residuals, when a blind kernel blocks an entire vocabulary, why family-resemblance capture exhibits submodular diminishing returns, and how Gricean Quality/Quantity and Groenendijk-Stokhof question-answering behave formally (`LEAN ✓`).

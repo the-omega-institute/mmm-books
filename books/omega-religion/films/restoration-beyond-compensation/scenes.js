@@ -301,8 +301,8 @@ SCENES.fixed = S => {
   });
   const ga = pa * Q(S, 2, 'even a unique one', 0.6);
   txt('ACTUALITY GAP', px + 36, py + 330, { size: 18, fam: F.mono, w: 700, c: C.lean, a: ga, ls: 3 });
-  txt('Set Unit:  actual = {univ} ≠ ∅,  S ↦ ∅ fixes only ∅', px + 36, py + 372, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga });
-  txt('∅ ∉ actual :  the unique fixed point misses actuality', px + 36, py + 410, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga * Q(S, 2, 'can miss', 0.5) });
+  txt('Set Unit:  ∃ actual ≠ ∅ ,  S ↦ ∅ fixes only ∅ ,', px + 36, py + 372, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga });
+  txt('and ∅ ∉ actual    (witness: actual = {univ})', px + 36, py + 410, { size: 20, fam: F.mono, w: 700, c: C.lean, a: ga * Q(S, 2, 'can miss', 0.5) });
   leanChip(px + 10, 730, 'D5/S3/ConceptDynamics/Interpretation/FixedPointMultiplicity.fixed_point_multiplicity_and_actuality_gap', pa, 24);
 };
 

@@ -272,9 +272,10 @@ SCENES.chain = S => {
   txt(`maps g : Bool → Bool with target = g ∘ reportC :  ${LW.through(LW.target)}`, rx, ry + 70, { size: 20, fam: F.mono, w: 700, c: C.mag, a: ta });
   txt('target = Prod.snd ∘ reportB  ✓', rx, ry + 110, { size: 20, fam: F.mono, w: 700, c: C.white, a: ta * Q(S, 1, 'does not', 0.5) });
   leanChip(rx, ry + 180, 'D5/S3/ConceptDynamics/Trust/TypedTrustComposition.typed_trust_composes_iff_interfaces_align', a * Q(S, 2, 'Lean proves', 0.6), 22);
-  txt('Refines target report  ↔  InterfacesAlign report target', rx, ry + 262, { size: 18, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, 'exactly when', 0.6) });
-  txt('Bool × Bool:  Refines target reportB  ∧  Refines scope reportC', rx, ry + 296, { size: 18, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, "constant on the report's fibers", 0.6) });
-  txt('∧  ¬ Refines target reportC', rx + 146, ry + 326, { size: 18, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, "constant on the report's fibers", 0.6, 0.3) });
+  txt('for nonempty Target:', rx, ry + 240, { size: 16, fam: F.mono, c: C.lean, a: a * Q(S, 2, 'exactly when', 0.6) * 0.8 });
+  txt('Refines target report  ↔  InterfacesAlign report target', rx, ry + 272, { size: 18, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, 'exactly when', 0.6) });
+  txt('Bool × Bool:  Refines target reportB  ∧  Refines scope reportC', rx, ry + 306, { size: 18, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, "constant on the report's fibers", 0.6) });
+  txt('∧  ¬ Refines target reportC', rx + 146, ry + 336, { size: 18, fam: F.mono, w: 700, c: C.lean, a: a * Q(S, 2, "constant on the report's fibers", 0.6, 0.3) });
 };
 
 /* ---------- 6 · the reading (MODEL) ---------- */

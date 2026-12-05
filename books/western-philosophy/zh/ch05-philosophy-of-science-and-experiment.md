@@ -73,6 +73,10 @@
 
 当单个实验无法分辨全部竞争模型时，科学家应当如何设计实验组合？大卫·布莱克威尔（1951, 1953）开创了实验的信息序比较，而序贯分析（sequential analysis，亚伯拉罕·瓦尔德 Abraham Wald）进一步提问：固定一次性做完所有测试的**静态设计（static design）**，与根据前一步观测结果决定是否提前停止的**自适应设计（adaptive early stopping）**相比，究竟能节省多少实验成本？定理 [@thm-wphil-ch05-experiment-design-sufficiency-and-transportability] 的前两项给出了严格回答：在三模型空间 $\mathrm{Fin}\,3$ 上，两项各自非单射的布尔测试 `changeX` 与 `changeY` 组合成精确静态设计，且任何能识别全部模型的固定子集都必须同时包含这两项测试（静态代价恒为 $2$）；但在三态先验分布 $(1-2\varepsilon, \varepsilon, \varepsilon)$（$0 < \varepsilon < 1/2$）下，自适应早停协议在保持完全单射可识别性的同时，将期望测试次数严格降至 $1 + 2\varepsilon < 2$。
 
+::: {.film src="crucial-suite"}
+动画：三个竞争模型 $0, 1, 2$ 留下三对未决分歧；测试 X（模型是否为 $1$）与测试 Y（模型是否为 $2$）各自只分开两对，两项合起来分开的模型对覆盖全部三对，且任何精确的选择都必须同时包含两项；在先验 $(1-2\varepsilon, \varepsilon, \varepsilon)$ 下，先问“是否为模型 $0$”、是则停下，期望测试次数为 $1 + 2\varepsilon < 2$，取 $\varepsilon = 1/10$ 时为 $6/5$（[@thm-wphil-ch05-underdetermination-crucial-suite-and-induction]、[@thm-wphil-ch05-experiment-design-sufficiency-and-transportability]）。
+:::
+
 在数据降维与理论简化方面，罗纳德·费希尔（R. A. Fisher, 1922）与耶日·奈曼（Jerzy Neyman, 1935）提出了**充分统计量（sufficient statistic）**概念：一个数据摘要若保留了关于目标参数的全部信息，则称为充分的。我们在概念动力学中证明了**普适充分性因子分解定理**（`universal_sufficiency_factorization`）：概念摘要 $q_C : X \to B$ 对目标 $T : X \to Y$ 充分，当且仅当 $T$ 在 $q_C$ 的每个纤维上恒定：
 
 $$
