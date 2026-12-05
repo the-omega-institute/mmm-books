@@ -58,7 +58,30 @@ Let $X$ be a type of states, $A$ a type of actions, $u : X \to A \to \mathbb{R}$
 For Clause 1, take an action $a$ attaining $v_0$: the constant policy $\lambda\_.\, a$ is admissible, and under (i) and (ii) its informed value is exactly $V_0(a) = v_0$, so $v_0 \le v$. Clause 2 is analogous: take a coarse policy $\pi$ attaining $v_{\mathrm{coarse}}$; then $\pi \circ \mathrm{forget}$ is an admissible fine policy, and since $o_{\mathrm{coarse}} = \mathrm{forget} \circ o_{\mathrm{fine}}$ while the information is free and leaves the world unchanged, its value equals that of $\pi$, so $v_{\mathrm{coarse}} \le v_{\mathrm{fine}}$. Neither argument uses linearity of the expectation functional. The full proof is checked by the Lean kernel.
 :::
 
-Both proofs rest on a single imitation argument: the better-informed party can always ignore the new information and copy the choice of the less-informed party. That is why none of the premises can be dropped. If information has a cost, if observation changes the world (compare the measurement disturbance of Section 5.2.3), or if some actions become unavailable once the information is known, the value of information can be negative. The result also contrasts with Theorem [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient]: sufficient compression loses no value for a given target, while refinement monotonicity loses no value for any decision problem. The converse direction of Blackwell's theorem (an experiment that is at least as valuable for every decision problem must be finer) is a literature result, not formalized in this book.
+Both proofs rest on a single imitation argument: the better-informed party can always ignore the new information and copy the choice of the less-informed party. That is why none of the premises can be dropped. If information has a cost, if observation changes the world (compare the measurement disturbance of Section 5.2.3), or if some actions become unavailable once the information is known, the value of information can be negative. The result also contrasts with Theorem [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient]: sufficient compression loses no value for a given target, while refinement monotonicity loses no value for any decision problem. In the finite case Blackwell turned this monotonicity into a complete characterization: one experiment is never worse than another for any decision problem exactly when the other can be simulated from it by stochastic post-processing.
+
+::: {.theorem #thm-wp-ch05-s02-finite-blackwell-comparison title="Blackwell's Comparison of Finite Experiments" lean="D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing"}
+Let the state type $\Theta$ be finite and nonempty, and let the observation types $S, T$ be finite. Call $K : U \to V \to \mathbb{R}$ a **row-stochastic kernel** if its entries are nonnegative and every row sums to $1$. Let the source experiment $P : \Theta \to S \to \mathbb{R}$ and the target experiment $Q : \Theta \to T \to \mathbb{R}$ be row-stochastic kernels. For a finite action type $A$, a prior $\pi : \Theta \to \mathbb{R}$, a loss $\ell : \Theta \to A \to \mathbb{R}$ and a row-stochastic decision rule $\delta : S \to A \to \mathbb{R}$, write the Bayes cost
+
+$$
+R_{\pi,\ell}(P, \delta) = \sum_{\theta \in \Theta} \pi(\theta) \sum_{a \in A} \Big(\sum_{s \in S} P(\theta, s)\,\delta(s, a)\Big)\,\ell(\theta, a).
+$$
+
+Then the following are equivalent:
+
+1. there is a row-stochastic kernel $M : S \to T \to \mathbb{R}$ with $Q(\theta, t) = \sum_{s \in S} P(\theta, s)\,M(s, t)$ for all $\theta, t$;
+2. for every finite action type $A$, every prior $\pi$ that is nonnegative and sums to $1$, and every real-valued loss $\ell$,
+
+   $$
+   \inf_{\delta} R_{\pi,\ell}(P, \delta) \le \inf_{\delta'} R_{\pi,\ell}(Q, \delta'),
+   $$
+
+   where $\delta$ and $\delta'$ range over the row-stochastic decision rules $S \to A$ and $T \to A$.
+:::
+
+::: {.proof}
+From 1 to 2 is again the imitation argument: composing any decision rule $\delta'$ for the target experiment with the simulator $M$ gives the source decision rule $(s, a) \mapsto \sum_t M(s, t)\,\delta'(t, a)$ with the same Bayes cost, so the source's minimal cost is at most the target's. From 2 to 1 is by contradiction. If $Q$ cannot be simulated from $P$, the simulated experiments $\theta \mapsto \sum_s P(\theta, s)\,M(s, \cdot)$ form a compact convex set in a finite-dimensional space (the row-stochastic kernels form a product of simplices, and its linear image stays compact and convex), and $Q$ lies outside it. The geometric Hahn–Banach theorem yields a linear functional that strictly separates $Q$ from this set. Taking the action type $A = T$, the uniform prior and a loss built from the functional's coefficients, the target experiment with the identity decision rule costs strictly less than every decision rule for the source, contradicting 2. The full proof is checked by the Lean kernel.
+:::
 
 ## 5.2.2 Cartwright-Pearl Transportability, Off-Policy Residuals, and Measurement Order Independence
 

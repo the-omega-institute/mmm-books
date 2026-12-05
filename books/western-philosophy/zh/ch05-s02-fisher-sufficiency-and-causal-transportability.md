@@ -58,7 +58,30 @@
 第 1 项取达到 $v_0$ 的行动 $a$：常值策略 $\lambda\_.\, a$ 是可采纳策略，并且在 (i)(ii) 下其知情价值恰为 $V_0(a) = v_0$，故 $v_0 \le v$。第 2 项同理：取达到 $v_{\mathrm{coarse}}$ 的粗策略 $\pi$，则 $\pi \circ \mathrm{forget}$ 是可采纳的细策略，且由 $o_{\mathrm{coarse}} = \mathrm{forget} \circ o_{\mathrm{fine}}$ 及信息免费、世界不变，它的价值与 $\pi$ 相同，故 $v_{\mathrm{coarse}} \le v_{\mathrm{fine}}$。两处都没有用到期望泛函的线性。完整证明由 Lean 内核检查。
 :::
 
-两项证明用的都是同一个“模仿”论证：掌握更多信息的一方总可以忽略新信息，照搬信息较少一方的选择。因此前提缺一不可。信息若有成本，观测若会改变世界（见第 5.2.3 节的测量扰动），或者获知信息后某些行动不再可用，信息的价值都可能为负。这也与定理 [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient] 形成对照：充分压缩保证对给定目标不丢价值，精化单调性则保证对任何决策问题不减价值。布莱克威尔定理的逆方向（对一切决策问题价值不减的实验必定更精细）属于文献结果，未在本书形式化。
+两项证明用的都是同一个“模仿”论证：掌握更多信息的一方总可以忽略新信息，照搬信息较少一方的选择。因此前提缺一不可。信息若有成本，观测若会改变世界（见第 5.2.3 节的测量扰动），或者获知信息后某些行动不再可用，信息的价值都可能为负。这也与定理 [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient] 形成对照：充分压缩保证对给定目标不丢价值，精化单调性则保证对任何决策问题不减价值。在有限情形，布莱克威尔把这一单调性推进为完整刻画：一个实验对一切决策问题都不比另一个差，恰好当后者可由前者经随机后处理模拟出来。
+
+::: {.theorem #thm-wp-ch05-s02-finite-blackwell-comparison title="有限实验的布莱克威尔比较定理" lean="D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing"}
+设状态类型 $\Theta$ 有限且非空，观测类型 $S, T$ 有限。称 $K : U \to V \to \mathbb{R}$ 为**行随机核**，若各项非负且每行之和为 $1$。设源实验 $P : \Theta \to S \to \mathbb{R}$ 与目标实验 $Q : \Theta \to T \to \mathbb{R}$ 都是行随机核。对有限行动类型 $A$、先验 $\pi : \Theta \to \mathbb{R}$、损失 $\ell : \Theta \to A \to \mathbb{R}$ 与行随机决策规则 $\delta : S \to A \to \mathbb{R}$，记 Bayes 代价
+
+$$
+R_{\pi,\ell}(P, \delta) = \sum_{\theta \in \Theta} \pi(\theta) \sum_{a \in A} \Big(\sum_{s \in S} P(\theta, s)\,\delta(s, a)\Big)\,\ell(\theta, a).
+$$
+
+则以下两条等价：
+
+1. 存在行随机核 $M : S \to T \to \mathbb{R}$，使 $Q(\theta, t) = \sum_{s \in S} P(\theta, s)\,M(s, t)$ 对一切 $\theta, t$ 成立；
+2. 对一切有限行动类型 $A$、一切非负且总和为 $1$ 的先验 $\pi$ 与一切实值损失 $\ell$，
+
+   $$
+   \inf_{\delta} R_{\pi,\ell}(P, \delta) \le \inf_{\delta'} R_{\pi,\ell}(Q, \delta'),
+   $$
+
+   其中 $\delta$ 与 $\delta'$ 分别取遍 $S \to A$ 与 $T \to A$ 的行随机决策规则。
+:::
+
+::: {.proof}
+由 1 推 2 仍是模仿论证：目标实验上的任一决策规则 $\delta'$ 与模拟核 $M$ 复合，得到源实验上的决策规则 $(s, a) \mapsto \sum_t M(s, t)\,\delta'(t, a)$，其 Bayes 代价与 $\delta'$ 相同，因此源实验的最小代价不超过目标实验。由 2 推 1 用反证：若 $Q$ 不能由 $P$ 模拟，则全部模拟结果 $\theta \mapsto \sum_s P(\theta, s)\,M(s, \cdot)$ 构成有限维空间中的紧凸集（行随机核之集是单纯形之积，其线性像仍紧凸），而 $Q$ 在其外。几何 Hahn–Banach 定理给出严格分离 $Q$ 与该集合的线性泛函；取行动类型 $A = T$、均匀先验，并由泛函系数构造损失，则目标实验配上恒等决策规则的代价严格低于源实验的一切决策规则，与 2 矛盾。完整证明由 Lean 内核检查。
+:::
 
 ## 5.2.2 卡特赖特—珀尔跨总体可迁移性、脱策残差与测量顺序非扰动律
 

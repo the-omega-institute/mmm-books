@@ -3352,6 +3352,14 @@
       "line": 70,
       "signature": "theorem deterministic_entropy_step {Y : Type*} [Fintype Y] (update : Y → Y) (initial : Y → ℝ) (hinitial : (∀ y, 0 ≤ initial y) ∧ ∑ y, initial y = 1) : ∀ t : ℕ, (shannonEntropy (trajectoryLaw update initial t) - shannonEntropy (trajectoryLaw update initial (t + 1)) = conditionalEntropy (transitionJoint update initial t)) ∧ 0 ≤ conditionalEntropy (transitionJoint update initial t) ∧ (shannonEntropy (trajectoryLaw update initial t) - shannonEntropy (trajectoryLaw update initial (t + 1)) = 0 ↔ Set.InjOn update {y | trajectoryLaw update initial t y ≠ 0})"
     },
+    "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing": {
+      "module": "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion",
+      "name": "D5.S3.Estimation.DecisionRisk.FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing",
+      "kind": "theorem",
+      "statement_id": "sha256:b2bddca32ff35195da078f8480867df3ae972bfa6ff490c3f9f9f28a9c1f9b04",
+      "line": 179,
+      "signature": "theorem finite_bayes_risk_dominance_iff_postprocessing {State SourceObservation TargetObservation : Type u} [Fintype State] [Nonempty State] [Fintype SourceObservation] [Fintype TargetObservation] (source : State -> SourceObservation -> Real) (target : State -> TargetObservation -> Real) (sourceStochastic : IsRowStochastic source) (targetStochastic : IsRowStochastic target) : (∃ simulator : FiniteMarkovKernel SourceObservation TargetObservation, target = fun state => channelOutput simulator.1 (source state)) ↔ ∀ (Action : Type u) [Fintype Action] (prior : State -> Real) (loss : State -> Action"
+    },
     "D5/S3/FiniteGroups/CoxeterMagic/ElekMagicWordConverseRefutation.result": {
       "module": "D5/S3/FiniteGroups/CoxeterMagic/ElekMagicWordConverseRefutation",
       "name": "D5.S3.FiniteGroups.CoxeterMagic.ElekMagicWordConverseRefutation.result",
