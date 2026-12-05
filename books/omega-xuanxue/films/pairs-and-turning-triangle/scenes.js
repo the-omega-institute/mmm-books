@@ -371,17 +371,17 @@ SCENES.orbits = S => {
   });
   /* six lines: 泰 → 萃 → 蛊 → 泰 */
   const ah = at(S, 0, 0.6, 0.6) * out * (1 - at(S, 2, 0.5));
-  txt('six lines', 1620, 200, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.dim, a: ah });
+  txt('six lines', 1570, 200, { size: 20, fam: F.mono, w: 700, align: 'center', c: C.dim, a: ah });
   TAI.slice(0, 3).forEach((k, i) => {
     const y = 270 + i * 140;
-    card(k, 1620, y, ah, { w: 100, h: 112, nameSize: 24, bitsSize: 16, namePos: 'left' });
-    arrow(1620, y + 58, 1620, y + 82, C.cyan, ah * (i < 2 ? 1 : 0), 2);
+    card(k, 1570, y, ah, { w: 100, h: 112, nameSize: 24, bitsSize: 16, namePos: 'left' });
+    arrow(1570, y + 58, 1570, y + 82, C.cyan, ah * (i < 2 ? 1 : 0), 2);
   });
   if (ah > 0) {
     ctx.save(); ctx.globalAlpha = ah; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(1672, 550); ctx.bezierCurveTo(1770, 550, 1770, 270, 1712, 270); ctx.stroke(); ctx.restore();
-    arrow(1714, 270, 1674, 270, C.cyan, ah, 2);
-    txt('R', 1772, 418, { size: 26, fam: F.math, w: 700, c: C.cyan, a: ah });
+    ctx.beginPath(); ctx.moveTo(1622, 550); ctx.bezierCurveTo(1712, 550, 1712, 270, 1660, 270); ctx.stroke(); ctx.restore();
+    arrow(1662, 270, 1624, 270, C.cyan, ah, 2);
+    txt('R', 1704, 418, { size: 26, fam: F.math, w: 700, c: C.cyan, a: ah });
   }
   /* the law */
   const q1 = at(S, 1, 0.6) * out;
@@ -428,23 +428,23 @@ SCENES.close = S => {
 FILM.poster = () => {
   const t = 30;
   background(t, TL.scenes[3], 3, 6);
-  drawHyper(CUBE4, [[0, 3, t * 0.21], [1, 2, t * 0.13], [2, 3, t * 0.17]], { scale: 1.4, a: 0.25, cx: 1300, cy: 430, camZ: 7, lw: 1.4, dots: false });
+  drawHyper(CUBE4, [[0, 3, t * 0.21], [1, 2, t * 0.13], [2, 3, t * 0.17]], { scale: 1.4, a: 0.25, cx: 1220, cy: 430, camZ: 7, lw: 1.4, dots: false });
   /* the triangle of 001 and the cycle it starts */
   const rows = PT.rows(TRI_ROW);
   rows.forEach((row, r) => row.forEach((v, j) => {
-    const n = 3 - r, x = 330 + (j - (n - 1) / 2) * 130, y = 300 + r * 120, onEdge = j === row.length - 1;
+    const n = 3 - r, x = 330 + (j - (n - 1) / 2) * 130, y = 230 + r * 112, onEdge = j === row.length - 1;
     box(x - 44, y - 44, 88, 88, onEdge ? C.now : C.cyan, 1, onEdge ? 2.5 : 1.4, onEdge ? rgba(C.now, 0.12) : 'rgba(4,10,24,0.66)');
     txt(String(v), x, y + 17, { size: 46, fam: F.mono, w: 700, align: 'center', c: onEdge ? C.now : C.white });
   }));
-  cyc3(RCYC[0], 330, 720, 1, 140);
-  txt(DATA.film.title_zh, 1300, 360, { size: 112, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
+  cyc3(RCYC[0], 330, 750, 1, 140);
+  txt(DATA.film.title_zh, 1220, 360, { size: 112, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
   const en = DATA.film.title.toUpperCase();
-  txt(en, 1300, 460, { size: fit(en, 54, F.orb, 900, 1100, 6), fam: F.orb, w: 900, align: 'center', c: C.white, ab: 4, ls: 6 });
-  txt('C² = Z² = id      R³ = id', 1300, 590, { size: 52, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
+  txt(en, 1220, 460, { size: fit(en, 54, F.orb, 900, 980, 6), fam: F.orb, w: 900, align: 'center', c: C.white, ab: 4, ls: 6 });
+  txt('C² = Z² = id      R³ = id', 1220, 590, { size: 52, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
   bloom(0.6);
-  leanList(1300, 680, 1, { align: 'center', size: 17, gap: 38 });
-  txt(`${DATA.book.code} · FILM`, 1300, 880, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
-  txt(DATA.book.title.zh, 1300, 930, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
+  leanList(1220, 680, 1, { align: 'center', size: 17, gap: 38 });
+  txt(`${DATA.book.code} · FILM`, 1220, 880, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
+  txt(DATA.book.title.zh, 1220, 930, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
   hud(t, 900, 3, TL.scenes[3]);
   post(3);
 };

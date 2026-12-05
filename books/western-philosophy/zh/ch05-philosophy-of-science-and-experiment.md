@@ -153,7 +153,7 @@ $$
 ::: {#rem-wphil-ch05-bacon-duhem-quine-fisher-cartwright-literature .remark title="经典文献定位与形式化证据边界"}
 本章将培根《新工具》（1620）、胡克《显微图谱》（1665）、迪昂《物理学理论的目的与结构》（1906）、波普尔《科学发现的逻辑》（1934）、蒯因《经验论的两个教条》（1951）、布莱克威尔《实验的等价比较》（1953）、费希尔《理论统计学的数学基础》（1922）、卡特赖特《从随机对照试验到有效性的漫漫长路》（2011）以及珀尔与巴伦博伊姆《外部效度：从 do-演算到跨总体可迁移性》（2014）的核心命题纳入了统一的 Lean 4 证明框架。在证据边界上：
 
-- 第一，`validity_reflected_by_admitted_surjection` 具有**零公理闭包（`axioms = []`，且通过 `strict_omega` 严格零公理检验）**；
+- 第一，书末账本记录 `validity_reflected_by_admitted_surjection` 的公理集为空（`axioms = []`）；本章其余定理的公理依赖同样以账本为准（见[附录 A](appendix-a.md)）；
 - 第二，`identifiable_not_finite_sample_accurate` 中的 `Estimable` 谓词刻画的是固定正有限样本下的几乎必然零误差恢复，它严格区分了“精确分布层面的理论可识别性”与“有限次经验观测的绝对确定性”，至于渐近一致性与置信区间收敛速率则属于统计估计论的定量扩展；
 - 第三，外部效度可迁移性定理明确指出，数学本身不替研究者免费附赠跨总体不变性——唯有当选择图（selection diagram）或实验覆盖假设保证了 $\mathrm{defectRelation} = \varnothing$ 或获准满射覆盖时，实验室结论向现实社会的迁移才具备演绎合法性。当这种迁移进入伦理决策、法律问责与公共制度时，我们便迎来了[第六章](ch06-ethics-agency-and-political-philosophy.md)的实践哲学主题。
 :::

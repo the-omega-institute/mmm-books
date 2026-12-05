@@ -80,15 +80,15 @@ We now examine how the admissibility predicate $\mathrm{Adm}$ interacts with the
 ::: {.theorem #thm-wp-ch02-s01-vacuous-omniscience-factivity-and-fiber-closure title="Vacuous Omniscience on Empty Fibers, Robust Factivity, and Non-Global Local Fiber Closure" lean="D5/S3/ConceptDynamics/Epistemic/VacuousOmniscience.empty_fiber_knows_everything D5/S3/ConceptDynamics/Epistemic/RobustKnowledgeFactivity.robust_knowledge_factivity D5/S3/ConceptDynamics/Epistemic/KnowledgeClosureUnderFiberImplication.fiber_implication_not_global_counterexample"}
 In the state-evidence architecture with admissibility predicate $\mathrm{Adm} : X \to \mathrm{Prop}$, the following three epistemological theorems hold:
 
-1. **Vacuous omniscience on unpopulated evidence fibers** (`empty_fiber_knows_everything`, axiom-free `[]`): If an evidence reading $b \in B$ is never attained by any admissible world ($\forall x \in X,\, \mathrm{Adm}(x) \implies e(x) \neq b$), then conditional fiber knowledge holds vacuously at $b$ for **every** proposition $P : X \to \mathrm{Prop}$ (including false and contradictory propositions):
+1. **Vacuous omniscience on unpopulated evidence fibers** (`empty_fiber_knows_everything`): If an evidence reading $b \in B$ is never attained by any admissible world ($\forall x \in X,\, \mathrm{Adm}(x) \implies e(x) \neq b$), then conditional fiber knowledge holds vacuously at $b$ for **every** proposition $P : X \to \mathrm{Prop}$ (including false and contradictory propositions):
 
    $$\big(\forall x \in X,\, \mathrm{Adm}(x) \implies e(x) \neq b\big) \implies \forall P : X \to \mathrm{Prop},\; \mathrm{fiberKnowledge}(\mathrm{Adm}, e, b, P).$$
 
-2. **Anchor factivity of robust knowledge** (`robust_knowledge_factivity`, axiom-free `[]`): For every anchor world $x_0 \in X$ and proposition $P : X \to \mathrm{Prop}$, robust knowledge $\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0)$ guarantees that the anchor fiber is inhabited by the admissible world $x_0$ and that $P(x_0)$ is true:
+2. **Anchor factivity of robust knowledge** (`robust_knowledge_factivity`): For every anchor world $x_0 \in X$ and proposition $P : X \to \mathrm{Prop}$, robust knowledge $\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0)$ guarantees that the anchor fiber is inhabited by the admissible world $x_0$ and that $P(x_0)$ is true:
 
    $$\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0) \implies P(x_0).$$
 
-3. **Epistemic closure under local fiber implication without global validity** (`fiber_implication_not_global_counterexample`, axiom-free `[]`): On $X = \mathrm{Bool}$ with admissibility $\mathrm{Adm}(x) := (x = \mathrm{true})$, constant evidence $e(x) := ()$, premise $P(x) := \mathrm{True}$, and conclusion $Q(x) := (x = \mathrm{true})$, the actual anchor $x_0 = \mathrm{true}$ simultaneously satisfies:
+3. **Epistemic closure under local fiber implication without global validity** (`fiber_implication_not_global_counterexample`): On $X = \mathrm{Bool}$ with admissibility $\mathrm{Adm}(x) := (x = \mathrm{true})$, constant evidence $e(x) := ()$, premise $P(x) := \mathrm{True}$, and conclusion $Q(x) := (x = \mathrm{true})$, the actual anchor $x_0 = \mathrm{true}$ simultaneously satisfies:
    - Robust knowledge of the premise $P$: $\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, \mathrm{true})$;
    - Local fiber implication from $P$ to $Q$: $\mathrm{fiberImplication}(\mathrm{Adm}, e, P, Q, \mathrm{true})$;
    - **Failure of global unconditional implication**: $\neg (\forall x \in \mathrm{Bool},\, P(x) \to Q(x))$;

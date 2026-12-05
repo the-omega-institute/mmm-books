@@ -312,10 +312,10 @@ FILM.poster = () => {
   ring(L.lx[1] - 8, L.ly, 62, C.now, 0.9, 3); ring(L.lx[1] + 8, L.ly, 62, C.mag, 0.9, 3);
   txt('A', (L.xs[0] + L.xs[1]) / 2, L.y - 66, { size: 32, fam: F.math, w: 700, align: 'center', c: C.now });
   txt('Aᶜ', (L.xs[2] + L.xs[3]) / 2, L.y - 66, { size: 32, fam: F.math, w: 700, align: 'center', c: C.mag });
-  txt(DATA.film.title_zh, 1360, 340, { size: 120, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
-  txt(DATA.film.title.toUpperCase(), 1360, 430, { size: 46, fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 4 });
-  txt('f(Aᶜ) = (f A)ᶜ  ⟺  A = f⁻¹(f A)', 1360, 540, { size: 42, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
-  txt(`${DATA.book.code} · FILM`, 1360, 630, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
+  txt(DATA.film.title_zh, 1330, 340, { size: 120, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
+  txt(DATA.film.title.toUpperCase(), 1330, 430, { size: 38, fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 4 });
+  txt('f(Aᶜ) = (f A)ᶜ  ⟺  A = f⁻¹(f A)', 1330, 540, { size: 42, fam: F.math, w: 700, align: 'center', c: C.cyan, ab: 2 });
+  txt(`${DATA.book.code} · FILM`, 1330, 630, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
   bloom(0.55);
   leanList(W / 2, 760, 1, { align: 'center', size: 19, gap: 38 });
   txt(`${DATA.book.title.zh} · ${DATA.book.title.en}`, W / 2, 960, { size: 28, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });

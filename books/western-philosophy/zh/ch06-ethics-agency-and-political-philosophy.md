@@ -176,6 +176,6 @@ $$
 ::: {#rem-wphil-ch06-kant-williams-nagel-rawls-pettit-literature .remark title="经典文献定位与形式化证据边界"}
 本章将亚里士多德《尼各马可伦理学》、休谟《人性论》（1739）、康德《道德形而上学奠基》（1785）、霍菲尔德《司法推理中应用的基本法律概念》（1919）、安斯康姆《意图》（1957）、戴维森《行动、理由与原因》（1963）、罗尔斯《正义论》（1971）、诺齐克《无政府、国家与乌托邦》（1974）、威廉斯与内格尔《道德运气》（1976）、德沃金《认真对待权利》（1977）、布拉特曼《意图、计划与实践理性》（1987）、佩蒂特《共和主义》（1997）与斯坎伦《我们彼此负有什么义务》（1998）中的核心论证转化为 Lean 4 定理。在证据边界上：
 
-- 第一，`external_prediction_compatible_with_reflective_autonomy`、`appended_record_shrinks_consistent_actions`、`finite_action_sequence_preserves_rights`、`strong_contract_refines_weak`、`verification_collision_contract_incomplete` 与 `correct_challenge_blind_review_exists_iff_coverage` 共六条核心定理具有**零公理闭包（`axioms = []`）**；
+- 第一，`external_prediction_compatible_with_reflective_autonomy`、`appended_record_shrinks_consistent_actions`、`finite_action_sequence_preserves_rights`、`strong_contract_refines_weak`、`verification_collision_contract_incomplete` 与 `correct_challenge_blind_review_exists_iff_coverage` 共六条核心定理都是对显式模型或给定谓词的结构陈述，它们的公理依赖以书末账本为准，账本未记录者标为“公理依赖未知”（见[附录 A](appendix-a.md)）；
 - 第二，角色置换轨道分解定理严格刻画了身份标签置换下的对称公正性（impartiality under role relabeling），至于康德定言命令中关于“准则能否无矛盾地被意欲为普遍自然律”的实质价值权衡，以及罗尔斯原初状态中关于风险规避与差别原则的分配正义论证，则属于需要作为规范前提输入到准入谓词或契约保障集 $G$ 中的实质哲学判断。在接下来的[终章](coda.md)中，我们将汇总全书六章的方法论脉络，并考察当制度规则发生宪制自指、否决死锁与信息俘获时的终极结构边界。
 :::

@@ -1,15 +1,41 @@
 {
   "voice": "af_heart",
   "speed": 0.94,
-  "say": {},
-  "music": {"bpm": 80, "progression": "a-minor"},
+  "say": {"Lean": "Leen", "Job": "Jobe", "Karamazov": "Kah-ruh-mah-zov"},
+  "music": {"bpm": 74, "progression": "d-minor"},
   "scenes": [
-    {"id": "open", "name": "OPEN", "lead": 1.5, "tail": 0.8, "lines": [
+    {"id": "open", "name": "THEODICY", "lead": 1.6, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
       ["Restoration Beyond Compensation.", "复原不止于补偿。"],
-      ["Replace these lines with the narration. Each pair is the English line and its Chinese subtitle.", "把这些句子换成旁白：每一对是英文旁白和对应的中文字幕。"]
+      ["At the end of Job the flocks return twofold; Ivan Karamazov hands back his ticket; Revelation promises that all things will be made new.", "《约伯记》结尾，牛羊加倍归还；伊凡·卡拉马佐夫退还入场券；《启示录》应许一切都要更新。"],
+      ["Chapter six asks: is paying back an equal value the same as restoring the one who was lost?", "第六章追问：赔回同等的价值，是否等于复原那个失去的人？"]
     ]},
-    {"id": "close", "name": "LEDGER", "lead": 0.6, "tail": 2.5, "lines": [
-      ["Every result marked Lean is kernel-checked and frozen in trureturing.", "凡标 Lean 的结论，都已由内核检验并冻结在 trureturing 中。"]
-    ]}
+    {"id": "harm", "name": "HARM", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Take two states, false and true, for two people who cannot stand in for each other.", "取两个状态 false 与 true，代表两个不能彼此替代的人。"],
+      ["Identity reads the state itself; the ledger of value sends both to one single point.", "身份读出就是状态本身；价值账本把两人都送到同一个点。"],
+      ["The harm swaps them: each state goes to the other.", "创伤把两者对调：每个状态都变成另一个。"]
+    ]},
+    {"id": "plans", "name": "TWO REPAIRS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.7, 0.7, 0.4, 0.4], "lines": [
+      ["Plan A leaves the swap in place; plan B undoes it.", "方案 A 保留这次对调；方案 B 把它撤回。"],
+      ["On both states the ledger balances under both plans, but identity comes back only under plan B.", "在两个状态上，两种方案都让账本配平，但只有方案 B 让身份回来。"],
+      ["Lean proves that when value factors through identity, restoring identity restores value, and that plan A is a countermodel to the converse.", "Lean 证明：价值经由身份因子分解时，复原身份必然复原价值；方案 A 正是逆命题的反例。"]
+    ], "cues": [{"line": 2, "at": 2.0, "kind": "chime"}]},
+    {"id": "defect", "name": "DEFECT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
+      ["Why can the ledger not see the difference? List the ordered pairs it merges.", "账本为什么看不出差别？列出它合并的有序对。"],
+      ["Two of them differ in identity, so the defect relation is nonempty, and neither map out of the single point recovers who is who.", "其中两对身份不同，缺陷关系非空；从那一个点出发的两个映射，都认不出谁是谁。"],
+      ["Lean proves the criterion: a target can be recovered exactly when the defect relation is empty.", "Lean 证明判据：目标可以恢复，当且仅当缺陷关系为空。"]
+    ]},
+    {"id": "fixed", "name": "FIXED POINTS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Interpretation meets a similar limit. On the four subsets of false and true, let an operator keep only false.", "诠释也有类似的界限。在 {false, true} 的四个子集上，令算子只保留 false。"],
+      ["Two subsets stay fixed, the empty set and false alone: a stable reading exists, but it is not unique.", "空集与 {false} 两个子集保持不动：稳定的读法存在，却不唯一。"],
+      ["Lean proves that fixed points may be none, one, many, or all, and that even a unique one can miss what is actual.", "Lean 证明：不动点可以没有、唯一、多个或全部；即使唯一，也可能错过实在。"]
+    ], "cues": [{"line": 2, "at": 2.0, "kind": "chime"}]},
+    {"id": "reading", "name": "RESTORATION", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.4, 0.4, 0.1, 0.2], "lines": [
+      ["Read as a model: a theodicy that only balances the ledger offers compensation; the hope of new creation asks for restoration.", "作为模型来读：只配平账本的神义论给出的是补偿；新创造的盼望要求的是复原。"],
+      ["And a doctrine's inner consistency does not, on its own, reach what is actual.", "而教义的内在自洽，并不能自行抵达实在。"],
+      ["That reading is ours, not a theorem, and it never replaces real care for those who suffer.", "这一读法是本书的诠释，不是定理；它也绝不能替代对受苦者的真实关怀。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration, chapter six.", "《缘起、二谛、否定神学与盟约复原》· 第六章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
   ]
 }

@@ -36,11 +36,11 @@ Why does Boolean negation $\neg$ trigger foundational paradoxes whereas identity
 ::: {.theorem #thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape title="Lawvere Diagonal Landing Fixed Points, Fixed-Point Capture Witnesses, and Cantor Boolean Stream Escape" lean="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint D5/S0/Computability/Diagonalization/BooleanStreamDiagonal.boolean_stream_diagonal_exceeds_every_history"}
 For general indexed catalogs and infinite Boolean stream spaces, the following three diagonal laws hold:
 
-1. **Lawvere diagonal landing fixed-point law** (`diagonal_landing_fixed`, axiom-free `[]`): For any address type $A$, output type $Y$, catalog $g : A \to A \to Y$, twist map $f : Y \to Y$, and address $a_0 \in A$, if row $a_0$ captures the twisted diagonal ($g(a_0) = d_{f,g}$), then the self-evaluation entry $g(a_0, a_0)$ is a fixed point of $f$:
+1. **Lawvere diagonal landing fixed-point law** (`diagonal_landing_fixed`): For any address type $A$, output type $Y$, catalog $g : A \to A \to Y$, twist map $f : Y \to Y$, and address $a_0 \in A$, if row $a_0$ captures the twisted diagonal ($g(a_0) = d_{f,g}$), then the self-evaluation entry $g(a_0, a_0)$ is a fixed point of $f$:
 
    $$g(a_0) = (\lambda a.\, f(g(a,a))) \implies f\big(g(a_0, a_0)\big) = g(a_0, a_0).$$
 
-2. **Existence of a captured diagonal under a fixed-point twist** (`exists_captured_listing_of_fixedPoint`, axiom-free `[]`): Fixed-point freeness cannot be dropped from Lawvere's escape theorem—on the Boolean carrier $\mathrm{Bool}$, there exist a twist map $f : \mathrm{Bool} \to \mathrm{Bool}$ possessing a fixed point and a $\mathrm{Unit}$-indexed catalog $g : \mathrm{Unit} \to \mathrm{Unit} \to \mathrm{Bool}$ whose twisted diagonal **does not escape** the catalog ($\neg \mathrm{IsEscaped}(f, g)$).
+2. **Existence of a captured diagonal under a fixed-point twist** (`exists_captured_listing_of_fixedPoint`): Fixed-point freeness cannot be dropped from Lawvere's escape theorem—on the Boolean carrier $\mathrm{Bool}$, there exist a twist map $f : \mathrm{Bool} \to \mathrm{Bool}$ possessing a fixed point and a $\mathrm{Unit}$-indexed catalog $g : \mathrm{Unit} \to \mathrm{Unit} \to \mathrm{Bool}$ whose twisted diagonal **does not escape** the catalog ($\neg \mathrm{IsEscaped}(f, g)$).
 3. **Cantor's Boolean stream diagonal exceeds every history and every computable enumerator** (`boolean_stream_diagonal_exceeds_every_history`):
    - For every Boolean stream catalog $P : \mathbb{N} \to \mathbb{N} \to \mathrm{Bool}$ and every row index $h \in \mathbb{N}$, the antidiagonal stream $\mathrm{diagStream}(P)$ differs from row $P(h)$ at step $h$, so $\mathrm{diagStream}(P) \neq P(h)$ and $P$ is never surjective onto $\mathbb{N} \to \mathrm{Bool}$:
 
@@ -107,7 +107,7 @@ For latent coordinate readouts, decoder catalogs, and reflexive representation b
 
    $$\big\{\delta : C \to \mathrm{Bool} \;\big|\; \neg \delta(L(\delta)) = \mathrm{true}\big\} \notin \mathcal{Q}_{\mathrm{Bool}}(L).$$
 
-3. **Strict separation of state faithfulness from self-description closure** (`state_faithfulness_not_self_description_closure`, axiom-free `[]`): On the two-element Boolean carrier $\mathrm{Bool}$, the identity readout $\mathrm{id}_{\mathrm{Bool}} : \mathrm{Bool} \to \mathrm{Bool}$ is strictly injective (perfectly state-faithful), yet **no internal binary evaluator** $E : \mathrm{Bool} \to (\mathrm{Bool} \to \mathrm{Bool})$ is surjective onto all four Boolean endomaps:
+3. **Strict separation of state faithfulness from self-description closure** (`state_faithfulness_not_self_description_closure`): On the two-element Boolean carrier $\mathrm{Bool}$, the identity readout $\mathrm{id}_{\mathrm{Bool}} : \mathrm{Bool} \to \mathrm{Bool}$ is strictly injective (perfectly state-faithful), yet **no internal binary evaluator** $E : \mathrm{Bool} \to (\mathrm{Bool} \to \mathrm{Bool})$ is surjective onto all four Boolean endomaps:
 
    $$\mathrm{Function.Injective}(\mathrm{id}_{\mathrm{Bool}}) \;\land\; \forall E : \mathrm{Bool} \to \mathrm{Bool} \to \mathrm{Bool},\; \neg \mathrm{Function.Surjective}(E).$$
 

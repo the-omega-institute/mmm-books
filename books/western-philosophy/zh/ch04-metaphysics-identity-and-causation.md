@@ -173,7 +173,7 @@ $$
 ::: {#rem-wphil-ch04-leibniz-quine-hume-lewis-pearl-literature .remark title="经典文献定位与形式化证据边界"}
 本章将莱布尼茨《形而上学谈》（1686）、休谟《人类理解研究》（1748）、康德《纯粹理性批判》（1781/1787）、蒯因《从逻辑的观点看》（1953）、帕菲特《理与人》（1984）、刘易斯《因果性》（1973）、珀尔《因果性》（2000）与伍德沃德《让事情发生》（2003）中的核心论题锚定为 Lean 4 内核定理。在证据边界上须注意三点：
 
-- 第一，`concept_identity_equivalence`、`concept_identity_strictly_coarser_than_equality` 与 `strict_identity_branch_impossible` 具有**空公理闭包（`axioms = []`）**，是纯构造性类型论真理；
+- 第一，`concept_identity_equivalence`、`concept_identity_strictly_coarser_than_equality` 与 `strict_identity_branch_impossible` 刻画的是给定读出下的概念同一关系，并不替读者选定哪一个读出才是人格或实体的真正同一标准；它们的公理依赖以书末账本为准，账本未记录者标为“公理依赖未知”（见[附录 A](appendix-a.md)）；
 - 第二，父序结构求值定理中的拓扑序证书 `TopologicalOrder` 是显式数学前提，它印证了康德“因果秩序赋予客观状态唯一确定性”的内部结构机制，但并不声称从纯经验归纳中自动导出先验范畴；
 - 第三，珀尔三层阶梯分离定理针对显式构造的有限确定性布尔结构因果模型族，其存在性反例足以在逻辑上证伪“观察决定干预”与“干预边缘决定个体反事实”的普适还原论，并为[第五章](ch05-philosophy-of-science-and-experiment.md)探讨科学实验的可识别性与统计充分性奠定了基础。
 :::
