@@ -297,7 +297,7 @@ SCENES.kernel = S => {
   box(x0 + CW / 2, ys[0] - CW / 2 - 6, CW, ys[1] - ys[0] + CW + 12, C.mag, part, 2.5);
   txt('part', x0 + CW, ys[0] - 46, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.mag, a: part });
   const sd = Q(S, 1, 'Only the hidden seed', 0.5) * out;
-  txt('seed 0  vs  seed 1 · 种子不同', x0 + 6 * CW, ys[1] + 66, { size: 18, fam: F.zh, w: 700, c: C.mag, a: sd });
+  txt('seed 0  vs  seed 1 · 种子不同', x0 + 6 * CW - 8, (ys[0] + ys[1]) / 2 + 7, { size: 18, fam: F.zh, w: 700, c: C.mag, a: sd });
   /* the partitions */
   strip(470, SP.ker0, Q(S, 2, 'The surface kernel', 0.5) * out, 'ker q', '此刻 · now');
   strip(580, SP.ker1, Q(S, 2, 'pulled back one step', 0.5) * out, '(F × F)⁻¹ ker q', '下一刻 · next');
@@ -307,8 +307,8 @@ SCENES.kernel = S => {
   txt(`${SP.ker01.length} classes of 1 · computed here`, 1600, 800, { size: 20, fam: F.mono, w: 700, align: 'right', c: C.cyan, a: both });
   /* the theorem */
   const l = at(S, 3, 0.5) * out;
-  txt('ker (itin) = ⋂ₙ (Fⁿ × Fⁿ)⁻¹ ker q', 990, 270, { size: 30, fam: F.math, w: 700, c: C.white, a: l });
-  leanChip(990, 336, GID.kernel, Q(S, 3, 'Lean proves', 0.5, 0.2) * out, 19);
+  txt('ker (itin) = ⋂ₙ (Fⁿ × Fⁿ)⁻¹ ker q', 1012, 270, { size: 30, fam: F.math, w: 700, c: C.white, a: l });
+  leanChip(1012, 336, GID.kernel, Q(S, 3, 'Lean proves', 0.5, 0.2) * out, 19);
 };
 
 /* ---------- no beginning: periodic points and predecessor chains ---------- */
@@ -330,7 +330,7 @@ SCENES.cycle = S => {
   runs([['(0,1) ← (1,1) ← (1,0) ← (0,1) ← (1,1) ← ⋯', F.math]], 180, 716, { size: 26, c: C.white, a: back });
   txt(`periodic: ${SP.periodic(SP.F).length} of 4 · computed here`, 180, 756, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: back });
   const l = Q(S, 2, 'exactly when it is periodic', 0.5) * out;
-  txt('endless predecessor chain  ⇔  periodic   (finite Y)', 180, 802, { size: 24, fam: F.math, w: 700, c: C.white, a: l });
+  txt('endless predecessor chain  ⇔  periodic   (finite space)', 180, 802, { size: 24, fam: F.math, w: 700, c: C.white, a: l });
   leanChip(180, 852, GID.chain, Q(S, 2, 'Lean proves', 0.5, 0.2) * out, 20);
   /* the forgetful rule */
   const g = Q(S, 3, 'forgetful rule', 0.6) * out;

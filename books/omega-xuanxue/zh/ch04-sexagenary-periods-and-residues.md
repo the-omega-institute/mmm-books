@@ -8,6 +8,10 @@
 
 本章将干支历法严格建立在有限循环群斜积动力系统与数论剩余编码之上：首先由**斜积最小周期定理**（`skew_minimalPeriod_zmod`）证明基底周期 $p=10$ 与纤维模数 $q=12$ 在同步步进下的最小周期恰为 $10 \cdot \frac{12}{\gcd(12,10)} = 60$；其次由**中国剩余定理双射**（`chinese_remainder_bijective`）将六十甲子环 $\mathbb{Z}_{60}$ 同构分解为互素直积 $\mathbb{Z}_5 \times \mathbb{Z}_{12} \cong \mathbb{Z}_4 \times \mathbb{Z}_3 \times \mathbb{Z}_5$，给出从干支序对 $(a,b)$ 唯一反解甲子序号 $t \in \{0,\dots,59\}$ 的显式公式；最后由**保留余数恢复充要判据**（`retained_residue_recovery_iff_product_capacity`）与**任意坐标抹除恢复判据**（`arbitrary_coordinate_erasure_criterion`），精确刻画多通道余数编码在部分坐标抹除下的唯一可恢复阈值。
 
+::: {.film src="sexagenary-residues"}
+讲解视频：120 个干支序对为何只走到奇偶相同的 60 个，一旬为何让地支模 12 退 2 位而六旬才回到甲子，以及模 3、4、5 的余数如何唯一确定一天、丢失与冗余一条通道时会怎样（[@thm-xuan-ch04-skew-period-and-chinese-remainder]，[@thm-xuan-ch04-residue-capacity-and-erasure-recovery]）。旬空的吉凶附会只是诠释，不是定理。
+:::
+
 本章进而在两个专题分节中展开深度形式化推演：在 [4.1 十天干与十二地支：同奇偶耦合轨道、斜积最小周期与旬空结构](ch04-s01-stems-branches-skew-product-and-lcm-period-sixty.md) 中，我们结合循环步进生成元精确阶与有限循环群向无挠群的同态零化刚性定理（[@thm-xuan-ch04-s01-cyclic-step-orders-and-torsion-rigidity]）以及模算术序列全局周期与初态回归等价律（[@thm-xuan-ch04-s01-periodic-return-and-companion-order]），完整解析 $120$ 干支序对的 $60 + 60$ 奇偶双陪集分解与六甲“旬空（空亡）”二支的逆移几何；在 [4.2 孙子算经物不知数、互素模积中国剩余双射与单通道余数抹除恢复](ch04-s02-sunzi-chinese-remainder-bijection-and-erasure-decoding.md) 中，我们通过中国剩余双射与有限互素窗口满射定理（[@thm-xuan-ch04-s02-crt-bijection-and-window-surjectivity]）、冗余余数码（RRNS）最大动态范围与精确最小汉明距离盲坐标公式及错误—抹除联合唯一解码定理（[@thm-xuan-ch04-s02-dynamic-range-distance-and-erasure-decoding]）以及满容量中国剩余码距离退化为 $1$ 与两两互素必要性定理（[@thm-xuan-ch04-s02-full-crt-distance-one-and-coprime-necessity]），将《孙子算经》与秦九韶“大衍求一术”严格确立于现代容错余数编码理论之上。
 
 ---

@@ -12,6 +12,10 @@
 
 本章将概念动力学与决策控制理论中的六项核心形式化定理——**有限未来窗口最小充分性定理**（`finite_future_window_minimal_sufficiency`）、**同预测异最优决策定理**（`same_prediction_opposite_unique_optima`）、**确定性安全策略存在充要判据**（`deterministic_safe_policy_exists_iff`）、**有限视界可达性定理**（`finite_horizon_reachability`）、**边界相对能动性定理**（`boundary_relative_agency`）以及**道德运气下降充要判据**（`moral_luck_descent_iff`）——与古典儒墨道命理哲学深度会通，在数学上彻底厘清“知命”与“立命”的理性边界。
 
+::: {.film src="same-forecast-opposite-choices"}
+讲解视频：同一份预测（丰年、荒年权重 $2:1$）下，甲的期望损失是守 3、进 5，乙是守 9、进 2，于是两人的唯一最优选择相反；只看征兆的安全策略存在，当且仅当每个征兆背后的状态有公共安全行动；评价摆脱道德运气，当且仅当相同操行总得到相同评价（[@thm-xuan-ch06-safe-policy-reachability-and-control-descent]，[@thm-xuan-ch06-s02-opposite-optima-and-decision-sufficiency]）。把它对应到孟子“求在我者”是诠释，不是定理。
+:::
+
 在本章随后的两个专题分节中，我们将沿“占测信息边界”与“控制原则下的理性作为”两条主线深入展开：在 [6.1 占卜窗口与信息边界：有限未来预测窗口最小充分性与征兆观察等价核](ch06-s01-finite-horizon-sufficiency-and-omen-equivalence.md) 中，我们证明实现未来窗口、原始观测元组与多目标联合元组的最小充分性泛性质（[@thm-xuan-ch06-s01-future-window-and-raw-tuple-minimal-sufficiency]），建立普遍充分性三款等价分解与有效读出观察等价核的逆序对偶定理（[@thm-xuan-ch06-s01-universal-sufficiency-and-omen-kernel-duality]），并揭示资源单调受限知识与有限预算下语义充分性的抽屉分离鸿沟（[@thm-xuan-ch06-s01-bounded-knowledge-monotonicity-and-resource-gap]）；在 [6.2 孟子知命立命与王充论衡：同预测异最优决策与控制边界下的理性作为](ch06-s02-mencius-zhengming-control-principle-and-action-divergence.md) 中，我们将同预测异最优扩展至任意预测 PMF 接口并证明预测律决策充分性与无完整收益预测的决策充分性（[@thm-xuan-ch06-s02-opposite-optima-and-decision-sufficiency]），确立孟子“正命”控制原则下的道德运气下降、有效最大控制相容评价商泛性质以及外部预测与反思自主性的相容定理（[@thm-xuan-ch06-s02-moral-luck-descent-and-maximal-control-quotient]），最后证明带弃权代价的二元最优决断三区间律、最小安全观测相容分划、必胜域外无保证补救以及认知／偶然／模型／规范四重不确定性的 $16$ 种真值谱完备独立实现（[@thm-xuan-ch06-s02-abstention-safe-partition-and-four-uncertainties]）。
 
 ---

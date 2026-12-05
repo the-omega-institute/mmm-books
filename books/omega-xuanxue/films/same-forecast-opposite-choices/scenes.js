@@ -118,7 +118,7 @@ SCENES.open = S => {
   }
   const ga = at(S, 0, 0.8, 0.3) * fadeOut(S);
   if (ga <= 0) return;
-  panel(220, 330, 820, 300, ga, C.cyan, 'ONE FORECAST · 同一份预测');
+  panel(220, 340, 820, 250, ga, C.cyan, 'ONE FORECAST · 同一份预测');
   forecastBars(260, 440, ga, { grow: Q(S, 0, 'good year', 0.8) });
   /* line 1: two people, the same forecast, a question */
   const qa = ga * at(S, 1, 0.6);
@@ -268,7 +268,7 @@ SCENES.luck = S => {
   const la = ga * Q(S, 4, 'Lean proves', 0.6);
   leanChip(TB.x, 800, GID.luck, la, 860);
   txt('[Fintype X, B, L] [Nonempty X]', x, 568, { size: 22, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 4, 'exactly the condition', 0.6) });
-  txt('ControlPrinciple c e ⟺ ¬ MoralLuckWitness c e', x, 610, { size: 24, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 4, 'exactly the condition', 0.6, 0.3) });
+  txt('ControlPrinciple c e ⟺ ¬ MoralLuckWitness c e', x, 610, { size: 22, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 4, 'exactly the condition', 0.6, 0.3) });
   /* line 5: the Mencian reading, an interpretation */
   const ma = ga * at(S, 5, 0.6);
   if (ma > 0) {

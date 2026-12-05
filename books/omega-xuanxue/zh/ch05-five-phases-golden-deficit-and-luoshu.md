@@ -12,6 +12,10 @@
 
 本章将九宫洛书的正交拉丁方分解、矩形环面最大公约数下降定理（`rectangular_torus_gcd_descent`）、$B_2$ 型考克斯特超立方体对埃莱克幻字逆命题的反驳（`ElekMagicWordConverseRefutation.result`），以及黄金加法三值进位亏量定理（`deficit_three_valued`）与长除法前缀—余数不变量（`long_division_invariant`）融为一炉，揭示古典九宫象数与现代组合代数之间的严格对应。
 
+::: {.film src="luoshu-torus"}
+讲解视频：洛书每条线和为 15，是因为减 1 后拆成两个三进制拉丁方；粘成环面后四条绕回的斜线和为 6、24、12、18，穷举 $9!$ 种排法恰得洛书的 8 种旋转与翻转；再看横向周期 10、纵向周期 12 的图案如何在换轴对称下降到 $\gcd(10, 12) = 2$（[@thm-xuan-ch05-torus-gcd-descent-and-coxeter-magic]）。九宫方位与卦名只是文化诠释，不是数学。
+:::
+
 在本章接下来的两个专题分节中，我们将进一步展开这套二维组合与跨尺度进位体系：在 [5.1 戴九履一左三右七：洛书三阶幻方、三阶仿射平面与二面体群对称](ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.md) 中，我们从秩 $3$ 拟阵的三元势空间求值双射与零和共线判据（[@thm-xuan-ch05-s01-ternary-point-potential-and-zero-sum-line]）出发，证明三元仿射共线族的循环纤维提升定理与九宫仿射平面 $\operatorname{AG}(2,3)$ 的整系数提升阻碍循环因子分解（[@thm-xuan-ch05-s01-lifted-omission-family-and-lifting-obstruction]），并建立九宫四正曼哈顿邻接与四维王步邻接的 $45^\circ$ 仿射旋转对偶及路径强积等价定理（[@thm-xuan-ch05-s01-lattice-square-king-rotation-and-strong-product]）；在 [5.2 九宫飞星环面步进、矩形环面铺砖最大公约数下降与进位亏量三值定理](ch05-s02-torus-tiling-gcd-descent-and-three-valued-carry-deficit.md) 中，我们将九宫飞星轨迹推广至矩形环面最大公约数下降、二维环面六行公共核模覆盖纤维与格点返回递推（[@thm-xuan-ch05-s02-torus-gcd-descent-and-modular-fibers]），进而证明黄金进位亏量的三值封闭性、整值带号进位计数同一性与双面桥接恒等式（[@thm-xuan-ch05-s02-three-valued-integer-carry-deficit-and-bridge]），以及带号进位荷的黄金相位三分法判据与固定模数不可判定性定理（[@thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy]）。
 
 ---

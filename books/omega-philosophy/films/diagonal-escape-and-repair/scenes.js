@@ -32,7 +32,7 @@ const G1 = [[0, 0], [1, 1]], G0 = [[0, 0], [0, 0]];
 const CR = (() => {
   const X = [0, 1, 2], F = [1, 2, 2], q = ['A', 'A', 'B'];
   const comp = (r, s) => X.map(x => r[s[x]]);              // r ∘ s
-  const join = (r, s) => X.map(x => r[x] + s[x]);           // (r, s)
+  const join = (r, s) => X.map(x => `${r[x]}${s[x]}`);      // (r, s), as a word
   const pairs = [];
   X.forEach(x => X.forEach(y => { if (x < y) pairs.push([x, y]); }));
   const carries = (cur, proc, tgt) => pairs.filter(([x, y]) => cur[x] === cur[y] && tgt[proc[x]] !== tgt[proc[y]]);
@@ -40,7 +40,7 @@ const CR = (() => {
   const blocks = r => { const m = new Map(); X.forEach(x => { if (!m.has(r[x])) m.set(r[x], []); m.get(r[x]).push(x); }); return [...m.values()]; };
   /* Refines coarse fine: coarse = h ∘ fine for some h, i.e. ker fine ⊆ ker coarse */
   const refines = (coarse, fine) => pairs.every(([x, y]) => fine[x] !== fine[y] || coarse[x] === coarse[y]);
-  const qF = comp(q, F), syn = join(q, qF), K = X.map(() => '()');
+  const qF = comp(q, F), syn = join(q, qF), K = X.map(() => '( )');
   const fns = []; for (let m = 0; m < 27; m++) fns.push([m % 3, Math.floor(m / 3) % 3, Math.floor(m / 9)]);
   return { X, F, q, qF, syn, K, comp, join, pairs, carries, ker, blocks, refines, fns };
 })();
@@ -354,7 +354,7 @@ SCENES.closure = S => {
   /* upper right: the blind observer */
   const ba = Q(S, 2, 'A blind observer', 0.6) * out, BX = [1080, 1300, 1520];
   txt('blind observer  q_const(x) = ( )', 1000, 228, { size: 22, fam: F.mono, w: 700, c: C.cyan, a: ba });
-  CR.X.forEach(x => chip(BX[x], DY, 130, 72, CR.K[x], C.cyan, ba, 34, F.disp));
+  CR.X.forEach(x => chip(BX[x], DY, 130, 72, CR.K[x], C.cyan, ba, 34, F.math));
   CR.X.forEach(x => txt(SL(x), BX[x], DY + 76, { size: 28, fam: F.math, w: 700, align: 'center', c: C.dim, a: ba }));
   txt(`carries: ${CR.carries(CR.K, CR.F, CR.K).length}`, 1000, 450, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: Q(S, 2, 'no carry either', 0.5) * out });
   txt(`q_const(s₀) = q_const(s₂),  yet  q(s₀) = ${CR.q[0]} ≠ ${CR.q[2]} = q(s₂)`, 1000, 492, { size: 22, fam: F.mono, w: 700, c: C.mag, a: Q(S, 2, 'cannot tell', 0.5) * out });
@@ -373,8 +373,8 @@ SCENES.closure = S => {
     txt('否定 · 保存 · 提升', 640, 744, { size: 34, fam: F.zh, w: 700, align: 'center', c: C.argued, a: za });
     txt('carry · keeps q · least', 640, 812, { size: 22, fam: F.mono, w: 700, align: 'center', c: C.white, a: za * 0.85 });
     txt('穷则变', 1290, 650, { size: 50, fam: F.zh, w: 900, align: 'center', c: C.argued, a: za * Q(S, 3, 'at the limit, change', 0.5) });
-    txt('变则通', 1290, 722, { size: 50, fam: F.zh, w: 900, align: 'center', c: C.argued, a: za * Q(S, 3, 'change brings passage', 0.5) });
-    txt('通则久', 1290, 794, { size: 50, fam: F.zh, w: 900, align: 'center', c: C.argued, a: za * Q(S, 3, 'passage lasts', 0.5) });
+    txt('变则通', 1290, 722, { size: 50, fam: F.zh, w: 900, align: 'center', c: C.argued, a: za * Q(S, 3, 'change brings flow', 0.5) });
+    txt('通则久', 1290, 794, { size: 50, fam: F.zh, w: 900, align: 'center', c: C.argued, a: za * Q(S, 3, 'flow endures', 0.5) });
     line(960, 600, 960, 830, C.argued, za * 0.5, 1.2);
   }
 };
