@@ -86,7 +86,7 @@ $$
 :::
 
 ::: proof
-第 1 项 (i) 由链式法则 $H(p) = H(f_* p) + H(X \mid f(X))$ 与“条件熵为零当且仅当每根正概率纤维内只有一个正概率点”得出；(ii) 是同一分解在确定性更新一步上的特例。具体地，按确定性映射 $f : X \to Y$ 的纤维 $f^{-1}(y)$ 对香农熵求和式 $-\sum_{x \in X} p(x)\ln p(x)$ 进行分组重排：在每个粗状态概率 $p_Y(y) = \sum_{x \in f^{-1}(y)} p(x) > 0$ 的纤维上，利用对数恒等式 $\ln p(x) = \ln p_Y(y) + \ln(p(x)/p_Y(y))$ 将总和拆分为粗分布熵 $H(Y) = -\sum_y p_Y(y)\ln p_Y(y)$ 与各纤维内部条件熵加权和 $H(X \mid Y) = -\sum_y p_Y(y)\sum_{x \in f^{-1}(y)} \frac{p(x)}{p_Y(y)}\ln\frac{p(x)}{p_Y(y)} \ge 0$。
+第 1 项 (i) 由链式法则 $H(p) = H(f_* p) + H(X \mid f(X))$ 与“条件熵为零当且仅当每根正概率纤维内只有一个正概率点”得出；(ii) 是同一分解在确定性更新一步上的特例。链式法则的联合分布形式 $H(p_{YX}) = H(p_Y) + H(X \mid Y)$ 是冻结声明 [`entropy_chain_rule`](lean:D5/S3/Entropy/ConditionalEntropy.entropy_chain_rule)；把 $p$ 嵌入联合律 $p_{YX}(y, x) = p(x)\,[f(x) = y]$ 后，联合熵仍等于 $H(p)$，第一坐标边缘恰为 $f_* p$，即得上式（`手工推导`）。具体地，按确定性映射 $f : X \to Y$ 的纤维 $f^{-1}(y)$ 对香农熵求和式 $-\sum_{x \in X} p(x)\ln p(x)$ 进行分组重排：在每个粗状态概率 $p_Y(y) = \sum_{x \in f^{-1}(y)} p(x) > 0$ 的纤维上，利用对数恒等式 $\ln p(x) = \ln p_Y(y) + \ln(p(x)/p_Y(y))$ 将总和拆分为粗分布熵 $H(Y) = -\sum_y p_Y(y)\ln p_Y(y)$ 与各纤维内部条件熵加权和 $H(X \mid Y) = -\sum_y p_Y(y)\sum_{x \in f^{-1}(y)} \frac{p(x)}{p_Y(y)}\ln\frac{p(x)}{p_Y(y)} \ge 0$。
 
 第 2 项利用香农熵在确定性后处理下不增：在每根观测纤维 $o^{-1}(a)$ 内，$c$ 的条件分布正是 $c'$ 的条件分布经 $\varphi$ 的推出，故其熵不超过后者；对观测纤维加权求和即得 $H(c \mid o) \le H(c' \mid o)$。
 

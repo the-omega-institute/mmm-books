@@ -3320,6 +3320,14 @@
       "line": 31,
       "signature": "lemma free_rewrite_eq (f : ℕ → SyntacticTerm L) (φ : S 1) : free ((Rew.rewrite fun x ↦ Rew.bShift (f x)) ▹ φ) = Rew.rewrite (&0 :>ₙ fun x ↦ Rew.shift (f x)) ▹ free φ"
     },
+    "D5/S3/Entropy/ConditionalEntropy.entropy_chain_rule": {
+      "module": "D5/S3/Entropy/ConditionalEntropy",
+      "name": "D5.S3.Entropy.ConditionalEntropy.entropy_chain_rule",
+      "kind": "theorem",
+      "statement_id": "sha256:09d295e1c8f66d8cb9e33679990625e6e52786999935346ba66bc06b534cce61",
+      "line": 39,
+      "signature": "theorem entropy_chain_rule {ι κ : Type*} [Fintype ι] [Fintype κ] (p : ι × κ → ℝ) (hp : ∀ x, 0 ≤ p x) : shannonEntropy p = shannonEntropy (marginal p) + conditionalEntropy p"
+    },
     "D5/S3/Entropy/Forgetting/CompletionEntropyMinimality.completion_conditional_entropy_le_of_factorization": {
       "module": "D5/S3/Entropy/Forgetting/CompletionEntropyMinimality",
       "name": "D5.S3.Entropy.Forgetting.CompletionEntropyMinimality.completion_conditional_entropy_le_of_factorization",
