@@ -163,7 +163,7 @@ SCENES.drivers = S => {
   /* line 1: the drives */
   const drive = [Q(S, 1, 'A gets home', 2.2), Q(S, 1, 'in front of B', 1.0), Q(S, 1, 'C also gets', 2.0)];
   const ped = Q(S, 1, 'A pedestrian steps out', 1.0), hit = Q(S, 1, 'B hits them', 0.4);
-  const outA = [drive[0] >= 1 ? 1 : 0, hit, drive[2] >= 1 ? 1 : 0].map((v, i) => Math.max(v, i === 1 ? hit : clamp((drive[i] - 0.85) / 0.15)));
+  const outA = [clamp((drive[0] - 0.85) / 0.15), hit, clamp((drive[2] - 0.85) / 0.15)];
   const verdict = [Q(S, 2, 'a minor fault for A', 0.5), Q(S, 2, 'severe guilt for B', 0.5), Q(S, 2, 'no blame at all', 0.5)];
   DRV.forEach((d, i) => {
     const a = show[i] * out, x0 = CARD_X[i], cx = x0 + CW / 2;
@@ -196,8 +196,7 @@ function readoutTable(a, o = {}) {
   txt('x', cols[0] + dx, TB.head, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.dim, a });
   txt('control c(x) · 控制', cols[1] + dx - 60, TB.head, { size: 24, fam: F.zh, w: 700, c: C.cyan, a });
   txt('verdict e(x) · 评价', cols[2] + dx - 60, TB.head, { size: 24, fam: F.zh, w: 700, c: C.cyan, a });
-  if (o.fair) txt('fair', cols[2] + dx + 330, TB.head, { size: 24, fam: F.mono, w: 700, c: C.cyan, a });
-  line(x, TB.head + 30, x + (o.fair ? TB.w + 160 : TB.w), TB.head + 30, C.dim, a * 0.7, 1.5);
+  line(x, TB.head + 30, x + TB.w, TB.head + 30, C.dim, a * 0.7, 1.5);
   XS.forEach((id, i) => {
     const y = rows[i];
     txt(id, cols[0] + dx, y, { size: 38, fam: F.orb, w: 900, align: 'center', c: C.white, a });
@@ -206,10 +205,6 @@ function readoutTable(a, o = {}) {
     txt(ZH[cv], cols[1] + dx - 60 + tw(cv, 30, F.mono, 700) + 14, y, { size: 22, fam: F.zh, w: 700, c: C.dim, a: ac });
     txt(v, cols[2] + dx - 60, y, { size: 30, fam: F.mono, w: 700, c: verdCol(E0[i]), a: av });
     txt(ZH[v], cols[2] + dx - 60 + tw(v, 30, F.mono, 700) + 14, y, { size: 22, fam: F.zh, w: 700, c: C.dim, a: av });
-    if (o.fair) {
-      const cls = XS.filter((_, j) => FAIR0[j] === FAIR0[i]).join(', ');
-      txt(`{${cls}}`, cols[2] + dx + 330, y, { size: 30, fam: F.mono, w: 700, c: ctrlCol(C0[i]), a });
-    }
   });
 }
 SCENES.witness = S => {
@@ -225,8 +220,9 @@ SCENES.witness = S => {
   const h = Q(S, 2, 'A and B', 0.5) * out;
   if (h > 0) {
     box(TB.x + 10, TB.rows[0] - 50, TB.w - 20, TB.rows[1] - TB.rows[0] + 80, C.now, h, 2.5, rgba(C.now, 0.06));
-    txt('=', TB.cols[1] + 210, (TB.rows[0] + TB.rows[1]) / 2 + 2, { size: 34, fam: F.math, w: 700, c: C.now, a: h });
-    txt('≠', TB.cols[2] + 260, (TB.rows[0] + TB.rows[1]) / 2 + 2, { size: 34, fam: F.math, w: 700, c: C.now, a: Q(S, 2, 'different verdicts', 0.5) * out });
+    const ym = (TB.rows[0] + TB.rows[1]) / 2 + 8;
+    txt('=', TB.cols[1] - 60 + tw(CV[0], 30, F.mono, 700) / 2, ym, { size: 36, fam: F.math, w: 700, align: 'center', c: C.now, a: h });
+    txt('≠', TB.cols[2] - 60 + tw(LV[1], 30, F.mono, 700) / 2, ym, { size: 36, fam: F.math, w: 700, align: 'center', c: C.now, a: Q(S, 2, 'different verdicts', 0.5) * out });
   }
   const pa = Q(S, 2, 'same control', 0.6) * out;
   if (pa > 0) {
@@ -279,9 +275,11 @@ SCENES.descent = S => {
   /* line 3: brute force on every small table */
   const bf = at(S, 3, 0.6) * out;
   if (bf > 0) {
-    txt(`|X| = 3, |B| = 2, |L| = 3:  2³ · 3³ = ${BF.tables} tables`, 1130, 720, { size: 26, fam: F.math, w: 700, c: C.white, a: bf });
+    const s1 = `|X| = 3, |B| = 2, |L| = 3:  2³ · 3³ = ${BF.tables} tables`;
+    txt(s1, 1130, 720, { size: fit(s1, 590, 26, F.math, 700), fam: F.math, w: 700, c: C.white, a: bf });
     const b2 = Q(S, 3, 'gives the same answer', 0.5) * out;
-    txt(`${BF.obey} obey · ${BF.witness} have a witness · ${BF.agree} / ${BF.tables} agree`, 1130, 770, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: b2 });
+    const s2 = `${BF.obey} obey · ${BF.witness} have a witness · ${BF.agree} / ${BF.tables} agree`;
+    txt(s2, 1130, 770, { size: fit(s2, 590, 24, F.mono, 700), fam: F.mono, w: 700, c: C.cyan, a: b2 });
   }
 };
 
@@ -380,19 +378,21 @@ SCENES.close = S => {
 FILM.poster = () => {
   const si = 4, t = TL.scenes[si].start + 2;
   background(t, TL.scenes[si], si, 6);
-  readoutTable(1, { x: 120, fair: true });
-  box(130, TB.rows[0] - 50, 1020, TB.rows[1] - TB.rows[0] + 80, C.mag, 0.9, 2.5, rgba(C.mag, 0.05));
-  txt(`same control, different verdicts → ${NCLASS} fair classes · computed`, 130, 690, { size: 24, fam: F.mono, w: 700, c: C.cyan });
+  readoutTable(1, { x: 120 });
+  box(130, TB.rows[0] - 50, TB.w - 20, TB.rows[1] - TB.rows[0] + 80, C.mag, 0.9, 2.5, rgba(C.mag, 0.05));
+  const fa = XS.filter((_, i) => FAIR0[i] === FAIR0[0]), fc = XS.filter((_, i) => FAIR0[i] === FAIR0[2]);
+  txt(`fair classes: {${fa.join(', ')}} · {${fc.join(', ')}}`, 130, 690, { size: 30, fam: F.mono, w: 700, c: C.white });
+  txt(`witness (A, B) · ${NCLASS} fair classes · computed`, 130, 740, { size: 24, fam: F.mono, w: 700, c: C.cyan });
   const tz = DATA.film.title_zh.split('：'), te = DATA.film.title.split(': ');
-  txt(tz[0], 1440, 330, { size: 88, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
-  txt(tz[1] || '', 1440, 420, { size: 52, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 2 });
-  txt(te[0].toUpperCase(), 1440, 510, { size: fit(te[0].toUpperCase(), 760, 46, F.orb, 900, 4), fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 4 });
-  txt((te[1] || '').toUpperCase(), 1440, 560, { size: fit((te[1] || '').toUpperCase(), 760, 30, F.orb, 900, 3), fam: F.orb, w: 900, align: 'center', c: C.cyan, ls: 3 });
-  txt('ControlPrinciple ⇔ ¬ Witness', 1440, 650, { size: 40, fam: F.math, w: 700, align: 'center', c: C.white, ab: 2 });
-  txt('the fair quotient is the finest that obeys it', 1440, 700, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.mag });
+  txt(tz[0], 1400, 330, { size: 88, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 4 });
+  txt(tz[1] || '', 1400, 420, { size: 52, fam: F.zh, w: 900, align: 'center', c: C.white, ab: 2 });
+  txt(te[0].toUpperCase(), 1400, 510, { size: fit(te[0].toUpperCase(), 640, 46, F.orb, 900, 4), fam: F.orb, w: 900, align: 'center', c: C.white, ab: 3, ls: 4 });
+  txt((te[1] || '').toUpperCase(), 1400, 560, { size: fit((te[1] || '').toUpperCase(), 640, 30, F.orb, 900, 3), fam: F.orb, w: 900, align: 'center', c: C.cyan, ls: 3 });
+  txt('ControlPrinciple ⇔ ¬ Witness', 1400, 650, { size: 40, fam: F.math, w: 700, align: 'center', c: C.white, ab: 2 });
+  txt('the fair quotient is the finest that obeys it', 1400, 700, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.mag });
   bloom(0.6);
-  txt(`${DATA.book.code} · FILM`, 1440, 800, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
-  txt('《形式化西方哲学》· 第六章', 1440, 850, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
+  txt(`${DATA.book.code} · FILM`, 1400, 800, { size: 24, fam: F.mono, w: 700, align: 'center', c: C.cyan, ls: 8 });
+  txt('《形式化西方哲学》· 第六章', 1400, 850, { size: 30, fam: F.zh, w: 700, align: 'center', c: C.white, a: 0.9 });
   hud(t, 1560, si, TL.scenes[si]);
   post(3);
 };

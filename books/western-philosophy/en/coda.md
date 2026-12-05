@@ -73,7 +73,7 @@ Together, the two theorems leave a finite certification system two options. Eith
 
 What does machine-checked formalization settle, and what remains the irreducible responsibility of philosophical judgment?
 
-First and foremost, type-theoretic verification **eliminates deductive ambiguity and hidden premises**: whenever a proposition in this book carries a Lean 4 kernel badge, its exact carrier assumptions, finiteness or nonemptiness conditions, axiom closure, and finite countermodels are laid bare (see [Appendix A](appendix-a.md) for the complete declaration and axiom-boundary index, and [Appendix B](appendix-b.md) for the bilingual dictionary of philosophical categories).
+First and foremost, type-theoretic verification **eliminates deductive ambiguity and hidden premises**: whenever a proposition in this book carries a Lean 4 kernel badge, its exact carrier assumptions, finiteness or nonemptiness conditions, certificates such as a topological order, and finite countermodels are stated in the Lean statement, while its use of classical axioms such as choice follows the record in the ledger at the end of the book (see [Appendix A](appendix-a.md) for the complete declaration and axiom-boundary index, and [Appendix B](appendix-b.md) for the bilingual dictionary of philosophical categories).
 
 Yet **necessity inside a formal system is always conditional necessity**:
 

@@ -1,0 +1,29 @@
+{
+  "title": "Morning Star, Evening Star, and Tolerance Drift",
+  "title_zh": "晨星、暮星与容差漂移",
+  "summary": "Why is 'Hesperus is Phosphorus' a discovery? In a naming graph the two names have identical rows, and Lean proves that rows and columns separate exactly when no two names share an object and at most one object is unnamed; then, on three-word sentences, two swaps that each keep meaning at abc compose to cab, so translation tolerance is not closed under composition.",
+  "summary_zh": "“暮星是晨星”为何是一项发现？在命名图谱中两个名字的行完全相同，Lean 证明行与列都能分离当且仅当没有两名共指、无名对象至多一个；在三词句子上，两次在 abc 处各自保持意义的对换复合后落到 cab，翻译容差在复合下并不封闭。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:10",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a naming graph with colliding rows and columns, every map counted, word tiles drifting out of tolerance",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S0/Naming/GraphPairingCriterion.graph_pairing_separating_iff",
+    "D5/S0/Naming/ToleranceNonGroup.tolerance_non_group"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_morning-star-tolerance-drift_720p_narrated.mp4",
+    "cover": "western-philosophy_morning-star-tolerance-drift_cover.jpg"
+  }
+}

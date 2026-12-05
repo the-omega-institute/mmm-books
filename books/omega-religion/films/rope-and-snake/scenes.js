@@ -171,7 +171,7 @@ SCENES.fiber = S => {
   /* sameness without equality */
   const l2 = at(S, 2, 0.6) * out;
   txt('q_J(rope) = q_J(snake)', 1180, 690, { size: 32, fam: F.math, w: 700, c: C.white, a: l2 });
-  txt('rope ≠ snake', 1180, 738, { size: 32, fam: F.math, w: 700, c: C.mag, a: Q(S, 2, 'without being equal', 0.5) * out });
+  txt('rope ≠ snake', 1180, 738, { size: 32, fam: F.math, w: 700, c: C.mag, a: Q(S, 2, 'share a name', 0.5) * out });
   txt('x = y  ⇒  q(x) = q(y),  not conversely', CARD.x0, 790, { size: 26, fam: F.math, w: 700, c: C.white, a: Q(S, 2, 'but not conversely', 0.5) * out });
   leanChip(CARD.x0, 840, GID.coarser, Q(S, 2, 'but not conversely', 0.5, 0.4) * out, 22);
 };
