@@ -15,6 +15,10 @@
 
 在传统哲学讨论中，“阴阳两仪”常被视作经验归纳的产物（如昼与夜、寒与暑、刚与柔）。然而，在抽象集合论与概念动力学中，两仪的二元基数 $|X| = 2$ 实际上是**点态单元素补集封闭性（Singleton Complementation）**的唯一代数解。
 
+::: {.film src="only-opposite"}
+讲解视频：只要求每个状态恰有一个异于自身的状态，三个状态就已自相矛盾，两个状态时四个自映射中只有翻转合格；在四象上，两爻全变把状态配成两条轨道，翻转读数恰是轨道横截，两个翻转读数的异或保持不变（[@thm-xuan-ch01-atomic-negation-rigidity-two-modes]，[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]）。把两个值称作阴阳只是诠释，不是定理。
+:::
+
 设 $X$ 为任意类型（状态空间）。对于任一状态 $x \in X$，所有异于 $x$ 的状态构成点补集区域 $\{y \in X \mid y \neq x\}$。一般而言，当 $X$ 含有三个或更多状态时，“非 $x$”是一个包含多个异质候选态的弥散集合，无法由单一对立点代表。唯有当算子 $\mathrm{neg} : X \to X$ 满足“对任意 $x, y \in X$，$y \neq x$ 当且仅当 $y = \mathrm{neg}(x)$”时，每一个单点集 $\{x\}$ 的集合论补集 $\{x\}^c$ 才恰好收缩为另一个单点集 $\{\mathrm{neg}(x)\}$。这一结构在形式化库中称为**原子否定（`AtomicNegation`）**，而在一般无不动点二阶可逆变换下则称为**对合否定（`InvolutiveNegation`）**。
 
 ::: {#def-xuan-ch01-atomic-negation-and-orbit-transversal .definition title="原子否定、对合否定、轨道横截与布尔对合可观测量"}

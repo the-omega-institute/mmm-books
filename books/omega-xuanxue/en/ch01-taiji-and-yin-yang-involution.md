@@ -15,6 +15,10 @@ In this chapter, we answer both questions using Lean 4 formalized involution log
 
 In informal philosophical writing, the binary nature of Yin and Yang is often treated as an empirical generalization drawn from natural dualities such as day and night, cold and heat, or firmness and yielding. In set theory and concept dynamics, however, the cardinality $|X| = 2$ of the Two Modes is the unique algebraic solution to **pointwise singleton complementation**.
 
+::: {.film src="only-opposite"}
+Explainer film: asking only that every state have exactly one other state already fails for three states, and of the four self-maps of two states only the flip qualifies; on the four images, flipping both lines pairs the states into two orbits, the flipping readings are exactly the orbit transversals, and the exclusive or of two flipping readings never changes ([@thm-xuan-ch01-atomic-negation-rigidity-two-modes], [@thm-xuan-ch01-orbit-transversal-and-xor-invariance]). Calling the two values *Yīn* and *Yáng* is interpretation, not theorem.
+:::
+
 Let $X$ be an arbitrary type (state space). For any state $x \in X$, all states distinct from $x$ form the point-complement region $\{y \in X \mid y \neq x\}$. Whenever $X$ contains three or more distinct states, "not-$x$" is a multi-element region that cannot be represented by a single opposite state. Only when an operator $\mathrm{neg} : X \to X$ satisfies the equivalence "$y \neq x$ if and only if $y = \mathrm{neg}(x)$" for all $x, y \in X$ does the set-theoretic complement $\{x\}^c$ of every singleton $\{x\}$ collapse to another singleton $\{\mathrm{neg}(x)\}$. In our formal library, this structure is called an **atomic negation** (`AtomicNegation`), whereas a general fixed-point-free order-two reversal on an arbitrary state space is called an **involutive negation** (`InvolutiveNegation`).
 
 ::: {#def-xuan-ch01-atomic-negation-and-orbit-transversal .definition title="Atomic Negation, Involutive Negation, Orbit Transversals, and Boolean Involution Observables"}
