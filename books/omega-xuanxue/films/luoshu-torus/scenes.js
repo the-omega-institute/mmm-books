@@ -190,8 +190,11 @@ SCENES.pairs = S => {
   });
   pairs.forEach(([p, q], i) => {
     const a = ga * clamp((u - b0 - i * beat) / 0.4) * (1 - 0.6 * at(S, 2, 0.6));
-    const [x1, y1] = cen(...p), [x2, y2] = cen(...q), dx = x2 - x1, dy = y2 - y1, n = Math.hypot(dx, dy);
-    line(x1 + dx / n * 44, y1 + dy / n * 44, x2 - dx / n * 44, y2 - dy / n * 44, C.now, a * 0.8, 2.5);
+    /* from each cell to the edge of the centre cell, so the line never crosses the 5 */
+    const [x1, y1] = cen(...p), [x2, y2] = cen(...q), [xc, yc] = cen(1, 1), dx = x2 - x1, dy = y2 - y1, n = Math.hypot(dx, dy);
+    const ux = dx / n, uy = dy / n, e = (cs / 2) / Math.max(Math.abs(ux), Math.abs(uy)) + 4;
+    line(x1 + ux * 44, y1 + uy * 44, xc - ux * e, yc - uy * e, C.now, a * 0.8, 2.5);
+    line(xc + ux * e, yc + uy * e, x2 - ux * 44, y2 - uy * 44, C.now, a * 0.8, 2.5);
   });
   /* the palace directions: a cultural reading, around the grid in violet */
   const ma = ga * at(S, 2, 0.6);
@@ -252,7 +255,6 @@ SCENES.latin = S => {
   }));
   txt('=  3 ×', DG[0].x + 390, DG[0].y + 196, { size: 34, fam: F.math, w: 700, c: C.white, a: ga * bd });
   txt('+', DG[1].x + 390, DG[1].y + 196, { size: 40, fam: F.math, w: 700, c: C.white, a: ga * bd });
-  txt('+ 1', DG[2].x + 384, DG[2].y + 196, { size: 34, fam: F.math, w: 700, c: C.white, a: ga * bd });
   /* formulas under the digit squares */
   txt('A = (1 − i + j) mod 3', DG[1].x, 730, { size: 26, fam: F.math, w: 700, c: C.cyan, a: ga * at(S, 1, 0.6) });
   txt('B = (1 − i − j) mod 3', DG[2].x, 730, { size: 26, fam: F.math, w: 700, c: C.white, a: ga * at(S, 1, 0.6) });
@@ -265,11 +267,8 @@ SCENES.latin = S => {
   }
   /* line 2: the worked sum */
   const qa = ga * at(S, 2, 0.6);
-  if (qa > 0) {
-    fillBox(DG[0].x - 10, 752, 400, 46, rgba(C.bg, 0.9), qa);
-    txt('4 + 9 + 2 = 3 · 3 + 3 + 3 = 15', DG[0].x, 786, { size: 28, fam: F.math, w: 700, c: C.white, a: qa * Q(S, 2, 'three times three', 0.6) });
-  }
-  txt('8 lines × 15', DG[0].x, 834, { size: 22, fam: F.mono, w: 700, c: C.cyan, a: ga * Q(S, 2, 'fifteen', 0.6) });
+  txt('4 + 9 + 2  =  3 · (1 + 2 + 0) + (0 + 2 + 1) + 3  =  3 · 3 + 3 + 3  =  15', W / 2, 846, { size: 34, fam: F.math, w: 700, align: 'center', c: C.white, a: qa * Q(S, 2, 'three times three', 0.6), ab: 1 });
+  txt('the same for all 8 lines', DG[0].x, 780, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: ga * Q(S, 2, 'fifteen', 0.6) });
 };
 
 /* ---------- the torus: the square tiled ---------- */
@@ -325,7 +324,7 @@ SCENES.torus = S => {
   LS.WRAP.forEach((wr, i) => {
     const a = ga * clamp((u - ts[i] + 0.3) / 0.4), vs = wr.cells.map(([R, C2]) => LS.at(R, C2));
     txt(`${vs.join(' + ')} = ${wr.sum}`, x + (i % 2) * 430, 436 + Math.floor(i / 2) * 50, { size: 32, fam: F.math, w: 700, c: i === w ? C.mag : C.white, a });
-    txt('≠ 15', x + (i % 2) * 430 + 270, 436 + Math.floor(i / 2) * 50, { size: 28, fam: F.math, w: 700, c: C.mag, a });
+    txt('≠ 15', x + (i % 2) * 430 + 300, 436 + Math.floor(i / 2) * 50, { size: 28, fam: F.math, w: 700, c: C.mag, a });
   });
   txt('only the 8 lines of the flat square are magic', x, 562, { size: 22, fam: F.mono, w: 700, c: C.dim, a: ga * at(S, 1, 0.6, 3) });
   /* line 2: every ordering checked, the eight magic squares */
@@ -364,7 +363,6 @@ SCENES.descent = S => {
   txt('12', PD.x - 34, pY(6) + 10, { size: 28, fam: F.math, w: 700, align: 'right', c: C.cyan, a: ga * Q(S, 0, 'twelve steps up', 0.6) });
   /* the swap: the diagonal mirror, period 10 now vertical, period 12 now horizontal */
   dashed(pX(0), pY(0), pX(12), pY(12), C.now, ga * sw * 0.8, 2);
-  txt('y = x', pX(12) + 8, pY(12) + 6, { size: 22, fam: F.math, w: 700, c: C.now, a: ga * sw });
   const v10 = ga * Q(S, 1, 'period ten moves', 0.6), h12 = ga * Q(S, 1, 'period twelve onto', 0.6);
   arrow(pX(10) + 24, pY(0), pX(10) + 24, pY(10), C.now, v10, 2.5);
   txt('10', pX(10) + 36, pY(5) + 10, { size: 28, fam: F.math, w: 700, c: C.now, a: v10 });
@@ -387,10 +385,10 @@ SCENES.descent = S => {
   txt('in this example ρ swaps white and magenta', x, 586, { size: 20, fam: F.mono, c: C.dim, a: ha });
   /* line 3: the general theorem */
   const la = ga * Q(S, 3, 'Lean proves', 0.6);
-  leanChip(x, 666, GID, la, 940);
-  txt('a ∈ {r, r3, rf, r3f},  F(a(z + shift) + center) = ρ(F z)  ⟹', x, 712, { size: 22, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 3, 'in general', 0.6) });
-  txt('F = PlaneLift H,  H : ZMod g → ZMod g → T,  g = gcd(n, m)', x, 750, { size: 22, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 3, 'square torus', 0.6) });
-  txt('n, m > 0 · e.g. 5 × 3 has gcd 1: a single colour', x, 788, { size: 20, fam: F.mono, c: C.dim, a: ga * Q(S, 3, 'the two periods', 0.6) });
+  leanChip(PD.x, 846, GID, la, 1480);
+  txt('a ∈ {r, r3, rf, r3f},  F(a(z + shift) + center) = ρ(F z)  ⟹', x, 666, { size: 26, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 3, 'in general', 0.6) });
+  txt('F = PlaneLift H,  H : ZMod g → ZMod g → T,  g = gcd(n, m)', x, 712, { size: 26, fam: F.math, w: 700, c: C.lean, a: ga * Q(S, 3, 'square torus', 0.6) });
+  txt('n, m > 0 · e.g. 5 × 3 has gcd 1: a single colour', x, 760, { size: 22, fam: F.mono, c: C.dim, a: ga * Q(S, 3, 'the two periods', 0.6) });
 };
 
 /* the end card of closingCard, with the long book title and the Lean names sized to stay inside the safe area */

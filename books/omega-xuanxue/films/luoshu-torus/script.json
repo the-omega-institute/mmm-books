@@ -25,7 +25,7 @@
     ], "cues": [{"line": 2, "at": 5.0, "kind": "stamp"}]},
     {"id": "descent", "name": "GCD DESCENT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.6, 0.5], "lines": [
       ["Now take a pattern on the plane that repeats every ten steps across and every twelve steps up.", "再看一幅平面图案：横向每 10 步重复，纵向每 12 步重复。"],
-      ["If swapping the two axes maps it to itself, up to recolouring, period ten moves onto the vertical axis and period twelve onto the horizontal.", "若交换两轴后图案不变（允许换色），横向周期 10 就搬到纵向，纵向周期 12 搬到横向。"],
+      ["If swapping the two axes maps it to itself, up to recolouring, period ten moves onto the vertical axis and period twelve onto the horizontal.", "若换轴后图案不变（可换色），周期 10 就搬到纵向，周期 12 搬到横向。"],
       ["Twelve minus ten is two, so both directions now repeat every two steps.", "12 − 10 = 2，于是两个方向都每 2 步重复。"],
       ["Lean proves this in general: the pattern lives on a square torus whose side is the gcd of the two periods.", "Lean 证明了一般情形：图案其实落在边长为两周期之 gcd 的正方形环面上。"]
     ], "cues": [{"line": 3, "at": 1.0, "kind": "stamp"}]},
