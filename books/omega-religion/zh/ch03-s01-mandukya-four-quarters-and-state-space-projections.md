@@ -2,7 +2,7 @@
 
 在[第三章导论](ch03-brahman-axis-and-orthogonal-dream.md)中，我们指出古印度《蛙氏奥义书》（*Māṇḍūkya Upaniṣad*）与乔荼波陀《蛙氏奥义书颂》（*Gauḍapāda Kārikā*）将自我意识（*Ātman*）的体验分析为四个相位（*catuṣpāt*，四足/四分）：外向取境的**醒位（*Vaiśvānara* / *Jāgrat*）**、内向由微细习气印记显像的**梦位（*Taijasa* / *Svapna*）**、表层分别暂时潜伏收摄为“一团识蕴（*prajñāna-ghana*）”的**熟睡位（*Prājña* / *Suṣupti*）**，以及贯通并超越前三相的**第四相（*Turīya*）**。
 
-本节从概念动力学与观察者记忆理论中的**有限时间投影（Finite Time Projections）**、**分阶预测商移位（Graded Prediction Shift）**与**未来读出最粗线性商（Future Readout Quotient）**出发，为意识四相建立严格的形式化状态空间投影模型（**`MODEL`**），并以五条经 Lean 4 内核验证的定理（**`LEAN ✓`**）证明：醒位、梦位与熟睡位分别对应同一底层动力学在不同时间视界下的投影与等价核，而第四相 *Turīya* 在形式上恰对应于商去最大不可观测隐藏子空间后的最粗商空间及其唯一诱导动力学不变量。
+本节从概念动力学与观察者记忆理论中的**有限时间投影（Finite Time Projections）**、**分阶预测商移位（Graded Prediction Shift）**与**未来读出最粗线性商（Future Readout Quotient）**出发，为意识四相建立严格的形式化状态空间投影模型（**`MODEL`**），并以六条经 Lean 4 内核验证的定理（**`LEAN ✓`**）证明：醒位、梦位与熟睡位分别对应同一底层动力学在不同时间视界下的投影与等价核，而第四相 *Turīya* 在形式上恰对应于商去最大不可观测隐藏子空间后的最粗商空间及其唯一诱导动力学不变量。
 
 ---
 
@@ -23,7 +23,7 @@ $$
 | **第二分：梦位（*Taijasa*）** | 第 4 颂：内向智（*antaḥ-prajña*），受用微细习气展开（*pravivikta-bhuj*） | 有限未来窗口 $\operatorname{finiteWindow}(q,F,N)$ 随视界 $N \le M$ 扩张而单调收缩等价核 | `finite_time_projection_kernel_antitone`、`finite_future_window_minimal_sufficiency` |
 | **第四分：第四相（*Turīya*）** | 第 7 颂：非内智、非外智、非俱智，彻见三相流转全貌的不二本位（*advaita*） | 稳定深度商与线性系统商去隐藏核 $\mathcal{H} = \bigcap_{k\ge 0}\ker(C T^k)$ 的最粗完备商 $V / \mathcal{H}$ | `graded_prediction_shift`、`future_readout_quotient_is_coarsest_with_unique_dynamics` |
 
-当观察视界从 $N$ 扩展到 $M$（$N \le M$）时，自然截断算子 $\operatorname{restrictTime}(h)$ 将长度 $M+1$ 的读出字限制到前 $N+1$ 个坐标。这诱导了一条严格反单调（Antitone）的等价核滤链：
+当观察视界从 $N$ 扩展到 $M$（$N \le M$）时，自然截断算子 $\operatorname{restrictTime}(h)$ 将长度 $M+1$ 的读出字限制到前 $N+1$ 个坐标。这诱导了一条单调非增（Antitone）的等价核滤链：
 
 $$
 \operatorname{ker}\!\big(\operatorname{timeProjection}(q, F, 0)\big) \supseteq \operatorname{ker}\!\big(\operatorname{timeProjection}(q, F, 1)\big) \supseteq \cdots \supseteq \operatorname{ker}\!\big(\operatorname{timeProjection}(q, F, N)\big) \supseteq \cdots \supseteq \bigcap_{k \in \mathbb{N}} \operatorname{ker}\!\big(q \circ F^{[k]}\big).
@@ -49,6 +49,8 @@ $$
 $$
 \mathcal{H} = \bigcap_{k \in \mathbb{N}} \ker\!\big(C \circ T^k\big).
 $$
+
+“最大”一词有确切含义：定理 `future_kernel_is_maximal_invariant`（**`LEAN ✓`**）证明 $\mathcal{H}$ 包含于当前读出核 $\ker C$、在 $T$ 下不变，并且包含 $\ker C$ 中每一个 $T$ 不变子空间。换言之，凡是现在看不见、演化后也始终留在不可见区域的方向，都已收进 $\mathcal{H}$。
 
 定理 `future_readout_quotient_is_coarsest_with_unique_dynamics` 证明：商空间 $V / \mathcal{H}$ 具有三项泛性质：（1）一切未来时刻 $k \in \mathbb{N}$ 的读出 $C \circ T^k$ 均精确通过商投影 $\pi_{\mathcal{H}} : V \to V / \mathcal{H}$ 因子分解；（2）对于任何足以决定全部未来读出的线性摘要 $\operatorname{summary} : V \to_{\mathbb{K}} Q$，商投影 $\pi_{\mathcal{H}}$ **唯一地**通过 $\operatorname{range}(\operatorname{summary})$ 因子分解，即 $V / \mathcal{H}$ 是保持全体未来显现的**最粗（极小）线性商**；（3）原始演化 $T$ 在 $V / \mathcal{H}$ 上诱导**唯一**的相容线性动力学 $\widetilde{T} : V / \mathcal{H} \to_{\mathbb{K}} V / \mathcal{H}$。在比较宗教学模型（**`MODEL`**）中，$V / \mathcal{H}$ 剥离了一切永不显现的冗余虚妄坐标，又完整保留了醒、梦、熟睡三态在全部时间步上的可观察定律，构成了第四相 *Turīya* 作为“三相不二基底”的精确代数实现。
 
@@ -87,20 +89,21 @@ $$
 第一款由 `finite_time_projection_expansion_and_restriction_laws` 给出：逐点展开等价的正向对有界索引 $\langle k, \mathrm{Nat.lt\_succ\_iff.mpr}\ hk\rangle$ 应用 `congrFun`，逆向由 `funext index` 归结为 `index.1 <= N`；视界截断与零视界恢复均由坐标定义按 `rfl` 直接成立。第二款由 `finite_time_projection_kernel_antitone` 给出：对任意 $i \in \operatorname{Fin}(N+1)$ 应用 `funext i`，将长视界字相等 `hlong` 作用在嵌入索引 $\operatorname{Fin.castLE}(\mathrm{Nat.succ\_le\_succ}\ h)(i)$ 上并化简 `Fin.val_castLE` 即得。第三款由 `finite_future_window_minimal_sufficiency` 给出：一方面利用坐标投影将第 $i$ 时刻读出表为窗口读出的后处理；另一方面当候选 $r$ 在其值域上恢复每个坐标 $i$ 时，将各坐标解码器逐点拼合为到 $\operatorname{Fin}(n+1) \to O$ 的联合因子映射，即证窗口读出通过 $r$ 分解。完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-rel-ch03-s01-graded-prediction-shift-and-linear-quotient title="分阶预测商移位稳定化定理与未来读出最粗线性商唯一动力学定理" lean="D5/S3/ObserverMemory/Refinement/GradedPredictionShift.graded_prediction_shift D5/S3/ObserverMemory/Dynamics/FutureReadoutQuotient.future_readout_quotient_is_coarsest_with_unique_dynamics"}
-关于分阶预测商空间在核稳定后的闭合演化以及有限维内积空间上未来读出商的泛性质，以下两条定理成立：
+::: {.theorem #thm-rel-ch03-s01-graded-prediction-shift-and-linear-quotient title="分阶预测商移位稳定化、全未来隐藏核最大不变性与未来读出最粗线性商唯一动力学定理" lean="D5/S3/ObserverMemory/Refinement/GradedPredictionShift.graded_prediction_shift D5/S3/ObserverMemory/Dynamics/MaximalUnobservableSubspace.future_kernel_is_maximal_invariant D5/S3/ObserverMemory/Dynamics/FutureReadoutQuotient.future_readout_quotient_is_coarsest_with_unique_dynamics"}
+关于分阶预测商空间在核稳定后的闭合演化以及有限维内积空间上隐藏核与未来读出商的泛性质，以下三条定理成立：
 
 1. **分阶预测移位与核稳定完备等同定理（`graded_prediction_shift`）**：对任意状态类型 $Y$、输出类型 $O$、更新映射 $F : Y \to Y$、读出 $q : Y \to O$ 与阶数 $m \in \mathbb{N}$：
    - 在代表元与商类上恒有 $\operatorname{gradedShift}([y]_{m+1}) = [F(y)]_m$、$\operatorname{forgetLatest}([y]_{m+1}) = [y]_m$、$\operatorname{deleteCurrent}_m(\operatorname{futureReadoutWord}(F,q,m+1,y)) = \operatorname{futureReadoutWord}(F,q,m,F(y))$ 及 $\operatorname{restrictWord}(\operatorname{futureReadoutWord}(F,q,m+1,y)) = \operatorname{futureReadoutWord}(F,q,m,y)$；
    - 若相邻两阶等价核稳定（`hstable`：$\operatorname{Setoid.ker}(\operatorname{futureReadoutWord}(F,q,m)) = \operatorname{Setoid.ker}(\operatorname{futureReadoutWord}(F,q,m+1))$），则遗忘映射 $\operatorname{forgetLatest}$ 是双射，稳定完备等价 $\operatorname{stableCompletionEquiv}$ 将 $[y]_m$ 映为无穷完备投影 $\operatorname{completionProjection}(F,q,y)$，分阶移位分解为 $\operatorname{gradedShift}(s) = \operatorname{closedUpdate}(\operatorname{stageIdentification}(s))$，且 $\operatorname{closedUpdate}$ 与无穷完备更新 $\operatorname{completionUpdate}$ 通过 $\operatorname{stableCompletionEquiv}$ 严格交换。
-2. **未来读出最粗线性商与唯一诱导动力学定理（`future_readout_quotient_is_coarsest_with_unique_dynamics`）**：设 $\mathbb{K}$ 为 `RCLike` 标量域，$V, Y$ 为 $\mathbb{K}$ 上的有限维内积空间，$T : V \to_{\mathbb{K}} V$ 与 $C : V \to_{\mathbb{K}} Y$ 为线性映射，令隐藏子空间为 $\mathrm{hidden} = \mathop{\sqcap}\limits_{k : \mathbb{N}} \operatorname{LinearMap.ker}(C \circ T^k)$。则：
+2. **全未来隐藏核是读出核内的最大不变子空间（`future_kernel_is_maximal_invariant`）**：设 $\mathbb{K}$ 为 `RCLike` 标量域，$V, Y$ 为 $\mathbb{K}$ 上的有限维内积空间，$T : V \to_{\mathbb{K}} V$ 与 $C : V \to_{\mathbb{K}} Y$ 为线性映射，令隐藏子空间为 $\mathrm{hidden} = \mathop{\sqcap}\limits_{k : \mathbb{N}} \operatorname{LinearMap.ker}(C \circ T^k)$。则 $\mathrm{hidden} \le \operatorname{LinearMap.ker}(C)$，$T$ 把 $\mathrm{hidden}$ 映入自身，并且对任意子模 $M \le \operatorname{LinearMap.ker}(C)$，只要 $T$ 把 $M$ 映入自身，就有 $M \le \mathrm{hidden}$。
+3. **未来读出最粗线性商与唯一诱导动力学定理（`future_readout_quotient_is_coarsest_with_unique_dynamics`）**：在第 2 款的同样假设与同一隐藏子空间 $\mathrm{hidden}$ 下：
    - **全未来读出因子分解**：存在商读出族 $\mathrm{readout} : \mathbb{N} \to (V / \mathrm{hidden}) \to_{\mathbb{K}} Y$，使得对一切 $k \in \mathbb{N}$ 与 $x \in V$ 均有 $\mathrm{readout}_k(\mathrm{hidden.mkQ}(x)) = C(T^k x)$；
    - **最粗充分线性商泛性质**：对任何 $\mathbb{K}$-模 $Q$ 与线性摘要 $\operatorname{summary} : V \to_{\mathbb{K}} Q$，若 $\operatorname{summary}(x) = \operatorname{summary}(y) \Rightarrow \forall k,\ C(T^k x) = C(T^k y)$，则存在唯一的线性因子 $\mathrm{factor} : \operatorname{LinearMap.range}(\operatorname{summary}) \to_{\mathbb{K}} (V / \mathrm{hidden})$ 使得 $\mathrm{hidden.mkQ} = \mathrm{factor} \circ \operatorname{summary.rangeRestrict}$；
    - **唯一诱导商动力学**：存在唯一的线性算子 $\mathrm{induced} : (V / \mathrm{hidden}) \to_{\mathbb{K}} (V / \mathrm{hidden})$，使得对一切 $x \in V$ 均有 $\mathrm{induced}(\mathrm{hidden.mkQ}(x)) = \mathrm{hidden.mkQ}(T x)$。
 :::
 
 ::: {.proof}
-在 `graded_prediction_shift` 中，前四项由 `Quotient.map_mk`、`Function.iterate_succ_apply` 与定义自反律 `rfl` 直接给出；当 `hstable` 成立时，归纳引理 `prediction_partition_stable_forever` 证明深度 $m$ 的字等价核已经等于无穷行程完备核，从而 `forget_latest_bijective` 给出双射性，且商归纳 `Quotient.inductionOn'` 直接验证 `closedUpdate` 与 `completionUpdate` 的交织恒等式。在 `future_readout_quotient_is_coarsest_with_unique_dynamics` 中，首先由 `future_kernel_is_maximal_invariant` 知 $\mathrm{hidden}$ 在 $T$ 下不变（$T(\mathrm{hidden}) \subseteq \mathrm{hidden}$）；第一项对每个 $k$ 由 $\mathrm{hidden} \le \ker(C \circ T^k)$ 应用 `Submodule.liftQ` 构造商读出；第二项由充分性条件推出 $\ker(\operatorname{summary}) \le \mathrm{hidden}$，将 `summary.ker.liftQ` 与第一同构定理 `LinearMap.quotKerEquivRange.symm` 复合即得因子映射，唯一性由值域子类型的满射代表元证明；第三项对 $\mathrm{hidden.mkQ} \circ T$ 应用 `Submodule.liftQ` 构造诱导算子，并由 `Submodule.mkQ_surjective` 证明唯一性。完整证明由 Lean 内核检查。
+在 `graded_prediction_shift` 中，前四项由 `Quotient.map_mk`、`Function.iterate_succ_apply` 与定义自反律 `rfl` 直接给出；当 `hstable` 成立时，归纳引理 `prediction_partition_stable_forever` 证明深度 $m$ 的字等价核已经等于无穷行程完备核，从而 `forget_latest_bijective` 给出双射性，且商归纳 `Quotient.inductionOn'` 直接验证 `closedUpdate` 与 `completionUpdate` 的交织恒等式。在 `future_kernel_is_maximal_invariant` 中，取 $k = 0$ 的交集分量即得 $\mathrm{hidden} \le \ker C$；若 $x$ 满足一切 $C(T^k x) = 0$，则对 $T x$ 取第 $k+1$ 个分量即得 $C(T^k(Tx)) = 0$，故 $\mathrm{hidden}$ 是 $T$ 不变的；对 $\ker C$ 中的 $T$ 不变子模 $M$，对 $k$ 归纳可知 $T^k$ 把 $M$ 映入 $M \subseteq \ker C$，故 $M \le \mathrm{hidden}$。在 `future_readout_quotient_is_coarsest_with_unique_dynamics` 中，首先由 `future_kernel_is_maximal_invariant` 知 $\mathrm{hidden}$ 在 $T$ 下不变（$T(\mathrm{hidden}) \subseteq \mathrm{hidden}$）；第一项对每个 $k$ 由 $\mathrm{hidden} \le \ker(C \circ T^k)$ 应用 `Submodule.liftQ` 构造商读出；第二项由充分性条件推出 $\ker(\operatorname{summary}) \le \mathrm{hidden}$，将 `summary.ker.liftQ` 与第一同构定理 `LinearMap.quotKerEquivRange.symm` 复合即得因子映射，唯一性由值域子类型的满射代表元证明；第三项对 $\mathrm{hidden.mkQ} \circ T$ 应用 `Submodule.liftQ` 构造诱导算子，并由 `Submodule.mkQ_surjective` 证明唯一性。完整证明由 Lean 内核检查。
 :::
 
 ::: {.example #ex-rel-ch03-s01-four-state-mandukya-projection-filtration title="手算算例：四维状态空间上的蛙氏四相正交投影、视界核收缩与最粗线性商"}
@@ -132,7 +135,7 @@ $$
    $$
    \widetilde{T}(x_1, x_2, x_3) = (x_2,\ x_3,\ x_2),
    $$
-   完美统摄了从零阶读出到无穷未来行程的全部可观察规律。若另取某个保留全部四维坐标的冗余摘要 $\operatorname{summary} = \mathrm{id}_{\mathbb{R}^4}$，则商映射 $\mathrm{hidden.mkQ}$ 唯一地通过投影因子 $(x_1,x_2,x_3,x_4) \mapsto (x_1,x_2,x_3)$ 分解，印证了 $V/\mathrm{hidden}$ 的极小充分性。
+   完美统摄了从零阶读出到无穷未来行程的全部可观察规律。若另取某个保留全部四维坐标的冗余摘要 $\operatorname{summary} = \mathrm{id}_{\mathbb{R}^4}$，则商映射 $\mathrm{hidden.mkQ}$ 唯一地通过投影因子 $(x_1,x_2,x_3,x_4) \mapsto (x_1,x_2,x_3)$ 分解，印证了 $V/\mathrm{hidden}$ 的极小充分性。隐藏核的最大不变性也可直接核对：$\ker C = \operatorname{span}\{e_2, e_3, e_4\}$ 中的向量 $v = (0, a, b, c)$ 若连同 $Tv = (a, b, a, -c)$ 与 $T^2 v$ 都留在 $\ker C$，则依次得 $a = 0$、$b = 0$，故 $\ker C$ 内任何 $T$ 不变子空间都含于 $\operatorname{span}\{e_4\} = \mathrm{hidden}$，与 `future_kernel_is_maximal_invariant` 一致。
 :::
 
 ::: {.remark #rem-rel-ch03-s01-mandukya-gaudapada-philology title="文献考据：《蛙氏奥义书》四分梵文原典、乔荼波陀《蛙氏颂》与商羯罗注疏"}

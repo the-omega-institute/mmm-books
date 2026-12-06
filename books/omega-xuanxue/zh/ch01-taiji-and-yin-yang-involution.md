@@ -15,6 +15,10 @@
 
 在传统哲学讨论中，“阴阳两仪”常被视作经验归纳的产物（如昼与夜、寒与暑、刚与柔）。然而，在抽象集合论与概念动力学中，两仪的二元基数 $|X| = 2$ 实际上是**点态单元素补集封闭性（Singleton Complementation）**的唯一代数解。
 
+::: {.film src="only-opposite"}
+讲解视频：只要求每个状态恰有一个异于自身的状态，三个状态就已自相矛盾，两个状态时四个自映射中只有翻转合格；在四象上，两爻全变把状态配成两条轨道，翻转读数恰是轨道横截，两个翻转读数的异或保持不变（[@thm-xuan-ch01-atomic-negation-rigidity-two-modes]，[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]）。把两个值称作阴阳只是诠释，不是定理。
+:::
+
 设 $X$ 为任意类型（状态空间）。对于任一状态 $x \in X$，所有异于 $x$ 的状态构成点补集区域 $\{y \in X \mid y \neq x\}$。一般而言，当 $X$ 含有三个或更多状态时，“非 $x$”是一个包含多个异质候选态的弥散集合，无法由单一对立点代表。唯有当算子 $\mathrm{neg} : X \to X$ 满足“对任意 $x, y \in X$，$y \neq x$ 当且仅当 $y = \mathrm{neg}(x)$”时，每一个单点集 $\{x\}$ 的集合论补集 $\{x\}^c$ 才恰好收缩为另一个单点集 $\{\mathrm{neg}(x)\}$。这一结构在形式化库中称为**原子否定（`AtomicNegation`）**，而在一般无不动点二阶可逆变换下则称为**对合否定（`InvolutiveNegation`）**。
 
 ::: {#def-xuan-ch01-atomic-negation-and-orbit-transversal .definition title="原子否定、对合否定、轨道横截与布尔对合可观测量"}
@@ -74,8 +78,8 @@
 
 在这样的一般状态空间 $(X, J)$ 上，我们如何从代数上区分“属阴／属阳的极性判词”与“跨阴阳恒常不变的公共义理”？以下定理给出了完整的充要判据。
 
-::: {#thm-xuan-ch01-orbit-transversal-and-xor-invariance .theorem lean="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips" title="极性翻转可观测量的轨道横截刻画与双翻转异或不变定理"}
-设 $X$ 为状态空间，$J : X \to X$ 为任意状态变换，在 `BooleanInvolutionObservables` 与 `InvolutionTransversal` 模块中，以下三条定理严格成立：
+::: {#thm-xuan-ch01-orbit-transversal-and-xor-invariance .theorem lean="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversalCount.nat_card_orbitTransversal_eq" title="极性翻转可观测量的轨道横截刻画、双翻转异或不变与轨道横截计数定理"}
+设 $X$ 为状态空间，$J : X \to X$ 为任意状态变换，在 `BooleanInvolutionObservables`、`InvolutionTransversal` 与 `InvolutionTransversalCount` 模块中，以下四条定理严格成立，其中第 4 条另需 $X$ 有限、$J$ 为对合：
 
 1. **极性翻转与轨道横截等价律（`propFlip_iff_orbitTransversal`）**：任意命题型可观测量 $P : X \to \mathrm{Prop}$ 在 $J$ 下翻转极性，当且仅当其真值子集 $\{x \in X \mid P(x)\}$ 构成 $J$ 的一个轨道横截：
    $$
@@ -89,10 +93,14 @@
    $$
    \mathrm{PropFlip}\,J\,P \;\wedge\; \mathrm{PropFlip}\,J\,Q \;\Longrightarrow\; \mathrm{PropInvariant}\,J\,(\mathrm{xorObservable}\,P\,Q).
    $$
+4. **对合轨道横截的精确计数（`nat_card_orbitTransversal_eq`）**：若 $X$ 为有限类型，$J$ 为对合（$J(J(x)) = x$），记 $|X|$ 为 $X$ 的元素个数、$|X|/2$ 为自然数整除，则 $J$ 的轨道横截个数为
+   $$
+   \#\{S \subseteq X \mid \mathrm{OrbitTransversal}\,J\,S\} = \begin{cases} 0, & \exists x,\ J(x) = x, \\ 2^{|X|/2}, & \text{否则}. \end{cases}
+   $$
 :::
 
 ::: proof
-第 1 项在 `propFlip_iff_orbitTransversal` 中直接由定义展开验证：$\mathrm{PropFlip}\,J\,P$ 要求对一切 $x$ 有 $P(J(x)) \leftrightarrow \neg P(x)$，这与真值集 $S = \{x \mid P(x)\}$ 满足 $J(x) \in S \leftrightarrow x \notin S$（即 `OrbitTransversal J S`）在定义上完全同一（`rfl`）。第 2 项在 `orbitTransversal_iff_preimage_eq_compl` 中由集合外延性公理 `Set.ext_iff` 将点态条件 $\forall x,\, J(x) \in S \leftrightarrow x \notin S$ 改写为集合等式 $J^{-1}(S) = S^c$。第 3 项在 `xor_invariant_of_flips` 中对任意 $x \in X$ 展开 $(\mathrm{xorObservable}\,P\,Q)(J(x)) = \mathrm{Xor}(P(J(x)), Q(J(x)))$，利用假设将两项同时替换为否定式 $\mathrm{Xor}(\neg P(x), \neg Q(x))$，再应用命题逻辑重言式 `xor_not_not`（两个命题同时取反时其异或真值不变），即证 $\mathrm{Xor}(P(J(x)), Q(J(x))) \leftrightarrow \mathrm{Xor}(P(x), Q(x))$。完整证明由 Lean 内核检查。
+第 1 项在 `propFlip_iff_orbitTransversal` 中直接由定义展开验证：$\mathrm{PropFlip}\,J\,P$ 要求对一切 $x$ 有 $P(J(x)) \leftrightarrow \neg P(x)$，这与真值集 $S = \{x \mid P(x)\}$ 满足 $J(x) \in S \leftrightarrow x \notin S$（即 `OrbitTransversal J S`）在定义上完全同一（`rfl`）。第 2 项在 `orbitTransversal_iff_preimage_eq_compl` 中由集合外延性公理 `Set.ext_iff` 将点态条件 $\forall x,\, J(x) \in S \leftrightarrow x \notin S$ 改写为集合等式 $J^{-1}(S) = S^c$。第 3 项在 `xor_invariant_of_flips` 中对任意 $x \in X$ 展开 $(\mathrm{xorObservable}\,P\,Q)(J(x)) = \mathrm{Xor}(P(J(x)), Q(J(x)))$，利用假设将两项同时替换为否定式 $\mathrm{Xor}(\neg P(x), \neg Q(x))$，再应用命题逻辑重言式 `xor_not_not`（两个命题同时取反时其异或真值不变），即证 $\mathrm{Xor}(P(J(x)), Q(J(x))) \leftrightarrow \mathrm{Xor}(P(x), Q(x))$。第 4 项在 `nat_card_orbitTransversal_eq` 中分两种情形。若 $J(x) = x$，横截条件在 $x$ 处化为 $x \in S \leftrightarrow x \notin S$，无法成立，故横截个数为 $0$。若 $J$ 无不动点，先借助良序在每条轨道 $\{x, J(x)\}$ 上取较小的一端，得到参照横截 $R$；任一横截 $S$ 在每条轨道上要么保留 $R$ 的一端、要么保留其对合像，于是 $S \mapsto S \cap R$ 是横截全体到 $R$ 的子集全体的双射，横截个数为 $2^{|R|}$；又因 $J$ 把 $R$ 一一映满其补集，$|X| = 2|R|$，即 $|R| = |X|/2$。完整证明由 Lean 内核检查。
 :::
 
 定理 `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]` 具有鲜明的易学与玄学解释力：
@@ -119,7 +127,7 @@ $$
    $$
 
 2. **全部 $2^2 = 4$ 个轨道横截（极性翻转可观测量真值集）的显式构造**：
-   根据定理 `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]`，子集 $S \subseteq X$ 满足 $J^{-1}(S) = S^c$ 当且仅当 $S$ 从 $\mathcal{O}_1$ 中任取一元、从 $\mathcal{O}_2$ 中任取一元。由此穷举出全部 $2 \times 2 = 4$ 个轨道横截：
+   根据定理 `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]`，子集 $S \subseteq X$ 满足 $J^{-1}(S) = S^c$ 当且仅当 $S$ 从 $\mathcal{O}_1$ 中任取一元、从 $\mathcal{O}_2$ 中任取一元；$J$ 无不动点且 $|X| = 4$，由同一定理第 4 项，横截恰有 $2^{4/2} = 4$ 个。逐一列出如下：
    - $S_{1} = \{10, 11\}$：恰好对应“初爻为阳”可观测量 $P_1(x_1 x_2) := (x_1 = 1)$，补集为 $S_1^c = \{00, 01\} = J^{-1}(S_1)$；
    - $S_{2} = \{01, 11\}$：恰好对应“二爻为阳”可观测量 $P_2(x_1 x_2) := (x_2 = 1)$，补集为 $S_2^c = \{00, 10\} = J^{-1}(S_2)$；
    - $S_{3} = \{00, 01\} = S_1^c$：对应“初爻为阴”可观测量 $\neg P_1$；

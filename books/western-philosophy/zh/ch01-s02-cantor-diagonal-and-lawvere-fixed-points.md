@@ -7,7 +7,7 @@
 - **正向不动点着陆（Diagonal Landing）**：若二元目录 $g : A \to A \to Y$ 对某种扭转自映射 $f : Y \to Y$ 的扭转对角线 $d(a) = f(g(a,a))$ 能够被某一行 $a_0 \in A$ 捕获（即 $g(a_0) = d$），则对角交叉值 $y_0 = g(a_0, a_0)$ **必定是 $f$ 的一个不动点**（$f(y_0) = y_0$）。
 - **反向无不动点逃逸（Qualitative Escape）**：反之，只要输出空间上的扭转算子 $f : Y \to Y$ **没有任何不动点**（如布尔否定 $\neg : \mathrm{Bool} \to \mathrm{Bool}$），扭转对角线 $d$ 就必然逃逸一切以 $A$ 为索引的目录 $g$。
 
-本节在第一章主定理 [@thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal]（第 (5) 款）的基础上，进一步形式化拉维尔正反二象性的另外两翼：当对角线着陆或 $f$ 具有不动点时如何构造被捕获的目录，康托尔无穷布尔序列流如何突破任意历史与可计算枚举器，以及塔斯基语义对角线如何阻断任何潜在坐标读出与类型内部的自反描述闭包。
+本节在第一章主定理 [@thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal]（第 (5) 款）的基础上，进一步形式化拉维尔正反二象性的另外两翼：当对角线着陆或 $f$ 具有不动点时如何构造被捕获的目录，康托尔无穷布尔序列流如何突破任意历史与可计算枚举器，罗素悖论为何只能借助否定、程序层面的罗杰斯不动点与赖斯不可判定性如何对应着陆与逃逸，以及塔斯基语义对角线如何阻断任何潜在坐标读出与类型内部的自反描述闭包。
 
 ## 一、 对角线着陆、布尔流历史与相对语义对角线的形式定义
 
@@ -36,11 +36,11 @@
 ::: {.theorem #thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape title="拉维尔对角线着陆不动点、有不动点捕获见证与康托尔布尔流逃逸定理" lean="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint D5/S0/Computability/Diagonalization/BooleanStreamDiagonal.boolean_stream_diagonal_exceeds_every_history"}
 在一般类型目录与布尔流空间上，以下三条对角线基本定律成立：
 
-1. **拉维尔对角线着陆不动点定律**（`diagonal_landing_fixed`，无公理 `[]`）：对任意地址类型 $A$、输出类型 $Y$、目录 $g : A \to A \to Y$、扭转映射 $f : Y \to Y$ 及候选地址 $a_0 \in A$，只要第 $a_0$ 行捕获了扭转对角线（$g(a_0) = d_{f,g}$），则其对角自求值点 $g(a_0, a_0)$ 必定是 $f$ 的不动点：
+1. **拉维尔对角线着陆不动点定律**（`diagonal_landing_fixed`）：对任意地址类型 $A$、输出类型 $Y$、目录 $g : A \to A \to Y$、扭转映射 $f : Y \to Y$ 及候选地址 $a_0 \in A$，只要第 $a_0$ 行捕获了扭转对角线（$g(a_0) = d_{f,g}$），则其对角自求值点 $g(a_0, a_0)$ 必定是 $f$ 的不动点：
 
    $$g(a_0) = (\lambda a.\, f(g(a,a))) \implies f\big(g(a_0, a_0)\big) = g(a_0, a_0).$$
 
-2. **有不动点扭转下的目录捕获存在性定理**（`exists_captured_listing_of_fixedPoint`，无公理 `[]`）：无不动点条件对于普遍对角线逃逸是不可省去的——在布尔载体 $\mathrm{Bool}$ 上，存在具有不动点的扭转映射 $f : \mathrm{Bool} \to \mathrm{Bool}$ 以及单点类型 $\mathrm{Unit}$ 索引的目录 $g : \mathrm{Unit} \to \mathrm{Unit} \to \mathrm{Bool}$，使得其扭转对角线**不逃逸**该目录（$\neg \mathrm{IsEscaped}(f, g)$，即被目录某行精确捕获）。
+2. **有不动点扭转下的目录捕获存在性定理**（`exists_captured_listing_of_fixedPoint`）：无不动点条件对于普遍对角线逃逸是不可省去的——在布尔载体 $\mathrm{Bool}$ 上，存在具有不动点的扭转映射 $f : \mathrm{Bool} \to \mathrm{Bool}$ 以及单点类型 $\mathrm{Unit}$ 索引的目录 $g : \mathrm{Unit} \to \mathrm{Unit} \to \mathrm{Bool}$，使得其扭转对角线**不逃逸**该目录（$\neg \mathrm{IsEscaped}(f, g)$，即被目录某行精确捕获）。
 3. **康托尔布尔流对角线超越一切历史与可计算枚举器定理**（`boolean_stream_diagonal_exceeds_every_history`）：
    - 对任意布尔流历史目录 $P : \mathbb{N} \to \mathbb{N} \to \mathrm{Bool}$ 与任意行号 $h \in \mathbb{N}$，反历史对角流 $\mathrm{diagStream}(P)$ 在第 $h$ 个时间步上的取值与第 $h$ 行严格相反，因而整条流异于第 $h$ 行，且目录 $P$ 到流空间 $\mathbb{N} \to \mathrm{Bool}$ 绝非满射：
 
@@ -53,7 +53,44 @@
 第 1 项对函数相等假设 $h : g(a_0) = (\lambda a.\, f(g(a,a)))$ 在参数 $a_0$ 处应用 `congrFun h a₀`，立即得到 $g(a_0, a_0) = f(g(a_0, a_0))$，取对称即证。第 2 项显式取恒等扭转 $f = \mathrm{id}_{\mathrm{Bool}}$（其两个元素均为不动点）与常值真目录 $g(\_,\_) = \mathrm{true}$：在唯一地址 $() \in \mathrm{Unit}$ 处，第 $()$ 行与扭转对角线同为常值 $\mathrm{true}$，故 $g(()) = d_{f,g}$，从而 $\neg \mathrm{IsEscaped}(f, g)$。第 3 项对任意 $h \in \mathbb{N}$ 利用布尔翻转无不动点性质 $\neg b \neq b$ 得 $\mathrm{diagStream}(P)(h) = \neg P(h,h) \neq P(h,h)$；若 $\mathrm{diagStream}(P) = P(h)$，则在坐标 $h$ 处求值即陷入矛盾，故 $P$ 非满射；最后，若某全可计算二元映射 $E$ 能覆盖一切可计算一元布尔流，则由于复合对角流 $n \mapsto \neg E(n,n)$ 本身也是全可计算布尔流，它必须等于某一行 $E(h)$，再次与前一款矛盾。完整证明由 Lean 4 内核检验。
 :::
 
-定理 [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape]（第 (1)–(2) 款）揭示了哥德尔与塔斯基之间的精妙分野：在哥德尔不完全性定理的语义对应中，若某个模态或证明算子 $f$ 允许不动点，对角线构造（哥德尔对角线引理）恰恰通过 `diagonal_landing_fixed` **正面制造出一个自指不动点命题**；唯有当 $f$ 是严格无不动点的真值取反算子 $\neg$ 时，着陆才变得不可能，从而转化为塔斯基的不可定义性或康托尔的不可枚举性（第 (3) 款）。
+定理 [@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape]（第 (1)–(2) 款）揭示了哥德尔与塔斯基之间的精妙分野。`diagonal_landing_fixed` 本身并不制造着陆，它说的是：**一旦**扭转对角线在某一行着陆，交叉值就必定是 $f$ 的不动点。哥德尔对角线引理的作用，正是在算术编码中保证这种着陆，从而为“不可证”这一扭转造出自指不动点句（文献结果，未在本书形式化）；而当 $f$ 是严格无不动点的真值取反算子 $\neg$ 时，着陆根本不可能，结论便转化为塔斯基的不可定义性或康托尔的不可枚举性（第 (3) 款）。
+
+上面这句“唯有否定才逃逸”可以精确化。在集合论层面，康托尔与罗素的论证只用到一个同层语义关系与谓词的否定；在真值层面，能对一切目录的一切对角值都作出翻转的布尔算子，恰好只有布尔否定本身。
+
+::: {.theorem #thm-wp-ch01-s02-cantor-russell-and-boolean-negation-uniqueness title="同层谓词不可枚举与布尔否定作为唯一普遍对角翻转定理" lean="D5/S0/Computability/SyntaxSemanticsBoundary.same_layer_predicates_not_enumerable D5/S0/Computability/Diagonalization/BooleanSwapLoad.boolean_swap_carries_diagonal_escape"}
+以下两项成立：
+
+1. **同层谓词不可枚举**（`same_layer_predicates_not_enumerable`）：对任意类型 $\mathrm{Code}$ 与任意同层语义 $\mathrm{semantics} : \mathrm{Code} \to \mathrm{Code} \to \mathrm{Prop}$，并非每个谓词都是某个编码的语义：
+
+   $$\neg\big(\forall P : \mathrm{Code} \to \mathrm{Prop},\ \exists c \in \mathrm{Code},\ \mathrm{semantics}(c) = P\big).$$
+
+2. **布尔否定是唯一的普遍对角翻转**（`boolean_swap_carries_diagonal_escape`）：对任意布尔算子 $\sigma : \mathrm{Bool} \to \mathrm{Bool}$，下面两条等价：
+   - 对一切类型 $H$、一切布尔目录 $V : H \to H \to \mathrm{Bool}$ 与一切 $h \in H$，都有 $\sigma(V(h,h)) \neq V(h,h)$；
+   - 对一切 $b \in \mathrm{Bool}$，都有 $\sigma(b) = \neg b$。
+
+   此外，恒等算子不满足前一条。
+:::
+
+::: {.proof}
+第 1 项是康托尔的对角论证：若每个谓词都有编码，取 $P(c) := \neg\,\mathrm{semantics}(c)(c)$，设其编码为 $c_0$，则 $\mathrm{semantics}(c_0)(c_0) \leftrightarrow \neg\,\mathrm{semantics}(c_0)(c_0)$，矛盾。第 2 项的正向取常值目录 $V(\_,\_) = b$：$\sigma$ 必须改变 $b$，而布尔值只有两个，故 $\sigma(b) = \neg b$；反向由 $\neg b \neq b$ 直接得到；恒等算子在常值目录 $V(\_,\_) = \mathrm{false}$ 上不改变对角值。完整证明由 Lean 内核检查。
+:::
+
+取 $\mathrm{Code}$ 为朴素集合论的宇宙、$\mathrm{semantics}(a)(b) := (b \in a)$，第 1 项就是罗素悖论的形式内核：无限制概括原则要求每个谓词 $P$ 都有外延 $\{x \mid P(x)\}$，即要求 $\mathrm{semantics}$ 覆盖全部谓词，而第 1 项说这不可能。第 2 项解释了悖论为什么总是借助否定：在二值真值上，除否定之外的三个布尔算子（恒等、常真、常假）都至少有一个不动点，因而都可能像第 (2) 款 `exists_captured_listing_of_fixedPoint` 那样被某个目录捕获。
+
+反方向的“正面着陆”也有可计算性版本。在部分递归程序的层面，对应哥德尔对角线引理的是克莱尼—罗杰斯不动点定理：任何可计算的程序变换都至少保持一个程序的行为。与之配对的是赖斯定理，它把着陆反过来变成逃逸。
+
+::: {.theorem #thm-wp-ch01-s02-rogers-fixed-point-and-rice-undecidability title="罗杰斯程序不动点定理与赖斯行为性质不可判定定理" lean="D5/S0/Computability/CodeFixedPoint.code_fixed_point D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable"}
+设 $\mathrm{Code}$ 为部分递归函数的程序编码类型，$\mathrm{eval}$ 把每个程序映为它计算的部分函数 $\mathbb{N} \rightharpoonup \mathbb{N}$。以下两项成立：
+
+1. **罗杰斯不动点定理**（`code_fixed_point`）：对任意可计算的程序变换 $F : \mathrm{Code} \to \mathrm{Code}$，存在程序 $e$ 使 $\mathrm{eval}(e) = \mathrm{eval}(F(e))$。
+2. **赖斯定理**（`closure_reading_unreachable`）：设程序集合 $\mathrm{Closed} \subseteq \mathrm{Code}$ 只依赖程序的行为，即 $\mathrm{eval}(c_1) = \mathrm{eval}(c_2)$ 蕴含 $c_1 \in \mathrm{Closed} \leftrightarrow c_2 \in \mathrm{Closed}$；又设它非平凡，即存在 $c_{\mathrm{in}} \in \mathrm{Closed}$ 与 $c_{\mathrm{out}} \notin \mathrm{Closed}$。则谓词 $c \mapsto (c \in \mathrm{Closed})$ 不是可计算判定谓词。
+:::
+
+::: {.proof}
+第 1 项是 Mathlib 中罗杰斯不动点定理的直接改写，其证明本身就是一次对角线构造：借助 s-m-n 定理写出“先在自身编码上运行、再交给 $F$ 变换”的程序，再把它施用于自身的编码，所得程序便着陆为 $F$ 的行为不动点。第 2 项应用 Mathlib 中的赖斯定理：若某个可计算读数判定了 $\mathrm{Closed}$，就能写出一个在自身编码上查询该读数、再执行相反行为的程序，不动点使它的行为同时属于又不属于 $\mathrm{Closed}$，矛盾。完整证明由 Lean 内核检查。
+:::
+
+两项合起来补全了本节的正反二象性。第 1 项是可计算层面的着陆：程序变换无法在行为层面“处处无不动点”，所以对角程序总能着陆。第 2 项把着陆变成逃逸：一旦有可计算的判定读数，就能造出“读取对自己的判决、再反着做”的程序，这一扭转没有不动点，于是任何非平凡的行为性质（例如“对每个输入都停机”）都逃逸一切可计算判定。对心智哲学而言，被严格证明的只是这一条：以程序为载体的系统无法用可计算的方式判定程序的非平凡行为性质。由此能否推出“心灵不是机器”，属于定理之外的哲学争论。
 
 ## 三、 塔斯基相对语义不可定义性与自描述闭包的类型壁垒
 
@@ -70,7 +107,7 @@
 
    $$\big\{\delta : C \to \mathrm{Bool} \;\big|\; \neg \delta(L(\delta)) = \mathrm{true}\big\} \notin \mathcal{Q}_{\mathrm{Bool}}(L).$$
 
-3. **状态忠实性与自反自描述闭包的严格分离定理**（`state_faithfulness_not_self_description_closure`，无公理 `[]`）：在二元布尔载体 $\mathrm{Bool}$ 上，恒等读出 $\mathrm{id}_{\mathrm{Bool}} : \mathrm{Bool} \to \mathrm{Bool}$ 是严格单射（状态完全忠实），但**不存在任何二元内部求值器** $E : \mathrm{Bool} \to (\mathrm{Bool} \to \mathrm{Bool})$ 能够满射覆盖 $\mathrm{Bool}$ 上的全部四个自映射：
+3. **状态忠实性与自反自描述闭包的严格分离定理**（`state_faithfulness_not_self_description_closure`）：在二元布尔载体 $\mathrm{Bool}$ 上，恒等读出 $\mathrm{id}_{\mathrm{Bool}} : \mathrm{Bool} \to \mathrm{Bool}$ 是严格单射（状态完全忠实），但**不存在任何二元内部求值器** $E : \mathrm{Bool} \to (\mathrm{Bool} \to \mathrm{Bool})$ 能够满射覆盖 $\mathrm{Bool}$ 上的全部四个自映射：
 
    $$\mathrm{Function.Injective}(\mathrm{id}_{\mathrm{Bool}}) \;\land\; \forall E : \mathrm{Bool} \to \mathrm{Bool} \to \mathrm{Bool},\; \neg \mathrm{Function.Surjective}(E).$$
 
@@ -140,9 +177,9 @@
 ## 五、 哲学史与逻辑文献坐标评注
 
 ::: {.remark #rem-wp-ch01-s02-russell-ramified-types-tarski-hierarchy-and-lawvere title="罗素分支类型论、塔斯基元语言层级与无类型不动点域的对比"}
-本节的六条形式化定理为二十世纪三大基础方案提供了清晰的比较坐标：
+本节的十条形式化定理为二十世纪三大基础方案提供了清晰的比较坐标：
 
 1. **罗素分支类型论（Ramified Theory of Types, 1908）与类型提升壁垒**：为了消解罗素悖论与理查德悖论，罗素与怀特海在《数学原理》（*Principia Mathematica*）中规定：任何命题函数不能以自身或同阶函数作为论元，谓词必须按阶（order）与类型（type）严格分层。定理 `state_faithfulness_not_self_description_closure` 从信息容量角度解释了这一禁令的必然性：在经典集合或有限布尔类型上，单射读出（一阶状态忠实性）绝不提供对高阶自映射空间 $X \to X$ 的满射编码；要吸纳对角线新概念 $\mathrm{boolSemDiag}(L)$，必须进行真正的类型扩展（Type Extension）。
 2. **塔斯基语义真之层级（Hierarchy of Metalanguages, 1933）**：塔斯基证明了，若对象语言 $\mathcal{L}_0$ 试图同时包含自身句子的语法编码与完整的语义真值谓词 $\mathrm{True}_0$，则通过说谎者对角句就会直接撞上 `boolean_semantic_diagonal_not_answerable` 的不可回答壁垒。因此，$\mathcal{L}_0$ 的语义解码器只能居住在更高一阶的元语言 $\mathcal{L}_1$ 中，如此递进形成无穷元语言塔 $\mathcal{L}_0 \subset \mathcal{L}_1 \subset \mathcal{L}_2 \subset \cdots$。
-3. **斯科特域论（Dana Scott, 1969）如何通过限制态射恢复自反闭包**：既然在完全函数空间上 $X \simeq (X \to X)$ 对 $|X| \ge 2$ 不可能成立，无类型 $\lambda$ 演算如何才能拥有不动点组合子 $Y$？拉维尔的二象性定理（`diagonal_landing_fixed` 对照 `escaped_of_fixedPointFree`）指明了唯一出路：斯科特将允许的函数空间 $[D \to D]$ 严格限制在带有底元 $\perp$（代表未终止/无定义计算）的偏序完备域上的**Scott 连续单调映射**。在此限制下，原本无不动点的布尔取反因为不单调而被排除在 $[D \to D]$ 之外，所有合法自同态 $f \in [D \to D]$ 皆拥有最小不动点，从而将罗素式的“悖论逃逸”顺利转化为递归程序设计的“不动点着陆”。
+3. **斯科特域论（Dana Scott, 1969）如何通过限制态射恢复自反闭包**：既然在完全函数空间上 $X \simeq (X \to X)$ 对 $|X| \ge 2$ 不可能成立，无类型 $\lambda$ 演算如何才能拥有不动点组合子 $Y$？拉维尔的二象性定理（`diagonal_landing_fixed` 对照 `escaped_of_fixedPointFree`）指明了唯一出路：斯科特将允许的函数空间 $[D \to D]$ 严格限制在带有底元 $\perp$（代表未终止/无定义计算）的偏序完备域上的**Scott 连续单调映射**。在此限制下，原本无不动点的布尔取反因为不单调而被排除在 $[D \to D]$ 之外，所有合法自同态 $f \in [D \to D]$ 皆拥有最小不动点，从而将罗素式的“悖论逃逸”顺利转化为递归程序设计的“不动点着陆”（斯科特域的最小不动点定理为文献结果，未在本书形式化）。同一出路在可计算性层面已有冻结的版本：部分递归程序允许不停机，相当于允许取值 $\perp$，于是罗杰斯不动点定理 `code_fixed_point` 保证每个可计算程序变换都有行为不动点。
 :::

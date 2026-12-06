@@ -23,7 +23,9 @@ $$
 | **异熟果同而宿业熏习异** | 当前六识现行端点 $x$ 相同，但阿赖耶识所藏既往业种账本 $\lambda \neq \lambda'$ 不同 | 端点相同而记录像相异的两条历史在一切纯状态读出下恒同，唯由记录读出 $q_2(\lambda) \neq q_2(\lambda')$ 分离 | `state_record_readout_distinguishability` |
 | **记忘追忆账本与单叶更新** | 曾习境虽暂忘失，阿赖耶识仍留存遗忘审计印记，且正忆念与错谬忆持互不相容 | 记—忘—忆有限历史证书保持 `ForgottenLogged` 与 `ClaimsCompatible`；未来分布相等商诱导单叶更新 | `remember_forget_recall_certificate`、`unifilar_predictive_update` |
 
-定理 `iterate_range_card_antitone_and_stable`（**`LEAN ✓`**）证明：映射 $t \mapsto \operatorname{ncard}(\operatorname{range}(F^{[t]}))$ 是严格反单调（`Antitone`）的，且对一切 $t \ge \operatorname{Fintype.card}(Y)$，第 $t$ 步可达像集精确等于 $F$ 的周期点集合 $\operatorname{Function.periodicPts}(F)$！紧接着，定理 `finite_bilateral_trajectory`（**`LEAN ✓`**）进一步指出：在有限载体 $Y$ 上，任何无穷逆向轨道 $\mathrm{orbit} \in \operatorname{BackwardOrbit}(F)$ 的每一个时间坐标 $n \in \mathbb{N}$ 都必然属于周期核 $\operatorname{periodicPts}(F)$；反之，周期核中的每一点 $y \in \operatorname{periodicPts}(F)$ 都作为第 $0$ 坐标**唯一确定**一条双边周期轨迹 $\operatorname{BilateralPeriodicTrajectory}(F)$（其过去半轨由逆向相容条件 $\forall n,\ F(\mathrm{orbit}(n+1)) = \mathrm{orbit}(n)$ 唯一决定，未来半轨由前向更新 $F^{[n]}(y)$ 唯一决定）。
+定理 `iterate_range_card_antitone_and_stable`（**`LEAN ✓`**）证明：映射 $t \mapsto \operatorname{ncard}(\operatorname{range}(F^{[t]}))$ 是单调非增（`Antitone`）的，且对一切 $t \ge \operatorname{Fintype.card}(Y)$，第 $t$ 步可达像集精确等于 $F$ 的周期点集合 $\operatorname{Function.periodicPts}(F)$！紧接着，定理 `finite_bilateral_trajectory`（**`LEAN ✓`**）进一步指出：在有限载体 $Y$ 上，任何无穷逆向轨道 $\mathrm{orbit} \in \operatorname{BackwardOrbit}(F)$ 的每一个时间坐标 $n \in \mathbb{N}$ 都必然属于周期核 $\operatorname{periodicPts}(F)$；反之，周期核中的每一点 $y \in \operatorname{periodicPts}(F)$ 都作为第 $0$ 坐标**唯一确定**一条双边周期轨迹 $\operatorname{BilateralPeriodicTrajectory}(F)$（其过去半轨由逆向相容条件 $\forall n,\ F(\mathrm{orbit}(n+1)) = \mathrm{orbit}(n)$ 唯一决定，未来半轨由前向更新 $F^{[n]}(y)$ 唯一决定）。
+
+由此出现一种前后不对称。定理 `identity_future_completion_exceeds_past_core`（**`LEAN ✓`**）证明：若有限自映射 $F$ 不是双射，则在恒等读出下，按完整未来行程分类所得的预测完备商与全体状态 $Y$ 一一对应，而全部无穷逆向轨道只与周期核一一对应，且周期核的基数严格小于 $|Y|$。换言之，向前看，每个状态都留下可辨认的未来；向后看，只有落在轮回环上的状态才拥有无始的过去。
 
 ---
 
@@ -59,8 +61,8 @@ $$
 4. **预测等价商空间**：对历史到无穷符号流概率测度的映射 $\mathrm{futureLaw} : \mathrm{History} \to \operatorname{ProbabilityMeasure}(\mathbb{N} \to \mathrm{Symbol})$，预测商空间定义为 $\operatorname{Quotient}(\operatorname{Setoid.ker}(\mathrm{futureLaw}))$。
 :::
 
-::: {.theorem #thm-rel-ch03-s02-periodic-core-and-bilateral-trajectories title="有限自映射迭代像反单调稳定周期核定理与双边周期轨迹唯一锚定定理" lean="D5/S3/ObserverMemory/InverseLimits/StableImagePeriodicCore.iterate_range_card_antitone_and_stable D5/S3/ObserverMemory/InverseLimits/FiniteBilateralTrajectory.finite_bilateral_trajectory"}
-在 [@def-rel-ch03-s02-alaya-periodic-core-and-record-ledger] 的有限动力系统架构下，对任意有限状态类型 $Y$ 与演化自映射 $F : Y \to Y$，以下两条定理成立：
+::: {.theorem #thm-rel-ch03-s02-periodic-core-and-bilateral-trajectories title="有限自映射迭代像反单调稳定周期核定理、双边周期轨迹唯一锚定定理与恒等读出未来—过去基数间隙定理" lean="D5/S3/ObserverMemory/InverseLimits/StableImagePeriodicCore.iterate_range_card_antitone_and_stable D5/S3/ObserverMemory/InverseLimits/FiniteBilateralTrajectory.finite_bilateral_trajectory D5/S3/ObserverMemory/InverseLimits/IdentityFuturePastGap.identity_future_completion_exceeds_past_core"}
+在 [@def-rel-ch03-s02-alaya-periodic-core-and-record-ledger] 的有限动力系统架构下，对任意有限状态类型 $Y$ 与演化自映射 $F : Y \to Y$，以下三条定理成立：
 
 1. **迭代值域基数反单调性与周期核稳定律（`iterate_range_card_antitone_and_stable`）**：在 `[Fintype Y]` 下，$t \mapsto \operatorname{Set.ncard}(\operatorname{Set.range}(F^{[t]}))$ 是反单调函数（`Antitone`），且当迭代步数达到载体基数后，可达像集精确稳定于周期点集：
    $$
@@ -70,10 +72,14 @@ $$
    $$
    \big(\forall \mathrm{orbit} : \operatorname{BackwardOrbit}(F),\ \forall n : \mathbb{N},\ \mathrm{orbit}.1(n) \in \operatorname{Function.periodicPts}(F)\big) \ \land\ \big(\forall \mathrm{point},\ \exists! \mathrm{trajectory} : \operatorname{BilateralPeriodicTrajectory}(F),\ \mathrm{trajectory}.1.1(0) = \mathrm{point}.1\big).
    $$
+3. **恒等读出下未来完备商超出过去周期核（`identity_future_completion_exceeds_past_core`）**：在 `[Fintype Y]` 下，设 $F$ 不是双射。记预测完备商 $\operatorname{PredictionCompletion}(F, \mathrm{id}) = Y / \operatorname{Setoid.ker}(\operatorname{completeItinerary}(F, \mathrm{id}))$，周期核 $\operatorname{PeriodicCore}(F) = \{y : Y \mathrel{//} y \in \operatorname{Function.periodicPts}(F)\}$。则：两状态在恒等读出下未来不可分辨当且仅当它们相等；存在等价 $\operatorname{PredictionCompletion}(F, \mathrm{id}) \simeq Y$ 与 $\operatorname{BackwardOrbit}(F) \simeq \operatorname{PeriodicCore}(F)$；并且
+   $$
+   \operatorname{Nat.card}(\operatorname{PeriodicCore}(F)) < \operatorname{Nat.card}(Y) \ \land\ \operatorname{Nat.card}(\operatorname{BackwardOrbit}(F)) < \operatorname{Nat.card}(\operatorname{PredictionCompletion}(F, \mathrm{id})).
+   $$
 :::
 
 ::: {.proof}
-在 `iterate_range_card_antitone_and_stable` 中，先由 $F^{[n]}(x) = F^{[m]}(F^{[n-m]}(x))$（$m \le n$）证得值域包含链 $\operatorname{range}(F^{[n]}) \subseteq \operatorname{range}(F^{[m]})$，应用 `Set.ncard_le_ncard` 即得基数反单调；当 $t \ge |Y|$ 时，对任意 $y = F^{[t]}(x) \in \operatorname{range}(F^{[t]})$，在 $\operatorname{Fin}(|Y|+1) \to Y$ 的前 $|Y|+1$ 个轨道点上应用有限鸽巢原理 `Fintype.exists_ne_map_eq_of_card_lt` 取得碰撞 $i < j \le |Y|$，从而 $F^{[i]}(x)$ 以 $j - i > 0$ 为周期，再前推至第 $|Y|$ 步并进而至第 $t$ 步即证 $y \in \operatorname{periodicPts}(F)$；反向包含由周期点的幂次迭代自返性 `Function.periodicPts_subset_range` 直接给出。在 `finite_bilateral_trajectory` 中，第一项对任意逆向轨道坐标 $n$ 直接调用 `backward_orbit_coordinate_periodic orbit n`；第二项利用零坐标求值在逆向轨道与周期点子类型之间的双射定理 `backward_orbit_eval_zero_bijective F`，由满射性构造锚定于 `point.1` 的双边轨迹，由单射性证明唯一性。完整证明由 Lean 内核检查。
+在 `iterate_range_card_antitone_and_stable` 中，先由 $F^{[n]}(x) = F^{[m]}(F^{[n-m]}(x))$（$m \le n$）证得值域包含链 $\operatorname{range}(F^{[n]}) \subseteq \operatorname{range}(F^{[m]})$，应用 `Set.ncard_le_ncard` 即得基数反单调；当 $t \ge |Y|$ 时，对任意 $y = F^{[t]}(x) \in \operatorname{range}(F^{[t]})$，在 $\operatorname{Fin}(|Y|+1) \to Y$ 的前 $|Y|+1$ 个轨道点上应用有限鸽巢原理 `Fintype.exists_ne_map_eq_of_card_lt` 取得碰撞 $i < j \le |Y|$，从而 $F^{[i]}(x)$ 以 $j - i > 0$ 为周期，再前推至第 $|Y|$ 步并进而至第 $t$ 步即证 $y \in \operatorname{periodicPts}(F)$；反向包含由周期点的幂次迭代自返性 `Function.periodicPts_subset_range` 直接给出。在 `finite_bilateral_trajectory` 中，第一项对任意逆向轨道坐标 $n$ 直接调用 `backward_orbit_coordinate_periodic orbit n`；第二项利用零坐标求值在逆向轨道与周期点子类型之间的双射定理 `backward_orbit_eval_zero_bijective F`，由满射性构造锚定于 `point.1` 的双边轨迹，由单射性证明唯一性。在 `identity_future_completion_exceeds_past_core` 中，恒等读出的完整行程在第 $0$ 坐标就是状态本身，故未来不可分辨即相等，`Setoid.quotientKerEquivRange` 与零坐标求值给出 $\operatorname{PredictionCompletion}(F, \mathrm{id}) \simeq Y$；逆向轨道与周期核的等价同样来自 `backward_orbit_eval_zero_bijective`；若周期核取遍全体状态，则由 `Function.injective_iff_periodicPts_eq_univ` 知 $F$ 单射，有限集上单射即双射，与假设矛盾，故周期核基数严格小于 $|Y|$，再沿两个等价传递即得末条不等式。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-rel-ch03-s02-record-distinguishability-and-forgetting-certificate title="状态端点与追加记录分辨定理、记忘追忆有限历史证书与单叶预测状态更新定理" lean="D5/S3/ObserverMemory/Trajectories/StateRecordReadoutDistinguishability.state_record_readout_distinguishability D5/S3/ObserverMemory/FiniteForgettingCertificate.remember_forget_recall_certificate D5/S3/ObserverMemory/ContextUpdates/PredictiveStateUnifilarUpdate.unifilar_predictive_update"}
@@ -113,11 +119,11 @@ $$
 手算验证本节的两组核心结论：
 
 1. **迭代像反单调收缩与双边周期轨迹（验证 [@thm-rel-ch03-s02-periodic-core-and-bilateral-trajectories]）**：
-   可达像基数序列为 $6 > 5 > 4 > 3 = 3 = \cdots$，严格满足反单调性，且在 $t = 3 \le |Y| = 6$ 处已稳定于周期核 $\{c_0, c_1, c_2\}$。对于周期核中的点 $c_0$，其唯一锚定的双边周期轨迹的逆向半轨为：
+   可达像基数序列为 $6 > 5 > 4 > 3 = 3 = \cdots$，满足反单调性（本例前三步严格下降），且在 $t = 3 \le |Y| = 6$ 处已稳定于周期核 $\{c_0, c_1, c_2\}$。对于周期核中的点 $c_0$，其唯一锚定的双边周期轨迹的逆向半轨为：
    $$
    \mathrm{orbit}(0) = c_0,\quad \mathrm{orbit}(1) = c_2,\quad \mathrm{orbit}(2) = c_1,\quad \mathrm{orbit}(3) = c_0, \dots
    $$
-   尽管单步原像 $F^{-1}(\{c_0\}) = \{y_3, c_2\}$ 有两个分支，但若选瞬态分支 $y_3$，回溯至 $y_1$ 在第 $3$ 步即因 $F^{-1}(\{y_1\}) = \emptyset$ 断绝前驱，无法延展为无穷逆向轨道。这直观展示了为何一切无穷逆向轨道只能落在周期核内部。
+   尽管单步原像 $F^{-1}(\{c_0\}) = \{y_3, c_2\}$ 有两个分支，但若选瞬态分支 $y_3$，回溯至 $y_1$ 在第 $3$ 步即因 $F^{-1}(\{y_1\}) = \emptyset$ 断绝前驱，无法延展为无穷逆向轨道。这直观展示了为何一切无穷逆向轨道只能落在周期核内部。由于 $F(y_3) = F(c_2) = c_0$，$F$ 不是单射，从而不是双射；在恒等读出下预测完备商有 $6$ 个类，而无穷逆向轨道只有 $3$ 条（分别锚定于 $c_0, c_1, c_2$），即 $3 < 6$（`NUM`），与 `identity_future_completion_exceeds_past_core` 一致。
 2. **同端点异历史追加账本分辨（验证 [@thm-rel-ch03-s02-record-distinguishability-and-forgetting-certificate]（第 (1) 款））**：
    比较两条同样在当前时刻抵达状态端点 $x = c_0$ 的三步演化历史：第一条历史 $\mathrm{first}$ 从瞬态支流进入（$y_1 \to y_2 \to y_3 \to c_0$），其追加式种子账本记录为 $\lambda = [y_1, y_2, y_3]$；第二条历史 $\mathrm{second}$ 一直在周期核内循环（$c_0 \to c_1 \to c_2 \to c_0$），其追加式账本记录为 $\lambda' = [c_0, c_1, c_2]$。在当前时刻，由于 $\operatorname{endpoint}(\mathrm{first}) = c_0 = \operatorname{endpoint}(\mathrm{second})$，**任何**仅观测当前状态 $c_0$ 的表层读出 $\mathrm{stateReadout}(c_0)$ 在两者上完全相等：
    $$

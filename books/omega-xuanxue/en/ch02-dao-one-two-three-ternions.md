@@ -29,6 +29,10 @@ Over the binary field $\mathbb{F}_2 = \mathrm{ZMod}\;2$ (or finite Boolean lists
 
 In the received *Zhouyi* sequence (*Xugua Zhuan*), the sixty-four hexagrams are grouped into thirty-two unordered pairs by inversion ($Z$) or, when a hexagram is palindromic ($Z(x)=x$), by complementation ($C$). Why does an undirected pairing partition uniquely determine the underlying transformation when the transformation is an involution ($t^2 = 1$), whereas cycles of length three or more cannot be uniquely recovered from their orbit partition? And when we form the adjacent-XOR difference triangle of a trigram or hexagram line sequence, what dynamical law governs its right-edge readout $R(w)$?
 
+::: {.film src="pairs-and-turning-triangle"}
+Explainer film: writing *Yīn* as 0 and *Yáng* as 1 puts the sixty-four hexagrams on the corners of the six-dimensional cube, where every hexagram has 6 neighbours and there are $6 \cdot 2^5 = 192$ edges ([@thm-xuan-ch02-s01-hypercube-regularity-edges-and-support-flip]); complement and reversal both have period two, so the list of pairs recovers the move, while a three-cycle and its inverse share one orbit; the XOR triangle of Mountain 001 reads Heaven 111 on its right edge, the eight trigrams fall into two three-cycles under the right-edge map, and three turns always restore the row ([@thm-xuan-ch02-orbit-involution-and-xor-triangle-period]). The names of the figures and their meanings are interpretation, not theorem.
+:::
+
 The following theorem resolves both questions in Lean 4.
 
 ::: {#thm-xuan-ch02-orbit-involution-and-xor-triangle-period .theorem lean="D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics.orbit_relation_determines_iff D5/S3/Combinatorics/XorTriangle/ReversibleSideMap.rightEdge_cube D5/S3/Combinatorics/XorTriangle/ValueOne.result" title="Orbit-Relation Involution Rigidity, Period-Three Reversibility of XOR-Triangle Right Edges, and the Power-of-Two Value-One Criterion"}

@@ -17,7 +17,7 @@
 | **第三阶：自指与辩证最小修复**；（[第三章](ch03-substrate-free-self-reference.md)） | 《易传·系辞下》“穷则变，变则通，通则久”与中观论辩对封闭自性的破斥 | 费希特“自我设定”、Lawvere 对角线引理与黑格尔“规定性否定”及“扬弃”（Aufhebung） | 对角线被捕获必着陆为不动点，无不动点回避选择器必逃逸；同纤维异结果的“进位见证”构成反题，联合概念 $(q, T \circ F)$ 给出泛最小辩证修复并排除盲目常值闭合 | [@def-phil-ch03-carry-witness-and-dialectical-synthesis]、[@thm-phil-ch03-diagonal-landing-vs-escape]、[@thm-phil-ch03-minimal-dialectical-repair-and-closure] |
 | **第四阶：第一人称与他心判据**；（[第四章](ch04-spinor-spacetime-and-self-folding.md)） | 《庄子·秋水》濠梁之辩（“子非鱼，安知鱼之乐”与“请循其本，知之濠上”） | 内格尔蝙蝠之问、杰克逊知识论证、查尔默斯哲学僵尸、洛克颠倒光谱与维特根斯坦私人语言批判 | 现象附随性与僵尸见证严格互斥；公共因果活跃性排除动态等价；真诚报告阻断颠倒光谱；读出粗化单调缩减知识空间，有界纯言辞讨论无法消除共同盲区 | [@def-phil-ch04-phenomenal-supervenience-and-zombie-witness]、[@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum]、[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot] |
 | **第五阶：记忆、遗忘与经验时间**；（[第五章](ch05-observer-is-universe.md)） | 《庄子·大宗师》颜回“坐忘”（“堕肢体，黜聪明，离形去知，同于大通”）与佛教刹那相续 | 洛克记忆个人同一性、胡塞尔内在时间意识（滞留—原印象—前摄）与柏格森“绵延”（durée） | 记忆深度等价于分离同纤维轨迹的最早未来见证 $k^*$；外部钟表步数不决定观测精化深度；确定性遗忘满足香农熵一步分解 $H(X)=H(Y)+H(X\mid Y)$ 且遗忘阻断后续精化 | [@def-phil-ch05-earliest-future-witness-and-refinement-depth]、[@thm-phil-ch05-memory-witness-and-clock-depth-separation]、[@thm-phil-ch05-deterministic-forgetting-and-entropy-step] |
-| **第六阶：恕道、兼爱与比较元哲学**；（[第六章](ch06-causal-jet-triad-and-horizon.md)） | 孔子“恕道”（“己所不欲，勿施于人”）与墨子“兼爱”（“视人之身，若视其身”）及儒墨之辨 | 康德定言令式普遍法则公式、黑尔普遍规定主义角色互换与跨文化诠释学 | 成对角色对换（恕）生成全对称群 $\operatorname{Perm}(I)$，与全角色不变（兼爱）及角色轨道商分解三者等价；镜像规则有限可判定；语境参数驱动不动点分岔，客观断言要求不变共同因子 | [@def-phil-ch06-role-swap-and-orbit-quotient]、[@thm-phil-ch06-reciprocity-role-swap-orbit-factorization]、[@thm-phil-ch06-cross-tradition-interpretation-and-common-factor] |
+| **第六阶：恕道、兼爱与比较元哲学**；（[第六章](ch06-causal-jet-triad-and-horizon.md)） | 孔子“恕道”（“己所不欲，勿施于人”）与墨子“兼爱”（“视人之身，若视其身”）及儒墨之辨 | 康德定言令式普遍法则公式、黑尔普遍规定主义角色互换与跨文化诠释学 | 成对角色对换（恕）生成全对称群 $\operatorname{Perm}(I)$，与全角色不变（兼爱）及角色轨道商分解三者等价；施动者能否只凭自身读出执行镜像检验由相容条件精确刻画；语境参数驱动不动点分岔，客观断言要求不变共同因子 | [@def-phil-ch06-role-swap-and-orbit-quotient]、[@thm-phil-ch06-reciprocity-role-swap-orbit-factorization]、[@thm-phil-ch06-cross-tradition-interpretation-and-common-factor] |
 
 ---
 
@@ -42,7 +42,7 @@
 纵览全书，我们将形式化定理证明器（Lean 4）引入东西比较哲学，实现了四重方法论突破：
 
 1. **以精确的概念商核取代印象式的词汇比附**：本书从不草率断言“老子的道就是康德的物自体”或“孔子的恕就是墨子的兼爱”。相反，通过依值概念纤维、相对补集扩张与角色置换轨道分解，我们既精确指出了它们共享的**不变形式因子**（如真部分命名的非空余量 $H \setminus C \ne \emptyset$、对称群的对换生成 $\langle \tau_{ij} \rangle = \operatorname{Perm}(I)$），又同样精确地定位了它们的**模型分岔点**（如康德固定感性视域 vs. 道家动态视域流转；墨家无结构角色集 $I \times I$ vs. 儒家带亲疏距离图的角色空间）。
-2. **零公理纯构造内核（蓝色）与标准经典数学内核（绿色）的透明分级**：全书凡属关于对角线着陆不动点、Lawvere 无不动点逃逸、回避选择器逃逸、语境参数不动点分岔与客观断言共同因子判据的基础逻辑命题，均在 Lean 4 内核中以**零公理空闭包（`axioms = []`）**完成纯构造验证；凡涉及完备格序同构、布尔子代数表示与实数香农对数熵的定理，则运行在标准经典数学公理基座之上，杜绝任何未证特设公理。
+2. **零公理纯构造内核（蓝色）与标准经典数学内核（绿色）的透明分级**：公理依赖不由正文自行宣称，而以锁文件台账为准：台账记录为空公理闭包（`axioms = []`）的声明（如构造性对角逃逸、公开预测的对角线不可能性与策略性回应排除普遍预测器）由构建授予蓝色徽章；凡涉及商类型、完备格序同构、布尔子代数表示与实数香农对数熵的定理，则运行在标准经典数学公理基座之上，杜绝任何未证特设公理。
 3. **打通认识论、心灵哲学、时间现象学与伦理学的单一观察者主线**：全书并非六个孤立专题的拼盘，而是同一个有限观察者 $q : X \to B$ 在不同维度的自然展开——静态切分给出参照与同异（第一章），视域与补集给出道名与齐物（第二章），反例进位与对角线给出自指与辩证修复（第三章），内外读出粒度之差给出感受质与他心判据（第四章），同纤维未来分岔与粗化熵降给出记忆、经验时间与坐忘（第五章），多主体角色互换与语境不动点给出恕道、兼爱与跨传统客观性（第六章）。
 4. **以开放视界守护哲学的未完成性**：正如[@prob-phil-coda-cross-tradition-commensurability-horizon]所昭示的，形式化不是哲学思考的终结，而是帮助我们剔除伪问题、看清真前提的精密透镜。只要观察者依然面对着尚未饱和的混合纤维、尚未被单一步长穷尽的未来见证以及他者深邃的生活世界，哲学的概念切分与辩证精化就将继续向前生长。
 :::

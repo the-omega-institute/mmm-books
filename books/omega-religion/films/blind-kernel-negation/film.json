@@ -1,0 +1,29 @@
+{
+  "title": "The Blind Kernel and the Negative Way",
+  "title_zh": "盲核与否定之路",
+  "summary": "Four states, a vocabulary of affirmations that only reads the visible layer, and a hidden involution: the blind residual is nonempty, so no finite selection of affirmations recovers the target, while a negation flipped by the involution separates it and escapes the vocabulary's closure, as two Lean theorems of chapter 4 state.",
+  "summary_zh": "四个状态、只读可见层的肯定词库与一个隐藏的对合：盲残差非空，因此任何有限的肯定谓词选择都无法恢复目标；而被对合翻转的否定谓词把它分离开，并逃出词库的语义闭包——正如第四章的两条 Lean 定理所述。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:14",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · four states, a hidden involution, a blind residual and a structured negation",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/DefinitionEscape/BlindKernelObstruction.blind_kernel_obstruction",
+    "D5/S3/ConceptDynamics/Negation/InvolutiveBlindResidual.structured_negation_escape_chain"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-religion_blind-kernel-negation_720p_narrated.mp4",
+    "cover": "omega-religion_blind-kernel-negation_cover.jpg"
+  }
+}

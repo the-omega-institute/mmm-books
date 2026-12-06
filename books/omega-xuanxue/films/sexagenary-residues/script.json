@@ -1,0 +1,43 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "jiazi": "jyah-dzuh", "guihai": "gway-high", "Guihai": "Gway-high", "gcd": "G C D", "Yijing": "Yee-jing"},
+  "music": {"bpm": 80, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "SIXTY", "lead": 1.8, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["Ten heavenly stems and twelve earthly branches make a hundred and twenty possible pairs.", "十天干配十二地支，理论上共有 120 种配对。"],
+      ["Yet the sixty-day cycle names only sixty of them, from jiazi to guihai.", "可六十甲子只用到其中 60 个：从甲子一直到癸亥。"]
+    ]},
+    {"id": "parity", "name": "PARITY", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.6, 0.6, 0.0, 0.2], "lines": [
+      ["Each day both counters step by one: the stem modulo ten, the branch modulo twelve.", "每过一日，两个计数器同时加一：天干模 10，地支模 12。"],
+      ["Ten and twelve are both even, so a stem and its branch always share their parity.", "10 与 12 都是偶数，所以天干与地支的奇偶永远相同。"],
+      ["Odd stems never meet even branches, so half of the grid is never reached.", "阴干永远碰不到阳支，于是棋盘有一半永远到不了。"]
+    ]},
+    {"id": "period", "name": "PERIOD", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Follow one ten-day week. The stem comes home, but the branch has moved ten places, which is minus two modulo twelve.", "跟着走一旬十日：天干回到甲，地支却走了 10 位，即模 12 退 2 位。"],
+      ["Stepping back by two takes six weeks to return, because twelve divided by the gcd of twelve and ten is six.", "每旬退 2 位，要 6 旬才回原位：12 除以 gcd(12, 10) 等于 6。"],
+      ["So the period is ten times six, sixty. Lean checks this skew-product formula in general.", "所以周期是 10 × 6 = 60。这条斜积周期公式已由 Lean 一般地检验。"],
+      ["The two branches each week skips are the void branches; reading omens into them is interpretation, not theorem.", "每旬跳过的两支即“旬空”；为它附会吉凶只是诠释，不是定理。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "stamp"}]},
+    {"id": "crt", "name": "RESIDUES", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.9, 0.4, 0.5], "lines": [
+      ["Inside the cycle, sixty is three times four times five, three pairwise coprime moduli.", "在六十甲子之内，60 = 3 × 4 × 5，三个模两两互素。"],
+      ["By the Chinese remainder theorem, the three residues pin down the day uniquely.", "由中国剩余定理，三个余数唯一确定这一天。"],
+      ["Guihai is day fifty-nine, with residues two, three and four.", "癸亥是第 59 日，三个余数是 (2, 3, 4)。"],
+      ["Forty times two, plus forty-five times three, plus thirty-six times four, is three hundred fifty-nine: fifty-nine again, modulo sixty.", "40×2 + 45×3 + 36×4 = 359，模 60 正好回到 59。"]
+    ], "cues": [{"line": 3, "at": 5.5, "kind": "chime"}]},
+    {"id": "erase", "name": "ERASURE", "lead": 0.5, "tail": 0.6, "music": [0.8, 0.8, 0.6, 0.6, 0.5], "lines": [
+      ["Now suppose a damaged bamboo slip loses one residue.", "设想竹简残损，丢了一个余数。"],
+      ["Without the residue mod three, days zero, twenty and forty all read zero and zero.", "丢掉模 3 这一位，第 0、20、40 日都读作 (0, 0)。"],
+      ["Four times five is only twenty, less than sixty, so the day is lost.", "4 × 5 只有 20，小于 60，这一天就认不出来了。"],
+      ["Lean proves the exact rule: the kept residues recover every state if and only if their moduli multiply to at least the number of states.", "Lean 证明：保留模数之积 ≥ 状态数，当且仅当能唯一还原。"]
+    ], "cues": [{"line": 1, "at": 2.5, "kind": "glitch"}]},
+    {"id": "redundant", "name": "REDUNDANCY", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Add a fourth channel, modulo seven.", "再加一条模 7 的通道。"],
+      ["Erase any one of the four, and the three smallest moduli still multiply to sixty, so every day comes back.", "四条中任丢一条，最小三个模之积仍是 60，每一天都能还原。"],
+      ["Erase two, and three times four is twelve, far too small. Lean checks this worst-case rule as well.", "丢两条，3 × 4 = 12，远远不够。这条最坏情形判据也已由 Lean 检验。"]
+    ], "cues": [{"line": 1, "at": 4.0, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency. Chapter four.", "《阴阳对合、周易超立方、干支余数与知命立命》· 第四章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

@@ -4,6 +4,10 @@
 
 无论是托马斯·内格尔（Thomas Nagel）在《成为一只蝙蝠是什么感觉？》（1974）中追问的第一人称主观视角、弗兰克·杰克逊（Frank Jackson）的“黑白玛丽”知识论证、大卫·查尔默斯（David Chalmers）的“哲学僵尸”（Philosophical Zombies）与约翰·洛克（John Locke）的“颠倒光谱”（Inverted Spectrum），还是《庄子·秋水》篇中庄子与惠子在濠梁之上围绕“子非鱼，安知鱼之乐”展开的千古之辩，争论的焦点都汇聚于同一组结构张力：如果内部现象读出严格精细于外部公共读出，两个公共表现毫无二致的主体能否拥有截然不同的内在体验？反过来，只要内在体验对公共行为与真诚报告具有真实的因果效力，纯粹的“现象僵尸”与“隐秘颠倒光谱”又在何种边界下被逻辑排除？
 
+::: {.film src="you-are-not-the-fish"}
+讲解视频：濠梁四态中，状态 $0$ 与 $1$ 公共读出相同、内在读出一有乐一无乐，构成僵尸见证，附随性因此不成立；只凭共同公共读出的有界讨论分不开这一对，一次让二者公共读出分离的探针却能分开，探针前后的联合报告可恢复内在值（[@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum]，[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot]）。把探针读作庄子“请循其本”是诠释，不是定理。
+:::
+
 本章将运用形式概念动力学中的**现象附随性（Phenomenal Supervenience）**、**公共因果活跃性判据（Public Causal Activity Criterion）**、**读出粗化知识空间单调缩减律（Readout Coarsening Knowledge Shrinkage）**以及**有界讨论共同盲区持久性定理（Joint Blind-Spot Persistence）**，为第一人称感受质与他心问题绘制一张严格的形式化地图。
 
 ---
@@ -32,7 +36,7 @@ $$
 1. **现象附随性（Phenomenal Supervenience）**：称现象读出附随于公共读出，若对任意 $x, y \in X$，只要 $q_{\mathrm{pub}}(x) = q_{\mathrm{pub}}(y)$，必有 $q_{\mathrm{phen}}(x) = q_{\mathrm{phen}}(y)$。
 2. **哲学僵尸／颠倒光谱见证（Zombie or Inverted-Spectrum Witness）**：称状态对 $(x, y) \in X \times X$ 为一对相对于 $(q_{\mathrm{pub}}, q_{\mathrm{phen}})$ 的僵尸（或现象分裂）见证，若它们具有完全相同的公共读出 $q_{\mathrm{pub}}(x) = q_{\mathrm{pub}}(y)$，却具有相异的现象读出 $q_{\mathrm{phen}}(x) \ne q_{\mathrm{phen}}(y)$。
 3. **公共因果活跃性（Public Causal Activity）**：在配备演化或探针干预族 $\{F_\alpha\}_{\alpha \in \mathcal{A}}$ 的动态模型中，称现象差异 $q_{\mathrm{phen}}(x) \ne q_{\mathrm{phen}}(y)$ 是**公共因果活跃的**，若存在某次干预或后继步 $\alpha \in \mathcal{A}$，使得演化后的公共读出发生可观测分岔：$q_{\mathrm{pub}}(F_\alpha(x)) \ne q_{\mathrm{pub}}(F_\alpha(y))$。
-4. **真诚公共报告与多主体共同盲区（Truthful Report and Joint Blind Spot）**：称报告映射 $r : X \to R_{\mathrm{pub}}$ 为现象忠实的（真诚报告），若其由单射现象编码诱导使得 $r(x) = r(y) \implies q_{\mathrm{phen}}(x) = q_{\mathrm{phen}}(y)$；对多主体读出族 $\{q_i\}_{i \in I}$，若两状态 $x \ne y$ 满足对一切 $i \in I$ 均有 $q_i(x) = q_i(y)$，则称 $(x, y)$ 构成该群体的**共同盲区（Joint Blind Spot）**。
+4. **真诚公共报告与多主体共同盲区（Truthful Report and Joint Blind Spot）**：称报告映射 $r : X \to R_{\mathrm{pub}}$ 为现象忠实的（真诚报告），若存在恢复映射 $\rho : R_{\mathrm{pub}} \to P$ 使 $q_{\mathrm{phen}} = \rho \circ r$（从而 $r(x) = r(y) \implies q_{\mathrm{phen}}(x) = q_{\mathrm{phen}}(y)$）；对多主体读出族 $\{q_i\}_{i \in I}$，若两状态 $x \ne y$ 满足对一切 $i \in I$ 均有 $q_i(x) = q_i(y)$，则称 $(x, y)$ 构成该群体的**共同盲区（Joint Blind Spot）**。
 :::
 
 ---
@@ -71,36 +75,36 @@ $$
 
 原因不在于感受质是某种违反自然律的幽灵实体，而在于**从高维内部状态到有限公共符号的读出是一次不可逆的“读出粗化”（Readout Coarsening），且任何受限于既有粗化读出的多主体有界讨论都无法凭空消除群体的共同盲区**。
 
-具体而言，设细粒度读出为 $q_{\mathrm{fine}} : X \to Y_{\mathrm{fine}}$（如有机体完整的神经—感官内省状态），粗粒度读出为 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}} : X \to Y_{\mathrm{coarse}}$（如有限词汇表上的语言描述）。观察者通过读出映射 $q$ 能够获得的线性知识泛函空间为 $\mathcal{K}(q) = \{f \circ q \mid f : Y \to \mathbb{K}\}$。定理 [`readout_coarsening_shrinks_knowledge`](lean:D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge) 与 [`finite_knowledge_capacity`](lean:D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity) 证明：
+具体而言，设细粒度读出为 $q_{\mathrm{fine}} : X \to Y_{\mathrm{fine}}$（如有机体完整的神经—感官内省状态），粗粒度读出为 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}} : X \to Y_{\mathrm{coarse}}$（如有限词汇表上的语言描述）。观察者通过读出映射 $q$ 能够获得的线性知识泛函空间为 $\mathcal{K}(q) = \{f \circ q \mid f : Y \to \mathbb{C}\}$（$X$ 上复值函数空间的子空间）。定理 [`readout_coarsening_shrinks_knowledge`](lean:D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge) 与 [`finite_knowledge_capacity`](lean:D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity) 证明：
 
 $$
-q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}} \implies \mathcal{K}(q_{\mathrm{coarse}}) \subseteq \mathcal{K}(q_{\mathrm{fine}}), \qquad \dim \mathcal{K}(q) \le \dim Y.
+q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}} \implies \mathcal{K}(q_{\mathrm{coarse}}) \subseteq \mathcal{K}(q_{\mathrm{fine}}), \qquad \dim_{\mathbb{C}} \mathcal{K}(q) = |q(X)| \quad (X, Y \text{ 有限}).
 $$
 
-每一次粗化都单调缩减可通达的知识空间，而被有限通道截断的读出永远只能承载有限维的知识容量！更进一步，当庄子与惠子（或任意有限个观察者）仅凭各自现有的粗化读出展开辩论时，定理 [`bounded_discussion_cannot_remove_joint_blind_spot`](lean:D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot) 给出了一个极为深刻的认识论定论：**只要两个状态 $(x, y)$ 落在所有参与者的初始共同盲区之内，那么无论他们进行多少轮有界的概念讨论与信息交换，这一共同盲区都原封不动地持续存在。** 单纯的言语往返只能求取既有读出的交集与公共不动点，唯有引入切入盲区纤维的新探针或新实践干预（正如庄子提醒惠子回到“请循其本”的濠梁共在境遇与交互观察），才能真正扩展知识空间。
+每一次粗化都单调缩减可通达的知识空间；在有限情形下，知识容量恰好等于读出实际取到的不同值的个数，粗化损失的维数正是被合并掉的读出值个数。更进一步，当庄子与惠子仅凭两人现有的读出展开辩论时，定理 [`bounded_discussion_cannot_remove_joint_blind_spot`](lean:D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot) 给出了一个清晰的认识论定论：**只要某个目标不能由两人的联合读出恢复，而讨论中发出的每一条消息都只是这一联合读出的函数，那么无论消息有多少条，并入全部消息之后目标依然无法恢复。** 单纯的言语往返只能求取既有读出的交集与公共不动点，唯有引入切入盲区纤维的新探针或新实践干预（正如庄子提醒惠子回到“请循其本”的濠梁共在境遇与交互观察），才能真正扩展知识空间。
 
 | 心灵与比较哲学议题 | 形式化模型中的对应结构 | 核心定理裁决 | 哲学意蕴 |
 | :--- | :--- | :--- | :--- |
 | **哲学僵尸（Chalmers）** | $q_{\mathrm{pub}}(x)=q_{\mathrm{pub}}(y)$ 但 $q_{\mathrm{phen}}(x)\ne q_{\mathrm{phen}}(y)$ | `supervenience_xor_zombie_witness` | 附随性与僵尸见证严格二选一；不可兼得 |
 | **副现象论与他心判据** | 现象差异能否触发后继公共转移差异 | `public_causal_activity_excludes_dynamic_equivalence` | 只要感受质对行为有因果效力，僵尸就不可能保持动态等价 |
 | **颠倒光谱（Locke）** | 相同公共颜色词背后能否藏着相反感受 | `truthful_public_report_forces_phenomenal_agreement` | 忠实编码现象结构的真诚报告直接锁定现象一致性 |
-| **言不尽意与蝙蝠之问** | 粗化读出 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 与有限通道 | `readout_coarsening_shrinks_knowledge`、`finite_knowledge_capacity` | 语言报告是内省读出的粗化投影，知识容量受通道维数硬约束 |
+| **言不尽意与蝙蝠之问** | 粗化读出 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 与有限通道 | `readout_coarsening_shrinks_knowledge`、`finite_knowledge_capacity` | 语言报告是内省读出的粗化投影，有限情形下知识容量等于读出实际取值的个数 |
 | **濠梁纯名辩的极限** | 仅依赖既有粗读出的多轮有界讨论 | `bounded_discussion_cannot_remove_joint_blind_spot` | 不引入新探针或新交互，有界言辞辩论无法消除共同盲区 |
 
 ::: {#thm-phil-ch04-readout-coarsening-and-joint-blind-spot .theorem lean="D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot" title="读出粗化知识空间单调缩减、有限知识容量与有界讨论共同盲区持久性定理"}
 在观察者知识子空间与多主体有界讨论动力学中，关于读出分辨率与主体间交流边界的以下三项定理成立：
 
-1. **读出粗化单调缩减知识空间定理**（[`readout_coarsening_shrinks_knowledge`](lean:D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge)）：若粗粒度读出映射经由细粒度读出映射分解（即存在粗化映射使得 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$），则观察者通过 $q_{\mathrm{coarse}}$ 可获得的知识子空间单调包含于通过 $q_{\mathrm{fine}}$ 可获得的知识子空间：$\mathcal{K}(q_{\mathrm{coarse}}) \le \mathcal{K}(q_{\mathrm{fine}})$，且其维数满足 $\dim \mathcal{K}(q_{\mathrm{coarse}}) \le \dim \mathcal{K}(q_{\mathrm{fine}})$。
-2. **有限读出通道的知识容量上界定理**（[`finite_knowledge_capacity`](lean:D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity)）：对任意取值于有限维观测空间 $Y$ 的读出映射，其诱导的可通达知识子空间必为有限维，且其知识容量（线性维数）不超过读出值域空间的维数。
-3. **有界讨论无法消除共同盲区定理**（[`bounded_discussion_cannot_remove_joint_blind_spot`](lean:D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot)）：在多主体迭代讨论协议中，若每一步消息生成与状态更新均仅依赖于各主体当前可观测的读出，则任意落入全体参与者初始共同盲区的状态对 $(x, y)$，在经过任意有限步 $n \in \mathbb{N}$ 的有界讨论后，依然处于全体参与者的共同盲区之中。
+1. **读出粗化单调缩减知识空间定理**（[`readout_coarsening_shrinks_knowledge`](lean:D5/S3/ObserverMemory/Knowledge/ReadoutCoarseningKnowledge.readout_coarsening_shrinks_knowledge)）：若粗粒度读出映射经由细粒度读出映射分解（即存在粗化映射使得 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$），则观察者通过 $q_{\mathrm{coarse}}$ 可获得的知识子空间包含于通过 $q_{\mathrm{fine}}$ 可获得的知识子空间：$\mathcal{K}(q_{\mathrm{coarse}}) \le \mathcal{K}(q_{\mathrm{fine}})$。
+2. **有限读出的知识容量定理**（[`finite_knowledge_capacity`](lean:D5/S3/ObserverMemory/Knowledge/FiniteCapacity.finite_knowledge_capacity)）：设 $X$、$Y_{\mathrm{fine}}$、$Y_{\mathrm{coarse}}$ 均为有限类型且 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$。则知识容量等于读出实际取值的个数：$\dim_{\mathbb{C}} \mathcal{K}(q_{\mathrm{fine}}) = |q_{\mathrm{fine}}(X)|$，$\dim_{\mathbb{C}} \mathcal{K}(q_{\mathrm{coarse}}) = |q_{\mathrm{coarse}}(X)|$；从而 $\dim_{\mathbb{C}} \mathcal{K}(q_{\mathrm{coarse}}) \le \dim_{\mathbb{C}} \mathcal{K}(q_{\mathrm{fine}})$，且两者之差等于 $|q_{\mathrm{fine}}(X)| - |q_{\mathrm{coarse}}(X)|$。
+3. **有界讨论无法消除共同盲区定理**（[`bounded_discussion_cannot_remove_joint_blind_spot`](lean:D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot)）：设两位参与者的读出为 $q_L$ 与 $q_R$，目标为 $T$，消息族 $\{m_k\}_{k \in K}$ 的索引集 $K$ 任意。若 $T$ 不能经由联合读出 $\operatorname{conceptJoin}(q_L, q_R)$ 分解，且每条消息 $m_k$ 都经由 $\operatorname{conceptJoin}(q_L, q_R)$ 分解，则 $T$ 也不能经由 $\operatorname{conceptJoin}(q_L, q_R)$ 与全部消息的联合读出 $\operatorname{jointReadout}(m)$ 再作联合后的读出分解。
 :::
 
 ::: proof
-第 1 项考察由读出映射拉回形成的知识子空间：任取属于 $\mathcal{K}(q_{\mathrm{coarse}})$ 的知识泛函 $k = f \circ q_{\mathrm{coarse}}$，代入分解式 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 即有 $k = (f \circ g) \circ q_{\mathrm{fine}} \in \mathcal{K}(q_{\mathrm{fine}})$，由此立得子空间包含关系 $\mathcal{K}(q_{\mathrm{coarse}}) \le \mathcal{K}(q_{\mathrm{fine}})$ 及有限维数单调不等式。
+第 1 项考察由读出映射拉回形成的知识子空间：任取属于 $\mathcal{K}(q_{\mathrm{coarse}})$ 的知识泛函 $k = f \circ q_{\mathrm{coarse}}$，代入分解式 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 即有 $k = (f \circ g) \circ q_{\mathrm{fine}} \in \mathcal{K}(q_{\mathrm{fine}})$，由此立得子空间包含关系 $\mathcal{K}(q_{\mathrm{coarse}}) \le \mathcal{K}(q_{\mathrm{fine}})$。
 
-第 2 项注意到拉回映射 $f \mapsto f \circ q$ 是从有限维观测值域上的泛函空间到状态空间泛函空间的线性映射，其像空间 $\mathcal{K}(q)$ 的维数由线性映射秩—零化度不等式直接受限于定义域（即观测读出空间）的有限维数。
+第 2 项注意到 $\mathcal{K}(q)$ 同构于读出实际取值集合 $q(X)$ 上的全体复值函数：$f \circ q$ 只依赖 $f$ 在 $q(X)$ 上的取值，而 $q(X)$ 上的每个函数都可延拓为 $Y$ 上的函数；故 $\dim_{\mathbb{C}} \mathcal{K}(q) = |q(X)|$。由 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 知 $q_{\mathrm{coarse}}(X) = g(q_{\mathrm{fine}}(X))$，基数不增，维数不等式与差式随之得出。
 
-第 3 项对有界讨论的轮数 $n \in \mathbb{N}$ 进行数学归纳：在 $n = 0$ 时，$(x, y)$ 属于初始共同盲区，故所有主体的初始读出在 $x$ 与 $y$ 上均相等；在归纳步 $n \to n+1$ 中，由于第 $n$ 轮双方发出的公共消息与更新算子仅以第 $n$ 轮相等的读出为输入，双方在 $x$ 与 $y$ 下接收到完全相同的消息并更新至完全相同的下一轮读出，故共同盲区对一切 $n \in \mathbb{N}$ 持久保持。完整证明由 Lean 内核检查。
+第 3 项：若目标能经由“联合读出加全部消息”分解，由于每条消息本身是联合读出的函数，消息部分可以被联合读出代入消去，目标便能直接经由联合读出分解，与前提矛盾。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -117,7 +121,7 @@ $$
    q_{\mathrm{pub}}^{(0)}(s_0) = q_{\mathrm{pub}}^{(0)}(s_1) = (\mathtt{false}, \mathtt{false}), \qquad q_{\mathrm{pub}}^{(0)}(s_2) = q_{\mathrm{pub}}^{(0)}(s_3) = (\mathtt{true}, \mathtt{true}).
    $$
    - 此时 $q_{\mathrm{pub}}^{(0)}(s_0) = q_{\mathrm{pub}}^{(0)}(s_1) = (\mathtt{false}, \mathtt{false})$，但 $q_{\mathrm{phen}}(s_0) = \mathtt{0} \ne \mathtt{1} = q_{\mathrm{phen}}(s_1)$。根据[@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum]第 1 项，状态对 $(s_0, s_1)$ 构成一对显式的**僵尸见证**，直接证伪静态外观下的现象附随性。
-   - 同时，细粒度联合读出 $q_{\mathrm{fine}} = (q_{\mathrm{pub}}^{(0)}, q_{\mathrm{phen}})$ 在 $X$ 上能区分全部 $4$ 个状态（知识空间维数为 $\dim \mathcal{K}(q_{\mathrm{fine}}) = 4$），而经过投影粗化映射 $g(u, v) = u$ 简化为 $q_{\mathrm{pub}}^{(0)} = g \circ q_{\mathrm{fine}}$ 后只能区分 $2$ 个纤维类（知识空间维数降为 $\dim \mathcal{K}(q_{\mathrm{pub}}^{(0)}) = 2 < 4$），验证了[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot]第 1、2 项。若庄子与惠子仅观测 $q_{\mathrm{pub}}^{(0)}$，则 $(s_0, s_1)$ 落入两人的**共同盲区**，无论进行多少轮纯言语辩论都无法分开 $s_0$ 与 $s_1$（第 3 项）。
+   - 同时，细粒度联合读出 $q_{\mathrm{fine}} = (q_{\mathrm{pub}}^{(0)}, q_{\mathrm{phen}})$ 在 $X$ 上能区分全部 $4$ 个状态（知识空间维数为 $\dim \mathcal{K}(q_{\mathrm{fine}}) = 4$），而经过投影粗化映射 $g(u, v) = u$ 简化为 $q_{\mathrm{pub}}^{(0)} = g \circ q_{\mathrm{fine}}$ 后只能区分 $2$ 个纤维类（知识空间维数降为 $\dim \mathcal{K}(q_{\mathrm{pub}}^{(0)}) = 2 < 4$），验证了[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot]第 1、2 项。若庄子与惠子都只观测 $q_{\mathrm{pub}}^{(0)}$，则 $(s_0, s_1)$ 落入两人的**共同盲区**，目标 $q_{\mathrm{phen}}$ 不能由两人的联合读出恢复；只要辩论中每条言辞都只是这一联合读出的函数，并入全部言辞后 $q_{\mathrm{phen}}$ 依然无法恢复（第 3 项）。
 2. **情形乙（公共因果活跃干预打破动态等价）**：现在引入一次环境探针干预 $F_{\mathrm{probe}} : X \to X$（如向水中投饵或改变水流边界），在这项干预下，“苦（$\mathtt{0}$）”态保持静止 $F_{\mathrm{probe}}(s_0) = s_0$，而“乐（$\mathtt{1}$）”态因内在趋向而发生跃迁 $F_{\mathrm{probe}}(s_1) = s_3$：
    $$
    q_{\mathrm{pub}}^{(0)}\bigl(F_{\mathrm{probe}}(s_0)\bigr) = q_{\mathrm{pub}}^{(0)}(s_0) = (\mathtt{false}, \mathtt{false}) \;\ne\; (\mathtt{true}, \mathtt{true}) = q_{\mathrm{pub}}^{(0)}(s_3) = q_{\mathrm{pub}}^{(0)}\bigl(F_{\mathrm{probe}}(s_1)\bigr).
@@ -137,7 +141,7 @@ $$
 ::: {#rem-phil-ch04-nagel-chalmers-and-zhuangzi-haoliang .remark title="思想史坐标与证据边界：内格尔、查尔默斯、维特根斯坦与庄子濠梁之辩"}
 本章的形式定理将当代分析心灵哲学与先秦道家名辩传统连接为一个有机的整体，同时也划定了严格的证据边界：
 
-1. **内格尔、杰克逊与读出粗化定理**：托马斯·内格尔在 *What Is It Like to Be a Bat?*（*The Philosophical Review* 83(4), 435–450, 1974）与弗兰克·杰克逊在 *Epiphenomenal Qualia*（*The Philosophical Quarterly* 32(127), 127–136, 1982）中指出，仅凭粗粒度的功能或语言描述无法还原第一人称体验。[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot] 的 `readout_coarsening_shrinks_knowledge` 为这一直觉提供了无需诉诸超自然二元论的精确解释：当公共语言报告 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 是高维感官内省读出 $q_{\mathrm{fine}}$ 的粗化投影时，知识空间 $\mathcal{K}(q_{\mathrm{coarse}}) \subsetneq \mathcal{K}(q_{\mathrm{fine}})$ 必然发生不可逆的维数亏损。所谓“不可言传的感受质余量”，正是粗化映射 $g$ 的非平凡纤维核，而非脱离自然界的心灵幽灵。
+1. **内格尔、杰克逊与读出粗化定理**：托马斯·内格尔在 *What Is It Like to Be a Bat?*（*The Philosophical Review* 83(4), 435–450, 1974）与弗兰克·杰克逊在 *Epiphenomenal Qualia*（*The Philosophical Quarterly* 32(127), 127–136, 1982）中指出，仅凭粗粒度的功能或语言描述无法还原第一人称体验。[@thm-phil-ch04-readout-coarsening-and-joint-blind-spot] 的 `readout_coarsening_shrinks_knowledge` 为这一直觉提供了无需诉诸超自然二元论的精确解释：当公共语言报告 $q_{\mathrm{coarse}} = g \circ q_{\mathrm{fine}}$ 是高维感官内省读出 $q_{\mathrm{fine}}$ 的粗化投影时，知识空间满足 $\mathcal{K}(q_{\mathrm{coarse}}) \subseteq \mathcal{K}(q_{\mathrm{fine}})$；在有限情形下，只要 $g$ 把 $q_{\mathrm{fine}}$ 实际取到的不同值合并起来，维数就严格下降，亏损恰为被合并掉的取值个数（`finite_knowledge_capacity`）。所谓“不可言传的感受质余量”，正是粗化映射 $g$ 的非平凡纤维核，而非脱离自然界的心灵幽灵。
 2. **查尔默斯僵尸论证与维特根斯坦私人语言批判的形式裁决**：大卫·查尔默斯在 *The Conscious Mind*（Oxford University Press, 1996）中以“物理与行为完全相同但没有意识的哲学僵尸”论证反物理主义；而路德维希·维特根斯坦在《哲学研究》（*Philosophical Investigations*, 1953, §§243–315）的“盒子里的甲虫”比喻中则指出，一个对公共使用与因果过渡毫无作用的内在私物在语言游戏中会被直接约掉。[@thm-phil-ch04-supervenience-zombie-and-inverted-spectrum] 将这两极整合为清晰的条件判断：若现象差异具有公共因果活跃性（`public_causal_activity_excludes_dynamic_equivalence`）或通过真诚报告忠实编码（`truthful_public_report_forces_phenomenal_agreement`），则僵尸与颠倒光谱在动态上被严格排除；反之，若僵尸假说成立，则该现象特征必然退化为对一切公共干预均无响应的因果死角。
 3. **庄子濠梁之辩的认识论升华**：在《庄子·秋水》篇末，庄子以“请循其本：子曰‘汝安知鱼乐’云者，既已知吾知之而问我，我知之濠上也”回应惠子。借由 `bounded_discussion_cannot_remove_joint_blind_spot`，我们看清了庄子“请循其本”的深意：如果把认识限制在脱离境遇的抽象名辩（有界讨论）中，共同盲区永远无法靠言辞消除；唯有回到“濠上”的具身交互与动态因果响应中，他心理解才获得真实的经验支点。
 :::

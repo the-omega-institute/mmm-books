@@ -1,0 +1,230 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Lean": "Leen",
+    "Nagarjuna": "Nah-gar-joona",
+    "Shankara": "Shahn-kuh-ruh",
+    "Madhyamaka": "Mahd-yah-mah-kah",
+    "Advaita": "Ad-vye-tuh"
+  },
+  "music": {
+    "bpm": 72,
+    "progression": "d-minor"
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "name": "DUSK",
+      "lead": 2.2,
+      "tail": 0.6,
+      "music": [
+        1.0,
+        0.3,
+        0.2,
+        0.0,
+        0.1
+      ],
+      "lines": [
+        [
+          "At dusk, something coiled lies across the path. Is it a rope, or a snake?",
+          "暮色中，小路上横着一团盘曲之物：是绳，还是蛇？"
+        ],
+        [
+          "Madhyamaka and Advaita both use this image. Chapter two asks what sameness under a name is worth.",
+          "中观与不二论都用此喻。第二章追问：同名下的“相同”值几分？"
+        ]
+      ]
+    },
+    {
+      "id": "fiber",
+      "name": "ONE NAME",
+      "lead": 0.5,
+      "tail": 0.6,
+      "music": [
+        0.9,
+        0.6,
+        0.5,
+        0.0,
+        0.2
+      ],
+      "lines": [
+        [
+          "Four things could be there: a rope, a snake, a straight stick, and a winding trickle of water.",
+          "那里可能有四样东西：麻绳、蛇、笔直的枯枝、蜿蜒的水迹。"
+        ],
+        [
+          "In dim light we read only the outline. Rope, snake and water all read as coiled.",
+          "昏暗中只读得出轮廓：绳、蛇、水迹都读作“盘曲”。"
+        ],
+        [
+          "Equality always gives sameness under a readout, but not conversely: rope and snake share a name without being equal.",
+          "相等总蕴含读出下的相同，反之却不然：绳与蛇同名，却并不相等。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "at": 1.4,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "name": "NO DECODER",
+      "lead": 0.5,
+      "tail": 0.7,
+      "music": [
+        0.9,
+        0.8,
+        0.7,
+        0.3,
+        0.3
+      ],
+      "lines": [
+        [
+          "This readout is not one-to-one, so no decoder can recover the thing from its outline.",
+          "这个读出不是单射，所以没有任何解码器能从轮廓还原出那件东西。"
+        ],
+        [
+          "And more than one verdict fits the same outline.",
+          "同一轮廓也容得下不止一种判断。"
+        ],
+        [
+          "The frightened traveller calls the coiled class dangerous; the host calls it safe.",
+          "受惊的旅人说“盘曲”一类危险，主人说它安全。"
+        ],
+        [
+          "Lean proves both facts for every map that is not one-to-one.",
+          "对一切非单射的映射，这两点都已由 Lean 证明。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 3,
+          "at": 0.8,
+          "kind": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "THE LAMP",
+      "lead": 0.5,
+      "tail": 0.7,
+      "music": [
+        0.9,
+        0.8,
+        0.9,
+        0.5,
+        0.4
+      ],
+      "lines": [
+        [
+          "Now bring a lamp and step closer. A new action reads the texture.",
+          "现在提灯近前：一个新的审察动作读出质地。"
+        ],
+        [
+          "Rope and stick show plant fibre, the snake shows scales, the water a liquid gleam.",
+          "绳与枯枝显出植物纤维，蛇显出鳞片，水迹泛着液光。"
+        ],
+        [
+          "Adding actions can only shrink what we cannot tell apart. Lean checks this law.",
+          "增加审察动作只会缩小不可分辨的范围；这条定律已由 Lean 检验。"
+        ]
+      ]
+    },
+    {
+      "id": "join",
+      "name": "REFINEMENT",
+      "lead": 0.5,
+      "tail": 0.8,
+      "music": [
+        1.0,
+        0.8,
+        0.7,
+        0.5,
+        0.4
+      ],
+      "lines": [
+        [
+          "Neither reading is one-to-one by itself: texture confuses the rope with the stick.",
+          "单看任何一种读出都不是单射：质地会把绳与枯枝混为一谈。"
+        ],
+        [
+          "Their joint readout is the least common refinement, and its kernel is the intersection of the two.",
+          "两者的联合读出是最小公共精化，其等价核正是两个核的交集。"
+        ],
+        [
+          "Here the intersection leaves every state alone. The snake is no longer a rope.",
+          "在这里，交集把每个状态都单独分开：蛇不再被当作绳。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "at": 1.6,
+          "kind": "impact"
+        }
+      ]
+    },
+    {
+      "id": "truths",
+      "name": "TWO TRUTHS",
+      "lead": 0.5,
+      "tail": 0.8,
+      "music": [
+        1.0,
+        0.5,
+        0.5,
+        0.2,
+        0.2
+      ],
+      "lines": [
+        [
+          "In the book's reading, the coarse readout is conventional truth: it works for speech and practice.",
+          "按本书的诠释，粗读出就是世俗谛：它足以支撑言说与实践。"
+        ],
+        [
+          "The error is to treat its classes as things with a nature of their own.",
+          "错误在于把它的等价类当作自有自性的实体。"
+        ],
+        [
+          "Here the traditions part. Shankara finds one changeless ground beneath the rope;",
+          "两家在此分途：商羯罗在绳下见唯一常住的基底；"
+        ],
+        [
+          "Nagarjuna finds no ground that stands apart from conditions.",
+          "龙树则认为，没有任何离开条件而独立的基底。"
+        ]
+      ]
+    },
+    {
+      "id": "close",
+      "name": "LEDGER",
+      "lead": 0.5,
+      "tail": 3.2,
+      "music": [
+        1.0,
+        0.6,
+        0.5,
+        0.3,
+        0.2
+      ],
+      "lines": [
+        [
+          "Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration. Chapter two.",
+          "《缘起、二谛、否定神学与盟约复原》· 第二章"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "at": 0.3,
+          "kind": "chime"
+        }
+      ]
+    }
+  ]
+}

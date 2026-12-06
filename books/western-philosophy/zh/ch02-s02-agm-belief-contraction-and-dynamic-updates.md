@@ -42,11 +42,11 @@ $$K * \varphi \;=\; (K \div \neg\varphi) + \varphi$$
    - 容许世界域发生改变：$\mathrm{Adm}_L \neq \mathrm{Adm}_R$（如施行了 AGM 信念收缩或扩张）；
    - 证据读出核发生改变：$e_L \neq e_R$（如获得了新的实验或观察通道）；
    - 推理映射发生改变：$\mathrm{infer}_L \neq \mathrm{infer}_R$（如更换了归纳或决策阈值）。
-2. **描述性公共宣告的顺序交换律**（`descriptive_announcement_commutation`，无公理 `[]`）：对任意状态空间上的两个外延固定描述性命题 $P, Q \subseteq X$，相应的描述性条件更新算子在复合下严格可交换：
+2. **描述性公共宣告的顺序交换律**（`descriptive_announcement_commutation`）：对任意状态空间上的两个外延固定描述性命题 $P, Q \subseteq X$，相应的描述性条件更新算子在复合下严格可交换：
 
    $$\mathrm{descriptiveCondition}_P \circ \mathrm{descriptiveCondition}_Q \;=\; \mathrm{descriptiveCondition}_Q \circ \mathrm{descriptiveCondition}_P.$$
 
-3. **状态演化与未来证据拉回的严格恒等式**（`evolution_evidence_pullback_identity`，无公理 `[]`）：对任意确定性状态演化映射 $f : X \to Y$、当前容许信念集 $A \subseteq X$ 与未来状态空间上的证据集 $E_{\mathrm{fut}} \subseteq Y$，将演化后的前推信念集 $f(A)$ 用未来证据 $E_{\mathrm{fut}}$ 进行事后条件化过滤，严格等于先用拉回证据集 $f^{-1}(E_{\mathrm{fut}}) := \{x \in X \mid f(x) \in E_{\mathrm{fut}}\}$ 在当前状态空间过滤 $A$ 再施行前推演化：
+3. **状态演化与未来证据拉回的严格恒等式**（`evolution_evidence_pullback_identity`）：对任意确定性状态演化映射 $f : X \to Y$、当前容许信念集 $A \subseteq X$ 与未来状态空间上的证据集 $E_{\mathrm{fut}} \subseteq Y$，将演化后的前推信念集 $f(A)$ 用未来证据 $E_{\mathrm{fut}}$ 进行事后条件化过滤，严格等于先用拉回证据集 $f^{-1}(E_{\mathrm{fut}}) := \{x \in X \mid f(x) \in E_{\mathrm{fut}}\}$ 在当前状态空间过滤 $A$ 再施行前推演化：
 
    $$f\big(A \cap f^{-1}(E_{\mathrm{fut}})\big) \;=\; f(A) \cap E_{\mathrm{fut}}.$$
 
@@ -65,11 +65,11 @@ $$K * \varphi \;=\; (K \div \neg\varphi) + \varphi$$
 ::: {.theorem #thm-wp-ch02-s02-conflicting-evidence-and-nonexplosion title="双边冲突证据聚合跃迁与正支持非爆炸定理" lean="D5/S3/ConceptDynamics/Evidence/ConflictingEvidenceAggregation.negative_evidence_moves_true_only_to_both D5/S3/ConceptDynamics/Evidence/PositiveSupportNonexplosion.positive_support_nonexplosion"}
 在双边布尔证据支持格 $\mathrm{EvidenceValue} = \mathrm{Bool} \times \mathrm{Bool}$ 上，以下两条次协调证据定律成立：
 
-1. **反面证据驱动纯正支持向过决定冲突态的单调跃迁**（`negative_evidence_moves_true_only_to_both`，无公理 `[]`）：设初始证据处于一致的纯正支持态 $\mathrm{trueOnly} = (\mathrm{true}, \mathrm{false})$，新增证据源 $s \in \mathrm{EvidenceValue}$ 携带反面支持（$s.2 = \mathrm{true}$）。则聚合后的证据态 $v_{\mathrm{agg}} := \mathrm{aggregateEvidence}(\mathrm{trueOnly}, s)$ 满足：
+1. **反面证据驱动纯正支持向过决定冲突态的单调跃迁**（`negative_evidence_moves_true_only_to_both`）：设初始证据处于一致的纯正支持态 $\mathrm{trueOnly} = (\mathrm{true}, \mathrm{false})$，新增证据源 $s \in \mathrm{EvidenceValue}$ 携带反面支持（$s.2 = \mathrm{true}$）。则聚合后的证据态 $v_{\mathrm{agg}} := \mathrm{aggregateEvidence}(\mathrm{trueOnly}, s)$ 满足：
    - 精确落入正负双支持冲突态：$v_{\mathrm{agg}} = \mathrm{bothSupported} = (\mathrm{true}, \mathrm{true})$；
    - 在信息序上严格扩展两个输入源：$\mathrm{InformationLe}(\mathrm{trueOnly}, v_{\mathrm{agg}}) \land \mathrm{InformationLe}(s, v_{\mathrm{agg}}) \land \mathrm{trueOnly} \neq v_{\mathrm{agg}}$；
    - 从证据一致态跨越到证据不一致态：$\mathrm{EvidenceConsistent}(\mathrm{trueOnly}) \land \neg \mathrm{EvidenceConsistent}(v_{\mathrm{agg}})$。
-2. **双边正支持蕴涵的非爆炸定理（反邓斯·司各脱律）**（`positive_support_nonexplosion`，无公理 `[]`）：对任意三个互异的公式标签 $\varphi, \neg\varphi, \psi \in \mathrm{Formula}$（其中否定赋值满足正负支持坐标互换 $V(\neg\varphi) = \mathrm{swap}(V(\varphi))$），存在合法的双边证据赋值 $V : \mathrm{Formula} \to \mathrm{EvidenceValue}$，使得 $\varphi$ 与 $\neg\varphi$ 同时获得正面证据支持（$V(\varphi).1 = \mathrm{true}$ 且 $V(\neg\varphi).1 = \mathrm{true}$），但无关结论 $\psi$ 保持零支持 $V(\psi) = (\mathrm{false}, \mathrm{false})$（$V(\psi).1 = \mathrm{false}$）。因此，局部证据冲突绝不导出全局正支持爆炸：
+2. **双边正支持蕴涵的非爆炸定理（反邓斯·司各脱律）**（`positive_support_nonexplosion`）：对任意三个互异的公式标签 $\varphi, \neg\varphi, \psi \in \mathrm{Formula}$（其中否定赋值满足正负支持坐标互换 $V(\neg\varphi) = \mathrm{swap}(V(\varphi))$），存在合法的双边证据赋值 $V : \mathrm{Formula} \to \mathrm{EvidenceValue}$，使得 $\varphi$ 与 $\neg\varphi$ 同时获得正面证据支持（$V(\varphi).1 = \mathrm{true}$ 且 $V(\neg\varphi).1 = \mathrm{true}$），但无关结论 $\psi$ 保持零支持 $V(\psi) = (\mathrm{false}, \mathrm{false})$（$V(\psi).1 = \mathrm{false}$）。因此，局部证据冲突绝不导出全局正支持爆炸：
 
    $$\varphi,\, \neg\varphi \;\not\models_+\; \psi.$$
 
@@ -84,7 +84,7 @@ $$K * \varphi \;=\; (K \div \neg\varphi) + \varphi$$
 ::: {.theorem #thm-wp-ch02-s02-announcement-reachability-and-blind-spot title="原状态公共宣告共同知识可达与有界讨论联合盲区持久性定理" lean="D5/S3/ConceptDynamics/PublicAnnouncement/OriginalStateAnnouncementReachability.true_public_announcement_is_common_knowledge_on_original_states D5/S3/ConceptDynamics/Discussion/BoundedDiscussionBlindSpotPersistence.bounded_discussion_cannot_remove_joint_blind_spot"}
 在多主体认知可达与群体讨论框架下，以下两项定理成立：
 
-1. **原状态空间上的真实公共宣告共同知识定理**（`true_public_announcement_is_common_knowledge_on_original_states`，无公理 `[]`）：设被宣告谓词 $P : X \to \mathrm{Prop}$ 在现实锚点 $x_0 \in X$ 处为真（$P(x_0)$）。则对于原状态载体 $X$ 中的任意状态 $y \in X$，只要 $y$ 可从 $x_0$ 沿着宣告受限一步可达关系 $\mathrm{originalAnnouncementStep}(\mathrm{access}, P)$ 的有限步自反传递闭包路径到达，终点 $y$ 就必然满足 $P(y)$：
+1. **原状态空间上的真实公共宣告共同知识定理**（`true_public_announcement_is_common_knowledge_on_original_states`）：设被宣告谓词 $P : X \to \mathrm{Prop}$ 在现实锚点 $x_0 \in X$ 处为真（$P(x_0)$）。则对于原状态载体 $X$ 中的任意状态 $y \in X$，只要 $y$ 可从 $x_0$ 沿着宣告受限一步可达关系 $\mathrm{originalAnnouncementStep}(\mathrm{access}, P)$ 的有限步自反传递闭包路径到达，终点 $y$ 就必然满足 $P(y)$：
 
    $$P(x_0) \;\land\; \mathrm{Relation.ReflTransGen}\big(\mathrm{originalAnnouncementStep}(\mathrm{access}, P)\big)(x_0, y) \implies P(y).$$
 
@@ -99,6 +99,24 @@ $$K * \varphi \;=\; (K \div \neg\varphi) + \varphi$$
 :::
 
 定理 [@thm-wp-ch02-s02-announcement-reachability-and-blind-spot]（第 (2) 款）揭示了公共宣告与群体慎思（deliberation）的一条铁律：公共宣告之所以能消除个体无知（例如在“泥孩谜题”中让每个孩子通过他人发言推知自身状态），前提是**目标信息已经分散蕴含在群体的初始联合证据读出 $J = (q_1, \dots, q_n)$ 之中**（即 $\mathrm{Refines}(T, J)$ 已成立，只是尚未为单个个体 $q_i$ 所知）；一旦某个命题连群体的联合证据核 $J$ 都无法区分（$\neg \mathrm{Refines}(T, J)$），那么无论群体进行多少轮理性的苏格拉底式对话或高阶公共宣告，只要没有引入新的外部实验读出，该联合盲区就永远不可能通过内部讨论消除。
+
+联合盲区限制的是讨论能**增加**什么。当信念带有概率权重时，还有两条反方向的约束：更新不能让信念在期望上偏离先验，而共享先验的主体一旦把各自的后验变成共同知识，就不能继续“同意彼此有分歧”。
+
+::: {.theorem #thm-wp-ch02-s02-bayes-plausibility-and-aumann-agreement title="后验平均恢复先验与共同先验下共同知识后验一致定理" lean="D5/S3/ConceptDynamics/ObservationOrder/BayesPlausibility.bayes_plausibility D5/S3/ConceptDynamics/ObservationOrder/CommonPriorPosteriorAgreement.common_knowledge_posteriors_agree"}
+设世界集 $W$ 与信号集 $S$ 均为有限类型。以下两项成立：
+
+1. **贝叶斯可行性**（`bayes_plausibility`）：设 $\pi$ 为 $W$ 上的先验分布，$\kappa$ 把每个世界 $w$ 映为 $S$ 上的信号分布 $\kappa(w)$。令联合质量 $J(s, w) := \pi(w)\,\kappa(w)(s)$，信号权重 $m(s) := \sum_{w \in W} J(s, w)$，后验 $\mathrm{post}(s, w) := J(s, w) / m(s)$（按实数除法约定，$m(s) = 0$ 时取 $0$）。则对每个 $w \in W$：
+
+   $$\sum_{s \in S} m(s)\, \mathrm{post}(s, w) = \pi(w).$$
+
+2. **奥曼一致定理**（`common_knowledge_posteriors_agree`）：设 $W$ 上的共同先验 $p : W \to \mathbb{R}$ 处处为正且 $\sum_{w \in W} p(w) = 1$，$E \subseteq W$ 为事件，$C \subseteq W$ 为非空的共同知识胞，$\mathcal{P}_1, \mathcal{P}_2$ 为 $C$ 的两个有限划分（两位主体的信息胞）。对胞 $c$ 记 $\mathrm{post}(E \mid c) := p(E \cap c) / p(c)$。若存在实数 $q_1, q_2$，使 $\mathcal{P}_1$ 的每个胞上 $\mathrm{post}(E \mid c) = q_1$，$\mathcal{P}_2$ 的每个胞上 $\mathrm{post}(E \mid c) = q_2$，则 $q_1 = q_2$。
+:::
+
+::: {.proof}
+第 1 项对固定的 $w$ 逐个信号核算：若 $m(s) > 0$，则 $m(s)\,\mathrm{post}(s, w) = J(s, w)$；若 $m(s) = 0$，则作为非负项之和中的一项，$J(s, w) = 0$。于是左边等于 $\sum_{s} \pi(w)\,\kappa(w)(s) = \pi(w)$。第 2 项在 $\mathcal{P}_1$ 的每个胞上有 $p(E \cap c) = q_1\, p(c)$，对全部胞求和得 $p(E \cap C) = q_1\, p(C)$；同理 $p(E \cap C) = q_2\, p(C)$。$C$ 非空且先验处处为正，故 $p(C) > 0$，从而 $q_1 = q_2$。完整证明由 Lean 内核检查。
+:::
+
+第 2 项是奥曼（Robert Aumann, 1976）“不能同意分歧”（agreeing to disagree）的有限版本。它为当代知识论的同侪分歧（peer disagreement）争论给出了一份前提清单：若两位理性主体的分歧持续存在，那么或者先验并不共同，或者后验并未成为共同知识，或者至少一方没有按条件化更新。第 1 项则说明，在执行任何实验之前，主体对后验的期望恰好等于先验：主体可以期待自己学到东西，却不能期待自己朝预定方向改变看法。它与联合盲区定理一起，从两侧限定了交流能改变什么。
 
 ## 四、 具体算例：贝尔纳普四值证据表与四状态群体联合盲区验算
 
@@ -139,9 +157,9 @@ $$K * \varphi \;=\; (K \div \neg\varphi) + \varphi$$
 ## 五、 哲学史与认识论文献坐标评注
 
 ::: {.remark #rem-wp-ch02-s02-agm-levi-harper-belnap-and-bms-del title="AGM 信念收缩、贝尔纳普四值认识论与 BMS 动态动作模型"}
-本节的七条形式化定理将信念修正理论、次协调证据逻辑与动态认知逻辑（DEL）连接为一个有机的整体：
+本节的九条形式化定理将信念修正理论、次协调证据逻辑与动态认知逻辑（DEL）连接为一个有机的整体：
 
 1. **AGM 理论（1985）、列维恒等式与哈珀恒等式（Harper Identity）**：在 AGM 框架中，列维恒等式 $K * \varphi = (K \div \neg\varphi) + \varphi$ 将信念修正分解为“先收缩旧否定、再扩张新证据”，而哈珀恒等式 $K \div \varphi = K \cap (K * \neg\varphi)$ 则反过来用修正定义收缩。定理 `changed_conclusion_exposes_epistemic_component` 与 `descriptive_announcement_commutation` 指出了这一分解的几何实质：纯扩张（描述性交集更新）在固定容许域内满足交换律，但当交集为空时，主体必须先修改容许域谓词 $\mathrm{Adm}$（施行模型论收缩，重新放回被排除的可能世界），然后才能吸纳新证据。
 2. **贝尔纳普（Nuel Belnap, 1977）《计算机应当如何思考》与次协调证据缓冲层**：经典 AGM 理论假设信念库 $K$ 在每一步都处于经典演绎闭包 $\mathrm{Cn}(K)$ 下，因而一旦在收缩完成前混入矛盾就会立即崩溃。贝尔纳普提出的四值逻辑（$\mathbf{FDE}$ / Belnap–Dunn 四值格）正是定理 `negative_evidence_moves_true_only_to_both` 与 `positive_support_nonexplosion` 所刻画的**前收缩证据缓冲层**：当反面证据把某个命题推入过决定冲突态 $\mathrm{bothSupported} = (\mathrm{T}, \mathrm{T})$ 时，`positive_support_nonexplosion` 保证了冲突被严格限制在该命题局部，为主体随后调用 AGM 收缩算子清理冲突赢得了安全的计算窗口。
-3. **普拉萨（1989）、巴尔塔格—莫斯—索莱茨基（BMS, 1998）与群体讨论的认识论边界**：从普拉萨的公共宣告逻辑（`true_public_announcement_is_common_knowledge_on_original_states`）到 BMS 的动作模型逻辑（Action Model Logic），动态认知逻辑展示了公开交流如何把群体的**分布式知识**（distributed knowledge，即由联合读出 $J$ 决定的命题）转化为**共同知识**（common knowledge）。定理 `bounded_discussion_cannot_remove_joint_blind_spot` 则从反面划定了所有纯粹交流动作的硬上界：**公共宣告与群体讨论最多只能把已存在于联合证据核 $\ker(J)$ 中的分布式区分提升为公共知识，而绝不可能创造出跨越 $\ker(J)$ 的新经验区分**。打破联合盲区的唯一途径，是走出纯语言讨论、引入像第五章所述的那样能够切分当前联合纤维的新实验协议。
+3. **普拉萨（1989）、巴尔塔格—莫斯—索莱茨基（BMS, 1998）与群体讨论的认识论边界**：从普拉萨的公共宣告逻辑（`true_public_announcement_is_common_knowledge_on_original_states`）到 BMS 的动作模型逻辑（Action Model Logic），动态认知逻辑展示了公开交流如何把群体的**分布式知识**（distributed knowledge，即由联合读出 $J$ 决定的命题）转化为**共同知识**（common knowledge）。定理 `bounded_discussion_cannot_remove_joint_blind_spot` 则从反面划定了所有纯粹交流动作的硬上界：**公共宣告与群体讨论最多只能把已存在于联合证据核 $\ker(J)$ 中的分布式区分提升为公共知识，而绝不可能创造出跨越 $\ker(J)$ 的新经验区分**。打破联合盲区的唯一途径，是走出纯语言讨论、引入像第五章所述的那样能够切分当前联合纤维的新实验协议。在概率层面，`common_knowledge_posteriors_agree` 补上了奥曼的另一半结论：共同知识一旦覆盖到后验本身，共享先验的主体便不能保持不同的后验；`bayes_plausibility` 则说明，在条件化更新下，任何一方都无法事先设计出在期望上把信念推向预定方向的实验，因为后验的期望恒等于先验。
 :::

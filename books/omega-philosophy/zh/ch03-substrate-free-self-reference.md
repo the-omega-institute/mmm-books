@@ -4,6 +4,10 @@
 
 在第一卷中，我们考察了静态的观察参照、概念切分（第一章）以及视域内部的命名边界与相对否定（第二章）。然而，无论是人类心智的自我反思，还是哲学与科学概念的历史演进，本质上都是**自指的（Self-Referential）**与**动态辩证的（Dialectical）**。
 
+::: {.film src="diagonal-escape-and-repair"}
+动画：在 $2 \times 2$ 布尔目录上，否定扭转把目录 $g$ 的对角线 $(0, 1)$ 变成 $g$ 中没有的行 $(1, 0)$，十六张目录无一例外都被逃出；恒等扭转下，被第 $0$ 行接住的对角线着陆于不动点；三状态演化 $s_0 \to s_1 \to s_2 \to s_2$ 中，粗概念 $q$ 暴露进位见证 $(s_0, s_1)$，联合读出 $(q, q \circ F)$ 给出最小辩证修复（[@thm-phil-ch03-diagonal-landing-vs-escape]、[@thm-phil-ch03-minimal-dialectical-repair-and-closure]）。
+:::
+
 当观察者试图建立一张囊括自身一切判断的“完备自我评估目录”，或者当现有概念切分 $q : X \to B$ 被投放到时间演化与实践过程 $F : X \to X$ 中去预测某个目标特征 $T : X \to C$ 时，思想史上的两大核心张力便正面交锋：
 
 第一重张力是**自指的着陆与逃逸（Landing vs. Escape）**：在逻辑学与心灵哲学中，自我指涉究竟是通向稳定自我认知的基石（如笛卡尔的“我思”、费希特的“自我设定自我”），还是必然引发悖论与无穷逃逸的深渊（如说谎者悖论、康托尔对角线、哥德尔不完备定理与塔斯基真值不可定义定理）？我们将通过 Lawvere 对角线框架的精确形式化证明：这两者实际上是同一个对角线结构在两类不同扭转算子下的严格分岔——一旦扭转对角线被目录中的某一行捕获，它在该行的自指对角坐标处就必然**着陆为严格不动点**（`diagonal_landing_fixed`）；反之，只要输出端施加了无不动点的回避或否定选择器，扭转对角线就必然**逃逸出任何目录的覆盖范围**（`escaped_of_fixedPointFree`、`avoidanceSelector_diagonal_escape`）。
@@ -41,10 +45,10 @@
 
 ## 3.2 对角线着陆不动点与无不动点逃逸的对偶定理
 
-定义 [@def-phil-ch03-carry-witness-and-dialectical-synthesis] 的第一部分让我们能够以零公理的纯粹构造逻辑，严格刻画自指在何时收敛为不动点、何时发散为对角逃逸。
+定义 [@def-phil-ch03-carry-witness-and-dialectical-synthesis] 的第一部分让我们能够只凭函数求值与等式改写，严格刻画自指在何时收敛为不动点、何时发散为对角逃逸。
 
 ::: {#thm-phil-ch03-diagonal-landing-vs-escape .theorem lean="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint D5/S3/ConceptDynamics/Negation/ComplementSelectorDiagonal.avoidanceSelector_diagonal_escape" title="对角线着陆不动点定理、Lawvere 无不动点普遍逃逸定理与回避选择器对角逃逸定理"}
-设 $A, Y$ 为任意类型（无需任何有穷性假设）。在 Lean 4 形式化内核中，关于自应用目录 $g : A \to A \to Y$ 与输出扭转 $f : Y \to Y$ 的以下四项定理成立（且全部具有零公理纯构造证明 `axioms = []`）：
+设 $A, Y$ 为任意类型（无需任何有穷性假设）。在 Lean 4 形式化内核中，关于自应用目录 $g : A \to A \to Y$ 与输出扭转 $f : Y \to Y$ 的以下四项定理成立（证明只用函数求值与等式改写；其公理依赖以形式化账本为准，本书不为其另作无公理声明）：
 
 1. **对角线着陆不动点定理（`diagonal_landing_fixed`）**：若目录 $g$ 中的某一行 $a_0 \in A$ 恰好捕获了扭转对角线，则在该行的自指对角坐标 $(a_0, a_0)$ 处，自应用输出值必然是扭转算子 $f$ 的严格不动点：
    $$g(a_0) = \operatorname{diagonal}(f, g) \implies f\big(g(a_0, a_0)\big) = g(a_0, a_0).$$

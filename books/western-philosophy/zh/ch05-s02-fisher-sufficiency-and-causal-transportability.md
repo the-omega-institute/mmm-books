@@ -45,9 +45,66 @@
 第 1 项由值域子类型 $\mathrm{range}(T)$ 上的良定义性与商下降等价性直接给出。第 2 项通过构造三个显式反例见证：共享最优行动集但具体收益数值不同的二态收益矩阵、共享单世界干预边缘但跨世界耦合相反的布尔结构因果模型，以及在有限前缀 $n$ 上一致但在第 $n+1$ 步分岔的无穷序列。第 3 项由商集 `Quotient.lift` 的唯一性以及 $\forall i,\ T_i = f_i \circ \mathrm{readout} \implies \mathrm{ker}(\mathrm{readout}) \le \bigcap_i \mathrm{ker}(T_i) = \mathrm{ker}(\mathrm{profile})$ 导出。第 4 项将第 3 项应用于历史预测查询族，并在 $\mathrm{range}(\mathrm{summary})$ 上验证因子映射的满射性与唯一性。完整证明由 Lean 4 内核检验。
 :::
 
+充分性回答的是“压缩会不会丢信息”；与之对偶的问题是“多收集信息会不会有害”。卡尔纳普（Rudolf Carnap, 1947）的总证据原则要求理性主体使用全部可得证据，古德（I. J. Good, 1967）为它给出了决策论理由：免费且可以忽略的信息不会降低最优期望价值。布莱克威尔（David Blackwell, 1953）的实验比较则说，更精细的实验对任何决策问题都至少同样有价值。
+
+::: {.theorem #thm-wp-ch05-s02-good-total-evidence-and-refinement-value title="古德免费信息价值非负定理与读出精化的价值单调性定理" lean="D5/S3/ConceptDynamics/DecisionValue/FreeInformationValue.free_ignorable_information_value_nonnegative D5/S3/ConceptDynamics/DecisionValue/InformationValueMonotonicity.free_information_refinement_value_monotone"}
+设 $X$ 为状态类型，$A$ 为行动类型，$u : X \to A \to \mathbb{R}$ 为效用，$\mathbb{E}$ 为把每个收益函数 $X \to \mathbb{R}$ 映为实数的期望泛函（不要求线性）。对证据读出 $o : X \to \mathrm{Ev}$、观测后的世界演化 $w : \mathrm{Ev} \to X \to X$、信息成本 $c$ 与策略 $\pi : \mathrm{Ev} \to A$，记知情价值 $V(\pi) := \mathbb{E}\big(\lambda x.\, u(w(o(x), x), \pi(o(x)))\big) - c$，行动 $a$ 的不知情价值 $V_0(a) := \mathbb{E}(\lambda x.\, u(x, a))$。称一个策略**可采纳**，若它属于候选策略集，且在每个证据下都选取该证据下的可用行动。
+
+1. **古德定理**（`free_ignorable_information_value_nonnegative`）：设 (i) $c = 0$；(ii) 观测不改变世界：$w(\mathrm{ev}, x) = x$；(iii) 观测前每个可用行动 $a$ 对应的常值策略 $\lambda\_.\, a$ 都属于候选策略集；(iv) 每个证据下的可用行动集都包含观测前的可用行动集。若 $v_0$ 是 $V_0$ 在观测前可用行动上的最大值，$v$ 是 $V$ 在可采纳策略上的最大值，则 $v_0 \le v$。
+2. **精化的价值单调性**（`free_information_refinement_value_monotone`）：设细读出 $o_{\mathrm{fine}}$ 的信息免费且不改变世界，并存在 $\mathrm{forget}$ 使 $o_{\mathrm{coarse}} = \mathrm{forget} \circ o_{\mathrm{fine}}$、每个细证据 $\mathrm{ev}$ 下的可用行动集等于粗证据 $\mathrm{forget}(\mathrm{ev})$ 下的可用行动集，且每个候选粗策略 $\pi$ 的复合 $\pi \circ \mathrm{forget}$ 都是候选细策略。若 $v_{\mathrm{coarse}}$ 是粗读出（零成本、世界不变）下可采纳策略的最优价值，$v_{\mathrm{fine}}$ 是细读出下可采纳策略的最优价值，则 $v_{\mathrm{coarse}} \le v_{\mathrm{fine}}$。
+:::
+
+::: {.proof}
+第 1 项取达到 $v_0$ 的行动 $a$：常值策略 $\lambda\_.\, a$ 是可采纳策略，并且在 (i)(ii) 下其知情价值恰为 $V_0(a) = v_0$，故 $v_0 \le v$。第 2 项同理：取达到 $v_{\mathrm{coarse}}$ 的粗策略 $\pi$，则 $\pi \circ \mathrm{forget}$ 是可采纳的细策略，且由 $o_{\mathrm{coarse}} = \mathrm{forget} \circ o_{\mathrm{fine}}$ 及信息免费、世界不变，它的价值与 $\pi$ 相同，故 $v_{\mathrm{coarse}} \le v_{\mathrm{fine}}$。两处都没有用到期望泛函的线性。完整证明由 Lean 内核检查。
+:::
+
+两项证明用的都是同一个“模仿”论证：掌握更多信息的一方总可以忽略新信息，照搬信息较少一方的选择。因此前提缺一不可。信息若有成本，观测若会改变世界（见第 5.2.3 节的测量扰动），或者获知信息后某些行动不再可用，信息的价值都可能为负。这也与定理 [@thm-wp-ch05-s02-universal-sufficiency-and-minimal-quotient] 形成对照：充分压缩保证对给定目标不丢价值，精化单调性则保证对任何决策问题不减价值。在有限情形，布莱克威尔把这一单调性推进为完整刻画：一个实验对一切决策问题都不比另一个差，恰好当后者可由前者经随机后处理模拟出来。
+
+::: {.theorem #thm-wp-ch05-s02-finite-blackwell-comparison title="有限实验的布莱克威尔比较定理" lean="D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing"}
+设状态类型 $\Theta$ 有限且非空，观测类型 $S, T$ 有限。称 $K : U \to V \to \mathbb{R}$ 为**行随机核**，若各项非负且每行之和为 $1$。设源实验 $P : \Theta \to S \to \mathbb{R}$ 与目标实验 $Q : \Theta \to T \to \mathbb{R}$ 都是行随机核。对有限行动类型 $A$、先验 $\pi : \Theta \to \mathbb{R}$、损失 $\ell : \Theta \to A \to \mathbb{R}$ 与行随机决策规则 $\delta : S \to A \to \mathbb{R}$，记 Bayes 代价
+
+$$
+R_{\pi,\ell}(P, \delta) = \sum_{\theta \in \Theta} \pi(\theta) \sum_{a \in A} \Big(\sum_{s \in S} P(\theta, s)\,\delta(s, a)\Big)\,\ell(\theta, a).
+$$
+
+则以下两条等价：
+
+1. 存在行随机核 $M : S \to T \to \mathbb{R}$，使 $Q(\theta, t) = \sum_{s \in S} P(\theta, s)\,M(s, t)$ 对一切 $\theta, t$ 成立；
+2. 对一切有限行动类型 $A$、一切非负且总和为 $1$ 的先验 $\pi$ 与一切实值损失 $\ell$，
+
+   $$
+   \inf_{\delta} R_{\pi,\ell}(P, \delta) \le \inf_{\delta'} R_{\pi,\ell}(Q, \delta'),
+   $$
+
+   其中 $\delta$ 与 $\delta'$ 分别取遍 $S \to A$ 与 $T \to A$ 的行随机决策规则。
+:::
+
+::: {.proof}
+由 1 推 2 仍是模仿论证：目标实验上的任一决策规则 $\delta'$ 与模拟核 $M$ 复合，得到源实验上的决策规则 $(s, a) \mapsto \sum_t M(s, t)\,\delta'(t, a)$，其 Bayes 代价与 $\delta'$ 相同，因此源实验的最小代价不超过目标实验。由 2 推 1 用反证：若 $Q$ 不能由 $P$ 模拟，则全部模拟结果 $\theta \mapsto \sum_s P(\theta, s)\,M(s, \cdot)$ 构成有限维空间中的紧凸集（行随机核之集是单纯形之积，其线性像仍紧凸），而 $Q$ 在其外。几何 Hahn–Banach 定理给出严格分离 $Q$ 与该集合的线性泛函；取行动类型 $A = T$、均匀先验，并由泛函系数构造损失，则目标实验配上恒等决策规则的代价严格低于源实验的一切决策规则，与 2 矛盾。完整证明由 Lean 内核检查。
+:::
+
 ## 5.2.2 卡特赖特—珀尔跨总体可迁移性、脱策残差与测量顺序非扰动律
 
 现在转向南希·卡特赖特（2011）提出的外部效度难题：在一项具备高度内部效度的随机对照试验（源总体）中证实的因果效应，或者在当前历史行为策略（behavior policy）下采集的观测数据，何时能够合法地迁移到外部目标总体或尚未执行的新目标策略（target policy）？同时，在顺序执行多项实验测量时，物理或心理测量仪器对系统状态的扰动（measurement disturbance）何时会导致“测量顺序效应”，何时又能保证顺序无关性？
+
+在讨论外部效度之前，先要确认随机对照试验的内部效度从何而来。费希尔（1925, 1935）主张随机分配处理，其理由可以用潜在结果语言精确写出：随机化使处理变量与整个潜在结果过程独立，于是处理组内观察到的结果分布，就等于对全体施加该处理时的结果分布。
+
+::: {.theorem #thm-wp-ch05-s02-fisher-randomization-bridge-and-necessity title="费希尔随机化桥定理及其两条前提的必要性" lean="D5/S3/ConceptDynamics/InterventionsExchange/RandomizationBridge.randomization_bridge D5/S3/ConceptDynamics/InterventionsExchange/RandomizationBridge.positive_treatment_probability_is_necessary D5/S3/ConceptDynamics/InterventionsExchange/RandomizationBridge.random_assignment_is_necessary"}
+设 $(U, \mu)$ 为测度空间，$T : U \to X$ 为处理变量（$X$ 的单点集可测），$Y : U \to X \to Y'$ 为潜在结果过程（$Y(u, x)$ 是个体 $u$ 在处理 $x$ 下的结果）。记事实结果 $Y_{\mathrm{obs}}(u) := Y(u, T(u))$；**条件结果律** $\mathrm{Law}(Y_{\mathrm{obs}} \mid T = x)$ 为 $\mu$ 在事件 $\{T = x\}$ 上的条件测度经 $Y_{\mathrm{obs}}$ 的前推；**潜在结果律** $\mathrm{Law}(Y(\cdot, x))$ 为 $\mu$ 经 $u \mapsto Y(u, x)$ 的前推；完美干预 $do(x)$ 下的结果即 $Y(\cdot, x)$，其**干预结果律** $\mathrm{Law}(Y \mid do(x))$ 为同一前推。
+
+1. **随机化桥**（`randomization_bridge`）：若 $\mu$ 为有限测度，$T$ 与 $Y$ 可测，$T$ 与 $Y$ 相互独立（随机分配），且 $\mu(T = x) > 0$（正性），则
+
+   $$\mathrm{Law}(Y_{\mathrm{obs}} \mid T = x) = \mathrm{Law}(Y(\cdot, x)) = \mathrm{Law}(Y \mid do(x)).$$
+
+2. **正性不可省**（`positive_treatment_probability_is_necessary`）：取 $U = \mathrm{Bool}$ 上的均匀分布、常值处理 $T \equiv \mathrm{false}$ 与常值结果 $Y \equiv \mathrm{false}$，则随机分配成立、$\mu(T = \mathrm{true}) = 0$，而 $\mathrm{Law}(Y_{\mathrm{obs}} \mid T = \mathrm{true}) \neq \mathrm{Law}(Y(\cdot, \mathrm{true}))$。
+3. **随机分配不可省**（`random_assignment_is_necessary`）：取 $U = \mathrm{Bool}$ 上的均匀分布、$T(u) := u$ 与 $Y(u, x) := u$，则 $T$ 与 $Y$ 可测、$\mu(T = \mathrm{true}) > 0$、随机分配不成立，而 $\mathrm{Law}(Y_{\mathrm{obs}} \mid T = \mathrm{true}) \neq \mathrm{Law}(Y(\cdot, \mathrm{true}))$。
+:::
+
+::: {.proof}
+第 1 项：在事件 $\{T = x\}$ 上，事实结果与潜在结果 $Y(\cdot, x)$ 重合，所以条件结果律等于给定 $T = x$ 时 $Y(\cdot, x)$ 的条件律；随机分配推出 $T$ 与 $Y(\cdot, x)$ 独立，结合正性，这一条件律等于无条件律；干预结果律按定义等于潜在结果律。第 2 项：$\{T = \mathrm{true}\}$ 是零测集，条件结果律在全集上的质量为 $0$，而潜在结果律的质量为 $1$。第 3 项：$T = \mathrm{true}$ 时必有 $u = \mathrm{true}$，条件结果律集中在 $\mathrm{true}$ 上，而 $Y(\cdot, \mathrm{true}) = u$ 在 $\mathrm{Bool}$ 上均匀分布。完整证明由 Lean 内核检查。
+:::
+
+第 1 项是费希尔随机化论证的精确内容：它把第一层的“组间观察差异”提升为第二层的“干预效应”；第 2、3 项表明随机分配与正性这两条前提都不能删去。但这座桥只连接**同一总体内部**的观察与干预：$\mu$ 是源总体的分布，定理对目标总体只字未提。卡特赖特的批评正落在这里：内部效度并不蕴含外部效度。
 
 定理 [@thm-wp-ch05-s02-cross-population-transportability-and-off-policy-identifiability] 与定理 [@thm-wp-ch05-s02-measurement-nondisturbance-and-order-independence] 给出了一套严密的判别法则：
 
@@ -139,5 +196,5 @@
 :::
 
 ::: {.remark #rem-wp-ch05-s02-fisher-neyman-cartwright-pearl-scope title="费希尔、卡特赖特与珀尔的方法论汇流"}
-本节的三组定理揭示了费希尔（1922）的统计充分性、卡特赖特（2011）的外部效度分析与珀尔—巴伦博伊姆（2014）的可迁移性演算实际上共享同一个代数核心——**等价核包含与零残差商下降**。数据压缩的无损性要求摘要核包含于目标核（$\mathrm{ker}(q_C) \le \mathrm{ker}(T)$）；跨总体与脱策外推的合法性要求观测证据核包含于外部目标策略核（$\mathrm{offPolicyResidual} = \varnothing$）；宏观因果干预的良定义性要求读出核在微观干预下保持前向不变（无进位缺陷对）；而多仪器联合实验的无顺序偏差则要求各仪器的状态更新对彼此的读出核保持非扰动。至此，我们完成了对理论理性与经验科学方法论的形式化考察；从[第六章](ch06-ethics-agency-and-political-philosophy.md)开始，我们将步入实践理性、道德归责与政治制度哲学的领域。
+本节的定理揭示了费希尔（1922）的统计充分性、卡特赖特（2011）的外部效度分析与珀尔—巴伦博伊姆（2014）的可迁移性演算实际上共享同一个代数核心——**等价核包含与零残差商下降**。数据压缩的无损性要求摘要核包含于目标核（$\mathrm{ker}(q_C) \le \mathrm{ker}(T)$）；跨总体与脱策外推的合法性要求观测证据核包含于外部目标策略核（$\mathrm{offPolicyResidual} = \varnothing$）；宏观因果干预的良定义性要求读出核在微观干预下保持前向不变（无进位缺陷对）；而多仪器联合实验的无顺序偏差则要求各仪器的状态更新对彼此的读出核保持非扰动。另外两条定理补上了这一核心之外的两个前提：古德定理说明免费且可忽略的信息不会降低决策价值，费希尔随机化桥说明内部效度来自处理与潜在结果的独立性。至此，我们完成了对理论理性与经验科学方法论的形式化考察；从[第六章](ch06-ethics-agency-and-political-philosophy.md)开始，我们将步入实践理性、道德归责与政治制度哲学的领域。
 :::

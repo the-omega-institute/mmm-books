@@ -26,8 +26,8 @@
    c(v_1, v_2) := \beta(v_1) + \beta(v_2) - \beta(v_1 + v_2),
    $$
 
-   其中 $\beta(v)$ 为自然数 $v$ 在规范齐肯多夫（Zeckendorf）非相邻黄金数位展开下的归一化权重泛函，带号进位计数（`carrySignedCount`）记录原始数位相加归约至规范非相邻形式过程中的净归并减分裂步数。
-3. **黄金相位和分类区间（Golden Phase Sum Intervals）**：记黄金分割比 $\varphi = \frac{1 + \sqrt{5}}{2}$ 及其倒数 $\varphi^{-1} = \varphi - 1 = \frac{\sqrt{5} - 1}{2}$，每个自然数 $v \in \mathbb{N}$ 对应一个位于 $(0, 1)$ 内的黄金相位 $\theta(v)$；两个加数的相位和 $\theta(v_1) + \theta(v_2) \in (0, 2)$ 按阈值 $\varphi^{-1}$ 与 $\varphi$ 划分为三个不相交区间 $(0, \varphi^{-1})$、$[\varphi^{-1}, \varphi)$ 与 $[\varphi, 2)$。
+   其中 $\beta(v)$ 为自然数 $v$ 在规范齐肯多夫（Zeckendorf）非相邻展开 $v = \sum_k F_k$ 下的黄金权重 $\beta(v) := \sum_k \varphi^k$（每个斐波那契位 $F_k$ 换成黄金幂 $\varphi^k$），带号进位计数（`carrySignedCount`）记录原始数位相加归约至规范非相邻形式过程中的净归并减分裂步数。
+3. **黄金相位和分类区间（Golden Phase Sum Intervals）**：记黄金分割比 $\varphi = \frac{1 + \sqrt{5}}{2}$ 及其倒数 $\varphi^{-1} = \varphi - 1 = \frac{\sqrt{5} - 1}{2}$，每个自然数 $v \in \mathbb{N}$ 对应黄金相位 $\theta(v) := \operatorname{frac}\bigl((v + 1)\varphi\bigr) \in (0, 1)$，并记黄金 Beatty 读数 $s(v) := \lfloor (v + 1)\varphi \rfloor - 1$；两个加数的相位和 $\theta(v_1) + \theta(v_2) \in (0, 2)$ 按阈值 $\varphi^{-1}$ 与 $\varphi$ 划分为三个不相交区间 $(0, \varphi^{-1})$、$[\varphi^{-1}, \varphi)$ 与 $[\varphi, 2)$。
 :::
 
 上述定义将二维环面上的周期步进与跨尺度进位中的亏量涨落置于统一的离散代数框架之下。下面我们先给出矩形环面最大公约数下降定理、模覆盖环面纤维定理以及格点返回递推定理。
@@ -82,10 +82,10 @@
 
 ## 5.2.3 进位亏量的黄金相位三分法与固定模数不可判定性
 
-既然进位亏量 $c(v_1, v_2)$ 永远只取 $-1, 0, +1$ 三个整数值，那么究竟是什么几何量在精确控制它取哪一个值？下面的定理给出了完整的充要分类（`carrySignedCount_phase_classifier`），并证明了一个深刻的反面定理（`carryCharge_not_determined_by_fixed_modulus`）：**没有任何固定模数 $m \ge 2$ 的周期同余系统能够单独决定进位亏量**！
+既然进位亏量 $c(v_1, v_2)$ 永远只取 $-1, 0, +1$ 三个整数值，那么究竟是什么几何量在精确控制它取哪一个值？下面的定理给出了完整的充要分类（`carrySignedCount_phase_classifier`），并证明了一个深刻的反面定理（`carryCharge_not_determined_by_fixed_modulus`）：**没有任何固定模数 $m \ge 2$ 的周期同余系统能够单独决定进位亏量**！第 3 项（`carrySignedCount_eq_beattyDeficit`）把带号进位计数改写为黄金 Beatty 读数的加法余项，它是前两项的计算入口，也让下文算例中的每个亏量都可以用一行取整运算复核。
 
-::: {.theorem #thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy title="带号进位计数的黄金相位三分法判据与固定模数不可判定定理" lean="D5/S1/Deficit/ChargedCarryPath.carrySignedCount_phase_classifier D5/S1/Deficit/ChargedCarryPath.carryCharge_not_determined_by_fixed_modulus"}
-在带荷进位路径与相位分类模块中，以下两项定理成立：
+::: {.theorem #thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy title="带号进位计数的黄金相位三分法判据、固定模数不可判定定理与 Beatty 表示" lean="D5/S1/Deficit/ChargedCarryPath.carrySignedCount_phase_classifier D5/S1/Deficit/ChargedCarryPath.carryCharge_not_determined_by_fixed_modulus D5/S1/Deficit/ChargedCarryPath.carrySignedCount_eq_beattyDeficit"}
+在带荷进位路径与相位分类模块中，以下三项定理成立：
 
 1. **带号进位计数的黄金相位和三分法判据（`carrySignedCount_phase_classifier`）**：对任意两个自然数加数 $v_1, v_2 \in \mathbb{N}$，记其黄金相位分别为 $\theta(v_1), \theta(v_2)$，则带号进位计数 $c(v_1, v_2) \in \{-1, 0, +1\}$ 由相位和 $\Theta = \theta(v_1) + \theta(v_2)$ 按如下三条充要判据唯一决定：
 
@@ -94,10 +94,15 @@
    - $c(v_1, v_2) = -1 \;\Longleftrightarrow\; \varphi \le \theta(v_1) + \theta(v_2)$。
 
 2. **带号进位荷对任意固定模数的不可判定性（`carryCharge_not_determined_by_fixed_modulus`）**：对任意固定的整数模数 $m \ge 2$，必存在两对自然数加数 $(v_1, v_2)$ 与 $(v_1', v_2')$，它们在两个分量上分别模 $m$ 同余（$v_1 \equiv v_1' \pmod m$ 且 $v_2 \equiv v_2' \pmod m$），但它们的带号进位计数却严格不同（$c(v_1, v_2) \neq c(v_1', v_2')$）。
+3. **带号进位计数的黄金 Beatty 表示（`carrySignedCount_eq_beattyDeficit`）**：对任意 $v_1, v_2 \in \mathbb{N}$，两加数规范展开之和的带号进位计数等于 Beatty 读数的加法余项：
+
+   $$
+   c(v_1, v_2) = s(v_1) + s(v_2) - s(v_1 + v_2), \qquad s(v) = \lfloor (v + 1)\varphi \rfloor - 1.
+   $$
 :::
 
 ::: {.proof}
-第 1 项（`carrySignedCount_phase_classifier`）利用黄金相位的共轭收缩映射将归一化亏量表示为相位差与带号进位计数的线性组合：由于和数 $v_1 + v_2$ 的规范黄金相位 $\theta(v_1 + v_2)$ 严格落在基本区间 $(0, 1)$ 内，将 $\theta(v_1) + \theta(v_2)$ 按阈值 $\varphi^{-1} = \varphi - 1$ 与 $\varphi = 1 + \varphi^{-1}$ 划分为三段，恰好对应不发生顶层进位分裂时的 $+1$、平衡态 $0$ 与高阶进位归并态 $-1$。第 2 项（`carryCharge_not_determined_by_fixed_modulus`）对任意给定的模数 $m \ge 2$，利用斐波那契数列模 $m$ 的皮萨诺（Pisano）周期性，显式构造两对模 $m$ 分量同余但落在不同黄金相位区间内的自然数加数，直接验证其带号进位计数分别为 $0$ 与 $-1$（或 $+1$），从而证否任何固定模数同余表对进位荷的决定性。完整证明由 Lean 内核检查。
+第 3 项（`carrySignedCount_eq_beattyDeficit`）由整值亏量恒等式 `deficit_integer` 与亏量的 Beatty 表示 `deficit_eq_beattyDeficit` 两式衔接而得。第 1 项（`carrySignedCount_phase_classifier`）先用第 3 项把带号进位计数换成 Beatty 余项，再作取整运算：记 $a_k = (v_k + 1)\varphi$，因 $a_1 + a_2 = (v_1 + v_2 + 1)\varphi + \varphi$，有 $c = \lfloor a_1 \rfloor + \lfloor a_2 \rfloor - \lfloor a_1 + a_2 - \varphi \rfloor - 1 = -\lfloor \theta(v_1) + \theta(v_2) - \varphi \rfloor - 1$。相位和落在 $[0, 2)$ 内，按 $\varphi^{-1} = \varphi - 1$ 与 $\varphi$ 两个阈值，这个取整分别等于 $-2$、$-1$、$0$，对应 $c = +1, 0, -1$。第 2 项（`carryCharge_not_determined_by_fixed_modulus`）利用 $\varphi$ 的无理性：$m$ 的倍数 $mn$ 的黄金相位在 $(0, 1)$ 中稠密，于是可取 $n$ 与 $n'$，使 $(1, mn)$ 的相位和小于 $\varphi^{-1}$，而 $(1, mn')$ 的相位和落在 $[\varphi^{-1}, \varphi)$ 中。两对加数分量模 $m$ 同余，带号进位计数却分别为 $+1$ 与 $0$。完整证明由 Lean 内核检查。
 :::
 
 这一定理深刻揭示了为什么在传统历法与数术中，任何固定周期的干支或九宫循环表（模 $m$ 同余系统）都必须辅以连续累积的余分相位与跨层级置闰规则：固定模数 $m$ 只能捕捉局部的周期位置，唯有相位和相对于黄金阈值 $\varphi^{-1}$ 与 $\varphi$ 的区间划分，才能完备决定跨尺度加法的三值进位荷。
@@ -110,7 +115,7 @@
 
 ::: {.example #ex-xuan-ch05-s02-taiyi-nine-palace-flight-and-carry-deficit-audit title="九宫飞星顺逆步进、矩形环面 GCD 下降与洛书九数齐肯多夫三值进位亏量手算审计"}
 1. **九宫飞星（入中顺飞）环面步进与模 $15$ 幻和偏移**：
-   按 [@def-xuan-ch05-s02-jiugong-torus-walk-and-golden-carry-deficit]（第 (1) 款），取七赤金星入中宫（$k_0 = 7$，顺飞 $\varepsilon = +1$），即对标准洛书每宫加 $7 - 5 = 2$（模 $9$ 取 $\{1,\dots,9\}$）：原洛书 `492 / 357 / 816` 变为飞星盘 `624 / 579 / 138`（中宫为 $7$，乾六宫飞入 $6+2=8$，兑七宫飞入 $7+2=9$，艮八宫飞入 $(8+2-1)\bmod 9 + 1 = 1$）。在模 $9$ 环面上，八条幻线的模 $9$ 之和恒为 $3 k_0 = 21 \equiv 3 \pmod 9$；而在整数加法下，由于数字 $1$（原艮八宫加 $2$ 逢九进一发生一次模 $9$ 折返亏量 $-9$）与数字 $2$（原离九宫加 $2$ 发生一次折返亏量 $-9$）分布在顶行、中列、底行、右列与反对角线上，各线整数和精确等于 $15 + 3\times 2 - 9 \times (\text{折返宫数}) \in \{21, 12\}$。
+   按 [@def-xuan-ch05-s02-jiugong-torus-walk-and-golden-carry-deficit]（第 (1) 款），取七赤金星入中宫（$k_0 = 7$，顺飞 $\varepsilon = +1$），即对标准洛书每宫加 $7 - 5 = 2$（模 $9$ 取 $\{1,\dots,9\}$）：原洛书 `492 / 357 / 816` 变为飞星盘 `624 / 579 / 138`（中宫为 $7$，乾六宫飞入 $6+2=8$，兑七宫飞入 $7+2=9$，艮八宫飞入 $(8+2-1)\bmod 9 + 1 = 1$）。在模 $9$ 环面上，八条幻线的模 $9$ 之和恒为 $3 k_0 = 21 \equiv 3 \pmod 9$；而在整数加法下，由于数字 $1$（原艮八宫加 $2$ 逢九进一发生一次模 $9$ 折返亏量 $-9$）与数字 $2$（原离九宫加 $2$ 发生一次折返亏量 $-9$）分布在顶行、中列、底行、左列与反对角线上（右列 $4 + 9 + 8 = 21$ 不含折返宫），各线整数和精确等于 $15 + 3\times 2 - 9 \times (\text{折返宫数}) \in \{21, 12\}$。
 2. **矩形环面换轴对称的 GCD 下降与格点返回递推手算核验**：
 
    - 由 [@thm-xuan-ch05-s02-torus-gcd-descent-and-modular-fibers]（第 (1) 款），若在“十天干 $\times$ 十二地支”矩形环面 $\mathrm{ZMod}(10) \times \mathrm{ZMod}(12)$ 上构造一幅关于主对角线反射 $(x, y) \mapsto (y, x)$ 不变的铺砖图案 $F$，则水平周期 $10$ 与竖直周期 $12$ 同时作用于两轴，最小正周期立即下降为 $g = \gcd(10, 12) = 2$（仅剩阴阳奇偶 $2 \times 2$ 棋盘格）；若在“九宫 $9 \times$ 五行 $5$”矩形环面上要求换轴对称，则因 $\gcd(9, 5) = 1$，图案必坍缩为 $1 \times 1$ 的单色常数。
@@ -124,17 +129,19 @@
      代入 $n = 2$ 的递推式：$2 a_2 + 2(3 - 8)a_1 + 8(4 - 3)a_0 = 2(10) - 10(2) + 8(0) = 20 - 20 = 0$；代入 $n = 3$ 的递推式：$3 a_3 + 2(3 - 12)a_2 + 8(6 - 3)a_1 = 3(44) - 18(10) + 24(2) = 132 - 180 + 48 = 0$，精确吻合！
 
 3. **洛书宫数在齐肯多夫黄金基下的三值进位亏量手算表**：
-   以斐波那契位权 $(F_2, F_3, F_4, F_5, F_6) = (1, 2, 3, 5, 8)$ 写出洛书宫数的规范非相邻表示：$1 = F_2$，$2 = F_3$，$3 = F_4$，$4 = F_4 + F_2$，$5 = F_5$，$6 = F_5 + F_2$，$7 = F_5 + F_3$，$8 = F_6$，$9 = F_6 + F_2$。以非零位权个数 $|v|_Z$ 审计代表性宫数对相加的进位消长（对应 [@thm-xuan-ch05-s02-three-valued-integer-carry-deficit-and-bridge] 与 [@thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy]）：
+   以斐波那契位权 $(F_2, F_3, F_4, F_5, F_6) = (1, 2, 3, 5, 8)$ 写出洛书宫数的规范非相邻表示：$1 = F_2$，$2 = F_3$，$3 = F_4$，$4 = F_4 + F_2$，$5 = F_5$，$6 = F_5 + F_2$，$7 = F_5 + F_3$，$8 = F_6$，$9 = F_6 + F_2$。在黄金权重 $\beta$ 下，内部邻接归并 $F_k + F_{k+1} \to F_{k+2}$ 与内部同位分裂 $2F_k \to F_{k+1} + F_{k-2}$（$k \ge 4$）都不改变价值（因 $\varphi^k + \varphi^{k+1} = \varphi^{k+2}$，$2\varphi^k = \varphi^{k+1} + \varphi^{k-2}$）；只有底部两条规则带荷：$2F_2 \to F_3$ 记 $+1$（$2\varphi^2 - \varphi^3 = 1$），$2F_3 \to F_4 + F_2$ 记 $-1$（$2\varphi^3 - \varphi^4 - \varphi^2 = -1$）。据此审计代表性宫数对（对应 [@thm-xuan-ch05-s02-three-valued-integer-carry-deficit-and-bridge] 与 [@thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy]），末列用第 3 项的 Beatty 余项与第 1 项的相位和复核（`NUM`）：
 
-   | 加数对 $(v_1, v_2)$ | 齐肯多夫规范展开 $(Z(v_1),\, Z(v_2))$ | 原始叠加与进位／分裂归约过程 | 和数规范展开 $Z(v_1+v_2)$ | 归并净进位状态 | 三值亏量类型 |
+   | 加数对 $(v_1, v_2)$ | 齐肯多夫规范展开 $(Z(v_1),\, Z(v_2))$ | 原始叠加与进位／分裂归约过程 | 和数规范展开 $Z(v_1+v_2)$ | 带荷的底部规则 | 亏量 $c$；相位和 $\theta(v_1) + \theta(v_2)$ |
    | :---: | :--- | :--- | :--- | :--- | :---: |
-   | **$(2, 3)$**（坤二 $+$ 震三） | $F_3 + F_4$ | 邻接进位：$F_3 + F_4 \to F_5$ | $Z(5) = F_5$ | 纯向上归并（位权数 $1+1 \to 1$） | **$-1$**（归并态） |
-   | **$(1, 5)$**（坎一 $+$ 中五） | $F_2 + F_5$ | 无相邻冲突，直接并列 | $Z(6) = F_5 + F_2$ | 零进位守恒（位权数 $1+1 \to 2$） | **$0$**（平衡态） |
-   | **$(3, 3)$**（震三自加） | $F_4 + F_4 = 2F_4$ | 同位分裂：$2F_4 \to F_5 + F_2$ | $Z(6) = F_5 + F_2$ | 同位分裂展开（位权数 $+1$ 分裂） | **$+1 / 0$**（分裂链） |
-   | **$(4, 6)$**（巽四 $+$ 乾六） | $(F_4+F_2) + (F_5+F_2)$ | $F_4+F_5\to F_6,\; 2F_2\to F_3$ | $Z(10) = F_6 + F_3$ | 高位归并 $-1$ 与低位进位抵消 | **$0$ / $-1$**（复合有界） |
-   | **$(7, 8)$**（兑七 $+$ 艮八） | $(F_5+F_3) + F_6$ | $F_5 + F_6 \to F_7$ | $Z(15) = F_7 + F_3$ | 高位邻接归并一次（$2+1 \to 2$） | **$-1$**（幻和归并） |
+   | **$(2, 3)$**（坤二 $+$ 震三） | $F_3 + F_4$ | 内部邻接归并：$F_3 + F_4 \to F_5$ | $Z(5) = F_5$ | 无 | **$0$**；$\approx 1.326$ |
+   | **$(1, 5)$**（坎一 $+$ 中五） | $F_2 + F_5$ | 无相邻冲突，直接并列 | $Z(6) = F_5 + F_2$ | 无 | **$0$**；$\approx 0.944$ |
+   | **$(3, 3)$**（震三自加） | $F_4 + F_4 = 2F_4$ | 内部同位分裂：$2F_4 \to F_5 + F_2$ | $Z(6) = F_5 + F_2$ | 无 | **$0$**；$\approx 0.944$ |
+   | **$(4, 6)$**（巽四 $+$ 乾六） | $(F_4+F_2) + (F_5+F_2)$ | $2F_2 \to F_3$，$F_3 + F_4 \to F_5$，$2F_5 \to F_6 + F_3$ | $Z(10) = F_6 + F_3$ | $2F_2 \to F_3$ 一次 | **$+1$**；$\approx 0.416$ |
+   | **$(7, 8)$**（兑七 $+$ 艮八） | $(F_5+F_3) + F_6$ | 内部邻接归并：$F_5 + F_6 \to F_7$ | $Z(15) = F_7 + F_3$ | 无 | **$0$**；$\approx 1.507$ |
+   | **$(1, 1)$**（坎一自加） | $F_2 + F_2 = 2F_2$ | 底部进位：$2F_2 \to F_3$ | $Z(2) = F_3$ | $2F_2 \to F_3$ 一次 | **$+1$**；$\approx 0.472$ |
+   | **$(2, 2)$**（坤二自加） | $F_3 + F_3 = 2F_3$ | 底部分裂：$2F_3 \to F_4 + F_2$ | $Z(4) = F_4 + F_2$ | $2F_3 \to F_4 + F_2$ 一次 | **$-1$**；$\approx 1.708$ |
 
-   特别地，最后一行 $(7, 8)$（或任一过中宫与外宫凑成洛书幻和 $15 = 13 + 2 = F_7 + F_3$ 的组合）清晰展示了进位归并如何将位权从三项收缩为两项，而无论加数在九宫或任意大整数中如何选取，归一化亏量 $c(v_1, v_2)$ 永远严格落在 $\{-1, 0, +1\}$ 三值之内。
+   以 $(4, 6)$ 为例：Beatty 读数 $s(4) = \lfloor 5\varphi \rfloor - 1 = 7$，$s(6) = \lfloor 7\varphi \rfloor - 1 = 10$，$s(10) = \lfloor 11\varphi \rfloor - 1 = 16$，余项 $7 + 10 - 16 = 1$；相位和 $0.090 + 0.326 \approx 0.416 < \varphi^{-1} \approx 0.618$，同样给出 $+1$。凑成洛书幻和 $15 = F_7 + F_3$ 的组合 $(7, 8)$ 说明，位权从三项收缩为两项的归并若完全发生在内部，亏量仍为 $0$；亏量的正负只由底部规则决定，并且无论加数如何选取都落在 $\{-1, 0, +1\}$ 之内。
 :::
 
 ::: {.remark #rem-xuan-ch05-s02-qianzaodu-calendrical-intercalation-and-torus-tilings title="文献考据：太乙九宫巡行、古历置闰“盈缩消长”与现代环面组合学"}

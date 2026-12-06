@@ -13,6 +13,10 @@
 
 为什么两个在当前时刻具有完全相同表层体验的心识状态（例如同处无梦熟睡的寂静、或在当前一瞬呈现相同的平静外相），会在随后的梦境或醒觉时刻涌现出截然不同的心行与果报？
 
+::: {.film src="seed-perfuming-orbits"}
+讲解视频：在种子 $s$ 与现行 $e$ 各取 $0$ 或 $1$ 的四个状态上取更新 $F(s, e) = (s \oplus e, s)$；$(0,1)$ 与 $(1,1)$ 此刻现行都是 $1$，一步之后分岔为 $0$ 对 $1$，走一步所得的行程正是原行程去掉首项，而此刻的现行核与拉回一步的核之交已把四个状态全部分开；$(0,0)$ 停在自身，其余三态绕成三元环，所以每个状态都有无穷前驱链，换成会遗忘的规则 $G(s, e) = (0, s)$ 后，$(1,1)$ 没有前驱，$(0,1)$ 回溯一步即断，二者都不是周期点（[@thm-relig-ch03-itinerary-shift-and-completion-kernel]，[@thm-relig-ch03-backward-chain-periodicity-and-record-recovery]）。把种子读作阿赖耶识所藏、把“无始”读作周期，是诠释，不是定理。
+:::
+
 在我们的形式化比较模型（**`MODEL`**）中，令心识的完整状态空间为耦合乘积（或含潜变量的复合载体）$X$，其中每个状态 $x = (s, e) \in X$ 由**潜藏种子/习气构型 $s$（*bīja*）**与**当前显现读出 $e$（现行表相）**共同组成。设单步动力学更新映射为 $F : X \to X$（刻画“种子起现行、现行熏新种”的联合演化），而当前表层可观察读出仅为投影映射 $q : X \to B$（例如 $q(s, e) = e$）。
 
 | 意识与唯识维度 | 《蛙氏奥义书》与乔荼波陀原典定位 | 唯识宗（《摄大乘论》《三十颂》）概念 | 形式化轨迹与记忆模型（`MODEL`） |
@@ -58,7 +62,7 @@ $$
 即：**在任何有限确定性状态空间中，一个状态拥有无穷无始的相容前驱历史链，当且仅当该状态是演化算子 $\tau$ 的周期点（存在 $m \ge 1$ 使得 $\tau^{[m]}(y) = y$）！** 这一纯数学定理为唯识学提供了清晰的分类视野：
 
 - **周期吸引子上的轮回相续态（$y \in \operatorname{periodicPts}(\tau)$）**：一旦种子—现行更新落入有限状态空间中的周期闭环，该状态不仅向未来无限循环（轮回流转），而且向过去也天然拥有可无限回溯的相容前驱链（“无始时来相续”）；
-- **非周期瞬态（$y \notin \operatorname{periodicPts}(\tau)$）**：处于进入周期环之前的分支瞬态，向过去回溯有限步后必然抵达无前驱的边界点，无法构成无穷逆向相容链。
+- **非周期瞬态（$y \notin \operatorname{periodicPts}(\tau)$）**：处于进入周期环之前的分支瞬态，向过去回溯有限步后必然抵达无前驱的边界点，无法构成无穷逆向相容链。形式化定理 `backward_chain_and_layer_iff_periodic`（**`LEAN ✓`**）把这一点写成逐层判据：记 $k$ 步前驱层为 $\{x \mid \tau^{[k]}(x) = y\}$，则所有前驱层都非空当且仅当 $y$ 是周期点；因此非周期瞬态必有某个深度 $k$，其 $k$ 步前驱层为空。这个深度不超过状态数：[`iterate_range_card_antitone_and_stable`](lean:D5/S3/ObserverMemory/InverseLimits/StableImagePeriodicCore.iterate_range_card_antitone_and_stable) 证明 $t \ge |Y|$ 时 $\operatorname{range}(\tau^{[t]}) = \operatorname{periodicPts}(\tau)$，非周期的 $y$ 不在 $\tau^{[|Y|]}$ 的像中，故其 $|Y|$ 步前驱层已为空，即 $k \le |Y|$（`手工推导`）。
 
 针对第二个问题，我们引入一个严格界定在有限维二能级记录模型上的辅助比较基准。设有限可判定记录拷贝集为 $\mathrm{Copy}$，环境记录族为 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$，二能级状态矩阵为 $\rho \in \mathrm{QubitMatrix}$，指定矩阵元索引为 $(i, j) \in \mathrm{Fin}\,2 \times \mathrm{Fin}\,2$。形式化定理 `phase_record_recovery_criterion`（**`LEAN ✓`**）精确刻画了该指定矩阵元 $\rho_{ij}$ 在多拷贝记录通道 `multiRecordChannel` 与共轭逆转操作下的**三分恢复行为**：
 
@@ -101,16 +105,20 @@ $$
 ::: proof
 定理的三项结论由三条冻结声明直接给出。
 第一，在 `future_itinerary_shift` 中，对时间步指标 $n \in \mathbb{N}$ 应用函数外延性 `funext n`；在坐标 $n$ 处，右端 $\operatorname{Stream'.tail}$ 取原行程的第 $n+1$ 项 $q(F^{[n+1]}(\mathrm{state}))$，由 Mathlib 迭代恒等式 `Function.iterate_succ_apply` 知 $F^{[n+1]}(\mathrm{state}) = F^{[n]}(F(\mathrm{state}))$，两边作用 $q$ 即与左端相等。
-第二，在 `recover_current_readout` 中，对任意 $x \in X$ 应用 `funext x`；右端在 $n=0$ 处计算 $q(F^{[0]}(x))$，根据零次迭代的定义归约 $F^{[0]}(x) = x$，直接由 `rfl` 证得等于 $q(x)$（零公理）。
+第二，在 `recover_current_readout` 中，对任意 $x \in X$ 应用 `funext x`；右端在 $n=0$ 处计算 $q(F^{[0]}(x))$，根据零次迭代的定义归约 $F^{[0]}(x) = x$，直接由 `rfl` 证得等于 $q(x)$。
 第三，在 `completion_kernel_eq_iterated_pullback_intersection` 中，对状态对 $\mathrm{pair} = (x, y) \in X \times X$ 应用集合外延性 `ext pair`，将等价核与可数交集成员关系展开为 $\operatorname{completeItinerary}(F, q, x) = \operatorname{completeItinerary}(F, q, y) \leftrightarrow \forall n : \mathbb{N},\ q(F^{[n]}(x)) = q(F^{[n]}(y))$；正向由 `congrFun h n` 给出，逆向由 `funext n` 给出。完整证明由 Lean 内核检查。
 :::
 
-::: {#thm-relig-ch03-backward-chain-periodicity-and-record-recovery .theorem lean="D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion" title="有限系统无穷前驱链周期性充要定理与有限相干记录恢复三分判据"}
+::: {#thm-relig-ch03-backward-chain-periodicity-and-record-recovery .theorem lean="D5/S3/ObserverMemory/BackwardChains/BackwardChainPeriodicity.infinite_backward_chain_iff_periodic D5/S3/ObserverMemory/BackwardChains/BackwardChainLayerPeriodicity.backward_chain_and_layer_iff_periodic D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion" title="有限系统无穷前驱链与前驱层周期性充要定理与有限相干记录恢复三分判据"}
 关于有限状态系统的无穷逆向历史链与有界多拷贝记录矩阵元的恢复条件，以下两条定理成立：
 
 1. **无穷相容前驱链的周期点充要判据（`infinite_backward_chain_iff_periodic`）**：在任意有限类型 $Y$（`[Finite Y]`）与确定性演化映射 $\tau : Y \to Y$ 下，状态 $y \in Y$ 存在无穷相容前驱链当且仅当 $y$ 是 $\tau$ 的周期点：
    $$
    \operatorname{InfiniteBackwardChain}(\tau, y) \leftrightarrow y \in \operatorname{Function.periodicPts}(\tau).
+   $$
+   进一步（`backward_chain_and_layer_iff_periodic`），在同样假设下，记 $\operatorname{PredecessorLayer}(\tau, y, k) = \{x \in Y \mid \tau^{[k]}(x) = y\}$，则上述等价与下列逐层等价同时成立：
+   $$
+   \big(\forall k \in \mathbb{N},\ \operatorname{PredecessorLayer}(\tau, y, k) \neq \emptyset\big) \leftrightarrow y \in \operatorname{Function.periodicPts}(\tau).
    $$
 2. **有限相干记录恢复的三分判据（`phase_record_recovery_criterion`）**：对于有限可判定拷贝类型 $\mathrm{Copy}$ 上的记录族 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$、二能级矩阵 $\rho : \mathrm{QubitMatrix}$ 及矩阵元索引 $i, j : \mathrm{Fin}\,2$：
    - **全单位模可逆性**：若 $\forall k,\ \|\operatorname{recordOverlap}(\mathrm{records}\,k, i, j)\| = 1$，则对全体拷贝施行共轭逆通道完全恢复该矩阵元：$\operatorname{multiRecordChannel}(\operatorname{reverseOn}\,\mathrm{Finset.univ}\,\mathrm{records}, \operatorname{multiRecordChannel}(\mathrm{records}, \rho))\ i\ j = \rho\ i\ j$；
@@ -120,6 +128,7 @@ $$
 
 ::: proof
 在 `infinite_backward_chain_iff_periodic` 中，若存在逆向轨道 $\mathrm{orbit} \in \operatorname{BackwardOrbit}(\tau)$ 满足 $\mathrm{orbit}.1\ 0 = y$，直接调用有限逆极限核心引理 `backward_orbit_coordinate_periodic orbit 0`（利用有限集鸽巢原理与确定性前向迭代消去）即证 $y$ 为周期点；反之，若 $y \in \operatorname{Function.periodicPts}(\tau)$，利用零坐标求值在逆向轨道空间与周期点子类型之间的双射定理 `backward_orbit_eval_zero_bijective tau` 的满射性，立即取出以 $y$ 为零坐标的无穷逆向轨道。
+在 `backward_chain_and_layer_iff_periodic` 中，若各层均非空，取深度 $k = |Y|$ 的前驱即知 $y$ 落在 $\tau^{[|Y|]}$ 的像中，而有限系统的迭代像在 $|Y|$ 步后稳定为周期点集；反之，周期点的无穷逆向轨道第 $k$ 个坐标即为 $k$ 步前驱层中的元素。
 在 `phase_record_recovery_criterion` 中，第一款利用复数共轭乘积恒等式 $\bar{z} z = \|z\|^2 = 1$ 并调用 `joint_coherent_reversal` 证得全拷贝逆转无损恢复；第二款由 $\|z\| < 1$ 及 `sq_lt_one_iff₀` 推出 $\|z\|^2 < 1$，故 $(\|z\|^2 - 1)\rho_{ij} \neq 0$（当 $\rho_{ij} \neq 0$ 时）；第三款则将除 $k$ 外的单位模条件化为共轭乘积等于 $1$，直接调用 `surviving_copy_blocks_reversal` 证得单个未逆转非平凡拷贝足以阻断恢复。完整证明由 Lean 内核检查。
 :::
 
@@ -148,7 +157,7 @@ $$
    $$
    同样地，状态 $(0, 0)$ 与 $(1, 0)$ 在 $t = 0$ 时表层现行皆为 $0$（例如同处无梦熟睡的暂伏态），但在 $t = 1$ 时，无种子态 $(0, 0)$ 继续保持寂静 $0$，而含藏种子的 $(1, 0)$ 则生起现行 $1$。将零阶核 $\operatorname{ker}(q) = \{\{(0,0),(1,0)\}, \{(0,1),(1,1)\}\}$ 与一阶拉回核 $(F \times F)^{-1}(\operatorname{ker}(q)) = \{\{(0,0),(0,1)\}, \{(1,0),(1,1)\}\}$ 相交，就已经把四个状态完全分离为单点集（验证 `completion_kernel_eq_iterated_pullback_intersection`）。
 2. **行程移位与三元轮回周期环的无穷前驱链**：
-   观察表格中 $(1, 1)$ 的行程 $(1, 1, 0, 1, 1, 0, \dots)$，剥去首项 $1$ 后的尾流 $\operatorname{Stream'.tail}$ 恰为 $(1, 0, 1, 1, 0, \dots)$，与 $F(1, 1) = (0, 1)$ 的完整行程完全吻合（验证 `future_itinerary_shift`）。此外，由于 $F^{[3]}(s, e) = (s, e)$ 对全体四状态成立，非零三元组 $(0,1) \to (1,0) \to (1,1) \to (0,1)$ 构成周期为 $3$ 的流转闭环，根据 `infinite_backward_chain_iff_periodic`，其上每一点都拥有无穷无始的相容前驱链；若将动力学换为非单射吸收集映射 $\tilde{F}(s, e) = (0, s)$，则瞬态 $(1, 1) \mapsto (0, 1) \mapsto (0, 0) \mapsto (0, 0)$ 不是周期点，向后最多只能回溯一步（$(1, 1)$ 无前驱），从而严格不具有无穷前驱链。
+   观察表格中 $(1, 1)$ 的行程 $(1, 1, 0, 1, 1, 0, \dots)$，剥去首项 $1$ 后的尾流 $\operatorname{Stream'.tail}$ 恰为 $(1, 0, 1, 1, 0, \dots)$，与 $F(1, 1) = (0, 1)$ 的完整行程完全吻合（验证 `future_itinerary_shift`）。此外，由于 $F^{[3]}(s, e) = (s, e)$ 对全体四状态成立，非零三元组 $(0,1) \to (1,0) \to (1,1) \to (0,1)$ 构成周期为 $3$ 的流转闭环，根据 `infinite_backward_chain_iff_periodic`，其上每一点都拥有无穷无始的相容前驱链；若将动力学换为非单射吸收集映射 $\tilde{F}(s, e) = (0, s)$，则瞬态 $(1, 1) \mapsto (0, 1) \mapsto (0, 0) \mapsto (0, 0)$ 不是周期点，向后最多只能回溯一步（$(1, 1)$ 无前驱），从而严格不具有无穷前驱链。逐层核对：$(0,1)$ 的 1 步前驱层为 $\{(1,0), (1,1)\}$，而 $\tilde{F}$ 的像只含首坐标为 $0$ 的状态，故其 2 步前驱层为空，与 `backward_chain_and_layer_iff_periodic` 的逐层判据一致。
 :::
 
 ::: {#rem-relig-ch03-mandukya-vasubandhu-trimsika-literature .remark title="文献考据：《蛙氏奥义书》十二颂、乔荼波陀《蛙氏颂》与无著《摄大乘论》、世亲《唯识三十颂》"}

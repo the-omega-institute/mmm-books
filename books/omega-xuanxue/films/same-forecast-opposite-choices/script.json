@@ -1,0 +1,38 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Mencius": "Men-shus", "Yijing": "Yee-jing"},
+  "music": {"bpm": 72, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "FORECAST", "lead": 1.8, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["A forecast gives a good year weight two and a hard year weight one.", "一份预测：丰年权重 2，荒年权重 1。"],
+      ["If everyone trusts the same forecast, must everyone make the same choice?", "如果人人都信同一份预测，是否人人都该作同一个选择？"]
+    ]},
+    {"id": "losses", "name": "TWO LOSSES", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.7, 0.7, 0.3, 0.3], "lines": [
+      ["Two people face it, and each can hold back or expand.", "两个人面对它，各自可以选择守或进。"],
+      ["For the first, holding back costs one in either year, and expanding into a hard year costs five.", "对甲：守，丰年荒年各损 1；进，丰年损 0，荒年损 5。"],
+      ["Weighted two to one, holding back costs three and expanding costs five, so the first holds back.", "按 2 : 1 加权，守的期望损失是 3，进是 5，所以甲选择守。"],
+      ["The second loses four by holding back in a good year, one in a hard year, and two by expanding into a hard year.", "对乙：丰年守损 4，荒年守损 1；进则丰年损 0，荒年损 2。"],
+      ["Now expanding costs two and holding back costs nine, so the second expands.", "这时进的期望损失是 2，守是 9，所以乙选择进。"],
+      ["Lean proves it in general: for any forecast, one loss makes holding back uniquely best and another makes expanding uniquely best.", "Lean 证明：对任何预测，都有两种损失分别使守与进成为唯一最优。"]
+    ], "cues": [{"line": 2, "at": 4.5, "kind": "chime"}, {"line": 4, "at": 3.5, "kind": "chime"}]},
+    {"id": "signs", "name": "SIGNS", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Next, a sign may hide which state we are really in.", "再看：征兆可能掩盖我们真正所处的状态。"],
+      ["In three hidden states, the safe actions are advance or hold, retreat or hold, and advance or retreat.", "三个隐态的安全行动分别是：进或守、退或守、进或退。"],
+      ["If one sign covers the first two states, holding is safe in both, so a safe rule exists.", "若一个征兆同时对应前两个状态，守对两者都安全，于是存在安全策略。"],
+      ["If one sign covers all three, no action is safe in every one of them, and no rule can be safe.", "若一个征兆混同全部三个状态，没有行动对三者都安全，任何策略都不安全。"],
+      ["Lean proves the exact test: a safe rule exists if and only if every sign leaves some action safe for all the states behind it.", "Lean 证明：安全策略存在，当且仅当每个征兆背后的所有状态有公共安全行动。"]
+    ], "cues": [{"line": 3, "at": 3.5, "kind": "glitch"}]},
+    {"id": "luck", "name": "CONTROL", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.6, 0.5], "lines": [
+      ["Finally, split each history into the conduct one controls and the luck one meets.", "最后，把每段经历分成自己掌控的操行与碰上的运气。"],
+      ["Worldly fortune scores two histories with the same good conduct as plus ten and minus five.", "世俗成败给操行同样良好的两段经历分别打出 +10 与 −5。"],
+      ["That pair is a moral-luck witness, so fortune is not a function of conduct alone.", "这一对就是道德运气见证，所以成败不只是操行的函数。"],
+      ["A judgement of conduct gives equal values to equal conduct, so it factors through control.", "只评操行的评价对相同操行给出相同的值，于是它经由控制读出分解。"],
+      ["Lean proves this is exactly the condition, for any finite set of histories.", "Lean 证明这正是充要条件，对任何有限的经历集合都成立。"],
+      ["Reading it as Mencius on what lies within us is an interpretation, not a theorem.", "把它读作孟子的“求在我者”，是诠释，不是定理。"]
+    ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency. Chapter six.", "《阴阳对合、周易超立方、干支余数与知命立命》· 第六章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

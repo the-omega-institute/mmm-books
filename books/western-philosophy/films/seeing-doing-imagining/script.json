@@ -1,0 +1,35 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Hume": "Hyoom"},
+  "music": {"bpm": 78, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "LADDER", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Hume saw one event follow another, but never the necessary connection between them.", "休谟只看见一件事紧随另一件事发生，却从未看见两者之间的必然联系。"],
+      ["Pearl turned that worry into a ladder with three rungs: seeing, doing, and imagining.", "珀尔把这份疑虑化成一架三级阶梯：看见、动手、想象。"]
+    ]},
+    {"id": "units", "name": "TWO UNITS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Take a population of just two units, u equals false and u equals true, and one switch X.", "取一个只有两个个体的总体：u 为假与 u 为真，再加一个开关 X。"],
+      ["A model is a small table: for each unit and each setting of X, it fixes the outcome Y.", "一个模型就是一张小表：对每个个体与 X 的每种取值，规定结果 Y。"],
+      ["Seeing counts the outcomes at the factual setting, X equals false. Doing forces X, and counts again.", "“看见”只在事实处方 X = 假 下统计结果；“动手”强行设定 X，再统计一次。"]
+    ]},
+    {"id": "gap1", "name": "SEEING VS DOING", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Model A says the outcome is always false. Model B says the outcome simply copies the switch.", "模型 A：结果恒为假。模型 B：结果照抄开关。"],
+      ["At X equals false, both show two falses and no trues. Seeing cannot tell them apart.", "在 X = 假 时，两者都给出两个假、零个真：只看是分不出来的。"],
+      ["Force X to true, and the counts split: no trues against two.", "把 X 强行设为真，计数立刻分开：零个真，对两个真。"]
+    ], "cues": [{"line": 2, "at": 1.2, "kind": "impact"}]},
+    {"id": "gap2", "name": "DOING VS IMAGINING", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.6, 0.5], "lines": [
+      ["Now model C ignores the switch: each unit keeps its own value.", "再看模型 C：开关不起作用，每个个体保持自己的值。"],
+      ["Model D flips every unit whenever the switch is on.", "模型 D：开关一开，每个个体都被翻转。"],
+      ["Under every intervention, both give one false and one true. A perfect randomized trial sees the same numbers.", "每种干预下两者都是一假一真：完美的随机对照试验也看不出差别。"],
+      ["But ask unit u equals false what would have happened under treatment. C says false, D says true.", "但问个体 u = 假：当初若施加处方会怎样？C 说假，D 说真。"]
+    ], "cues": [{"line": 3, "at": 3.8, "kind": "glitch"}]},
+    {"id": "chain", "name": "STRICT CHAIN", "lead": 0.5, "tail": 0.9, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["So the layers form a chain. Equal counterfactuals force equal interventions, and equal interventions force equal observations.", "于是三层构成一条链：反事实相同，干预必相同；干预相同，观察必相同。"],
+      ["Neither arrow reverses. Lean has checked the chain and both counterexamples.", "两个箭头都不能反过来。Lean 内核已检验这条链与两组反例。"]
+    ], "cues": [{"line": 1, "at": 2.6, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Formalized Western Philosophy, chapter four.", "《形式化西方哲学》· 第四章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

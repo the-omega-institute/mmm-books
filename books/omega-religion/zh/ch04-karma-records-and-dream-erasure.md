@@ -4,6 +4,10 @@
 
 基督教与新柏拉图主义传统发展出了系统的**否定神学（Apophatic Theology / *via negativa*）**：从普罗提诺（Plotinus）论“太一（The One）”超越一切存在与谓词，到尼萨的格里高利（Gregory of Nyssa）、亚略巴古的伪狄奥尼修斯（Pseudo-Dionysius the Areopagite）在《神秘神学》（*Mystical Theology*）第一章与第五章中逐层剥落感官名相与理智范畴，再到埃克哈特大师（Meister Eckhart）与库萨的尼古拉（Nicholas of Cusa）的“有学识的无知（*docta ignorantia*）”。与之遥相呼应，龙树（Nāgārjuna）在《中论》（*Mūlamadhyamakakārikā* 18.8, 22.11）中以**四句离相（*catuṣkoṭi*）**拆解“有、无、亦有亦无、非有非无”四类概念戏论（*prapañca*），《道德经》首章亦直言“道可道，非常道；名可名，非常名”。
 
+::: {.film src="blind-kernel-negation"}
+动画：四个状态 $(a, b)$ 上，对合 $\tau$ 保持 $a$、翻转 $b$；整个肯定词库只读 $a$ 而隐藏 $\tau$，于是十六个有序对中恰有四个落入盲残差，没有任何由词库读出构成的解码器能恢复目标 $b$；加入被 $\tau$ 翻转的候选谓词 $a \oplus b$，便分离盲残差并逃出语义闭包（[@thm-relig-ch04-blind-kernel-and-semantic-diagonal]）。
+:::
+
 本章将“不可言说性”与“否定之道”从含混的神秘主义修辞转化为严格的形式化概念动力学定理。我们证明：不可言说性并非拒绝逻辑，而是**目标区分相对于可容许肯定词库 $\Gamma$ 的定义逃逸（Definition Escape）与非空盲核阻断（Blind Kernel Obstruction）**。我们将依次刻画：盲残差如何阻断一切有限或任意子词库的语义因子分解；完备解码目录在对角扭转下如何必然产生逃逸目标；拉回原像如何保持相对补集；隐藏对合对称性如何生成结构化否定逃逸链；以及预算包络的渐近下确界极限与紧致残差集上的有限完备化定理。
 
 ---

@@ -32,6 +32,21 @@ $$
 
 Whenever $y = x$ and $z = x$ hold simultaneously, symmetry and transitivity of equality immediately force $y = z$, contradicting $y \neq z$. Parfit's conclusion that "what matters in survival is not numerical identity, but psychological continuity and connectedness (Relation R)" corresponds formally to replacing single-valued equality by a branching relation or quotient projection.
 
+The same argument strikes the memory criterion in John Locke's *Essay Concerning Human Understanding* (second edition, 1694, Book II, Chapter 27): "as far as this consciousness can be extended backwards to any past action or thought, so far reaches the identity of that person." Bernard Williams's reduplication argument (1956) observes that memory inheritance logically allows two successors to inherit the memories of one predecessor equally well, so it cannot define identity. The mathematical skeleton of the argument needs only the right uniqueness of a relation:
+
+::: {#thm-wphil-ch04-branching-memory-not-identity .theorem lean="D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_memory_is_not_equality D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_not_right_unique" title="A Branching Memory-Inheritance Relation Is Not Numerical Identity"}
+Let $M$ be any binary relation on a type $\mathrm{Person}$ (read $M(a, b)$ as "$b$ inherits the memories of $a$"). Say that $M$ **allows branching** if there are $x, y, z$ with $M(x, y)$, $M(x, z)$, and $y \neq z$. If $M$ allows branching, then:
+
+1. **Memory inheritance does not coincide with numerical identity** (`branching_memory_is_not_equality`): $\neg\big(\forall a, b,\ M(a, b) \leftrightarrow a = b\big)$;
+2. **Memory inheritance is not right unique** (`branching_not_right_unique`): it is not the case that $M(a, b) \land M(a, c) \implies b = c$ for all $a, b, c$.
+:::
+
+::: {.proof}
+For Clause 2, apply right uniqueness to the branching witness to get $y = z$, contradicting $y \neq z$. For Clause 1, if $M$ coincided with equality, then $M(a, b)$ and $M(a, c)$ would give $a = b$ and $a = c$, hence $b = c$; so $M$ would be right unique, contradicting Clause 2. The full proof is checked by the Lean kernel.
+:::
+
+Theorem [@thm-wphil-ch04-branching-memory-not-identity] denies only that memory inheritance *is* identity. It does not deny that memory inheritance can serve as evidence of identity, nor that psychological continuity is, as Parfit held, "what matters"; those two points belong to philosophical interpretation (`MODEL`), not to the conclusion of this theorem.
+
 Similarly, in debates over inter-level reduction between fundamental physics and the special sciences (Hilary Putnam's and Jerry Fodor's multiple realizability arguments), if the projection $p : S_j \to S_i$ from a higher-level state space $S_j$ to a lower-level readout space $S_i$ is non-injective (reflecting multiple realizability within merged fibers), then $p$ admits no left inverse $r : S_i \to S_j$ satisfying $r \circ p = \mathrm{id}_{S_j}$. Moreover, over any normative codomain $\mathrm{Norm}$ containing two distinct values $n_1 \neq n_2$, there exist distinct maps $q_1 \neq q_2 : S_j \to \mathrm{Norm}$ that are each constant on every fiber of $p$.
 
 ## 4.2 Quine's Operational Ontology, Dependent Fiber Bundles, and Local Gluing Obstructions
@@ -87,6 +102,10 @@ Both insights find exact formal expression in our theorem package:
 
 - On the one hand, **the observational kernel is strictly coarser than the interventional kernel** (`observation_kernel_strictness_witness`), exhibiting two models $M, N$ that agree completely in the observed factual regime ($\mathrm{Obs}(M) = \mathrm{Obs}(N)$) yet diverge under active intervention ($\mathrm{Int}(M) \neq \mathrm{Int}(N)$);
 - On the other hand, once a finite structural causal model is equipped with a parent-before-child topological ordering certificate (`parent_ordered_structure_evaluation_semantics`), every exogenous state and surgical intervention uniquely determines the evaluated world state.
+
+::: {.film src="seeing-doing-imagining"}
+Animation: two units, one switch, four Boolean outcome tables: model A (the outcome is always false) and model B (the outcome copies the switch) agree when observed at the factual setting $X = \mathrm{false}$ but split under intervention; model C ($Y = u$) and model D (the switch flips the unit's value) give one false and one true under every intervention, yet split on the counterfactual for the unit $u = \mathrm{false}$; across all $16$ Boolean models the counterfactual, interventional and observational layers have $16$, $9$ and $3$ classes ([@thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions]).
+:::
 
 In late twentieth-century philosophy and artificial intelligence, David Lewis's *Causation* (1973) analyzed causal dependence through counterfactual conditionals across possible worlds, Judea Pearl's *Causality* (2000) stratified causal reasoning into the three-level **Causal Hierarchy** (Observation $\preceq$ Intervention $\preceq$ Counterfactual), and James Woodward's *Making Things Happen* (2003) characterized causal explanation through surgical interventions and invariant experimental quotients. The following theorem establishes the strict three-level hierarchy, the fiber-constancy criterion for counterfactual identifiability, and the universal property of Woodward's experimental quotient.
 
@@ -156,7 +175,7 @@ We verify the gluing obstruction of Theorem [@thm-wphil-ch04-identity-operationa
 ::: {#rem-wphil-ch04-leibniz-quine-hume-lewis-pearl-literature .remark title="Historical Literature Positioning and Formal Evidence Boundaries"}
 This chapter connects Leibniz's *Discourse on Metaphysics* (1686), Hume's *Enquiry Concerning Human Understanding* (1748), Kant's *Critique of Pure Reason* (1781/1787), Quine's *From a Logical Point of View* (1953), Parfit's *Reasons and Persons* (1984), Lewis's *Causation* (1973), Pearl's *Causality* (2000), and Woodward's *Making Things Happen* (2003) to machine-checked Lean 4 theorems. Three formal evidence boundaries should be noted:
 
-- First, `concept_identity_equivalence`, `concept_identity_strictly_coarser_than_equality`, and `strict_identity_branch_impossible` carry an **empty axiom closure (`axioms = []`)**;
+- First, `concept_identity_equivalence`, `concept_identity_strictly_coarser_than_equality`, and `strict_identity_branch_impossible` characterize conceptual identity under a given readout; they do not choose for the reader which readout is the true criterion of personal or substantial identity. Their axiom dependence follows the ledger at the end of the book, which marks unrecorded declarations "axiom dependence unknown" (see [Appendix A](appendix-a.md));
 - Second, the topological order certificate `TopologicalOrder` in `parent_ordered_structure_evaluation_semantics` is an explicit structural hypothesis demonstrating how causal order secures unique evaluation within a model rather than an a priori deduction of Kantian categories from raw sensation;
 - Third, the finite Boolean SCM witnesses in `observation_intervention_counterfactual_chain` rigorously refute universal reduction of interventions to passive observations or of unit-level counterfactuals to population intervention marginals, motivating our investigation of experimental identifiability and statistical sufficiency in [Chapter 5](ch05-philosophy-of-science-and-experiment.md).
 :::

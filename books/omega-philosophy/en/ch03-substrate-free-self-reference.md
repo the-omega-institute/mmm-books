@@ -4,6 +4,10 @@
 
 In Volume I, we examined static reference frames and conceptual cuts (Chapter 1) together with naming boundaries and relative negation within an observation horizon (Chapter 2). Yet both the reflective activity of a conscious mind and the historical evolution of philosophical and scientific concepts are fundamentally **self-referential** and **dynamically dialectical**.
 
+::: {.film src="diagonal-escape-and-repair"}
+Animation: on $2 \times 2$ Boolean catalogs, the negation twist turns the diagonal $(0, 1)$ of a catalog $g$ into $(1, 0)$, a row that $g$ does not contain, and all sixteen catalogs escape it; under the identity twist, a diagonal caught by row $0$ lands on a fixed point; in the three-state flow $s_0 \to s_1 \to s_2 \to s_2$, the coarse concept $q$ exposes the carry witness $(s_0, s_1)$, and the joint readout $(q, q \circ F)$ is the minimal dialectical repair ([@thm-phil-ch03-diagonal-landing-vs-escape], [@thm-phil-ch03-minimal-dialectical-repair-and-closure]).
+:::
+
 Whenever an observer attempts to construct a complete self-evaluation catalog that includes its own judgments, or whenever a current conceptual cut $q : X \to B$ is placed into a dynamical process $F : X \to X$ to predict or control a target feature $T : X \to C$, two classic tensions in the history of thought come to the fore:
 
 The first tension is **the bifurcation of self-reference between landing and escape**: In logic and the philosophy of mind, is self-reference the anchor of stable self-knowledge (as in Descartes's *cogito* and Fichte's self-positing ego), or is it an inescapable source of paradox and infinite regress (as in the Liar paradox, Cantor's diagonal argument, Godel's incompleteness theorem, and Tarski's undefinability of truth)? Using the Lawvere diagonal framework, we prove that these two outcomes are the two branches of a single formal dichotomy: whenever a twisted diagonal is captured by a row of a self-application catalog, it necessarily **lands at an exact fixed point** on the diagonal (`diagonal_landing_fixed`); conversely, whenever the output twist is fixed-point-free or given by a pointwise avoidance selector, the twisted diagonal necessarily **escapes every row of every catalog** (`escaped_of_fixedPointFree`, `avoidanceSelector_diagonal_escape`).
@@ -41,10 +45,10 @@ Let $A, Y, X, B, \operatorname{Current}, \operatorname{Target}$ be types.
 
 ## 3.2 Duality of Diagonal Landing Fixed Points and Fixed-Point-Free Escape
 
-The first part of Definition [@def-phil-ch03-carry-witness-and-dialectical-synthesis] yields an axiom-free constructive characterization of when self-reference lands at a fixed point and when it escapes every catalog row.
+The first part of Definition [@def-phil-ch03-carry-witness-and-dialectical-synthesis] yields a characterization, using only function evaluation and equational rewriting, of when self-reference lands at a fixed point and when it escapes every catalog row.
 
 ::: {#thm-phil-ch03-diagonal-landing-vs-escape .theorem lean="D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint D5/S3/ConceptDynamics/Negation/ComplementSelectorDiagonal.avoidanceSelector_diagonal_escape" title="Diagonal Landing Fixed-Point Theorem, Lawvere Fixed-Point-Free Escape, and Avoidance-Selector Diagonal Escape"}
-Let $A, Y$ be arbitrary types (requiring no finiteness assumptions). In the Lean 4 kernel, the following four theorems hold regarding self-application catalogs $g : A \to A \to Y$ and output twists $f : Y \to Y$ (all four with axiom-free constructive proofs `axioms = []`):
+Let $A, Y$ be arbitrary types (requiring no finiteness assumptions). In the Lean 4 kernel, the following four theorems hold regarding self-application catalogs $g : A \to A \to Y$ and output twists $f : Y \to Y$ (the proofs use only function evaluation and equational rewriting; their axiom dependence is as recorded in the formalization ledger, and this book makes no separate axiom-free claim for them):
 
 1. **Diagonal Landing Fixed-Point Theorem (`diagonal_landing_fixed`)**: If a row $a_0 \in A$ of a catalog $g$ captures the twisted diagonal, then the self-application value at the diagonal entry $(a_0, a_0)$ is an exact fixed point of the twist $f$:
    $$g(a_0) = \operatorname{diagonal}(f, g) \implies f\big(g(a_0, a_0)\big) = g(a_0, a_0).$$

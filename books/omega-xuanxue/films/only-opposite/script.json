@@ -1,0 +1,43 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Yijing": "Yee-jing"},
+  "music": {"bpm": 76, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "TAIJI", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.0], "lines": [
+      ["The Book of Changes says that the Great Ultimate gives birth to the two modes.", "《系辞》说：易有太极，是生两仪。"],
+      ["Read it as algebra rather than prophecy, and a sharp question appears: why exactly two?", "把它当作代数而不是预言来读，就会出现一个尖锐的问题：为什么恰好是两个？"]
+    ]},
+    {"id": "axiom", "name": "ONE OPPOSITE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.5, 0.0, 0.2], "lines": [
+      ["Ask for one thing only: every state has exactly one other state, its opposite.", "只要求一件事：每个状态都恰好有一个异于自身的状态，即它的对立面。"],
+      ["In symbols, y differs from x exactly when y is the negation of x.", "写成公式：y ≠ x 当且仅当 y = neg(x)。"],
+      ["Try three states. Everything other than zero is the pair one and two.", "试试三个状态：异于 0 的状态有 1 和 2 两个。"],
+      ["So the negation of zero would equal one and also two, which is impossible.", "于是 neg(0) 既要等于 1 又要等于 2，这不可能。"]
+    ], "cues": [{"line": 3, "at": 2.6, "kind": "impact"}]},
+    {"id": "bool", "name": "TWO MODES", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["With two states, check all four maps from the set to itself.", "只有两个状态时，逐一检查从它到自身的全部四个映射。"],
+      ["The two constants and the identity fail. Only the flip sends each point to the other.", "两个常值映射和恒等映射都不行，只有翻转把每个点送到另一个点。"],
+      ["Lean proves the general law: such a negation always undoes itself, though the axiom never asked for that.", "Lean 证明了一般规律：这样的否定作用两次必然复原，尽管公理从未这样要求。"],
+      ["And a nonempty type carries one exactly when it is a copy of the Booleans.", "而一个非空类型带有这样的否定，当且仅当它与布尔集一一对应。"]
+    ], "cues": [{"line": 2, "at": 1.2, "kind": "stamp"}]},
+    {"id": "four", "name": "FOUR IMAGES", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.8, 0.5, 0.5], "lines": [
+      ["Now double the lines. The four images are zero zero, zero one, one zero and one one.", "现在把爻加倍：四象就是 00、01、10、11。"],
+      ["There is no single opposite any more, yet flipping both lines still pairs them up.", "唯一的对立不复存在，但两爻全变仍把它们两两配对。"],
+      ["Two orbits: zero zero with one one, and zero one with one zero.", "两条轨道：00 与 11，01 与 10。"],
+      ["A yes or no reading flips under this pairing exactly when its true set takes one end of every pair.", "一个是非读数在这一配对下翻转，当且仅当它的真值集在每一对中恰取一端。"],
+      ["Two pairs, two choices each: four such readings.", "两对，每对两种取法：共四种这样的读数。"]
+    ]},
+    {"id": "xor", "name": "LIKE AND UNLIKE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
+      ["Take two of them: is the first line yang, and is the second line yang?", "取其中两个：初爻是否为阳？二爻是否为阳？"],
+      ["Both flip on every orbit. Their exclusive or asks whether the two lines differ.", "两者在每条轨道上都翻转；它们的异或问的是两爻是否相异。"],
+      ["Two flips cancel, so the exclusive or never changes. Lean proves this for any two flipping readings.", "两次翻转相互抵消，所以异或保持不变。Lean 对任意两个翻转读数都证明了这一点。"]
+    ], "cues": [{"line": 2, "at": 3.4, "kind": "stamp"}]},
+    {"id": "model", "name": "READING", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.5, 0.4, 0.2, 0.2], "lines": [
+      ["Calling the two values yin and yang, and the exclusive or like and unlike, is a reading of the text, not a theorem.", "把两个值称作阴阳、把异或称作同气与异气，这是对原典的诠释，不是定理。"],
+      ["What the kernel checks is the algebra underneath.", "内核检验的，是它底下的代数。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency. Chapter one.", "《阴阳对合、周易超立方、干支余数与知命立命》· 第一章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

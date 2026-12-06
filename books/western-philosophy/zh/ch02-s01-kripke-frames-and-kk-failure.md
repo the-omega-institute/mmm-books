@@ -80,15 +80,15 @@
 ::: {.theorem #thm-wp-ch02-s01-vacuous-omniscience-factivity-and-fiber-closure title="空纤维空洞全知、稳健知识真理性与非全局局部纤维闭合定理" lean="D5/S3/ConceptDynamics/Epistemic/VacuousOmniscience.empty_fiber_knows_everything D5/S3/ConceptDynamics/Epistemic/RobustKnowledgeFactivity.robust_knowledge_factivity D5/S3/ConceptDynamics/Epistemic/KnowledgeClosureUnderFiberImplication.fiber_implication_not_global_counterexample"}
 在带容许域 $\mathrm{Adm} : X \to \mathrm{Prop}$ 的状态—证据框架下，以下三条认识论定理成立：
 
-1. **空证据纤维上的空洞全知定理**（`empty_fiber_knows_everything`，无公理 `[]`）：若某个证据读出值 $b \in B$ 在容许域内没有任何实现见证（即 $\forall x \in X,\, \mathrm{Adm}(x) \implies e(x) \neq b$），则在该空纤维上，条件纤维知识对**一切**命题谓词 $P : X \to \mathrm{Prop}$（包括永假命题与矛盾命题对）皆空洞成立：
+1. **空证据纤维上的空洞全知定理**（`empty_fiber_knows_everything`）：若某个证据读出值 $b \in B$ 在容许域内没有任何实现见证（即 $\forall x \in X,\, \mathrm{Adm}(x) \implies e(x) \neq b$），则在该空纤维上，条件纤维知识对**一切**命题谓词 $P : X \to \mathrm{Prop}$（包括永假命题与矛盾命题对）皆空洞成立：
 
    $$\big(\forall x \in X,\, \mathrm{Adm}(x) \implies e(x) \neq b\big) \implies \forall P : X \to \mathrm{Prop},\; \mathrm{fiberKnowledge}(\mathrm{Adm}, e, b, P).$$
 
-2. **稳健知识的锚点真理性定理**（`robust_knowledge_factivity`，无公理 `[]`）：对任意锚点 $x_0 \in X$ 与命题 $P : X \to \mathrm{Prop}$，一旦主体在 $x_0$ 处具备稳健知识 $\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0)$，则锚点 $x_0$ 必为容许世界（使证据纤维 $e^{-1}(e(x_0))$ 非空）且 $P(x_0)$ 在现实锚点处严格为真：
+2. **稳健知识的锚点真理性定理**（`robust_knowledge_factivity`）：对任意锚点 $x_0 \in X$ 与命题 $P : X \to \mathrm{Prop}$，一旦主体在 $x_0$ 处具备稳健知识 $\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0)$，则锚点 $x_0$ 必为容许世界（使证据纤维 $e^{-1}(e(x_0))$ 非空）且 $P(x_0)$ 在现实锚点处严格为真：
 
    $$\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0) \implies P(x_0).$$
 
-3. **局部纤维蕴涵闭合与全局蕴涵的严格分离定理**（`fiber_implication_not_global_counterexample`，无公理 `[]`）：在二元布尔世界 $X = \mathrm{Bool}$ 上，取容许域 $\mathrm{Adm}(x) := (x = \mathrm{true})$、常值单点证据 $e(x) := ()$、前提命题 $P(x) := \mathrm{True}$ 与结论命题 $Q(x) := (x = \mathrm{true})$，则在现实锚点 $x_0 = \mathrm{true}$ 处同时满足：
+3. **局部纤维蕴涵闭合与全局蕴涵的严格分离定理**（`fiber_implication_not_global_counterexample`）：在二元布尔世界 $X = \mathrm{Bool}$ 上，取容许域 $\mathrm{Adm}(x) := (x = \mathrm{true})$、常值单点证据 $e(x) := ()$、前提命题 $P(x) := \mathrm{True}$ 与结论命题 $Q(x) := (x = \mathrm{true})$，则在现实锚点 $x_0 = \mathrm{true}$ 处同时满足：
    - 主体对 $P$ 具备稳健知识：$\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, \mathrm{true})$；
    - $P$ 到 $Q$ 的局部纤维蕴涵成立：$\mathrm{fiberImplication}(\mathrm{Adm}, e, P, Q, \mathrm{true})$；
    - $P$ 到 $Q$ 的**全局无条件蕴涵不成立**：$\neg (\forall x \in \mathrm{Bool},\, P(x) \to Q(x))$；
@@ -100,6 +100,20 @@
 :::
 
 定理 [@thm-wp-ch02-s01-vacuous-omniscience-factivity-and-fiber-closure]（第 (3) 款）为当代知识论中的**德雷茨克—诺齐克闭合难题**（Dretske–Nozick closure debate）提供了精确的解决方案：要从“知道 $P$（例如：那是一匹斑马）”演绎闭合地推出“知道 $Q$（例如：那不是一头精心伪装成斑马的骡子）”，并不需要 $P \to Q$ 在包括荒谬怀疑论世界（$x = \mathrm{false} \notin \mathrm{Adm}$）在内的全体逻辑可能世界上普遍有效，而只需要在当前证据锁定的**容许证据纤维**上满足局部蕴涵 $\mathrm{fiberImplication}$。
+
+单前提闭合之外还有多前提闭合。凯伯格（Henry Kyburg, 1961）的彩票悖论与梅金森（David Makinson, 1965）的序言悖论表明：如果把“合理接受”理解为“概率超过某个阈值”，主体可以对每张彩票都接受“它不会中奖”，却不能接受这些命题的合取。稳健知识不受这一困扰，因为它要求命题在整条容许证据纤维上逐点为真，而逐点为真对合取封闭。
+
+::: {.theorem #thm-wp-ch02-s01-robust-knowledge-conjunction-closure title="稳健知识的合取闭合定理" lean="D5/S3/ConceptDynamics/Epistemic/RobustKnowledgeConjunction.robust_knowledge_conjunction"}
+设 $\mathrm{Adm} : X \to \mathrm{Prop}$ 为容许域，$e : X \to B$ 为证据读出，$P, Q : X \to \mathrm{Prop}$ 为命题，$x_0 \in X$ 为锚点。若 $\mathrm{robustKnowledge}(\mathrm{Adm}, e, P, x_0)$ 与 $\mathrm{robustKnowledge}(\mathrm{Adm}, e, Q, x_0)$ 同时成立，则
+
+$$\mathrm{robustKnowledge}\big(\mathrm{Adm}, e, \lambda x.\, P(x) \land Q(x), x_0\big).$$
+:::
+
+::: {.proof}
+两条前提给出同一锚点的容许性 $\mathrm{Adm}(x_0)$；锚点处的 $P(x_0)$ 与 $Q(x_0)$ 合取得 $P(x_0) \land Q(x_0)$；对纤维上任一满足 $\mathrm{Adm}(x) \land e(x) = e(x_0)$ 的状态 $x$，两条前提分别给出 $P(x)$ 与 $Q(x)$。完整证明由 Lean 内核检查。
+:::
+
+这条闭合律与彩票悖论并不冲突，它划出了两类认知概念的界线：阈值式接受在每次合取中都可能累积一点出错概率，稳健知识则不容许纤维上存在任何反例世界，因而没有可以累积的误差。代价同样清楚（手工推导）：在彩票模型里，若证据无法区分哪张票中奖，那么对每张票 $i$，纤维中都有“第 $i$ 张中奖”的容许世界，主体对“第 $i$ 张不会中奖”根本不具备稳健知识。
 
 ## 四、 具体算例：三世界误差阈值 $KK$ 反例与 Sierpiński 二阶无知表
 
@@ -143,9 +157,9 @@
 ## 五、 哲学史与认识论文献坐标评注
 
 ::: {.remark #rem-wp-ch02-s01-hintikka-williamson-luminosity-and-dretske-closure title="辛提卡、威廉姆森反明晰性论证与德雷茨克相关替代理论"}
-本节的六条形式化定理为当代分析知识论的三大核心争论绘制了精确的逻辑边界图：
+本节的七条形式化定理为当代分析知识论的三大核心争论绘制了精确的逻辑边界图：
 
 1. **辛提卡《知识与信念》（1962）与模态认知逻辑谱系（B vs S4 vs S5）**：辛提卡主张知识算子满足 S4 公理（含 $T$ 与 $4$: $K P \to K K P$），而经济博弈论中的奥曼（Robert Aumann, 1976）划分模型则进一步采纳 S5 公理（追加 $5$: $\neg K P \to K \neg K P$）。定理 `topological_knowledge_operator_laws` 与 `fiber_interior_equivalence` 证明了：S4 恰对应于一般拓扑空间的内部算子（自反传递预序框架），而 S5 则对应于每个开集同时也是闭集的等价类划分拓扑。
 2. **威廉姆森《知识及其限度》（2000）的误差裕度与高阶无知**：威廉姆森通过索里特（Sorites）连续滑坡论证指出，凡涉及非平凡感知分辨率的心理或环境状态皆非“明晰的”（luminous），从而在自反对称但非传递的误差框架（算例一）中反驳了 $K P \to K K P$。而定理 `partition_and_general_negative_introspection_contrast`（算例二）则补充了另一条正交路径：即使我们保留传递性（从而保住 S4 正内省 $K K P = K P$），只要证据呈现半可判定的 Sierpiński 非对称性（肯定证据可观测、缺乏证据本身不可直接确证），负内省就会失效，使二阶无知 $\mathrm{Ign}^2_K(P)$ 成为必然结果。
-3. **德雷茨克（Fred Dretske, 1970）的相关替代理论（Relevant Alternatives）**：面对笛卡尔式的“桶中之脑”怀疑论，德雷茨克提出知识只需要排除“相关的替代可能性”（即在容许域 $\mathrm{Adm}$ 内的替代世界），而无需排除遥远的非容许怀疑论世界。定理 `fiber_implication_not_global_counterexample` 与 `robust_knowledge_factivity` 为相关替代理论提供了严格的建设性模型：只要前提 $P$ 到结论 $Q$ 的蕴涵在当前证据纤维的容许子集上成立（`fiberImplication`），稳健知识就完全保持闭合，绝不会因为非容许世界（$x = \mathrm{false}$）违反 $P \to Q$ 而导致知识崩溃。
+3. **德雷茨克（Fred Dretske, 1970）的相关替代理论（Relevant Alternatives）**：面对笛卡尔式的“桶中之脑”怀疑论，德雷茨克提出知识只需要排除“相关的替代可能性”（即在容许域 $\mathrm{Adm}$ 内的替代世界），而无需排除遥远的非容许怀疑论世界。定理 `fiber_implication_not_global_counterexample` 与 `robust_knowledge_factivity` 为相关替代理论提供了严格的建设性模型：只要前提 $P$ 到结论 $Q$ 的蕴涵在当前证据纤维的容许子集上成立（`fiberImplication`），稳健知识就完全保持闭合，绝不会因为非容许世界（$x = \mathrm{false}$）违反 $P \to Q$ 而导致知识崩溃。`robust_knowledge_conjunction` 再把这一闭合推广到多前提情形：与凯伯格彩票悖论中的阈值式接受不同，稳健知识对合取封闭。
 :::

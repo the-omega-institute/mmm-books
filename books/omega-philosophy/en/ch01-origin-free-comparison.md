@@ -6,6 +6,10 @@ Philosophical inquiry into what a situated observer can know begins with reflect
 
 In 1715-1716, G. W. Leibniz challenged the foundations of Newtonian metaphysics in his correspondence with Samuel Clarke through a classic thought experiment: suppose space were an absolute container independent of objects, equipped with a privileged origin $a_0$; if God shifted every material body in the universe three feet to the right while preserving all pairwise differences $x - y$, any internal readout invariant under global translation would remain unchanged. Because the two worlds are indistinguishable across all possible internal observations, Leibniz argued, an absolute origin that differs between them is an empty metaphysical fiction. Across the ancient world in Warring States China, the later Mohist school in the *Mohist Canon* (*Mo Jing*, comprising *Canons A* and *Explanations A*) analyzed the interplay of sameness and difference (*tong yi jiao de*) and measurement standards (*fa*), reaching a parallel insight: every comparison (*bi*) requires a concrete classifying standard—such as a compass for circularity or a carpenter's square for rectangularity—to draw boundaries of sameness and difference among objects, whereas sameness or difference detached from all criteria of comparison is vacuous.
 
+::: {.film src="cuts-without-origin"}
+Animation: after the number line is shifted by $3$, no shift-invariant single-point readout can tell the two worlds apart, while the pair difference $x - y$ survives; two cuts each split four two-bit states into two fibers, their join intersects the two kernels, and the common coarsening chains all four states together ([@thm-phil-ch01-no-absolute-origin-and-cut-kernel], [@thm-phil-ch01-concept-fiber-and-universal-join]).
+:::
+
 This chapter brings Leibniz's relational argument and the Mohist theory of standards into Formal Concept Dynamics. We first prove that on any nontrivial candidate origin space acted upon pretransitively by a symmetry group (such as global translations), every invariant internal readout is necessarily constant, admitting neither a left-inverse decoder nor an internal origin-duplicating process (`no_absolute_origin_reconstruction`). We then establish the four-role kernel (`CUT`, `FLOW`, `ADMIT`, `ANCHOR`) of the **C-IRPT** (Concept-Interface-Remainder-Process-Topology) architecture together with its canonical quotient-cut normal form (`cutKernel_relation_iff`, `quotient_cut_kernel_normal_form`), and prove dependent concept fiber decomposition (`concept_fiber_decomposition`), universal least common refinement via product joins (`concept_join_universal`), and the order duality between effective concept classes and equivalence-relation lattices (`concept_kernel_order_duality`).
 
 ---
@@ -65,6 +69,18 @@ In the Lean 4 formalization, the following three results hold regarding invarian
 :::
 
 Theorem [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] juxtaposes two foundational epistemological facts: whenever a putative "absolute origin" lies on an unmarked transitive symmetry orbit, no symmetry-respecting internal observer can ever decode or duplicate that origin; conversely, every concrete distinction an observer makes inside the state space—whether via static classification (`CUT`), dynamical evolution (`FLOW`), domain admission (`ADMIT`), or a pointed standard (`ANCHOR`)—is canonically represented by the equality kernel of a quotient cut $K.\operatorname{quotientCut}$.
+
+The obstruction theorem records only what cannot be done. Leibnizian relationalism also has a constructive side: once symmetry has erased absolute position, how much outside input does it take to pin down a description that moves *along with* the symmetry (an equivariant description) instead of staying invariant? A single anchor suffices.
+
+::: {#thm-phil-ch01-equivariant-description-fixed-by-one-anchor .theorem lean="D5/S0/Diagonal/Equivariance/EquivariantExposure.equivariant_maps_eq_of_eq_at" title="One Anchor Fixes an Equivariant Description"}
+Let a group $G$ act on types $X$ and $Y$, with the action on $X$ pretransitive (`[MulAction.IsPretransitive G X]`). If maps $f, h : X \to Y$ are both $G$-equivariant, that is, $f(g \cdot x) = g \cdot f(x)$ and $h(g \cdot x) = g \cdot h(x)$ for all $g \in G$ and $x \in X$, and they agree at some base point $x_0 \in X$ ($f(x_0) = h(x_0)$), then $f = h$.
+:::
+
+::: proof
+For any $x \in X$, pretransitivity provides $g \in G$ with $g \cdot x_0 = x$, so $f(x) = f(g \cdot x_0) = g \cdot f(x_0) = g \cdot h(x_0) = h(g \cdot x_0) = h(x)$. The full proof is checked by the Lean kernel.
+:::
+
+Together the two theorems balance the relational ledger. An invariant readout on a transitive orbit must be constant and erases all positional information; an equivariant description is missing exactly one anchor, and once its value is fixed at a single point (the `ANCHOR` role of Definition [@def-phil-ch01-origin-free-comparison-and-cut]) it is determined uniquely along the whole orbit. The absolute origin cannot be recovered, but relative coordinates need only one convention.
 
 ---
 

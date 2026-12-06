@@ -34,7 +34,7 @@
 
 1. **名称空间的分层有限可数性定理（`name_layer_finite`）**：任何命名系统 $\mathcal{N}$ 的名称类型 $\operatorname{Name}$ 皆由一列各自有限的高度层 $\{L_n\}_{n \in \mathbb{N}}$ 完全覆盖，因而名称类型 $\operatorname{Name}$ 恒为可数类型（`Countable Name`）。
 2. **已命名载体域的可数性定理（`named_countable`）**：在任意载体 $X$ 上，被命名系统 $\mathcal{N}$ 的部分指称映射 $\operatorname{assign}$ 所触及的已命名点集 $\operatorname{named}(\mathcal{N}) \subseteq X$ 恒为可数集（`Set.Countable`）。
-3. **可数命名族下的暗面测度守恒定理（`dark_side_conservation`）**：设载体 $X$ 配备无原子（Atomless）、$\sigma$-有限的体积测度 $\mu$，且 $\{\mathcal{N}_k\}_{k \in \mathbb{N}}$ 为任意可数多个命名系统组成的命名图册族。则该命名族所能命名的全部点集之并 $\bigcup_{k \in \mathbb{N}} \operatorname{named}(\mathcal{N}_k)$ 的测度恒严格为零，从而未命名的“暗面余量”全测度守恒：
+3. **可数命名族下的暗面测度守恒定理（`dark_side_conservation`）**：设载体 $X$ 为不可数类型（`[Uncountable X]`），配备无原子（Atomless）、$\sigma$-有限的体积测度 $\mu$，且 $\{\mathcal{N}_k\}_{k \in \mathbb{N}}$ 为任意可数多个命名系统组成的命名图册族。则该命名族所能命名的全部点集之并 $\bigcup_{k \in \mathbb{N}} \operatorname{named}(\mathcal{N}_k)$ 的测度恒严格为零，从而未命名的“暗面余量”全测度守恒：
    $$\mu\!\left(\bigcup_{k \in \mathbb{N}} \operatorname{named}(\mathcal{N}_k)\right) = 0.$$
 4. **无限制布尔命名下的稠密边界失效定理（`unrestricted_dense_boundary_fails`）**：存在一族布尔命名映射与相应的边界集，使得每个命名映射在各自边界外处处连续、且任意两个相异布尔状态均在某坐标下被严格分离，但所有这些命名边界的并集在载体空间中依然不是稠密的。
 :::
@@ -94,6 +94,22 @@
 3. 对任意给定的潜在概念 $L$，直接取恒等满射解码目录上的对角线目标 $T_{\mathrm{diag}}$ 并调用第 2 款，即证不存在对一切目标普遍充足的固定潜在概念 $L$。完整证明由 Lean 内核检查。
 :::
 
+盲核障碍回答了“能不能恢复”，但没有说明并入一条定义时余量究竟怎样收缩，也没有说明同时追问多个目标时盲区怎样叠加。下面三条定理补上这本细账。记读出 $q$ 相对目标 $T$ 的**缺陷关系**为 $\operatorname{defect}(q, T) := \{(x, y) \in X \times X \mid q(x) = q(y) \land T(x) \ne T(y)\}$；盲核余量 $\operatorname{blindResidual}(\Gamma, q, T)$ 正是 $\operatorname{defect}(q, T)$ 中在 $\Gamma$ 的每条定义上取值都相同的状态对。
+
+::: {.theorem #thm-oph-ch02-s01-residual-join-and-multi-target-residual title="缺陷关系联合律、潜在概念充足性的缺陷判据与多目标盲核并集律" lean="D5/S3/ConceptDynamics/DefinitionEscape/ResidualJoinLaw.residual_join_law D5/S3/ConceptDynamics/DefinitionEscape/LatentAdequacyCriterion.target_inadequate_iff_defect_nonempty D5/S3/ConceptDynamics/DefinitionEscape/MultiTargetBlindResidual.familyBlindResidual_eq_iUnion"}
+1. **缺陷关系联合律（`residual_join_law`）**：对任意读出 $q : X \to C$、单条定义 $d : X \to D$ 与目标 $T : X \to V$，
+   $$\operatorname{defect}\big(\operatorname{conceptJoin}(q, d),\; T\big) = \operatorname{defect}(q, T) \cap \{(x, y) \mid d(x) = d(y)\}.$$
+2. **充足性的缺陷判据（`target_inadequate_iff_defect_nonempty`）**：在非空状态空间 $X$（`[Nonempty X]`）上，目标 $T$ 不能经由潜在读出 $L$ 分解（$\neg \operatorname{Refines}(T, L)$），当且仅当 $\operatorname{defect}(L, T)$ 非空。
+3. **多目标盲核并集律（`familyBlindResidual_eq_iUnion`）**：对定义族 $\Gamma$、当前读出 $q$ 与以 $I$ 为索引的目标族 $\{T_i\}_{i \in I}$，联合目标 $(T_i)_{i \in I}$ 的盲核余量等于各分量盲核余量之并：
+   $$\operatorname{blindResidual}\big(\Gamma, q, (T_i)_{i \in I}\big) = \bigcup_{i \in I} \operatorname{blindResidual}(\Gamma, q, T_i).$$
+:::
+
+::: {.proof}
+第 1 项逐对展开：$(x, y)$ 落在左端，当且仅当 $(q(x), d(x)) = (q(y), d(y))$ 且 $T(x) \ne T(y)$，即 $(x, y) \in \operatorname{defect}(q, T)$ 且 $d(x) = d(y)$。第 2 项中，缺陷对 $(x, y)$ 使任何因子 $g$ 都须同时满足 $g(L(x)) = T(x)$ 与 $g(L(y)) = T(y)$，而 $L(x) = L(y)$、$T(x) \ne T(y)$，矛盾；反之缺陷为空时 $T$ 在 $L$ 的每根纤维上取常值，借 `Nonempty X` 选代表元即可构造因子。第 3 项中，联合目标在一对状态上取值不同，当且仅当某个分量目标取值不同。完整证明由 Lean 内核检查。
+:::
+
+第 1 项把“并入一条定义”变成一次集合求交：余量只会被新定义的等值核裁剪，不会凭空生长。第 3 项则说明，同时追问多个目标时盲区只会叠加，不会相互抵消：只要有一个分量目标逃逸，联合目标就逃逸。
+
 ---
 
 ## 2.1.5 命名层预算、盲核余量与相对语义对角线逃逸的有限算例
@@ -108,7 +124,7 @@ $$d_1(s_1) = 0,\quad d_1(s_2) = d_1(s_3) = d_1(s_4) = 1; \qquad d_2(s_1) = 1,\qu
 $$(q(s_2), d_1(s_2), d_2(s_2)) = (0, 1, 0) = (q(s_3), d_1(s_3), d_2(s_3)).$$
 现在对比两个不同的目标概念 $T_{\mathrm{vis}}$（可见目标）与 $T_{\mathrm{esc}}$（逃逸目标）：
 
-- **可见目标 $T_{\mathrm{vis}}$**：设 $T_{\mathrm{vis}}(s_1) = 0$，$T_{\mathrm{vis}}(s_2) = T_{\mathrm{vis}}(s_3) = 1$，$T_{\mathrm{vis}}(s_4) = 2$。此时由于 $T_{\mathrm{vis}}(s_2) = 1 = T_{\mathrm{vis}}(s_3)$，盲核余量 $\operatorname{blindResidual}(\Gamma, q, T_{\mathrm{vis}}) = \emptyset$；由 `blind_kernel_obstruction` 第 (i) 款，只需从 $\Gamma$ 中选出单条定义 $\{d_1\}$ 与 $q$ 联合，即可通过 $(q(x), d_1(x)) \mapsto T_{\mathrm{vis}}(x)$ 完全恢复 $T_{\mathrm{vis}}$。
+- **可见目标 $T_{\mathrm{vis}}$**：设 $T_{\mathrm{vis}}(s_1) = 0$，$T_{\mathrm{vis}}(s_2) = T_{\mathrm{vis}}(s_3) = 1$，$T_{\mathrm{vis}}(s_4) = 2$。此时由于 $T_{\mathrm{vis}}(s_2) = 1 = T_{\mathrm{vis}}(s_3)$，盲核余量 $\operatorname{blindResidual}(\Gamma, q, T_{\mathrm{vis}}) = \emptyset$；由 `blind_kernel_obstruction` 第 (i) 款，$T_{\mathrm{vis}}$ 可由完整语言扩张恢复。事实上单条定义已足够：$\operatorname{defect}(q, T_{\mathrm{vis}}) = \{(s_1, s_2), (s_2, s_1), (s_1, s_3), (s_3, s_1)\}$，而 $d_1$ 在这四对上取值都不同，由 [@thm-oph-ch02-s01-residual-join-and-multi-target-residual] 第 1 项得 $\operatorname{defect}(\operatorname{conceptJoin}(q, d_1), T_{\mathrm{vis}}) = \emptyset$，再由第 2 项，$T_{\mathrm{vis}}$ 经由 $(q(x), d_1(x)) \mapsto T_{\mathrm{vis}}(x)$ 分解。
 - **逃逸目标 $T_{\mathrm{esc}}$**：设 $T_{\mathrm{esc}}(s_1) = 0$，$T_{\mathrm{esc}}(s_2) = 1$，**$T_{\mathrm{esc}}(s_3) = 2$**，$T_{\mathrm{esc}}(s_4) = 3$。此时状态对 $(s_2, s_3)$ 与 $(s_3, s_2)$ 落入盲核余量：
   $$\operatorname{blindResidual}(\Gamma, q, T_{\mathrm{esc}}) = \{(s_2, s_3),\; (s_3, s_2)\} \ne \emptyset.$$
   由 `blind_kernel_obstruction` 第 (ii) 款，无论观察者如何组合 $\Gamma$ 中的定义（取 $\{d_1\}$、$\{d_2\}$ 或全集 $\{d_1, d_2\}$），都绝不可能分辨 $s_2$ 与 $s_3$，$T_{\mathrm{esc}}$ 从定义库 $\Gamma$ 中彻底逃逸！

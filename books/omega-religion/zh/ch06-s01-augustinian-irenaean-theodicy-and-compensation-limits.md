@@ -4,7 +4,7 @@
 
 在宗教思想史上，神义论的第一重张力爆发于《约伯记》：约伯的三位朋友（以利法、比勒达、琐法）坚持一套封闭的“道德报应律”，断言外在苦难必然由受苦者自身的可控罪责所引起；而《约伯记》全书首先彻底否定了这种抹杀“道德运气（Moral Luck）”裂隙的机械折算，继而在尾声（42:10–17）留下了著名的诠释难题——即便约伯获得了双倍的牛羊财产与新生的十名儿女（宏观功利分值完全恢复甚至翻倍），先前在狂风中死去的十名独特儿女本身并未因此被复原。神义论的第二重张力则体现在基督教神学传统内部的两条主线之间：奥古斯丁在《忏悔录》（VII.12）、《手册》（*Enchiridion* 11–14）与《上帝之城》（XI–XII）中将恶界定为“善的匮乏（*privatio boni*）”，并将道德评价锚定于主体的自由意志控制（*liberum arbitrium*）；而里昂的爱任纽在《驳异端》（*Adversus Haereses* IV.37–39）中提出的教育学视野（后由约翰·希克在 1966 年《恶与仁爱之神》*Evil and the God of Love* 中系统重构为“灵魂塑造神义论”）则将世间磨难视为不完备受造物逐步消除缺陷、迈向灵性成熟的有限步修复过程。到了近代，莱布尼茨在 1710 年《神义论》（*Essais de Théodicée*）中更试图把两种不同神学维度的价值合并为单一标量效用泛函，声称现实世界在全局期望效用上达到了唯一最优。
 
-本节通过概念动力学的七条零公理内核验证定理，对上述四大神义论命题作出一一对应的结构审计：第一，证明同一性复原单向蕴涵功能补偿而逆命题严格不成立，且精确回滚原始生命状态当且仅当“更新态与记忆日志的概念并”保持单射；第二，证明爱任纽—希克式有限缺陷修复在单调不引入新缺陷且严格缩减非空缺陷集时的有限步终止定理，同时证明当一切内在允许行动都保持被评价概念不变时，单步内在行动绝无可能达成期望救济；第三，给出道德运气不存在性的控制下降充要判据，并证明在多教义维度下，仅改变正比例标度权重即可逆转莱布尼茨式的全局期望效用最优排序。
+本节通过概念动力学与信息熵的八条经 Lean 内核验证的定理，对上述四大神义论命题作出一一对应的结构审计：第一，证明同一性复原单向蕴涵功能补偿而逆命题严格不成立，精确回滚原始生命状态当且仅当“更新态与记忆日志的概念并”保持单射，并给出确定性更新单步熵损失的精确公式；第二，证明爱任纽—希克式有限缺陷修复在单调不引入新缺陷且严格缩减非空缺陷集时的有限步终止定理，同时证明当一切内在允许行动都保持被评价概念不变时，单步内在行动绝无可能达成期望救济；第三，给出道德运气不存在性的控制下降充要判据，并证明在多教义维度下，仅改变正比例标度权重即可逆转莱布尼茨式的全局期望效用最优排序。
 
 ---
 
@@ -32,8 +32,10 @@
 
 其次，在什么条件下，经历深重历史创伤后的个体或共同体能够被**精确无损地回滚恢复（Exact Rollback）**到其原始真实身份 $x \in X$？定理 `exact_rollback_iff_joint_record_injective` 与 `target_recovery_criterion` 给出了充要判据：存在从创伤后状态 $U(x)$ 与记忆日志 $L(x)$ 恢复原始状态 $x$ 的总回滚映射 $R : Y \times M \to X$，**当且仅当联合记录映射 $\mathrm{conceptJoin}(U, L) : X \to Y \times M$ 是单射**（等价于联合记录关于恒等目标的缺陷关系 $\mathrm{defectRelation}$ 为空集）。换言之，一旦创伤既摧毁了当下外在状态 $U$ 的区分，又抹除了传记记忆日志 $L$ 中的差异，使得两个不同的生命历史在 $(U, L)$ 下发生碰撞，任何仅靠世俗余留痕迹与残缺记忆的内在修复都不可能找回原有的独特生命——除非有超越性的神圣记忆（如《玛拉基书》3:16 的“纪念册”或阿赖耶识不失不坏的种子记录）将联合记录补足为单射（参见 [@thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity]）。
 
-::: {.theorem #thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity title="同一性复原与功能补偿严格不对称、联合记忆回滚单射判据与目标缺陷清零定理" lean="D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion"}
-在 [@def-rel-ch06-s01-theodicy-compensation-rollback-and-scale] 的创伤修复与回滚模型中，以下三条严格定理成立：
+第三，这一残差可以定量。定理 `deterministic_entropy_step`（**`LEAN ✓`**）证明：确定性更新每走一步，状态分布的香农熵恰好减少 $H(X_t \mid X_{t+1})$，即只看见更新后状态时，对更新前状态仍然剩下的不确定性；这一损失非负，并且等于零当且仅当更新在当前分布的支撑集上单射。因此，只要创伤把两个都有正概率的不同生命状态合并为同一状态，熵损失就严格为正，仅凭更新后的状态无法消除这部分不确定性，必须另有记录补足。熵在这里只度量状态分布的信息量，并不是对苦难轻重的伦理度量（`MODEL`）。
+
+::: {.theorem #thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity title="同一性复原与功能补偿严格不对称、联合记忆回滚单射判据、目标缺陷清零与确定性更新熵损失定理" lean="D5/S3/ConceptDynamics/Restoration/RestorationCompensationAsymmetry.identity_restoration_implies_compensation_with_converse_countermodel D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion D5/S3/Entropy/Forgetting/DeterministicEntropyStep.deterministic_entropy_step"}
+在 [@def-rel-ch06-s01-theodicy-compensation-rollback-and-scale] 的创伤修复与回滚模型中，以下四条严格定理成立：
 
 1. **传记同一性复原对功能效用补偿的单向蕴涵与逆向反例**（`identity_restoration_implies_compensation_with_converse_countermodel`）：对任意满足 $\mathrm{Refines}(\mathrm{value}, \mathrm{identity})$ 的概念对与变换 $\mathrm{harm}, \mathrm{repair} : X \to X$，同一性复原必然蕴涵功能效用补偿：
    $$
@@ -48,11 +50,15 @@
    $$
    \bigl(\exists \mathrm{recover},\; \mathrm{target} = \mathrm{recover} \circ \mathrm{process}\bigr) \iff \mathrm{defectRelation}(\mathrm{process}, \mathrm{target}) = \emptyset.
    $$
+4. **确定性更新的单步熵损失与支撑集单射判据**（`deterministic_entropy_step`）：设 $Y$ 为有限类型，$\mathrm{update} : Y \to Y$，初始分布 $p_0 : Y \to \mathbb{R}$ 非负且总和为 $1$。记 $p_t$ 为 $p_0$ 经 $\mathrm{update}$ 前推 $t$ 次所得的分布，$J_t(y', y) = p_t(y)\,[\mathrm{update}(y) = y']$ 为 $(X_{t+1}, X_t)$ 的联合分布，$H(X_t \mid X_{t+1})$ 为 $J_t$ 以第一坐标为条件的条件熵（单位为奈特），$H$ 为香农熵。则对一切 $t \in \mathbb{N}$：
+   $$
+   H(p_t) - H(p_{t+1}) = H(X_t \mid X_{t+1}) \ \land\ 0 \le H(X_t \mid X_{t+1}) \ \land\ \Bigl(H(p_t) - H(p_{t+1}) = 0 \iff \mathrm{Set.InjOn}\bigl(\mathrm{update},\ \{y \mid p_t(y) \neq 0\}\bigr)\Bigr).
+   $$
 
 :::
 
 ::: {.proof}
-第 (1) 款正向由 $\mathrm{Refines}(\mathrm{value}, \mathrm{identity})$ 提取因子函数 $f$ 使 $\mathrm{value} = f \circ \mathrm{identity}$，两边对身份复原等式作用 $f$ 即得效用相等；逆向反例在 $x = \mathrm{false}$ 处求值得 $\mathrm{id}(\neg\mathrm{false}) = \mathrm{true} \neq \mathrm{false}$，由 `Bool.false_ne_true` 证伪。第 (2) 款正向：若存在左逆 $R$ 使 $R(\mathrm{conceptJoin}(U, L)(x)) = x$，则对任意满足 $\mathrm{conceptJoin}(U, L)(x_1) = \mathrm{conceptJoin}(U, L)(x_2)$ 的点对，两边作用 $R$ 立得 $x_1 = x_2$，故为单射；反向：当非空域 $X$ 上的映射 $\mathrm{conceptJoin}(U, L)$ 为单射时，直接由 `Function.injective_iff_hasLeftInverse` 构造左逆回滚映射 $R$。第 (3) 款由非空域上的可回答性判据 `answerability_criterion` 直接建立因子分解、纤维恒定与 $\mathrm{defectRelation} = \emptyset$ 的等价。完整证明由 Lean 4 内核检查。
+第 (1) 款正向由 $\mathrm{Refines}(\mathrm{value}, \mathrm{identity})$ 提取因子函数 $f$ 使 $\mathrm{value} = f \circ \mathrm{identity}$，两边对身份复原等式作用 $f$ 即得效用相等；逆向反例在 $x = \mathrm{false}$ 处求值得 $\mathrm{id}(\neg\mathrm{false}) = \mathrm{true} \neq \mathrm{false}$，由 `Bool.false_ne_true` 证伪。第 (2) 款正向：若存在左逆 $R$ 使 $R(\mathrm{conceptJoin}(U, L)(x)) = x$，则对任意满足 $\mathrm{conceptJoin}(U, L)(x_1) = \mathrm{conceptJoin}(U, L)(x_2)$ 的点对，两边作用 $R$ 立得 $x_1 = x_2$，故为单射；反向：当非空域 $X$ 上的映射 $\mathrm{conceptJoin}(U, L)$ 为单射时，直接由 `Function.injective_iff_hasLeftInverse` 构造左逆回滚映射 $R$。第 (3) 款由非空域上的可回答性判据 `answerability_criterion` 直接建立因子分解、纤维恒定与 $\mathrm{defectRelation} = \emptyset$ 的等价。第 (4) 款的等式取自仓库定理 `deterministic_trajectory_entropy_telescoping` 的单步部分：$J_t$ 的第一坐标边缘分布就是 $p_{t+1}$，整体熵等于 $H(p_t)$（图支撑联合分布与 $p_t$ 逐点对应），由熵链式法则即得 $H(p_t) = H(p_{t+1}) + H(X_t \mid X_{t+1})$；非负性来自条件熵非负；等号成立的判据调用前推熵相等当且仅当在支撑集上单射的引理 `pushforward_entropy_eq_iff_injective_on_support`。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -79,7 +85,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款对初始有限缺陷集 $D_0$ 的基数 $|D_0| \in \mathbb{N}$ 作强归纳：若 $D_0 = \emptyset$，取 $k = 0$ 即成立；若 $D_0 \neq \emptyset$，由不引入新缺陷 $D_1 \subseteq D_0$ 与非空必改变 $D_1 \neq D_0$ 可知 $D_1 \subset D_0$ 为真子集，故有限集基数严格递减 $|D_1| < |D_0|$，对 $D_1$ 应用归纳假设即得在至多 $|D_0|$ 步内到达 $\emptyset$。第 (2) 款直接对假设等式 $\mathrm{concept}(\mathrm{step}(a, \mathrm{actual})) = \mathrm{concept}(\mathrm{actual})$ 两边作用函数 $\mathrm{evaluate}$。第 (3) 款若存在 $a \in \mathrm{allowed}$ 使 $\mathrm{evaluate}(\mathrm{concept}(\mathrm{step}(a, \mathrm{actual}))) = \mathrm{desired}$，代入第 (2) 款恒等式即得 $\mathrm{evaluate}(\mathrm{concept}(\mathrm{actual})) = \mathrm{desired}$，与前提 $\mathrm{desired} \neq \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$ 直接矛盾。完整证明由 Lean 4 内核检查。
+第 (1) 款对初始有限缺陷集 $D_0$ 的基数 $|D_0| \in \mathbb{N}$ 作强归纳：若 $D_0 = \emptyset$，取 $k = 0$ 即成立；若 $D_0 \neq \emptyset$，由不引入新缺陷 $D_1 \subseteq D_0$ 与非空必改变 $D_1 \neq D_0$ 可知 $D_1 \subset D_0$ 为真子集，故有限集基数严格递减 $|D_1| < |D_0|$，对 $D_1$ 应用归纳假设即得在至多 $|D_0|$ 步内到达 $\emptyset$。第 (2) 款直接对假设等式 $\mathrm{concept}(\mathrm{step}(a, \mathrm{actual})) = \mathrm{concept}(\mathrm{actual})$ 两边作用函数 $\mathrm{evaluate}$。第 (3) 款若存在 $a \in \mathrm{allowed}$ 使 $\mathrm{evaluate}(\mathrm{concept}(\mathrm{step}(a, \mathrm{actual}))) = \mathrm{desired}$，代入第 (2) 款恒等式即得 $\mathrm{evaluate}(\mathrm{concept}(\mathrm{actual})) = \mathrm{desired}$，与前提 $\mathrm{desired} \neq \mathrm{evaluate}(\mathrm{concept}(\mathrm{actual}))$ 直接矛盾。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -111,7 +117,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款在有限非空类型上应用商分解引理：$\mathrm{evaluation}$ 通过 $\mathrm{control}$ 分解等价于在 $\mathrm{control}$ 的每个等值纤维上恒定（$\forall x, y,\, \mathrm{control}(x) = \mathrm{control}(y) \implies \mathrm{evaluation}(x) = \mathrm{evaluation}(y)$），而这正是存在道德运气见证对 $\exists x, y,\, \mathrm{control}(x) = \mathrm{control}(y) \land \mathrm{evaluation}(x) \neq \mathrm{evaluation}(y)$ 的逻辑否定。第 (2) 款与第 (3) 款显式取正实数标度 $(\alpha_1, \beta_1) = (2, 1)$ 与 $(\alpha_2, \beta_2) = (1, 2)$：对任意 $\alpha > 0, \beta > 0$，在 $d = \mathrm{true}$ 下恒有 $\alpha > 0$（偏好 $a = \mathrm{true}$），在 $d = \mathrm{false}$ 下恒有 $\beta > 0$（偏好 $a = \mathrm{false}$），故两套标度在各维内部的严格序完全一致；然而计算全局期望效用得 $E_{2,1}(\mathrm{true}) = 1 > 1/2 = E_{2,1}(\mathrm{false})$，而 $E_{1,2}(\mathrm{false}) = 1 > 1/2 = E_{1,2}(\mathrm{true})$，通过 `norm_num` 算术核验完成证明。完整证明由 Lean 4 内核检查。
+第 (1) 款在有限非空类型上应用商分解引理：$\mathrm{evaluation}$ 通过 $\mathrm{control}$ 分解等价于在 $\mathrm{control}$ 的每个等值纤维上恒定（$\forall x, y,\, \mathrm{control}(x) = \mathrm{control}(y) \implies \mathrm{evaluation}(x) = \mathrm{evaluation}(y)$），而这正是存在道德运气见证对 $\exists x, y,\, \mathrm{control}(x) = \mathrm{control}(y) \land \mathrm{evaluation}(x) \neq \mathrm{evaluation}(y)$ 的逻辑否定。第 (2) 款与第 (3) 款显式取正实数标度 $(\alpha_1, \beta_1) = (2, 1)$ 与 $(\alpha_2, \beta_2) = (1, 2)$：对任意 $\alpha > 0, \beta > 0$，在 $d = \mathrm{true}$ 下恒有 $\alpha > 0$（偏好 $a = \mathrm{true}$），在 $d = \mathrm{false}$ 下恒有 $\beta > 0$（偏好 $a = \mathrm{false}$），故两套标度在各维内部的严格序完全一致；然而计算全局期望效用得 $E_{2,1}(\mathrm{true}) = 1 > 1/2 = E_{2,1}(\mathrm{false})$，而 $E_{1,2}(\mathrm{false}) = 1 > 1/2 = E_{1,2}(\mathrm{true})$，通过 `norm_num` 算术核验完成证明。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -132,7 +138,7 @@
 | $(1, A)$ | $1$ | $(1, 0)$ | 与 $(1, B)$ 碰撞：**非单射，不可回滚** | $(1, A)$ | 唯一编码：**单射，精确回滚 $(1, A)$** |
 | $(1, B)$ | $1$ | $(1, 0)$ | 与 $(1, A)$ 碰撞：**非单射，不可回滚** | $(1, B)$ | 唯一编码：**单射，精确回滚 $(1, B)$** |
 
-在方案 1 下，缺陷集 $\mathrm{defectRelation}((U, L_{\mathrm{coarse}}), \mathrm{identity})$ 包含 $4$ 对碰撞状态，残差不可消除；唯有方案 2 使联合记录 $\mathrm{conceptJoin}(U, L_{\mathrm{sacred}})$ 成为单射（缺陷集为 $\emptyset$），从而存在精确回滚映射 $R(w, c) = (w, c)$。
+在方案 1 下，缺陷集 $\mathrm{defectRelation}((U, L_{\mathrm{coarse}}), \mathrm{identity})$ 包含 $4$ 对碰撞状态，残差不可消除；唯有方案 2 使联合记录 $\mathrm{conceptJoin}(U, L_{\mathrm{sacred}})$ 成为单射（缺陷集为 $\emptyset$），从而存在精确回滚映射 $R(w, c) = (w, c)$。熵损失也可逐项核算（`NUM`）：取 $X$ 上的均匀初始分布 $p_0$ 与抹去代际坐标的更新 $\mathrm{update}(w, c) = (w, A)$，则 $p_1$ 在 $(0, A)$ 与 $(1, A)$ 上各为 $1/2$，$H(p_0) - H(p_1) = \ln 4 - \ln 2 = \ln 2 \approx 0.693$ 奈特；每个更新后状态恰有两个等可能的前像，故 $H(X_0 \mid X_1) = \ln 2$，与 [@thm-rel-ch06-s01-compensation-asymmetry-and-rollback-injectivity]（第 (4) 款）一致，且由于 $\mathrm{update}$ 在支撑集上不单射，损失严格为正。
 
 **第二部分：莱布尼茨双神学维度的标度逆转手算**。设神义论权衡两个等权重（$p = 1/2$）的价值维度：$d = \mathrm{true}$（自由意志秩序维度）偏好允许风险的行动 $a = \mathrm{true}$（效用 $\alpha > 0$ vs $0$）；$d = \mathrm{false}$（无苦安宁维度）偏好无苦保护行动 $a = \mathrm{false}$（效用 $\beta > 0$ vs $0$）。对比标度一 $(\alpha_1, \beta_1) = (2, 1)$ 与标度二 $(\alpha_2, \beta_2) = (1, 2)$：
 $$
@@ -148,8 +154,8 @@ $$
 本节对古典与现代神义论的形式化剖析，在神学原典、数学定理与现实伦理之间保持严格界限：
 
 1. **《约伯记》与反报应主义道德运气判据**：《约伯记》第 4–31 章中约伯对三友的驳斥，核心在于指出人间苦难分布并不通过个体的道德可控读出（`control`）因子分解。[@thm-rel-ch06-s01-moral-luck-and-scale-nonuniqueness]（第 (1) 款）将这一圣经智慧结晶为 `moral_luck_descent_iff`：只要存在一例无辜受苦的道德运气见证，任何将苦难等同于罪罚的机械报应论都在逻辑上不成立。
-2. **奥古斯丁善之匮乏论与爱任纽—希克灵魂塑造论**：奥古斯丁在《论自由意志》（*De libero arbitrio*）与《上帝之城》中强调自由意志责任与恩典救赎的必要性（对应 `invariant_concept_precludes_outcome_remedy` 对纯粹内在自救边界的刻画）；而爱任纽（*Adversus Haereses* IV.37–39）与约翰·希克（*Evil and the God of Love*, 1966）的灵魂塑造模型则对应于 `finite_defect_repairs_terminate` 中的有限缺陷单调消减过程。当代宗教哲学家玛丽莲·麦考德·亚当斯（Marilyn McCord Adams，《可怖之恶与上帝之善》*Horrendous Evils and the Goodness of God*, 1999）与埃莉诺·斯汤普（Eleonore Stump，《暗夜漂泊》*Wandering in Darkness*, 2010）进一步证明，面对摧毁生命意义框架的创伤，唯有包含个体传记记忆的同一性复原（而非莱布尼茨式宏观效用折算）才具有神义论效力。
-3. **形式化内核与伦理边界**：在 Lean 4 内核中，`identity_restoration_implies_compensation_with_converse_countermodel`、`exact_rollback_iff_joint_record_injective`、`target_recovery_criterion`、`finite_defect_repairs_terminate`、`invariant_concept_precludes_outcome_remedy`、`moral_luck_descent_iff` 与 `normative_scale_choice_nonuniqueness` 是零公理的纯数学定理。将其应用于神义论比较构成形式神学模型（**MODEL**），且绝不能被滥用于为现实中的不义辩护或替代对受苦者的实际救助。
+2. **奥古斯丁善之匮乏论与爱任纽—希克灵魂塑造论**：奥古斯丁在《论自由意志》（*De libero arbitrio*）与《上帝之城》中强调自由意志责任与恩典救赎的必要性（对应 `invariant_concept_precludes_outcome_remedy` 对纯粹内在自救边界的刻画）；而爱任纽（*Adversus Haereses* IV.37–39）与约翰·希克（*Evil and the God of Love*, 1966）的灵魂塑造模型则对应于 `finite_defect_repairs_terminate` 中的有限缺陷单调消减过程。当代宗教哲学家玛丽莲·麦考德·亚当斯（Marilyn McCord Adams，《可怖之恶与上帝之善》*Horrendous Evils and the Goodness of God*, 1999）与埃莉诺·斯汤普（Eleonore Stump，《暗夜漂泊》*Wandering in Darkness*, 2010）进一步论证，面对摧毁生命意义框架的创伤，唯有包含个体传记记忆的同一性复原（而非莱布尼茨式宏观效用折算）才具有神义论效力。
+3. **形式化内核与伦理边界**：`identity_restoration_implies_compensation_with_converse_countermodel`、`exact_rollback_iff_joint_record_injective`、`target_recovery_criterion`、`deterministic_entropy_step`、`finite_defect_repairs_terminate`、`invariant_concept_precludes_outcome_remedy`、`moral_luck_descent_iff` 与 `normative_scale_choice_nonuniqueness` 是经 Lean 内核检查的纯数学定理。将其应用于神义论比较构成形式神学模型（**MODEL**），且绝不能被滥用于为现实中的不义辩护或替代对受苦者的实际救助。
 
 :::
 

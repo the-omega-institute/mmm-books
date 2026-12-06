@@ -15,6 +15,10 @@ In this chapter, we answer both questions using Lean 4 formalized involution log
 
 In informal philosophical writing, the binary nature of Yin and Yang is often treated as an empirical generalization drawn from natural dualities such as day and night, cold and heat, or firmness and yielding. In set theory and concept dynamics, however, the cardinality $|X| = 2$ of the Two Modes is the unique algebraic solution to **pointwise singleton complementation**.
 
+::: {.film src="only-opposite"}
+Explainer film: asking only that every state have exactly one other state already fails for three states, and of the four self-maps of two states only the flip qualifies; on the four images, flipping both lines pairs the states into two orbits, the flipping readings are exactly the orbit transversals, and the exclusive or of two flipping readings never changes ([@thm-xuan-ch01-atomic-negation-rigidity-two-modes], [@thm-xuan-ch01-orbit-transversal-and-xor-invariance]). Calling the two values *Yīn* and *Yáng* is interpretation, not theorem.
+:::
+
 Let $X$ be an arbitrary type (state space). For any state $x \in X$, all states distinct from $x$ form the point-complement region $\{y \in X \mid y \neq x\}$. Whenever $X$ contains three or more distinct states, "not-$x$" is a multi-element region that cannot be represented by a single opposite state. Only when an operator $\mathrm{neg} : X \to X$ satisfies the equivalence "$y \neq x$ if and only if $y = \mathrm{neg}(x)$" for all $x, y \in X$ does the set-theoretic complement $\{x\}^c$ of every singleton $\{x\}$ collapse to another singleton $\{\mathrm{neg}(x)\}$. In our formal library, this structure is called an **atomic negation** (`AtomicNegation`), whereas a general fixed-point-free order-two reversal on an arbitrary state space is called an **involutive negation** (`InvolutiveNegation`).
 
 ::: {#def-xuan-ch01-atomic-negation-and-orbit-transversal .definition title="Atomic Negation, Involutive Negation, Orbit Transversals, and Boolean Involution Observables"}
@@ -74,8 +78,8 @@ When the *Yijing* hierarchy advances from the Two Modes to the Four Images ($2^2
 
 On a general space $(X, J)$, what distinguishes a polarity-sensitive observable (one that reverses between Yin and Yang) from an involution-invariant law? The following theorem establishes the exact set-theoretic and logical criteria.
 
-::: {#thm-xuan-ch01-orbit-transversal-and-xor-invariance .theorem lean="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips" title="Orbit-Transversal Characterization of Flip Observables and XOR Invariance of Paired Flips"}
-Let $X$ be a state space and $J : X \to X$ be a state transformation. In the modules `BooleanInvolutionObservables` and `InvolutionTransversal`, the following three theorems hold:
+::: {#thm-xuan-ch01-orbit-transversal-and-xor-invariance .theorem lean="D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.propFlip_iff_orbitTransversal D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversal.orbitTransversal_iff_preimage_eq_compl D5/S3/ConceptDynamics/InvolutionLogic/BooleanInvolutionObservables.xor_invariant_of_flips D5/S3/ConceptDynamics/InvolutionLogic/InvolutionTransversalCount.nat_card_orbitTransversal_eq" title="Orbit-Transversal Characterization of Flip Observables, XOR Invariance of Paired Flips, and the Transversal Count"}
+Let $X$ be a state space and $J : X \to X$ be a state transformation. In the modules `BooleanInvolutionObservables`, `InvolutionTransversal`, and `InvolutionTransversalCount`, the following four theorems hold; the fourth additionally requires $X$ to be finite and $J$ to be an involution:
 
 1. **Equivalence of Polarity Flipping and Orbit Transversals (`propFlip_iff_orbitTransversal`)**: A proposition-valued observable $P : X \to \mathrm{Prop}$ flips polarity under $J$ if and only if its truth set $\{x \in X \mid P(x)\}$ is an orbit transversal of $J$:
    $$
@@ -89,10 +93,14 @@ Let $X$ be a state space and $J : X \to X$ be a state transformation. In the mod
    $$
    \mathrm{PropFlip}\,J\,P \;\wedge\; \mathrm{PropFlip}\,J\,Q \;\Longrightarrow\; \mathrm{PropInvariant}\,J\,(\mathrm{xorObservable}\,P\,Q).
    $$
+4. **Exact Count of Orbit Transversals of an Involution (`nat_card_orbitTransversal_eq`)**: If $X$ is a finite type and $J$ is an involution ($J(J(x)) = x$), then, writing $|X|$ for the number of elements of $X$ and $|X|/2$ for natural-number division, the number of orbit transversals of $J$ is
+   $$
+   \#\{S \subseteq X \mid \mathrm{OrbitTransversal}\,J\,S\} = \begin{cases} 0, & \exists x,\ J(x) = x, \\ 2^{|X|/2}, & \text{otherwise}. \end{cases}
+   $$
 :::
 
 ::: proof
-Item 1 (`propFlip_iff_orbitTransversal`) holds by definitional unfolding (`rfl`): the condition $\forall x,\, P(J(x)) \leftrightarrow \neg P(x)$ is identical to $\forall x,\, J(x) \in \{y \mid P(y)\} \leftrightarrow x \notin \{y \mid P(y)\}$. Item 2 (`orbitTransversal_iff_preimage_eq_compl`) applies set extensionality (`Set.ext_iff`) to rewrite the pointwise condition $\forall x,\, J(x) \in S \leftrightarrow x \notin S$ as the set equation $J^{-1}(S) = S^c$. For item 3 (`xor_invariant_of_flips`), unfolding $(\mathrm{xorObservable}\,P\,Q)(J(x)) = \mathrm{Xor}(P(J(x)), Q(J(x)))$ and substituting the two flip hypotheses $P(J(x)) \leftrightarrow \neg P(x)$ and $Q(J(x)) \leftrightarrow \neg Q(x)$ reduces the claim to the propositional tautology `xor_not_not`: $\mathrm{Xor}(\neg P(x), \neg Q(x)) \leftrightarrow \mathrm{Xor}(P(x), Q(x))$. The full proof is checked by the Lean kernel.
+Item 1 (`propFlip_iff_orbitTransversal`) holds by definitional unfolding (`rfl`): the condition $\forall x,\, P(J(x)) \leftrightarrow \neg P(x)$ is identical to $\forall x,\, J(x) \in \{y \mid P(y)\} \leftrightarrow x \notin \{y \mid P(y)\}$. Item 2 (`orbitTransversal_iff_preimage_eq_compl`) applies set extensionality (`Set.ext_iff`) to rewrite the pointwise condition $\forall x,\, J(x) \in S \leftrightarrow x \notin S$ as the set equation $J^{-1}(S) = S^c$. For item 3 (`xor_invariant_of_flips`), unfolding $(\mathrm{xorObservable}\,P\,Q)(J(x)) = \mathrm{Xor}(P(J(x)), Q(J(x)))$ and substituting the two flip hypotheses $P(J(x)) \leftrightarrow \neg P(x)$ and $Q(J(x)) \leftrightarrow \neg Q(x)$ reduces the claim to the propositional tautology `xor_not_not`: $\mathrm{Xor}(\neg P(x), \neg Q(x)) \leftrightarrow \mathrm{Xor}(P(x), Q(x))$. Item 4 (`nat_card_orbitTransversal_eq`) splits into two cases. If $J(x) = x$, the transversal condition at $x$ reads $x \in S \leftrightarrow x \notin S$, which cannot hold, so there are no transversals. If $J$ has no fixed point, a well-order picks the smaller end of every orbit $\{x, J(x)\}$ and yields a reference transversal $R$; every transversal $S$ keeps on each orbit either the end in $R$ or its partner, so $S \mapsto S \cap R$ is a bijection from the transversals onto the subsets of $R$, and there are $2^{|R|}$ transversals. Since $J$ maps $R$ bijectively onto its complement, $|X| = 2|R|$, that is, $|R| = |X|/2$. The full proof is checked by the Lean kernel.
 :::
 
 Theorem `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]` clarifies two foundational principles of *Yijing* analysis:
@@ -119,7 +127,7 @@ $$
    $$
 
 2. **Explicit Construction of All $2^2 = 4$ Orbit Transversals**:
-   By Theorem `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]`, a subset $S \subseteq X$ satisfies $J^{-1}(S) = S^c$ if and only if it chooses one state from $\mathcal{O}_1$ and one state from $\mathcal{O}_2$. The $2 \times 2 = 4$ orbit transversals are:
+   By Theorem `[@thm-xuan-ch01-orbit-transversal-and-xor-invariance]`, a subset $S \subseteq X$ satisfies $J^{-1}(S) = S^c$ if and only if it chooses one state from $\mathcal{O}_1$ and one state from $\mathcal{O}_2$; since $J$ has no fixed point and $|X| = 4$, item 4 of the same theorem gives exactly $2^{4/2} = 4$ transversals. They are:
    - $S_{1} = \{10, 11\}$, the truth set of the first-line observable $P_1(x_1 x_2) := (x_1 = 1)$, with complement $S_1^c = \{00, 01\} = J^{-1}(S_1)$;
    - $S_{2} = \{01, 11\}$, the truth set of the second-line observable $P_2(x_1 x_2) := (x_2 = 1)$, with complement $S_2^c = \{00, 10\} = J^{-1}(S_2)$;
    - $S_{3} = \{00, 01\} = S_1^c$, the truth set of the negated first-line observable $\neg P_1$;

@@ -16,7 +16,7 @@ $$
 q_S = \operatorname{conceptJoin}\!\Big(q,\ \operatorname{jointReadout}\big((i \in S) \mapsto D_i\big)\Big).
 $$
 
-As the selected vocabulary expands along an ascending filtration $S_0 \subseteq S_1 \subseteq \cdots \subseteq S_k \subseteq \cdots \subseteq \Gamma$, the theorem `escape_refinement_antitone` (**`LEAN ✓`**) proves that the target-sensitive defect relation forms a strictly antitone decreasing filtration:
+As the selected vocabulary expands along an ascending filtration $S_0 \subseteq S_1 \subseteq \cdots \subseteq S_k \subseteq \cdots \subseteq \Gamma$, the theorem `escape_refinement_antitone` (**`LEAN ✓`**) proves that the target-sensitive defect relation forms an antitone (non-increasing) filtration:
 
 $$
 \operatorname{defectRelation}(q_{S_0}, \mathrm{target}) \supseteq \operatorname{defectRelation}(q_{S_1}, \mathrm{target}) \supseteq \cdots \supseteq \operatorname{defectRelation}\!\big(\operatorname{languageExtension}(q, \Gamma),\ \mathrm{target}\big) = \operatorname{blindResidual}(\Gamma, q, \mathrm{target}).

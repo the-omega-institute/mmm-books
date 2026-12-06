@@ -1,0 +1,28 @@
+{
+  "title": "The Lo Shu on a Torus",
+  "title_zh": "洛书与环面",
+  "summary": "The Lo Shu square 4 9 2 / 3 5 7 / 8 1 6 has every line summing to 15 because it splits into two base-three Latin squares; on the torus its four wrapped diagonals sum to 6, 24, 12 and 18, and a search of all 9! orderings finds exactly its 8 rotations and reflections. A plane pattern with periods 10 and 12 that is symmetric under an axis swap must repeat every gcd(10, 12) = 2 steps, the rectangular-torus descent theorem cited in chapter 5. The palace directions are a cultural reading, not mathematics.",
+  "summary_zh": "洛书 4 9 2 / 3 5 7 / 8 1 6 之所以每条线和为 15，是因为它拆成两个三进制拉丁方；放到环面上，四条绕回的斜线和为 6、24、12、18，穷举 9! 种排法恰得它的 8 种旋转与翻转。横向周期 10、纵向周期 12 的平面图案若在换轴下对称，就必然每 gcd(10, 12) = 2 步重复，这正是第五章引用的矩形环面下降定理。九宫方位卦名是文化诠释，不是数学。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:47",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · Lo Shu grid, digit squares, torus tiling, period lattice",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Combinatorics/TorusTilings/KageyKeehnRectangularTorus.rectangular_torus_gcd_descent"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-xuanxue_luoshu-torus_720p_narrated.mp4",
+    "cover": "omega-xuanxue_luoshu-torus_cover.jpg"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Kant": "Kahnt", "Nagel": "Nay-gul", "1976": "nineteen seventy-six", "nonempty": "non-empty"},
+  "music": {"bpm": 74, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "GOOD WILL", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Kant held that a good will is good through its willing alone, not through what it happens to bring about.", "康德主张：善良意志之善只在于意愿本身，而不在于它碰巧带来了什么。"],
+      ["In 1976, Williams and Nagel answered that our actual verdicts follow luck all the time.", "1976 年，威廉斯与内格尔回应：我们实际的道德评判处处随运气而变。"]
+    ]},
+    {"id": "drivers", "name": "THREE DRIVERS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Take three drivers. A and B both skip the brake check and drive recklessly. C checks and drives with care.", "设想三位司机：A 和 B 都没检查刹车、鲁莽驾驶；C 检查了刹车、谨慎驾驶。"],
+      ["A gets home safely. A pedestrian steps out in front of B, and B hits them. C also gets home safely.", "A 平安到家；一位行人走到 B 的车前，B 撞上了他；C 也平安到家。"],
+      ["Our verdicts differ: a minor fault for A, severe guilt for B, and no blame at all for C.", "我们的评判各不相同：A 是小过，B 是重罪，C 无可指摘。"]
+    ], "cues": [{"line": 1, "at": 3.4, "kind": "impact"}]},
+    {"id": "witness", "name": "LUCK WITNESS", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Write this as two readouts. The control readout records what each driver chose: reckless, reckless, careful.", "把它写成两个读出。控制读出记录每位司机的选择：鲁莽、鲁莽、谨慎。"],
+      ["The verdict readout records what we say: minor fault, severe guilt, blameless.", "评价读出记录我们的判词：小过、重罪、无责。"],
+      ["A and B share the same control but receive different verdicts. That pair is a moral luck witness.", "A 与 B 控制相同、评价不同：这一对就是道德运气见证。"]
+    ], "cues": [{"line": 2, "at": 4.0, "kind": "stamp"}]},
+    {"id": "descent", "name": "DESCENT", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.6, 0.5], "lines": [
+      ["The control principle asks for a rule g that computes the verdict from control alone.", "控制原则要求一条规则 g：只凭控制读出就能算出评价。"],
+      ["But g of reckless would have to be a minor fault for A and severe guilt for B. No such rule exists.", "但 g(鲁莽) 对 A 必须是小过，对 B 又必须是重罪：这样的规则不存在。"],
+      ["Lean proves the general case: on a finite, nonempty set of cases, the control principle holds exactly when there is no witness.", "Lean 证明一般情形：在有限非空的情形集上，控制原则成立当且仅当没有见证。"],
+      ["Checking all two hundred and sixteen small tables by brute force gives the same answer.", "对全部 216 张小表逐一穷举，结论相同。"]
+    ], "cues": [{"line": 1, "at": 4.6, "kind": "glitch"}]},
+    {"id": "fair", "name": "FAIR QUOTIENT", "lead": 0.5, "tail": 0.9, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["So what survives? Join any two cases that share a verdict or share a control, and close the relation up.", "那还能保留什么？凡评价相同或控制相同的两种情形就连在一起，再取等价闭包。"],
+      ["A and B fall into one class, and C stays alone. Two classes are left: reckless, and careful.", "A 与 B 落入同一类，C 自成一类：剩下两类，鲁莽与谨慎。"],
+      ["Lean proves that this quotient is the finest coarsening of our verdicts that still obeys the control principle.", "Lean 证明：这个商是仍满足控制原则的、对我们评价最精细的粗化。"],
+      ["Reading it as Kant's blame for the reckless will itself is our interpretation, not part of the proof.", "把它读作只追究鲁莽意愿本身的康德式归责，是我们的诠释，不属于证明。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "chime"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Formalized Western Philosophy, chapter six.", "《形式化西方哲学》· 第六章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

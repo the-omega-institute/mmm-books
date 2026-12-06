@@ -1,0 +1,40 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Laozi": "Lao-dzuh", "Zhuangzi": "Jwahng-dzuh"},
+  "music": {"bpm": 76, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "NAMING", "lead": 2.6, "tail": 0.6, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["The way that can be told is not the constant way. The name that can be named is not the constant name.", "道可道，非常道；名可名，非常名。"],
+      ["Laozi's opening lines ask what any name must leave out.", "《老子》开篇追问：任何一个名，必定留下了什么？"]
+    ]},
+    {"id": "boundary", "name": "PROPER PART", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.2, 0.2], "lines": [
+      ["Work inside a horizon H, and let a name pick out a concept C within it.", "在一个视域 H 之内，让一个名挑出其中的概念 C。"],
+      ["C is a proper part of H exactly when it lies inside H and leaves a nonempty remainder.", "C 是 H 的真部分，当且仅当它落在 H 之内，并留下非空的余量。"],
+      ["A name that swallows the whole horizon leaves nothing over, and so it excludes nothing. Lean has checked the criterion.", "吞下整个视域的名不留余量，也就什么都排除不了。这条判据已由 Lean 检验。"]
+    ], "cues": [{"line": 2, "at": 4.6, "kind": "stamp"}]},
+    {"id": "expand", "name": "HORIZON", "lead": 0.5, "tail": 1.4, "music": [0.9, 0.8, 0.8, 0.4, 0.4], "lines": [
+      ["Name one state, P equals s one, in an old horizon of three. Its negation there is s two and s three.", "在三个状态的旧视域里命名 P = {s₁}，它在那里的否定是 {s₂, s₃}。"],
+      ["Now widen the horizon to admit s four. P has not changed, yet its negation grows.", "现在扩张视域，准入 s₄。P 一字未改，它的否定却变大了。"],
+      ["The new negation is the old one together with the newly admitted region. Lean has checked this split.", "新的否定等于旧的否定并上新准入的区域。这一分解已由 Lean 检验。"]
+    ], "cues": [{"line": 1, "at": 1.8, "kind": "chime"}]},
+    {"id": "readout", "name": "MIXED FIBER", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.9, 0.9, 0.6, 0.5], "lines": [
+      ["Now let a common language read the four states with three words: this, mixed, and that.", "现在让公共语言用三个词读出这四个状态：此、混、彼。"],
+      ["States two and three share one word. That word is a fiber holding two states.", "s₂ 与 s₃ 共用一个词：这个词是一根装着两个状态的纤维。"]
+    ]},
+    {"id": "overlap", "name": "THIS AND THAT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Take A to be states one and two. It cuts that fiber in half.", "取 A = {s₁, s₂}，它把那根纤维劈成两半。"],
+      ["The words for A are this and mixed. The words for its complement are mixed and that.", "A 的像是 {此, 混}，它的补集的像是 {混, 彼}。"],
+      ["They collide at mixed, so the image of the complement is larger than the complement of the image.", "两者在“混”处相撞：补集之像严格大于像之补。"],
+      ["Lean has checked exactly when the two agree: when A is a union of whole fibers.", "Lean 已检验二者何时相等：恰当 A 是若干完整纤维之并。"],
+      ["Read this way, Zhuangzi's this is also that is a mixed fiber seen through a coarse readout.", "如此读来，庄子所说的“彼亦一是非，此亦一是非”，正是粗读出下的一根混合纤维。"]
+    ], "cues": [{"line": 2, "at": 0.6, "kind": "impact"}]},
+    {"id": "events", "name": "OBSERVABLE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Which events can this language decide? Of the sixteen sets of states, exactly eight are unions of whole fibers.", "这种语言能判定哪些事件？四个状态的 16 个子集中，恰有 8 个是完整纤维之并。"],
+      ["Eight is two to the third: one event for every set of words. Lean has checked this representation.", "8 = 2³：每一组词恰好对应一个事件。这一表示已由 Lean 检验。"]
+    ], "cues": [{"line": 1, "at": 3.2, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Observers, Self-Reference, and Comparative Philosophy. Chapter two.", "《观察者、自指与东西比较哲学》· 第二章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

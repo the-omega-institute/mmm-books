@@ -1,0 +1,34 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Duhem": "Dew-em", "Quine": "Kwine"},
+  "music": {"bpm": 82, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "CRUCIAL", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Bacon hoped for the crucial experiment: a single test that settles a dispute between rival theories.", "培根期待“关键实验”：只凭一次测试，就裁决相互竞争的理论。"],
+      ["Duhem and Quine replied that every test drags along auxiliary assumptions, so rival models can survive it.", "迪昂与蒯因回应：每次检验都捎带着辅助假说，竞争模型因此可能双双幸存。"]
+    ]},
+    {"id": "models", "name": "RIVALS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Take three rival models, zero, one and two, that the baseline evidence cannot tell apart.", "取三个竞争模型 0、1、2，基线证据无法把它们区分开。"],
+      ["That leaves three unresolved pairs: zero and one, zero and two, one and two.", "于是留下三对未决的模型：{0, 1}、{0, 2}、{1, 2}。"]
+    ]},
+    {"id": "single", "name": "ONE TEST EACH", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Test X asks whether the model is one. It separates zero from one, and one from two, but not zero from two.", "测试 X 问：模型是不是 1？它分开了 {0, 1} 与 {1, 2}，却分不开 {0, 2}。"],
+      ["Test Y asks whether the model is two. It separates zero from two, and one from two, but misses zero and one.", "测试 Y 问：模型是不是 2？它分开了 {0, 2} 与 {1, 2}，却漏掉了 {0, 1}。"],
+      ["So neither test alone is crucial: each one leaves a rival pair standing.", "所以单独哪一项都不是关键实验：每一项都留下一对竞争模型。"]
+    ]},
+    {"id": "suite", "name": "PAIR COVER", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.9, 0.8, 0.6, 0.5], "lines": [
+      ["Run both, and the separated pairs cover all three. Every model gets its own pair of answers.", "两项都做，被分开的模型对就覆盖了全部三对：每个模型都得到自己独有的一组答案。"],
+      ["In general, a suite settles the question exactly when its separated pairs cover every unresolved pair.", "一般地，一个实验套件能裁决问题，当且仅当它分开的模型对覆盖了每一对未决分歧。"],
+      ["Here no smaller suite will do: any exact selection must contain both tests.", "而这里没有更小的套件：任何精确的选择都必须同时包含这两项测试。"]
+    ], "cues": [{"line": 0, "at": 2.2, "kind": "chime"}]},
+    {"id": "adaptive", "name": "EARLY STOP", "lead": 0.5, "tail": 0.9, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["The order of tests still matters for cost. Suppose model zero is likely, with prior one minus two epsilon, and the others have epsilon each.", "测试的次序仍关系到成本。设模型 0 最可能，先验为 1 − 2ε，另两个各为 ε。"],
+      ["First ask whether it is model zero. If it is, stop after a single test.", "先问：是不是模型 0？若是，一次测试后就停下。"],
+      ["The expected number of tests drops to one plus two epsilon, strictly below two. At epsilon equal to one tenth, that is one point two.", "期望测试次数降到 1 + 2ε，严格小于 2；取 ε = 0.1 时为 1.2。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Formalized Western Philosophy, chapter five.", "《形式化西方哲学》· 第五章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

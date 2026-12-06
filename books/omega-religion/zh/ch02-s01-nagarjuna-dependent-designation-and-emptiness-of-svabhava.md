@@ -76,9 +76,9 @@ $$
 :::
 
 ::: {.proof}
-在 `identity_theories_can_disagree_on_distinct_propositions` 中，显式取 $q_1 = (\mathrm{fun}\ \_ \Rightarrow \mathrm{false})$ 与 $q_2 = \mathrm{id}$。在输入 $\mathrm{true}$ 处 $q_1(\mathrm{true}) = \mathrm{false} \neq \mathrm{true} = q_2(\mathrm{true})$，故 $q_1 \neq q_2$；$q_1(\mathrm{false}) = \mathrm{false} = q_1(\mathrm{true})$ 由 `rfl` 给出 $\operatorname{ConceptIdentity}(q_1, \mathrm{false}, \mathrm{true})$，而 $q_2(\mathrm{false}) \neq q_2(\mathrm{true})$ 由 `Bool.false_ne_true` 给出 $\neg\operatorname{ConceptIdentity}(q_2, \mathrm{false}, \mathrm{true})$，同时证明两个关系谓词不等（零公理）。
+在 `identity_theories_can_disagree_on_distinct_propositions` 中，显式取 $q_1 = (\mathrm{fun}\ \_ \Rightarrow \mathrm{false})$ 与 $q_2 = \mathrm{id}$。在输入 $\mathrm{true}$ 处 $q_1(\mathrm{true}) = \mathrm{false} \neq \mathrm{true} = q_2(\mathrm{true})$，故 $q_1 \neq q_2$；$q_1(\mathrm{false}) = \mathrm{false} = q_1(\mathrm{true})$ 由 `rfl` 给出 $\operatorname{ConceptIdentity}(q_1, \mathrm{false}, \mathrm{true})$，而 $q_2(\mathrm{false}) \neq q_2(\mathrm{true})$ 由 `Bool.false_ne_true` 给出 $\neg\operatorname{ConceptIdentity}(q_2, \mathrm{false}, \mathrm{true})$，同时证明两个关系谓词不等。
 
-在 `context_refinement_separates_conflict` 中，若 $\operatorname{conceptJoin}(q_C, q_D)(x) = \operatorname{conceptJoin}(q_C, q_D)(y)$，对有序对取第二投影 `congrArg Prod.snd` 即得 $q_D(x) = q_D(y)$，与假设 `separated` 矛盾，故第一款与第二款（无公共 `joinedContext`）成立；直接取 $c_0 = q_C(x)$、$d_+ = q_D(x)$、$d_- = q_D(y)$ 并利用 `sameCoarse.symm` 即构造出第三款与第四款的分离语境见证（零公理）。完整证明由 Lean 内核检查。
+在 `context_refinement_separates_conflict` 中，若 $\operatorname{conceptJoin}(q_C, q_D)(x) = \operatorname{conceptJoin}(q_C, q_D)(y)$，对有序对取第二投影 `congrArg Prod.snd` 即得 $q_D(x) = q_D(y)$，与假设 `separated` 矛盾，故第一款与第二款（无公共 `joinedContext`）成立；直接取 $c_0 = q_C(x)$、$d_+ = q_D(x)$、$d_- = q_D(y)$ 并利用 `sameCoarse.symm` 即构造出第三款与第四款的分离语境见证。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-rel-ch02-s01-partition-topology-and-semantic-closure-invariance title="观察划分拓扑不可分核定理与语义定义闭包拓扑不变性定理" lean="D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel D5/S3/ConceptDynamics/ObservationTopology/SemanticClosureTopologyInvariance.partitionTopology_definitionClosure_eq"}

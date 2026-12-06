@@ -29,6 +29,10 @@
 
 在传统易学中，《周易·序卦传》与通行本六十四卦歌诀采用“非覆即变”（先按综卦 $Z$ 配对，若综卦与自身相同则按错卦 $C$ 配对）的原则将六十四卦编为三十二对。为什么错卦 $C$、综卦 $Z$ 以及任意固定掩码的变爻平移 $T_m$ 都能仅凭“哪两卦属于同一配对轨道”这一无向划分，就唯一、无歧义地还原出算子本身，而更高阶的循环置换（如三阶或五阶轮换）却做不到？与此同时，当我们在三画卦或六画卦的爻序列上考察相邻爻的异或差分三角形时，其右侧斜边读数 $R(w)$ 遵循怎样的周期律？
 
+::: {.film src="pairs-and-turning-triangle"}
+讲解视频：以 0 记阴、1 记阳，六十四卦是六维立方体的顶点，每卦有 6 个邻卦、全图共 $6 \cdot 2^5 = 192$ 条棱（[@thm-xuan-ch02-s01-hypercube-regularity-edges-and-support-flip]）；错卦与综卦都是周期为二的变换，所以配对清单足以还原变换，而三元轮换与其逆共用一条轨道；艮卦 001 的异或三角形右边读出乾卦 111，八卦在右边映射下组成两个三元循环，转三次必回原样（[@thm-xuan-ch02-orbit-involution-and-xor-triangle-period]）。卦名与义理只是诠释，不是定理。
+:::
+
 以下形式化定理给出了这两个问题的精确解答。
 
 ::: {#thm-xuan-ch02-orbit-involution-and-xor-triangle-period .theorem lean="D5/S3/FiniteGroups/Partitions/OrbitSymmetryDynamics.orbit_relation_determines_iff D5/S3/Combinatorics/XorTriangle/ReversibleSideMap.rightEdge_cube D5/S3/Combinatorics/XorTriangle/ValueOne.result" title="同轨关系唯一决定对合律、异或三角形右边缘三阶可逆律与二的幂次判据定理"}

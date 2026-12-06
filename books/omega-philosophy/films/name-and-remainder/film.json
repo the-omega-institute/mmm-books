@@ -1,0 +1,31 @@
+{
+  "title": "The Name and Its Remainder",
+  "title_zh": "名与余量",
+  "summary": "A name in a horizon is a proper part exactly when it leaves a remainder; widening the horizon grows every negation; and a coarse readout with a mixed fiber makes this and that collide. Four states and three words make chapter 2's Lean theorems concrete.",
+  "summary_zh": "视域中的名是真部分，当且仅当它留下余量；视域扩张时，每个否定都随之变大；带混合纤维的粗读出让“此”与“彼”相撞。四个状态、三个词，把第二章的 Lean 定理算得一清二楚。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:58",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · horizons, remainders, a mixed fiber, sixteen events",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Negation/DaoConceptBoundarySpecialization.concept_boundary_iff_nonempty_remainder",
+    "D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion",
+    "D5/S3/ConceptDynamics/Negation/DirectImageComplementSaturation.image_complement_iff_saturated",
+    "D5/S3/ConceptDynamics/RefinementAlgebra/ObservableEventAlgebraRepresentation.observable_event_algebra_representation"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_name-and-remainder_720p_narrated.mp4",
+    "cover": "omega-philosophy_name-and-remainder_cover.jpg"
+  }
+}

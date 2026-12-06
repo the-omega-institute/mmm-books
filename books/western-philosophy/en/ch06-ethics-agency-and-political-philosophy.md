@@ -40,6 +40,10 @@ $$
 \mathrm{fairKernel}(\mathrm{evaluation}, \mathrm{control}) = \mathrm{EqvGen}\big(\{(x,y) \in X^2 \mid \mathrm{evaluation}(x) = \mathrm{evaluation}(y) \lor \mathrm{control}(x) = \mathrm{control}(y)\}\big).
 $$
 
+::: {.film src="reckless-drivers"}
+Animation: for three drivers A, B, C the control readout $c$ is $\mathtt{Reckless}, \mathtt{Reckless}, \mathtt{Careful}$ and the outcome-sensitive evaluation $e$ is $\mathtt{MinorFault}, \mathtt{SevereGuilt}, \mathtt{Blameless}$; A and B share a control value but not an evaluation, so they form a moral-luck witness and no rule $g$ gives $e = g \circ c$; over all $216$ tables with three cases, two control values and three evaluation values, the Control Principle holds exactly when there is no witness; the equivalence closure of "equal evaluation or equal control" leaves the two fair classes $\{A, B\}$ and $\{C\}$ ([@thm-wphil-ch06-agency-is-ought-moral-luck-and-role-symmetry]).
+:::
+
 At the interpersonal level, the Golden Rule, Kant's Formula of Universal Law, R. M. Hare's universal prescriptivism, and Rawls's veil of ignorance all require normative rules to respect **role symmetry (impartiality)** under permutation of agent identities. Our orbit factorization theorems (`full_role_invariance_iff_orbit_factorization`, `role_swap_full_invariance_orbit_factorization`) prove that a two-place normative admission rule $\mathrm{admission} : X \to U \to I \to I \to \mathrm{Prop}$ is invariant under the full permutation group $\mathrm{Equiv.Perm}(I)$ acting simultaneously on actor and recipient if and only if it factors through the canonical role-orbit projection $\mathrm{roleOrbitProjection}$; and on any finite role carrier $I$, **invariance under pairwise role swaps (transpositions) is necessary and sufficient for full permutation invariance**:
 
 $$
@@ -87,7 +91,33 @@ In political and legal philosophy, Wesley Newcomb Hohfeld (1919) analyzed claim-
 - **Audit-Log Enforceability of Hohfeldian Duty Violations (`violation_enforceability_criterion`)**: An exact log-based enforcer $\mathrm{enforcer} : \mathrm{Log} \to \mathrm{Bool}$ satisfying $\mathrm{violation} = \mathrm{enforcer} \circ \mathrm{auditLog}$ exists if and only if $\mathrm{violation}$ factors through $\mathrm{auditLog}$; whenever a compliant event and a violating event collide in the audit log, every enforcer errs on at least one of them;
 - **Hitting-Set Criterion for Rights Conflict Repair (`repair_hits_every_conflict_core`)**: Under a downward-closed satisfiability predicate $\mathrm{Satisfiable}$ on sets of rights, any successful amendment or exception set $\mathrm{modified}$ that restores satisfiability ($\mathrm{Satisfiable}(\mathrm{rights} \setminus \mathrm{modified})$) must intersect every unsatisfiable conflict core $\mathrm{core} \subseteq \mathrm{rights}$ ($(\mathrm{modified} \cap \mathrm{core}).\mathrm{Nonempty}$).
 
-In **social contract theory** (Hobbes, Locke, Rousseau, Rawls's *A Theory of Justice*, and Scanlon's *What We Owe to Each Other*), an institutional compact can be represented as an assumption–guarantee pair $(A, G)$: an implementation that honors a stronger compact $(A', G')$ under wider circumstances $A \subseteq A'$ and tighter guarantees $G' \subseteq G$ automatically fulfills the weaker compact $(A, G)$ (`strong_contract_refines_weak`):
+Before asking how contracts are refined, we should ask why a contract is needed at all. The state of nature in Chapters 13–17 of Hobbes's *Leviathan* (1651), and Hume's contrast in the *Treatise* (Book III, Part 2, Section 7) between two neighbours who can agree to drain a meadow and a thousand persons who can hardly do so, can both be written as an $n$-person public-goods game: each person decides whether to contribute; the cost $c$ of a contribution falls on the contributor alone, while the benefit $b$ it produces is shared equally among all $n$ people.
+
+::: {#thm-wphil-ch06-public-goods-dilemma-and-incentive-threshold .theorem lean="D5/S3/ConceptDynamics/DecisionValueScale/PublicGoodsDominanceWelfareContrast.public_goods_dominance_welfare_contrast D5/S3/ConceptDynamics/DecisionValue/ContributionIncentiveThreshold.contribution_incentive_threshold" title="The Public-Goods Dilemma and the Contribution Incentive Threshold"}
+Let $n \ge 2$, and let real numbers $b, c$ satisfy $c < b$ (contribution is socially beneficial) and $b / n < c$ (contribution is privately costly). For an action profile $a : \{1, \dots, n\} \to \mathrm{Bool}$ ($a_j = \mathrm{true}$ means that agent $j$ contributes) and a compensation $s \in \mathbb{R}$, let the utility of agent $i$ be
+
+$$u_i^{s}(a) := \frac{b}{n} \sum_{j=1}^{n} [a_j] - c\,[a_i] + s\,[a_i],$$
+
+where $[a_j]$ is $1$ if $a_j = \mathrm{true}$ and $0$ otherwise.
+
+1. **Free-riding dominance and the welfare contrast** (`public_goods_dominance_welfare_contrast`): Without compensation ($s = 0$),
+   - for every agent $i$ and every profile $a$, setting $a_i$ to noncontribution yields strictly higher utility than setting it to contribution;
+   - total welfare satisfies $\sum_i u_i^{0}(a) = (b - c) \sum_j [a_j]$;
+   - total welfare is maximized when everyone contributes;
+   - total welfare when everyone contributes strictly exceeds total welfare when no one contributes.
+2. **Contribution incentive threshold** (`contribution_incentive_threshold`):
+   - contribution is weakly dominant (for every $i$ and $a$, setting $a_i$ to contribution is no worse than setting it to noncontribution) if and only if $s \ge c - b / n$;
+   - if $s > c - b / n$, contribution is strictly dominant;
+   - $c - b / n$ is the least compensation that makes contribution weakly dominant.
+:::
+
+::: {.proof}
+With the others' actions fixed, switching agent $i$ from noncontribution to contribution changes $i$'s utility by $b / n - c + s$. For Clause 1, take $s = 0$: by $b / n < c$ the change is negative, so noncontribution is strictly dominant; summing over $i$, each contribution brings everyone together a benefit of $n \cdot (b / n) = b$ at a cost of $c$, so total welfare is $(b - c) \sum_j [a_j]$, which by $c < b$ is maximal under full contribution and strictly exceeds the value $0$ under zero contribution. For Clause 2, contribution is weakly dominant if and only if $b / n - c + s \ge 0$, strictly dominant when $b / n - c + s > 0$, and the least compensation achieving weak dominance is $c - b / n$. The full proof is checked by the Lean kernel.
+:::
+
+Clause 1 is the exact skeleton of the Hobbesian state of nature: the outcome when everyone pursues their own interest (no one contributes, total welfare $0$) is strictly worse than universal cooperation (total welfare $n(b - c)$), and the shortfall depends on no one's malice or irrationality, only on the structure "private costs, public benefits." Clause 2 states the minimal task of an enforcing institution: a net incentive of at least $c - b / n$ for each contributor makes contribution a dominant strategy (hand derivation: an equal fine on noncontributors has the same effect). Whether this incentive should be supplied by an absolute sovereign (Hobbes), a limited government (Locke), or the general will (Rousseau) is a normative choice outside the theorem (`MODEL`).
+
+Once a contract is needed, the question turns to its content. In **social contract theory** (Hobbes, Locke, Rousseau, Rawls's *A Theory of Justice*, and Scanlon's *What We Owe to Each Other*), an institutional compact can be represented as an assumption–guarantee pair $(A, G)$: an implementation that honors a stronger compact $(A', G')$ under wider circumstances $A \subseteq A'$ and tighter guarantees $G' \subseteq G$ automatically fulfills the weaker compact $(A, G)$ (`strong_contract_refines_weak`):
 
 $$
 (A \subseteq A' \land G' \subseteq G \land \forall i \in A',\ \mathrm{implementation}(i) \in G') \implies \forall i \in A,\ \mathrm{implementation}(i) \in G.
@@ -150,6 +180,6 @@ We work out two concrete finite examples illustrating Theorem [@thm-wphil-ch06-a
 ::: {#rem-wphil-ch06-kant-williams-nagel-rawls-pettit-literature .remark title="Historical Literature Positioning and Formal Evidence Boundaries"}
 This chapter anchors canonical arguments from Aristotle's *Nicomachean Ethics*, Hume's *Treatise of Human Nature* (1739), Kant's *Groundwork of the Metaphysics of Morals* (1785), Hohfeld's *Fundamental Legal Conceptions* (1919), Anscombe's *Intention* (1957), Davidson's "Actions, Reasons, and Causes" (1963), Rawls's *A Theory of Justice* (1971), Nozick's *Anarchy, State, and Utopia* (1974), Williams and Nagel's "Moral Luck" symposium (1976), Dworkin's *Taking Rights Seriously* (1977), Bratman's *Intention, Plans, and Practical Reason* (1987), Pettit's *Republicanism* (1997), and Scanlon's *What We Owe to Each Other* (1998) in Lean 4 kernel theorems. Regarding formal evidence boundaries:
 
-- First, six theorems—`external_prediction_compatible_with_reflective_autonomy`, `appended_record_shrinks_consistent_actions`, `finite_action_sequence_preserves_rights`, `strong_contract_refines_weak`, `verification_collision_contract_incomplete`, and `correct_challenge_blind_review_exists_iff_coverage`—carry an **empty axiom closure (`axioms = []`)**;
+- First, six theorems—`external_prediction_compatible_with_reflective_autonomy`, `appended_record_shrinks_consistent_actions`, `finite_action_sequence_preserves_rights`, `strong_contract_refines_weak`, `verification_collision_contract_incomplete`, and `correct_challenge_blind_review_exists_iff_coverage`—are structural statements about explicit models or given predicates. Their axiom dependence follows the ledger at the end of the book, which marks unrecorded declarations "axiom dependence unknown" (see [Appendix A](appendix-a.md));
 - Second, the role-orbit factorization theorems capture formal impartiality under identity relabeling, leaving substantive debates over which maxims can be willed without contradiction or how Rawls's difference principle weights worst-off positions to the specification of the admission predicate and guarantee set $G$. In the [Coda](coda.md), we synthesize all six chapters and examine the ultimate limits of self-referential governance, constitutional deadlock, and institutional capture.
 :::

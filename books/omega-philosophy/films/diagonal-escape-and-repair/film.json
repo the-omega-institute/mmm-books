@@ -1,0 +1,31 @@
+{
+  "title": "Diagonal Escape and Minimal Repair",
+  "title_zh": "对角逃逸与最小修复",
+  "summary": "A twist with no fixed point drives the diagonal out of every catalog, while a diagonal that some row catches lands on a fixed point; when a concept meets a carry witness, joining it with its next-step reading is the least repair. A two-by-two catalog and three moving states make chapter 3's Lean theorems concrete.",
+  "summary_zh": "没有不动点的扭转把对角线逐出一切目录，被某一行接住的对角线则着陆于不动点；当概念遇到进位见证时，把它与下一步读出联合起来，就是最小修复。一张 2×2 目录、三个流动的状态，把第三章的 Lean 定理算得一清二楚。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:27",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a twisted diagonal, sixteen catalogs, a carry witness, a synthesis",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree",
+    "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed",
+    "D5/S3/ConceptDynamics/Dialectics/MinimalDialecticalRepair.minimal_dialectical_repair",
+    "D5/S3/ConceptDynamics/Dialectics/OneStepClosureFivefoldEquivalence.one_step_closure_fivefold_equivalence"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-philosophy_diagonal-escape-and-repair_720p_narrated.mp4",
+    "cover": "omega-philosophy_diagonal-escape-and-repair_cover.jpg"
+  }
+}

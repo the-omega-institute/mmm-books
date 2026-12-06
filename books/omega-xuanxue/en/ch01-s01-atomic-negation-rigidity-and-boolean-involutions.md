@@ -102,6 +102,20 @@ Clauses (1) and (3) of Theorem `[@thm-xuan-ch01-s01-three-point-obstruction-and-
 - By clause (3), enlarging a two-element universe $\Omega_{\mathrm{old}} = \{0, 1\}$ by any non-empty exterior $\Omega_{\mathrm{new}} \setminus \Omega_{\mathrm{old}}$ immediately adjoins that exterior to the relative complement of $\{0\}$, destroying singleton complementation;
 - By clause (1), no flat set of three or more elements can support a global singleton-complementing negation. Consequently, to build larger state spaces while preserving exact binary opposition on every degree of freedom, the system must take **Cartesian products of binary factors** $\mathrm{Bool}^n \cong \mathbb{F}_2^n$, where each line coordinate independently carries its own two-mode atomic negation. This is the algebraic necessity behind the progression $2^1 \to 2^2 \to 2^3 \to 2^6$ from the Two Modes to the Four Images, Eight Trigrams, and Sixty-Four Hexagrams.
 
+Clause (2) only says that one flip never stays in place. If the exchange of Yin and Yang is read as a step-by-step evolution, we also want to know how many steps it takes to come back: two steps always suffice, and no shorter return is possible.
+
+::: {#thm-xuan-ch01-s01-boolean-flip-minimal-period-two .theorem lean="D5/S1/Dynamics/PeriodicOrbits/BooleanReversal.boolean_reversal_has_minimal_period_two" title="Exact Minimal Period Two of Boolean Flip Dynamics"}
+For every Boolean state $\mathrm{state} \in \mathrm{Bool}$, the minimal positive period of Boolean negation $\mathrm{Bool.not}$ at that point is exactly $2$:
+
+$$
+\operatorname{Function.minimalPeriod}(\mathrm{Bool.not},\, \mathrm{state}) = 2.
+$$
+:::
+
+::: proof
+Checking $\mathrm{state} \in \{\mathrm{false}, \mathrm{true}\}$ one by one gives $\mathrm{Bool.not}^{[2]}(\mathrm{state}) = \mathrm{state}$, so the point is $2$-periodic and its minimal period is positive. If the minimal period were $1$, the point would be a fixed point of $\mathrm{Bool.not}$, contradicting $\mathrm{Bool.not}(b) \neq b$. A positive minimal period that divides $2$ and is not $1$ must equal $2$. The full proof is checked by the Lean kernel.
+:::
+
 ---
 
 ## 1.1.4 Worked Example: Two-Point versus Three-Point Complements and Polarity Uniqueness
@@ -146,6 +160,6 @@ Among all self-maps on a two-point space, $\mathrm{boolFlip}$ is the unique fixe
 In the *Taijitu Shuo*, Zhou Dunyi wrote: "Taiji moves and generates Yang; when movement reaches its limit, it becomes still; in stillness it generates Yin; when stillness reaches its limit, it returns to movement. One movement and one stillness are each other's root; dividing into Yin and Yang, the Two Modes are established." Zhu Xi's commentary (*Taijitu Shuo Jie*) adds that movement and stillness have no fixed beginning, each serving in turn as host and guest. Our formal theorems make three structural layers of this classical argument completely explicit:
 
 1. **"Moving Generates Yang, Stillness Generates Yin" and Fixed-Point Freeness (`neg_ne`, `bool_flip_has_no_fixed_point`)**: Within the manifest binary carrier $\mathrm{Bool}$, no state can remain neutral or self-negating ($\neg\exists b \in \mathrm{Bool},\, b = !b$); every manifest state is committed to one pole or its opposite.
-2. **"Reaching Its Limit It Reverses; Each Is the Other's Root" and Automatic Involutivity (`involutive`)**: The negation of Yang is Yin and the negation of Yin returns to Yang ($\mathrm{neg}(\mathrm{neg}(x)) = x$). The Two Modes are not two independent substances, but the two mutually generating vertices of a single closed involution.
+2. **"Reaching Its Limit It Reverses; Each Is the Other's Root" and Automatic Involutivity (`involutive`)**: The negation of Yang is Yin and the negation of Yin returns to Yang ($\mathrm{neg}(\mathrm{neg}(x)) = x$). The Two Modes are not two independent substances, but the two mutually generating vertices of a single closed involution. By [@thm-xuan-ch01-s01-boolean-flip-minimal-period-two], the shortest return of this alternation takes exactly two beats.
 3. **"Dividing into Yin and Yang, the Two Modes Are Established" and Cardinality-Two Rigidity (`card_eq_two`, `no_singletonComplementing_of_three_distinct`)**: Because only a two-point set $\{t, s\}$ satisfies $\Omega \setminus \{t\} = \{s\}$, the duality of the Two Modes is not an arbitrary empirical convention, but the unique finite cardinality compatible with singleton relative complementation.
 :::

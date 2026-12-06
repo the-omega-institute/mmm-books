@@ -36,7 +36,7 @@ On any state carrier $X$ equipped with an atomic negation or an involutive self-
 
    $$\{x\}^c = \{\mathrm{neg}(x)\}.$$
 
-2. **Equivalence of pointwise truth reversal and orbit transversality** (`propFlip_iff_orbitTransversal`, axiom-free `[]`): For any self-map $f : X \to X$ and predicate $P : X \to \mathrm{Prop}$, $P$ reverses truth pointwise along $f$ if and only if its extension $\{x \in X \mid P(x)\}$ is an orbit transversal for $f$:
+2. **Equivalence of pointwise truth reversal and orbit transversality** (`propFlip_iff_orbitTransversal`): For any self-map $f : X \to X$ and predicate $P : X \to \mathrm{Prop}$, $P$ reverses truth pointwise along $f$ if and only if its extension $\{x \in X \mid P(x)\}$ is an orbit transversal for $f$:
 
    $$\mathrm{PropFlip}(f, P) \iff \mathrm{OrbitTransversal}\big(f, \{x \in X \mid P(x)\}\big).$$
 
@@ -63,7 +63,7 @@ We now establish the first-order De Morgan connective algebra, the additive law 
 ::: {.theorem #thm-wp-ch01-s01-demorgan-relative-negation-and-syllogistic-cuts title="De Morgan Syntactic Duality, Relative Complement Expansion, and Question-Algebra Syllogistic Duality" lean="D5/S3/ConceptDynamics/ZfcSyntax/FormulaOne.instDeMorgan D5/S3/ConceptDynamics/InvolutionLogic/RelativeNegation.relative_complement_expansion D5/S3/ConceptDynamics/DefinitionEscape/QuestionAlgebraDuality.effective_refinement_iff_question_inclusion D5/S3/ConceptDynamics/Refinement/RefinementTransitivity.refinement_transitive"}
 For first-order syntax, nested universes of discourse, and conceptual readout cuts, the following four theorems hold:
 
-1. **De Morgan connective algebra on first-order NNF semiformulas** (`FormulaOne.instDeMorgan`, axiom-free `[]`): The first-order semiformula type $\mathrm{Semiformula}(\mathcal{L}, \xi, n)$ carries a canonical `LogicalConnective.DeMorgan` instance in which syntactic negation satisfies the definitional De Morgan interchange laws:
+1. **De Morgan connective algebra on first-order NNF semiformulas** (`FormulaOne.instDeMorgan`): The first-order semiformula type $\mathrm{Semiformula}(\mathcal{L}, \xi, n)$ carries a canonical `LogicalConnective.DeMorgan` instance in which syntactic negation satisfies the definitional De Morgan interchange laws:
 
    $$\sim\top = \bot,\quad \sim\bot = \top,\quad \sim(\varphi \curlywedge \psi) = (\sim\varphi) \curlyvee (\sim\psi),\quad \sim(\varphi \curlyvee \psi) = (\sim\varphi) \curlywedge (\sim\psi),\quad (\varphi \to \psi) = (\sim\varphi) \curlyvee \psi.$$
 
@@ -75,7 +75,7 @@ For first-order syntax, nested universes of discourse, and conceptual readout cu
 
    $$\mathrm{EffectiveRefines}(q_{\mathrm{coarse}}, q_{\mathrm{fine}}) \iff \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{coarse}}) \subseteq \mathcal{Q}_{\mathrm{Bool}}(q_{\mathrm{fine}}).$$
 
-4. **Transitivity of syllogistic readout refinement** (`refinement_transitive`, axiom-free `[]`): For any three concept readouts $q : X \to \alpha$, $q' : X \to \beta$, and $q'' : X \to \gamma$ on $X$, if the middle readout $q'$ factors through the minor readout $q''$ ($\mathrm{Refines}(q', q'')$) and the major readout $q$ factors through the middle readout $q'$ ($\mathrm{Refines}(q, q')$), then the major readout $q$ factors directly through the minor readout $q''$:
+4. **Transitivity of syllogistic readout refinement** (`refinement_transitive`): For any three concept readouts $q : X \to \alpha$, $q' : X \to \beta$, and $q'' : X \to \gamma$ on $X$, if the middle readout $q'$ factors through the minor readout $q''$ ($\mathrm{Refines}(q', q'')$) and the major readout $q$ factors through the middle readout $q'$ ($\mathrm{Refines}(q, q')$), then the major readout $q$ factors directly through the minor readout $q''$:
 
    $$\mathrm{Refines}(q', q'') \land \mathrm{Refines}(q, q') \implies \mathrm{Refines}(q, q'').$$
 

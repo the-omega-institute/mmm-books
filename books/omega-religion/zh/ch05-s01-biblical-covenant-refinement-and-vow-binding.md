@@ -4,7 +4,7 @@
 
 在希伯来圣经传统中，“盟约（*berīt*，七十士译本译作 $\delta\iota\alpha\theta\acute{\eta}\kappa\eta$）”并非一次性的世俗商业互易，而是沿着救赎历史逐步扩展假设域、收紧内在保证集的单调契约精化序列：从《创世记》第 9 章面向一切受造活物的挪亚之约、第 15 与 17 章确立信靠谱系的亚伯拉罕之约、《出埃及记》第 19–24 章以石版十诫与会幕法度划定神圣共同体的西奈之约，一直推进到《耶利米书》31:31–34 所宣告的“新约”——“我要将我的律法放在他们里面，写在他们心上”。在中世纪经院神学中，托马斯·阿奎那（Thomas Aquinas）于《神学大全》（*Summa Theologiae* II-II, q. 88, a. 1–12）中对“誓愿（*votum*）”给出了严密的形式剖析：誓愿并非向神提供神所匮乏的信息，而是理性主体向神作出的“关乎更善之事（*de meliori bono*）”的自由承诺；正是通过将誓愿追加进自身的规范账本，主体将原本可做可不做的劝谕性善行转化为具有不可移动意志约束的义务（*ST* II-II, q. 88, a. 6）。在东方大乘佛教中，菩萨由发起“四弘誓愿（*praṇidhāna*）”到受持《梵网经》《瑜伽师地论·菩萨地》的三聚净戒（摄律仪戒、摄善法戒、饶益有情戒），同样展现出从有限不害向无尽众生境遇单调扩展的自约束轨迹。
 
-为什么阿奎那断言“凭誓愿行善比不立誓愿而行完全相同的外在善事具有更高的道德与宗教价值”（*ST* II-II, q. 88, a. 6）？为什么西奈石版的字面核验界面必然在《耶利米书》31:33 的内化新约面前显出未来义务不完备性？本节通过概念动力学中的契约精化、自约束单调性、承诺规范状态并以及非忠实界面不完备性定理，给出零公理内核验证的形式化解答。
+为什么阿奎那断言“凭誓愿行善比不立誓愿而行完全相同的外在善事具有更高的道德与宗教价值”（*ST* II-II, q. 88, a. 6）？为什么西奈石版的字面核验界面必然在《耶利米书》31:33 的内化新约面前显出未来义务不完备性？本节通过概念动力学中的契约精化、自约束单调性、承诺规范状态并以及非忠实界面不完备性定理，给出经 Lean 内核验证的形式化解答。
 
 ---
 
@@ -56,7 +56,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款对任意输入 $i \in A$，先由包含关系 $A \subseteq A'$ 推知 $i \in A'$，再调用强盟约履约假设得 $\mathrm{implementation}(i) \in G'$，最后由保证集收紧条件 $G' \subseteq G$ 得出 $\mathrm{implementation}(i) \in G$。第 (2) 款展开相容行动集的子集定义：对任意行动 $a \in \mathrm{consistentActions}(L \mathbin{+\!+} [r], x)$ 及原账本中的任意条目 $r_0 \in L$，由列表拼接成员关系 `List.mem_append_left` 知 $r_0 \in L \mathbin{+\!+} [r]$，从而 $\mathrm{compatible}(r_0, x, a)$ 成立，故 $a \in \mathrm{consistentActions}(L, x)$。第 (3) 款对有限行动列表 $\mathrm{actions}$ 作结构归纳：空列表 `[]` 作恒等映射，显然保持 $x \in S$；归纳步设首行动 $a$ 将 $x \in S$ 映为 $a(x) \in S$，再对剩余尾部列表应用归纳假设，即得复合序列终态仍属于 $S$。完整证明由 Lean 4 内核检查。
+第 (1) 款对任意输入 $i \in A$，先由包含关系 $A \subseteq A'$ 推知 $i \in A'$，再调用强盟约履约假设得 $\mathrm{implementation}(i) \in G'$，最后由保证集收紧条件 $G' \subseteq G$ 得出 $\mathrm{implementation}(i) \in G$。第 (2) 款展开相容行动集的子集定义：对任意行动 $a \in \mathrm{consistentActions}(L \mathbin{+\!+} [r], x)$ 及原账本中的任意条目 $r_0 \in L$，由列表拼接成员关系 `List.mem_append_left` 知 $r_0 \in L \mathbin{+\!+} [r]$，从而 $\mathrm{compatible}(r_0, x, a)$ 成立，故 $a \in \mathrm{consistentActions}(L, x)$。第 (3) 款对有限行动列表 $\mathrm{actions}$ 作结构归纳：空列表 `[]` 作恒等映射，显然保持 $x \in S$；归纳步设首行动 $a$ 将 $x \in S$ 映为 $a(x) \in S$，再对剩余尾部列表应用归纳假设，即得复合序列终态仍属于 $S$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -88,7 +88,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款采用反证法：若存在 $\mathrm{statePermissions}$ 使得 $\mathrm{committedPermissions} = \mathrm{statePermissions} \circ \mathrm{endpoint}$，则在 $h_1, h_2$ 处代入 $\mathrm{endpoint}(h_1) = \mathrm{endpoint}(h_2)$ 立即推出 $\mathrm{committedPermissions}(h_1) = \mathrm{committedPermissions}(h_2)$，与假设 $\mathrm{committedPermissions}(h_1) \neq \mathrm{committedPermissions}(h_2)$ 矛盾。第 (2) 款直接由概念并的泛映射性质 `concept_join_universal` 给出。第 (3) 款同样取满足 $\mathrm{endpoint}(p_1) = \mathrm{endpoint}(p_2)$ 而 $\mathrm{evaluation}(p_1) \neq \mathrm{evaluation}(p_2)$ 的见证对 $(p_1, p_2)$，若存在因子映射 $\mathrm{outcomeEvaluation}$ 使 $\mathrm{evaluation} = \mathrm{outcomeEvaluation} \circ \mathrm{endpoint}$，两边在 $p_1, p_2$ 求值将导出 $\mathrm{evaluation}(p_1) = \mathrm{evaluation}(p_2)$ 的矛盾。完整证明由 Lean 4 内核检查。
+第 (1) 款采用反证法：若存在 $\mathrm{statePermissions}$ 使得 $\mathrm{committedPermissions} = \mathrm{statePermissions} \circ \mathrm{endpoint}$，则在 $h_1, h_2$ 处代入 $\mathrm{endpoint}(h_1) = \mathrm{endpoint}(h_2)$ 立即推出 $\mathrm{committedPermissions}(h_1) = \mathrm{committedPermissions}(h_2)$，与假设 $\mathrm{committedPermissions}(h_1) \neq \mathrm{committedPermissions}(h_2)$ 矛盾。第 (2) 款直接由概念并的泛映射性质 `concept_join_universal` 给出。第 (3) 款同样取满足 $\mathrm{endpoint}(p_1) = \mathrm{endpoint}(p_2)$ 而 $\mathrm{evaluation}(p_1) \neq \mathrm{evaluation}(p_2)$ 的见证对 $(p_1, p_2)$，若存在因子映射 $\mathrm{outcomeEvaluation}$ 使 $\mathrm{evaluation} = \mathrm{outcomeEvaluation} \circ \mathrm{endpoint}$，两边在 $p_1, p_2$ 求值将导出 $\mathrm{evaluation}(p_1) = \mathrm{evaluation}(p_2)$ 的矛盾。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -118,7 +118,7 @@
 :::
 
 ::: {.proof}
-第 (1) 款由非单射假设提取 $x \neq y$ 且 $\mathrm{interface}(x) = \mathrm{interface}(y)$，此时碰撞分离义务 $\mathrm{collisionObligation}(x)$ 在 $x$ 处取 $\mathrm{true}$、在 $y$ 处取 $\mathrm{false}$，代入披露缺陷引理 `informed_disclosure_defect` 即证任何通过 $\mathrm{interface}$ 的分解均不可能。第 (2) 款对任意满足 $\mathrm{interface}(x) = \mathrm{interface}(y)$ 的点对，若 $x \neq y$ 则与 $\mathrm{collisionObligation}(x)$ 可分解矛盾，故必有 $x = y$。第 (3) 款对存在性量词作反证：若存在满足 $\mathrm{Refines}(\mathrm{system}, \mathrm{history})$ 且 $\mathrm{system} = \mathrm{currentConsent}$ 的系统，将等式代入精化谓词即得 $\mathrm{Refines}(\mathrm{currentConsent}, \mathrm{history})$，与前提 $\neg\mathrm{Refines}(\mathrm{currentConsent}, \mathrm{history})$ 直接矛盾。完整证明由 Lean 4 内核检查。
+第 (1) 款由非单射假设提取 $x \neq y$ 且 $\mathrm{interface}(x) = \mathrm{interface}(y)$，此时碰撞分离义务 $\mathrm{collisionObligation}(x)$ 在 $x$ 处取 $\mathrm{true}$、在 $y$ 处取 $\mathrm{false}$，代入披露缺陷引理 `informed_disclosure_defect` 即证任何通过 $\mathrm{interface}$ 的分解均不可能。第 (2) 款对任意满足 $\mathrm{interface}(x) = \mathrm{interface}(y)$ 的点对，若 $x \neq y$ 则与 $\mathrm{collisionObligation}(x)$ 可分解矛盾，故必有 $x = y$。第 (3) 款对存在性量词作反证：若存在满足 $\mathrm{Refines}(\mathrm{system}, \mathrm{history})$ 且 $\mathrm{system} = \mathrm{currentConsent}$ 的系统，将等式代入精化谓词即得 $\mathrm{Refines}(\mathrm{currentConsent}, \mathrm{history})$，与前提 $\neg\mathrm{Refines}(\mathrm{currentConsent}, \mathrm{history})$ 直接矛盾。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -161,7 +161,7 @@ $$
 
 1. **希伯来圣经盟约传统（*Berīt*）的内化轨迹**：希伯来圣经中的盟约从西奈法典（《出埃及记》19–24 章、《申命记》5–6 章）演进至先知文献对“徒具外在献祭仪文而内心背约”的批判（《以赛亚书》1:11–17、《阿摩司书》5:21–24），最终在《耶利米书》31:31–34 与《以西结书》36:26–27 达到“将律法写在心上”的内化高峰。[@thm-rel-ch05-s01-interface-incompleteness-and-consent-limit]（第 (1)–(2) 款）将这一先知神学洞察精确表述为：非单射的外在礼仪界面对未来碰撞分离义务必然是不完备的，完备的盟约界面要求对内在心志状态的单射忠实性。
 2. **阿奎那《神学大全》誓愿神学（*Votum*）**：托马斯·阿奎那在 *Summa Theologiae* II-II, q. 88 中系统论述了誓愿的本质（a. 1–2）、约束力来源（a. 3）以及为何立誓行善优于无誓行善（a. 6）。阿奎那指出，立誓不仅奉献了当下的单次行为（如果实），更将主体未来的意志自由固定在善的方向上（如连果树一并奉献）。[@thm-rel-ch05-s01-monotone-refinement-and-vow-ledger]（第 (2) 款）与 [@thm-rel-ch05-s01-normative-join-and-history-irreducibility]（第 (1)–(2) 款）严格刻画了这一“连同未来许可策略集一并收缩并入规范状态”的数学机制。
-3. **大乘佛教誓愿（*Praṇidhāna*）与模型边界**：大乘佛教的总愿（四弘誓愿）与别愿（如阿弥陀佛四十八愿、普贤十大愿王）通过扩展假设域 $A \subseteq A'$ 与收紧保证集 $G' \subseteq G$，实现了从自求解脱向普度众生的单调契约精化。在 Lean 4 形式化内核中，`strong_contract_refines_weak`、`appended_record_shrinks_consistent_actions`、`finite_action_sequence_preserves_rights`、`commitment_normative_state_join`、`history_sensitive_evaluation_not_outcome_reducible`、`nonfaithful_interface_future_incomplete` 与 `current_consent_not_history_only` 均为无公理依赖的集合论与概念动力学定理；将其阐释为圣经盟约、经院誓愿与菩萨戒律的结构比较，属于显式声明的形式神学模型（**MODEL**）。
+3. **大乘佛教誓愿（*Praṇidhāna*）与模型边界**：大乘佛教的总愿（四弘誓愿）与别愿（如阿弥陀佛四十八愿、普贤十大愿王）通过扩展假设域 $A \subseteq A'$ 与收紧保证集 $G' \subseteq G$，实现了从自求解脱向普度众生的单调契约精化。在 Lean 4 形式化内核中，`strong_contract_refines_weak`、`appended_record_shrinks_consistent_actions`、`finite_action_sequence_preserves_rights`、`commitment_normative_state_join`、`history_sensitive_evaluation_not_outcome_reducible`、`nonfaithful_interface_future_incomplete` 与 `current_consent_not_history_only` 均为经 Lean 内核检查的集合论与概念动力学定理；将其阐释为圣经盟约、经院誓愿与菩萨戒律的结构比较，属于显式声明的形式神学模型（**MODEL**）。
 
 :::
 

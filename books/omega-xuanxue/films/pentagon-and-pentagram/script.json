@@ -1,0 +1,44 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen"},
+  "music": {"bpm": 72, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "FIVE PHASES", "lead": 1.8, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["The five phases, wood, fire, earth, metal and water, are tied together by two cycles: one feeds, one overcomes.", "五行木、火、土、金、水，由两条循环连在一起：一条相生，一条相克。"],
+      ["Number the phases zero to four in the order of feeding, and both cycles become arithmetic mod five.", "按相生次序把五行编号为 0 到 4，两条循环就都成了模 5 的算术。"]
+    ]},
+    {"id": "cycles", "name": "PENTAGON AND STAR", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.5, 0.2, 0.3], "lines": [
+      ["Feeding adds one: wood feeds fire, fire feeds earth, and so around the pentagon.", "相生就是加一：木生火，火生土，如此绕五边形一周。"],
+      ["Overcoming adds two: wood overcomes earth, earth overcomes water, and so around the star.", "相克就是加二：木克土，土克水，如此绕五角星一周。"],
+      ["Between them they use each of the ten pairs of phases exactly once: five sides and five diagonals.", "两者合起来，十对五行恰好各用一次：五条边，五条对角线。"]
+    ]},
+    {"id": "relabel", "name": "RELABEL", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Now relabel each phase by doubling its number mod five.", "现在把每个相位的编号乘以 2 再模 5，重新标号。"],
+      ["Read in the new labels, the pentagon runs zero, two, four, one, three: exactly the star.", "用新标号读五边形，依次是 0、2、4、1、3：恰好就是五角星。"],
+      ["In symbols: undo the doubling, add one, double again, and you have added two. The two cycles are conjugate.", "写成公式：先撤销加倍，加一，再加倍，结果就是加二。两条循环彼此共轭。"]
+    ], "cues": [{"line": 1, "at": 4.2, "kind": "impact"}]},
+    {"id": "order", "name": "ORDER FIVE", "lead": 0.5, "tail": 0.7, "music": [0.9, 0.7, 0.8, 0.5, 0.5], "lines": [
+      ["Adding one reaches every phase and first returns after exactly five steps. Lean proves both facts mod any m.", "加一走遍五个相位，第五步才首次回到起点；Lean 对任意模数 m 都证明了。"],
+      ["Doubling carries step one to two, then four, then three, so every nonzero step also has order five.", "加倍把步长 1 依次变成 2、4、3，所以每个非零步长的阶也都是 5。"],
+      ["Mod six this fails: step two returns after three steps and never reaches an odd number.", "模 6 时就不成立了：步长 2 走三步便回来，永远到不了奇数。"]
+    ], "cues": [{"line": 0, "at": 4.6, "kind": "stamp"}]},
+    {"id": "fixed", "name": "NO FIXED PHASE", "lead": 0.5, "tail": 0.7, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
+      ["Multiplying by two, three or four moves every phase except zero.", "乘 2、乘 3 或乘 4，都移动除 0 以外的每个相位。"],
+      ["Lean proves the general rule: in a group of prime order, an automorphism other than the identity fixes only the identity.", "Lean 证明了一般规律：在素数阶群中，非恒等的自同构只固定单位元。"],
+      ["Mod six, multiplying by five also fixes three, because six is not prime.", "模 6 时，乘 5 还会固定 3，因为 6 不是素数。"]
+    ], "cues": [{"line": 1, "at": 3.0, "kind": "stamp"}]},
+    {"id": "strip", "name": "PEEL THE PRIMES", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.9, 0.6, 0.5], "lines": [
+      ["To find an exact period, start from any return time and divide out a prime while the element still returns.", "要求精确周期：从任一回归时刻出发，只要元素仍能回归，就除去一个素因子。"],
+      ["Take twelve in a cycle of sixty. Sixty, thirty, fifteen and five all bring it back to zero, but one does not, so its order is five.", "在六十步的循环中取 12：60、30、15、5 都使它回到 0，而 1 不行，所以它的阶是 5。"],
+      ["Lean proves that when the list of primes covers every prime factor, the peeling always stops at the exact order.", "Lean 证明：只要素数清单覆盖全部素因子，剥离必定恰好停在精确的阶上。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "stamp"}]},
+    {"id": "model", "name": "READING", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.5, 0.4, 0.2, 0.2], "lines": [
+      ["Zero is wood only because we started there, and the meanings of feeding and overcoming belong to the tradition, not to the theorems.", "0 是木，只因我们从木开始数；相生相克的种种含义属于传统，而不属于定理。"],
+      ["What is proved is the arithmetic: one cycle of five, seen in two ways.", "被证明的是算术：同一个五阶循环，两种看法。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency. Chapter three.", "《阴阳对合、周易超立方、干支余数与知命立命》· 第三章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

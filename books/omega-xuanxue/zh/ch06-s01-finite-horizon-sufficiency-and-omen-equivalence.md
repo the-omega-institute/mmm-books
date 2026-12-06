@@ -87,6 +87,21 @@
 
 由表可见：哪怕把符号接口扩展到四柱八字的数十万个等价类，只要现实世界的状态空间 $X$ 严格大于盘面像集 $|\mathrm{Im}(D)|$，观察等价核 $\ker(D)$ 的每一个纤维内部就必然包含大量盘面完全相同而真实轨迹迥异的微观状态——这就是为什么古今“同年同月同日同时生人”在盘面读出 $D$ 上处于同一等价核纤维，而任何越出 $\ker(D)$ 常值范围的个体命运差异都绝对不可能单靠盘面符号推导出来。
 
+这一判断可以落实为一个关于断语错误的下界。设两个真实状态落在同一个盘面纤维里，却分属一吉一凶。无论断法如何精巧，只要它只看盘面，就必须对这两个状态给出同一断语，于是至少错一个；而且这个下界无法再改进，常值断语恰好只错一个。
+
+::: {.theorem #thm-xuan-ch06-s01-mixed-fiber-decision-error title="混合证据纤维上的零错误不可能定理与误差下界紧性" lean="D5/S3/ConceptDynamics/Decision/MixedFiberZeroErrorImpossible.mixed_fiber_zero_error_impossible D5/S3/ConceptDynamics/Decision/MixedFiberZeroErrorImpossible.mixed_fiber_error_bound_is_tight"}
+设 $\mathrm{evidence} : \mathrm{State} \to \mathrm{Evidence}$ 为证据读出，$\mathrm{label} : \mathrm{State} \to \mathrm{Bool}$ 为真实标签。若状态 $x, y$ 满足 $\mathrm{evidence}(x) = \mathrm{evidence}(y)$、$\mathrm{label}(x) = \mathrm{true}$ 且 $\mathrm{label}(y) = \mathrm{false}$，则：
+
+1. **零错误不可能（`mixed_fiber_zero_error_impossible`）**：对每一条只依赖证据的确定性判定规则 $\mathrm{decide} : \mathrm{Evidence} \to \mathrm{Bool}$，都有 $\mathrm{decide}(\mathrm{evidence}(x)) \neq \mathrm{label}(x)$ 或 $\mathrm{decide}(\mathrm{evidence}(y)) \neq \mathrm{label}(y)$。
+2. **误差下界紧（`mixed_fiber_error_bound_is_tight`）**：记 $\mathrm{pairErrorCount}(\mathrm{decide}; x, y)$ 为规则在 $x$ 与 $y$ 上的出错次数之和，则对每条规则都有 $1 \le \mathrm{pairErrorCount}(\mathrm{decide}; x, y)$，并且存在一条规则使 $\mathrm{pairErrorCount}(\mathrm{decide}; x, y) = 1$。
+:::
+
+::: {.proof}
+因证据相同，规则在两点给出同一个布尔值 $\mathrm{decide}(\mathrm{evidence}(x)) = \mathrm{decide}(\mathrm{evidence}(y))$。若它在 $x$ 处正确，该值为 $\mathrm{true}$，在 $y$ 处便与 $\mathrm{false}$ 不符；否则它在 $x$ 处已错。紧性由常值规则见证：恒判 $\mathrm{true}$ 的规则在 $x$ 处正确、在 $y$ 处出错，恰错一次。完整证明由 Lean 内核检查。
+:::
+
+套用于上表：同一八字纤维里只要既有发达者也有困顿者，任何仅凭八字的吉凶断法都至少断错其中一人。这不是推步者功力不足，而是盘面接口本身的信息上限。
+
 ---
 
 ## 6.1.3 有限算力下的解卦瓶颈：资源单调受限知识与语义—资源分离定理

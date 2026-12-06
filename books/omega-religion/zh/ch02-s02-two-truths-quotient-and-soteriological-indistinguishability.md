@@ -73,7 +73,7 @@ $$
 :::
 
 ::: {.proof}
-在 `refinement_shrinks_indistinguishability` 中，展开 $\operatorname{Refines}(q_C, q_D)$ 取因子 $\mathrm{factor} : D \to C$ 满足 $q_C = \mathrm{factor} \circ q_D$，由 `congrFun` 与 `congrArg factor sameFineReadout` 立即得到 $q_C(x) = \mathrm{factor}(q_D(x)) = \mathrm{factor}(q_D(y)) = q_C(y)$（零公理）。
+在 `refinement_shrinks_indistinguishability` 中，展开 $\operatorname{Refines}(q_C, q_D)$ 取因子 $\mathrm{factor} : D \to C$ 满足 $q_C = \mathrm{factor} \circ q_D$，由 `congrFun` 与 `congrArg factor sameFineReadout` 立即得到 $q_C(x) = \mathrm{factor}(q_D(x)) = \mathrm{factor}(q_D(y)) = q_C(y)$。
 
 在 `realized_image_unique_factorization_iff_reverse_kernel` 中，将 $\operatorname{Set.rangeFactorization}(q)$ 与 $\operatorname{Set.rangeFactorization}(r)$ 包装为满射有效概念 `qEffective` 与 `rEffective`（由 `Set.rangeFactorization_surjective` 证其满射性），调用 `effective_refines_iff_reverse_kernel` 并利用 `Set.rangeFactorization_eq_rangeFactorization_iff` 识别值域分解核与原读出核，即得存在性等价于 $\operatorname{Setoid.ker}(r) \le \operatorname{Setoid.ker}(q)$；至于因子映射的唯一性，由 $\operatorname{Set.rangeFactorization}(r)$ 的满射性对任意像点取原像 $x \in X$ 即可逐点固定因子值。完整证明由 Lean 内核检查。
 :::
@@ -93,9 +93,9 @@ $$
 :::
 
 ::: {.proof}
-在 `target_family_minimal_quotient` 中，对每个指标 $i$ 用 `Quotient.lift (targets i)` 构造商下沉映射 $\mathrm{descend}$，并由 `Quotient.inductionOn` 证明唯一性；若 $\mathrm{readout}(x) = \mathrm{readout}(y)$，则由充分性假设 $\mathrm{targets}(i) = f_i \circ \mathrm{readout}$ 知每个目标分量皆相等，故 $(x, y) \in \operatorname{Setoid.ker}(\mathrm{profile})$，再由 `Quotient.sound` 得 $(x, y) \in \operatorname{Setoid.ker}(\mathrm{projection})$（零公理）。
+在 `target_family_minimal_quotient` 中，对每个指标 $i$ 用 `Quotient.lift (targets i)` 构造商下沉映射 $\mathrm{descend}$，并由 `Quotient.inductionOn` 证明唯一性；若 $\mathrm{readout}(x) = \mathrm{readout}(y)$，则由充分性假设 $\mathrm{targets}(i) = f_i \circ \mathrm{readout}$ 知每个目标分量皆相等，故 $(x, y) \in \operatorname{Setoid.ker}(\mathrm{profile})$，再由 `Quotient.sound` 得 $(x, y) \in \operatorname{Setoid.ker}(\mathrm{projection})$。
 
-在 `target_family_minimal_quotient` 的基础上，`task_identity_global_identity_criterion` 的第一部分由 `Quotient.exact`、`Quotient.sound` 与 `Setoid.injective_iff_ker_bot` 直接给出；第二部分调用 `constant_concept_family_not_jointly_faithful` 在 $\mathrm{Bool}$ 上的常值目标见证，证明 $\mathrm{false} \neq \mathrm{true}$ 在任务商中合并为同一类（零公理）。完整证明由 Lean 内核检查。
+在 `target_family_minimal_quotient` 的基础上，`task_identity_global_identity_criterion` 的第一部分由 `Quotient.exact`、`Quotient.sound` 与 `Setoid.injective_iff_ker_bot` 直接给出；第二部分调用 `constant_concept_family_not_jointly_faithful` 在 $\mathrm{Bool}$ 上的常值目标见证，证明 $\mathrm{false} \neq \mathrm{true}$ 在任务商中合并为同一类。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-rel-ch02-s02-control-refines-passive-and-universal-minimality title="主动控制同一性精化被动读出定理、反向失败反例与全控制商泛极小定理" lean="D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.control_identity_refines_passive D5/S3/ConceptDynamics/Control/ControlIdentityRefinesPassive.reverse_control_refinement_can_fail D5/S3/ConceptDynamics/Control/ControlQuotientUniversalMinimality.control_quotient_universal_minimality"}

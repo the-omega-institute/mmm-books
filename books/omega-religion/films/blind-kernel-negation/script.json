@@ -1,0 +1,40 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Nagarjuna": "Nah-gar-joo-nuh", "Dionysius": "Dye-oh-nish-ee-us", "Laozi": "Lao-dzuh", "Dao": "Dow", "tau": "tow"},
+  "music": {"bpm": 76, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "INEFFABLE", "lead": 1.6, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["The Blind Kernel and the Negative Way.", "盲核与否定之路。"],
+      ["Dionysius sets God beyond every assertion and denial; Nagarjuna sets aside all four corners; Laozi says the Dao that can be spoken is not the constant Dao.", "伪狄奥尼修斯说上帝超越一切肯定与否定；龙树遣除四句；老子说：道可道，非常道。"],
+      ["Chapter four turns this into a precise question: when can no list of affirmations ever pin down a distinction?", "第四章把它化成一个精确的问题：什么时候，任何一组肯定谓词都无法确定某个区分？"]
+    ]},
+    {"id": "states", "name": "FOUR STATES", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Take four states, a and b: a is a visible layer of form, b a hidden direction.", "取四个状态 (a, b)：a 是可见的形相层级，b 是隐藏的方向。"],
+      ["The involution tau keeps a and flips b; applied twice, it returns every state.", "对合 τ 保持 a、翻转 b；做两次，每个状态都回到原处。"],
+      ["The target is b itself, the one distinction we want to name.", "目标区分就是 b 本身：我们想要说出的那一个区分。"]
+    ]},
+    {"id": "lexicon", "name": "AFFIRMATIONS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.7, 0.3, 0.3], "lines": [
+      ["The affirmative vocabulary has four predicates, and each of them reads only the visible layer a.", "肯定词库有四个谓词，每一个都只读可见层 a。"],
+      ["So every predicate gives the same answer on x and on tau of x: the whole vocabulary hides the involution.", "于是每个谓词在 x 与 τ(x) 上给出同一答案：整个词库都隐藏了这个对合。"]
+    ]},
+    {"id": "residual", "name": "BLIND RESIDUAL", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
+      ["Now check all sixteen ordered pairs. Four of them agree on every predicate, yet differ on the target.", "现在逐一检查全部十六个有序对：其中四对在每个谓词上都相同，目标却不同。"],
+      ["They form the blind residual: the defect of the baseline, cut down to the common kernel of the vocabulary.", "它们构成盲残差：基线的缺陷关系与词库共同核的交集。"],
+      ["Lean proves that a nonempty blind residual stops every finite selection, and every sub-vocabulary, from recovering the target.", "Lean 证明：盲残差一旦非空，任何有限选择、任何子词库都无法恢复目标。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "chime"}]},
+    {"id": "escape", "name": "NEGATION", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Negating inside the old vocabulary does not help: every readout in its closure still hides tau.", "在旧词库内部取否定无济于事：它的语义闭包里的每个读出仍然隐藏 τ。"],
+      ["Instead, add a candidate that tau flips, such as a exclusive-or b.", "出路是加入一个被 τ 翻转的候选谓词，例如 a 异或 b。"],
+      ["Lean proves the structured negation chain: the blind residual is nonempty, the candidate separates it, and the candidate escapes the closure.", "Lean 证明结构化否定链：盲残差非空，候选谓词将其分离，并逃出语义闭包。"]
+    ], "cues": [{"line": 1, "at": 2.2, "kind": "chime"}]},
+    {"id": "reading", "name": "VIA NEGATIVA", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.4, 0.4, 0.1, 0.2], "lines": [
+      ["Read as a model, ineffability is not a refusal of logic, but a symmetry the whole vocabulary cannot see.", "作为模型来读，不可言说并不是拒绝逻辑，而是整个词库看不见的一种对称。"],
+      ["And the negative way is not a complement taken inside the old names, but a new direction that breaks that symmetry.", "否定之路也不是在旧名相内部取补集，而是引入一个打破这种对称的新方向。"],
+      ["That reading is an interpretation, not a theorem; each tradition still speaks in its own terms.", "这一读法是诠释，不是定理；各个传统仍以各自的语言言说。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration, chapter four.", "《缘起、二谛、否定神学与盟约复原》· 第四章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Aquinas": "Uh-kwine-us", "bodhisattva": "bo-dee-sut-vuh"},
+  "music": {"bpm": 78, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "COVENANT", "lead": 1.6, "tail": 0.6, "music": [1.0, 0.3, 0.2, 0.0, 0.1], "lines": [
+      ["Letter, Spirit, and the Chain of Witness.", "仪文、心印与见证链。"],
+      ["Covenants and vows bind communities across generations, from Jeremiah's new covenant and the vows of Aquinas to the bodhisattva's endless vow.", "盟约与誓愿跨越世代约束着共同体：从耶利米的新约、阿奎那论誓愿，到菩萨无尽的大愿。"]
+    ]},
+    {"id": "vow", "name": "REFINEMENT", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Model a vow as a contract: whenever its assumption holds, the deed must land inside its guarantee.", "把誓愿建模为契约：只要假设成立，行动就必须落在保证之内。"],
+      ["Widen the assumption, tighten the guarantee, and Lean proves the stronger vow keeps every promise of the weaker one.", "放宽假设、收紧保证；Lean 证明：更强的誓愿守住了较弱誓愿的每一项承诺。"]
+    ], "cues": [{"line": 1, "at": 3.2, "kind": "chime"}]},
+    {"id": "states", "name": "THE RITE", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.6, 0.6, 0.2, 0.2], "lines": [
+      ["Now take four states. The first coordinate is outward conformity to the rite; the second is inward sincerity.", "现在取四个状态：第一坐标是外在合乎礼仪，第二坐标是内在诚意。"],
+      ["The ritual interface reads only the first coordinate, so one-one and one-zero look the same from outside.", "礼仪界面只读第一坐标，所以 (1,1) 与 (1,0) 从外面看完全一样。"]
+    ]},
+    {"id": "contracts", "name": "CONTRACTS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.8, 0.6, 0.5], "lines": [
+      ["A contract that reads only the rite is a map from zero-or-one to zero-or-one, and there are exactly four.", "只读礼仪的契约是从 {0,1} 到 {0,1} 的映射，恰好有四个。"],
+      ["Check them on all four states: every one of them misjudges someone's sincerity.", "在四个状态上逐一检查：每一个都会误判某个状态的诚意。"],
+      ["Lean proves the general law: one collision with different obligations, and no contract on the verification can implement them.", "Lean 证明一般规律：只要有一对核验相同而义务不同，就没有任何只依赖核验的契约能实现这些义务。"]
+    ], "cues": [{"line": 2, "at": 3.0, "kind": "chime"}]},
+    {"id": "chain", "name": "WITNESS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["Now pass a testimony down a chain. The first record keeps the whole state; the later summary keeps only the rite.", "现在让见证沿链传递：第一份记录保存完整状态，后来的简报只保留礼仪。"],
+      ["The scope, the outward lineage, still factors through the summary. The target, the inner seal, does not.", "范围，即外在的传承谱系，仍可经由简报恢复；目标，即内在的心印，却不能。"],
+      ["Lean proves that a target factors through a report exactly when it is constant on the report's fibers, and that this very chain loses it.", "Lean 证明：目标能经由报告恢复，当且仅当它在报告的每条纤维上恒定；而这条链恰好把它丢失了。"]
+    ]},
+    {"id": "reading", "name": "LETTER AND SPIRIT", "lead": 0.5, "tail": 0.8, "music": [0.9, 0.4, 0.4, 0.1, 0.2], "lines": [
+      ["Read as a model: Paul's letter that kills and spirit that gives life, and the Buddha's raft, to be set down once the river is crossed.", "作为模型来读：保罗说字句叫人死、精意叫人活；佛陀说法如筏，渡河之后应当舍下。"],
+      ["Both say the letter cannot carry the spirit alone. That reading is ours; the theorems speak only of maps and fibers.", "二者都在说：字句不能独自承载精意。这是本书的诠释；定理本身只关于映射与纤维。"]
+    ]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Dependent Origination, Two Truths, Apophatic Theology, and Covenantal Restoration, chapter five.", "《缘起、二谛、否定神学与盟约复原》· 第五章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

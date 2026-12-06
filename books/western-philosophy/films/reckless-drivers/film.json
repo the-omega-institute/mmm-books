@@ -1,0 +1,29 @@
+{
+  "title": "Two Reckless Drivers: Moral Luck and the Fair Quotient",
+  "title_zh": "两个鲁莽司机：道德运气与公正商",
+  "summary": "Three drivers, two readouts: two equally reckless drivers receive different verdicts, so the control principle fails; the Lean theorems of chapter 6 state when it holds and give the finest coarsening of the verdicts that obeys it.",
+  "summary_zh": "三位司机、两个读出：同样鲁莽的两位司机得到不同评价，控制原则因此失效；第六章的 Lean 定理刻画它何时成立，并给出满足它的最精细评价粗化。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:59",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · three driving cases, a control and verdict table, the fair quotient",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff",
+    "D5/S3/ConceptDynamics/MoralLuck/MaximalControlCompatibleEvaluation.maximal_control_compatible_evaluation"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_reckless-drivers_720p_narrated.mp4",
+    "cover": "western-philosophy_reckless-drivers_cover.jpg"
+  }
+}

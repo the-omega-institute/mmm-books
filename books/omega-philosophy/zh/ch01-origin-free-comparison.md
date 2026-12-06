@@ -6,6 +6,10 @@
 
 1715 年至 1716 年，莱布尼茨（G. W. Leibniz）在与牛顿学派代表克拉克（Samuel Clarke）的通信中提出了一个直击形而上学根基的思想实验：假设空间是一个独立于事物之外的绝对容器，带有某个特权原点 $a_0$；若上帝将宇宙中的全部事物同时向右平移三尺，一切事物之间的相对位置差 $x - y$ 均保持不变。莱布尼茨指出，由于任何内部观察者所能获取的读出都在整体平移下保持不变，这两个被假定具有不同“绝对原点”的世界在一切可能经验与概念判断上完全不可分辨。而在战国时期的中国哲学中，后期墨家在《墨经》（《墨子·经上》《经说上》）中探讨“同异交得”与测量标准“法”时，同样发现一切比较（“比”）都必须通过具体的读出标准（如圆规之于圆、矩尺之于方）在对象之间划出同异边界，而不存在脱离一切比度标准的空洞异同。
 
+::: {.film src="cuts-without-origin"}
+动画：把数轴整体平移 $3$，任何平移不变的单点读出都分不清两个世界，数对之差 $x - y$ 却保持不变；四个两比特状态被两把刀各切成两根纤维，联合切分取两核之交，共同粗化则把四个状态串成一条链（[@thm-phil-ch01-no-absolute-origin-and-cut-kernel]、[@thm-phil-ch01-concept-fiber-and-universal-join]）。
+:::
+
 本章将莱布尼茨的关系位置论证与墨家的比度分类思想引入形式概念动力学（Formal Concept Dynamics）。我们将首先严格证明：在任何具有非平凡传递对称作用（如整体平移群作用）的原点空间上，一切对称不变的内部读出必然退化为常值函数，既不存在左逆解码器，也不存在复制任意原点的内部过程（`no_absolute_origin_reconstruction`）。随后，我们将建立 **C-IRPT**（概念—界面—余量—过程—拓扑）架构的四角色核（`CUT`、`FLOW`、`ADMIT`、`ANCHOR`）及其商切分正规形（`cutKernel_relation_iff`、`quotient_cut_kernel_normal_form`），并证明依值概念纤维分解（`concept_fiber_decomposition`）、乘积读出的泛最小共同精化（`concept_join_universal`）以及有效概念类与等价关系格的序对偶定理（`concept_kernel_order_duality`）。
 
 ---
@@ -65,6 +69,18 @@
 :::
 
 定理 [@thm-phil-ch01-no-absolute-origin-and-cut-kernel] 将两个深刻的认识论事实并置在一起：一方面，只要“绝对原点”处于一个没有内蕴标记的传递对称轨道上，任何尊重该对称性的观察者都**在数学上不可能**从内部读出中解码或复制出那个绝对原点；另一方面，观察者在状态空间内部所执行的一切有效区分——无论来自静态分类（`CUT`）、动态演化（`FLOW`）、边界准入（`ADMIT`）还是具体参照物（`ANCHOR`）——在形式上都完全等价于某一个商切分映射 $K.\operatorname{quotientCut}$ 的等值核！
+
+障碍定理只说了“不能”的一面。莱布尼茨的关系主义还有“能”的一面：既然对称性抹去了绝对位置，那么一份**随对称变换协同变换**（等变）而非保持不变的描述，又需要多少外部输入才能被完全固定？答案是：只需一个锚点。
+
+::: {#thm-phil-ch01-equivariant-description-fixed-by-one-anchor .theorem lean="D5/S0/Diagonal/Equivariance/EquivariantExposure.equivariant_maps_eq_of_eq_at" title="单锚点决定等变描述定理"}
+设群 $G$ 同时作用于类型 $X$ 与 $Y$，且在 $X$ 上的作用预传递（`[MulAction.IsPretransitive G X]`）。若映射 $f, h : X \to Y$ 均为 $G$-等变，即对一切 $g \in G$ 与 $x \in X$ 有 $f(g \cdot x) = g \cdot f(x)$ 且 $h(g \cdot x) = g \cdot h(x)$，并且在某一基点 $x_0 \in X$ 处取值相同（$f(x_0) = h(x_0)$），则 $f = h$。
+:::
+
+::: proof
+对任意 $x \in X$，由预传递性取 $g \in G$ 使 $g \cdot x_0 = x$，于是 $f(x) = f(g \cdot x_0) = g \cdot f(x_0) = g \cdot h(x_0) = h(g \cdot x_0) = h(x)$。完整证明由 Lean 内核检查。
+:::
+
+两条定理合起来给出关系主义参照的完整账目：不变的读出在传递轨道上只能是常值，抹去一切位置信息；等变的描述则只差一个锚点，一旦在一处约定了取值（定义 [@def-phil-ch01-origin-free-comparison-and-cut] 中的 `ANCHOR`），它在整条轨道上就被唯一确定。绝对原点不可恢复，但相对坐标只需一次约定。
 
 ---
 

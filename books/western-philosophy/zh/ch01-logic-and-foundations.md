@@ -47,7 +47,7 @@
 
    $$w \Vdash (\varphi \leftrightarrow \psi) \iff \forall v \in W,\, R(w,v) \implies (v \Vdash \varphi \leftrightarrow v \Vdash \psi).$$
 
-6. **否定范式语法对合律**（`neg_neg`，无公理 `[]`）：对任意深度 $n$ 的一阶半公式 $\varphi \in \mathrm{Semiformula}(\mathcal{L}, \xi, n)$，连续施行两次语法否定恒还原为同一棵语法树：$\mathrm{neg}(\mathrm{neg}(\varphi)) = \varphi$。
+6. **否定范式语法对合律**（`neg_neg`）：对任意深度 $n$ 的一阶半公式 $\varphi \in \mathrm{Semiformula}(\mathcal{L}, \xi, n)$，连续施行两次语法否定恒还原为同一棵语法树：$\mathrm{neg}(\mathrm{neg}(\varphi)) = \varphi$。
 7. **约束变元零自由度**（`freeVariables_bvar`）：对任意 de Bruijn 约束变元项 $\#x \in \mathrm{Semiterm}(\mathcal{L}, \xi, n)$，其自由变元有限集恒为空集：$(\#x).\mathrm{freeVariables} = \emptyset$。
 8. **开启量词绑定与自由重写交换律**（`free_rewrite_eq`）：设 $f : \mathbb{N} \to \mathrm{SyntacticTerm}(\mathcal{L})$ 为替换映射，$\varphi \in S(1)$ 为带有一层绑定变元的语法对象，将约束提升重写作用后再通过 $\mathrm{free}$ 释放顶层绑定变元，严格等于先释放绑定变元再以保索引映射 $(\&0 :>_{\mathbb{N}} \lambda x.\, \mathrm{shift}(f(x)))$ 重写：
 
@@ -61,7 +61,7 @@
 第 1 项结合单侧语境演算展开式与 `disj₂` 归并切割导出；第 2 项正向由公理并入与直觉主义矛盾爆炸（第 3 项）给出，反向由演绎定理导出 $\mathcal{S} \vdash \sim\varphi \to \bot$ 再应用古典双重否定消去 `of_NN!`；第 4、5 项由双条件定义展开为基础联结词与可达世界全称量化；第 6 项对半公式语法树作结构归纳；第 7 项由 `freeVariables` 在 `#_` 分支上的定义直接自反成立；第 8 项通过重写代数单子作用的外延相等性在各变元槽位逐一核验；第 9 项调用唯一存在假设的唯一性分量；第 10 项对严格推导归纳构造翻译函子并用截面律消去 $\mathrm{expand}(\mathrm{embed}(s))$。完整证明由 Lean 内核检查。
 :::
 
-值得特别指出的是第 6 项 `neg_neg` 与第 2 项 `provable_iff_inconsistent_adjoin` 之间的哲学区分：前者表明在采用德摩根对偶的否定范式表示中，$\mathrm{neg}(\mathrm{neg}(\varphi)) = \varphi$ 是纯粹的**语法树恒等式**（公理闭包为 `[]`）；但对象演算中能否从 $\sim\varphi \to \bot$ 推出 $\varphi$，则取决于推理系统是否采纳了古典双重否定消去公理。同样，第 10 项 `definitional_conservativity`（公理闭包为 `[]`）从纯构造角度保证了：像在 ZFC 中引入有序对 $(a,b) = \{\{a\},\{a,b\}\}$ 这样的显式定义扩充，绝不会在旧语言中凭空创造出原本不可证的新定理。
+值得特别指出的是第 6 项 `neg_neg` 与第 2 项 `provable_iff_inconsistent_adjoin` 之间的哲学区分：前者表明在采用德摩根对偶的否定范式表示中，$\mathrm{neg}(\mathrm{neg}(\varphi)) = \varphi$ 是纯粹的**语法树恒等式**；但对象演算中能否从 $\sim\varphi \to \bot$ 推出 $\varphi$，则取决于推理系统是否采纳了古典双重否定消去公理。同样，第 10 项 `definitional_conservativity`（公理闭包为 `[]`）从纯构造角度保证了：像在 ZFC 中引入有序对 $(a,b) = \{\{a\},\{a,b\}\}$ 这样的显式定义扩充，绝不会在旧语言中凭空创造出原本不可证的新定理。
 
 ## 三、 原子否定刚性、概念伴随与劳维尔对角线不动点定理
 
@@ -70,7 +70,7 @@
 ::: {#thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal .theorem lean="D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.involutive D5/S3/ConceptDynamics/InvolutionLogic/AtomicNegationRigidity.nonempty_iff_equiv_bool D5/S3/ConceptDynamics/Adjunction/ProcessConceptAdjunction.process_concept_adjunction D5/S3/ConceptDynamics/Adjunction/ProcessConceptAdjunction.process_concept_galois_connection D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint.theory_iff_consequence_fixedPoint D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint.consequenceClosure_isLeast_fixedPoint_above" title="原子否定二值刚性、过程—概念伴随与劳维尔对角线不动点定理"}
 关于否定对合结构、概念伴随与对角线逃逸，以下七项定理成立：
 
-1. **原子否定对合律**（`AtomicNegationRigidity.involutive`，无公理 `[]`）：载体 $X$ 上的任意原子否定 $\mathrm{negation} : \mathrm{AtomicNegation}(X)$ 必为对合映射，即对一切 $x \in X$ 有 $\mathrm{neg}(\mathrm{neg}(x)) = x$。
+1. **原子否定对合律**（`AtomicNegationRigidity.involutive`）：载体 $X$ 上的任意原子否定 $\mathrm{negation} : \mathrm{AtomicNegation}(X)$ 必为对合映射，即对一切 $x \in X$ 有 $\mathrm{neg}(\mathrm{neg}(x)) = x$。
 2. **原子否定二值刚性定理**（`nonempty_iff_equiv_bool`）：在非空载体 $X$ 上，存在原子否定结构当且仅当 $X$ 与二元布尔类型 $\mathrm{Bool}$ 之间存在双射等价：
 
    $$\mathrm{Nonempty}(\mathrm{AtomicNegation}(X)) \iff \mathrm{Nonempty}(X \simeq \mathrm{Bool}).$$
@@ -80,7 +80,7 @@
    $$\mathrm{pullbackConcept}(\mathrm{process}, D) \le C \iff D \le \mathrm{pushforwardConcept}(\mathrm{process}, C).$$
 
 4. **过程—概念 Galois 连接**（`process_concept_galois_connection`）：对任意过程 $\mathrm{process} : X \to Y$，函子对 $(\mathrm{pullbackConcept}(\mathrm{process}),\, \mathrm{pushforwardConcept}(\mathrm{process}))$ 在两端的读出概念预序间构成严格的 Galois 连接。
-5. **劳维尔定性对角线逃逸定理**（`escaped_of_fixedPointFree`，无公理 `[]`）：设 $f : Y \to Y$ 为任意无不动点自映射（$\forall y \in Y,\, f(y) \neq y$）。则对任意地址类型 $A$ 与任意目录映射 $g : A \to A \to Y$，扭转对角线 $d(a) = f(g(a,a))$ 必然逃逸该目录，即 $\mathrm{IsEscaped}(f, g)$ 恒成立（$\forall a \in A,\, g(a) \neq d$）。
+5. **劳维尔定性对角线逃逸定理**（`escaped_of_fixedPointFree`）：设 $f : Y \to Y$ 为任意无不动点自映射（$\forall y \in Y,\, f(y) \neq y$）。则对任意地址类型 $A$ 与任意目录映射 $g : A \to A \to Y$，扭转对角线 $d(a) = f(g(a,a))$ 必然逃逸该目录，即 $\mathrm{IsEscaped}(f, g)$ 恒成立（$\forall a \in A,\, g(a) \neq d$）。
 6. **演绎理论的推论算子不动点刻画**（`theory_iff_consequence_fixedPoint`）：给定公式类型上的推论闭包算子 $\mathrm{Cn}$，公式集合 $S$ 构成演绎理论当且仅当 $S$ 是 $\mathrm{Cn}$ 的不动点：
 
    $$\mathrm{IsTheory}(\mathrm{Cn}, S) \iff S \in \mathrm{Function.fixedPoints}(\mathrm{Cn}).$$
@@ -94,7 +94,13 @@
 第 1、2 项利用“每一点拥有唯一相异替代点”的唯一性：任取基点 $x_0$ 及其唯一替代点 $\mathrm{neg}(x_0)$，任何第三点若异于 $x_0$ 则必等于 $\mathrm{neg}(x_0)$，由此构造与 $\mathrm{Bool}$ 的显式双射；第 3、4 项通过积空间商集构造前推概念的普遍泛性质并验证伴随等价；第 5 项若存在某行 $a$ 使 $g(a) = d$，则在自坐标 $a$ 处求值即得 $g(a,a) = d(a) = f(g(a,a))$，与 $\forall y,\, f(y) \neq y$ 直接矛盾；第 6、7 项由推论闭包算子的扩张性、单调性与幂等性直接导出。完整证明由 Lean 内核检查。
 :::
 
-上述第 2 项揭示了一个深刻的逻辑哲学事实：亚里士多德与古典逻辑之所以表现为二值结构，其精确的代数前提是“每个真值都有且仅有一个与之相异的对立真值”；一旦像海廷三值链 $0 < a < 1$ 或克里普克多世界框架那样允许多个非真状态，唯一相异替代前提即告破裂。而第 5 项 `escaped_of_fixedPointFree`（完全无公理 `[]`）则表明：对角线悖论并不需要完整的否定对合，**只要输出空间上存在一个无不动点扭转算子 $f$，任何用 $A$ 编码 $A \to Y$ 的目录都必定漏掉对角线对象**。
+上述第 2 项揭示了一个深刻的逻辑哲学事实：亚里士多德与古典逻辑之所以表现为二值结构，其精确的代数前提是“每个真值都有且仅有一个与之相异的对立真值”；一旦像海廷三值链 $0 < a < 1$ 或克里普克多世界框架那样允许多个非真状态，唯一相异替代前提即告破裂。而第 5 项 `escaped_of_fixedPointFree` 则表明：对角线悖论并不需要完整的否定对合，**只要输出空间上存在一个无不动点扭转算子 $f$，任何用 $A$ 编码 $A \to Y$ 的目录都必定漏掉对角线对象**。
+
+::: {.film src="diagonal-escape"}
+动画：$2 \times 2$ 布尔目录的扭转对角线 $d(a) = \neg g(a,a)$ 逃逸每一行；无不动点的扭转逃逸任何目录，着陆的行必给出不动点，而 $\mathrm{Bool}$ 无法编码自己的全部四个自映射（[@thm-wphil-ch01-involution-adjunction-and-lawvere-diagonal]、[@thm-wp-ch01-s02-lawvere-landing-and-cantor-stream-escape]、[@thm-wp-ch01-s02-semantic-undefinability-and-reflexive-barrier]）。
+:::
+
+视频中的 $2 \times 2$ 目录正是下文算例二的目录；片中另把全部 $16$ 张二元布尔目录与 $\mathrm{Bool}$ 上的全部 $16$ 个求值器逐一算过，每一条扭转对角线都落在目录之外。
 
 ## 四、 具体算例：二世界克里普克排中律反例与 $2 \times 2$ 劳维尔对角线表
 
@@ -131,7 +137,7 @@
 | **哥德尔第一不完全性** (1931) | 一阶算术单变元公式编码 | 句子模理论等价类 | 对角代入 $\varphi(\ulcorner \psi \urcorner)$ | 加上不可证谓词 $\neg \mathrm{Prov}_T(\cdot)$ | 一致且含充分算术的递归公理化理论 $T$ 必存在不可判定句 |
 | **塔斯基不可定义性** (1933) | 算术公式哥德尔数 | 算术真值 $\{\mathrm{F}, \mathrm{T}\}$ | 公式在编码上的真值 | 布尔否定 $\neg$ | 算术标准模型的真命题集无法在该语言内部由公式定义 |
 
-**形式化边界提示**：本章冻结的 `escaped_of_fixedPointFree` 严格证明了任意类型上的集合论/函数目录逃逸核心引理，而 `theory_iff_consequence_fixedPoint` 刻画了抽象推论闭包算子 $\mathrm{Cn}$ 的不动点；若要在对象算术语言内部完整导出哥德尔不完全性或塔斯基不可定义性，还需额外叠加哥德尔配数（arithmetization）与对象语言对角线引理。区分这一抽象代数骨架与具体算术编码，正是类型论证明内核赋予逻辑哲学的精确标尺。
+**形式化边界提示**：本章冻结的 `escaped_of_fixedPointFree` 严格证明了任意类型上的集合论/函数目录逃逸核心引理，而 `theory_iff_consequence_fixedPoint` 刻画了抽象推论闭包算子 $\mathrm{Cn}$ 的不动点；若要在对象算术语言内部完整导出哥德尔不完全性或塔斯基不可定义性，还需额外叠加哥德尔配数（arithmetization）与对象语言对角线引理。表中康托尔与罗素两行的抽象内核已在[第 1.2 节](ch01-s02-cantor-diagonal-and-lawvere-fixed-points.md)的定理 [@thm-wp-ch01-s02-cantor-russell-and-boolean-negation-uniqueness] 中冻结；哥德尔一行在部分递归程序层面的对应物，即罗杰斯不动点与赖斯不可判定性，见定理 [@thm-wp-ch01-s02-rogers-fixed-point-and-rice-undecidability]，而算术语言内部的哥德尔与塔斯基定理本身仍未在本书形式化。区分这一抽象代数骨架与具体算术编码，正是类型论证明内核赋予逻辑哲学的精确标尺。
 :::
 
 ## 六、 本章分节深化路线图

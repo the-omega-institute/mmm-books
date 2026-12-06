@@ -4,6 +4,10 @@
 
 长期以来，五行生克常被误解为某种粗糙的朴素化学反应分类；然而，一旦从有限群论与图论的视角加以审视，五行体系实际上是一个高度凝练的离散代数结构：**它是素数阶循环群 $\mathbb{Z}_5$ 上由单位步长平移 $g(x) = x + 1 \pmod 5$ 与倍步平移 $k(x) = x + 2 \pmod 5$ 构成的双哈密顿圈正交分解，且相生圈与相克圈在有限域乘法自同构群 $\mathrm{Aut}(\mathbb{Z}_5) \cong \mathbb{F}_5^\times \cong \mathbb{Z}_4$ 的生成元 $A(x) = 2x \pmod 5$ 下严格共轭等价（$A \circ g \circ A^{-1} = k$）**。
 
+::: {.film src="pentagon-and-pentagram"}
+讲解视频：按相生次序把五行编号为 0 到 4，相生是加一的五边形，相克是加二的五角星，二者平分 $K_5$ 的十条边；乘 2 重新标号把五边形变成五角星，即 $A \circ g \circ A^{-1} = k$（[@ex-xuan-ch03-z5-generation-overcoming-conjugacy]）；加一走遍五相且阶为 5，乘 2、3、4 只固定 0（[@thm-xuan-ch03-s01-cyclic-generator-order-and-card]，[@thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy]）；在模 60 中对 12 逐个剥去素因子，60、30、15、5 仍回归而 1 不行，阶恰为 5（[@thm-xuan-ch03-prime-factor-order-and-cyclic-synchronization]）。五行的命名与生克的义理只是诠释，不是定理。
+:::
+
 本章将五行生克置于有限循环群代数的严格框架下，并结合 Lean 4 形式化库中的**群阶素因子剥离验证定理**、**直积循环群半阶对合同步上界定理**、**整数幂映射分别共轭与联合共轭分离定理**以及**恒等表示与幂幺若尔当（Jordan）循环生成元对比定理**，阐明五阶循环与一般有限群周期动力学的不变法则。
 
 本章在结构上进一步展开为两个专题分节：在 [3.1 五行相生相克：五阶循环群、双生成元图与自同构共轭等价](ch03-s01-wuxing-cyclic-group-z5-and-generator-conjugacy.md) 中，我们从《尚书·洪范》与《春秋繁露》的“比相生而间相胜”出发，通过循环群典范生成元与阶定理（[@thm-xuan-ch03-s01-cyclic-generator-order-and-card]）以及素数阶群非平凡自同构无不动点刚性与 $A_5$ 五重循环轴共轭轨道定理（[@thm-xuan-ch03-s01-prime-automorphism-and-fivefold-axis-conjugacy]），完整刻画 $\mathbb{Z}/5\mathbb{Z}$ 的生克凯莱图与自同构传递共轭；在 [3.2 群阶素因子剥离、五重循环对称不可约性与幂映射分离定理](ch03-s02-prime-factor-peeling-and-power-map-separation.md) 中，我们通过素因子分解与对数级幂测试代价定理（[@thm-xuan-ch03-s02-prime-factor-peeling-and-logarithmic-cost]）以及二进连续折半与平方—立方幂映射联合共轭分离定理（[@thm-xuan-ch03-s02-dyadic-halving-and-power-map-separation]），证明五重循环单群的素数不可约性并划定高阶幂映射共轭的严格代数边界。

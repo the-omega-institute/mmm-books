@@ -80,6 +80,24 @@
 第 1 项通过将联合纤维上目标恒定的全称蕴含式关于 $\mathrm{target}(x) = \mathrm{target}(y)$ 取逆否命题，并利用有限集 $\mathrm{selected}$ 上函数相等否定等价于存在某坐标不等直接导出。第 2 项中，联合读出将 $X$ 单射映入各协议已实现像集之笛卡尔积 $\prod_{p \in \mathrm{Protocol}} \mathrm{range}(\mathrm{readout}(p))$，由有限集单射基数不等式得 $|X| \le \prod_p \mathrm{outputCount}(p)$；两边取以 $2$ 或 $b$ 为底的对数并利用 $\mathrm{outputCount}(p) \le b$ 推出 $|X| \le b^{|\mathrm{Protocol}|}$，取上取整即得 $\lceil \log_b |X| \rceil \le |\mathrm{Protocol}|$。完整证明由 Lean 4 内核检验。
 :::
 
+以上判据默认每项实验的读出没有误差。真实的统计检验会以显著性水平 $\alpha$ 犯第一类错误，即把并无差异的两个捆绑假说判为“已被区分”。如果研究者逐一查看 $k$ 个这样的检验，只要其中一个“显著”就宣告关键实验成功，波普尔意义上的检验严厉性就会随 $k$ 增大而流失。下面的定理给出这种流失的精确形式。
+
+::: {.theorem #thm-wp-ch05-s01-multiple-testing-false-positive-inflation title="多重检验下至少一次假阳性的概率定理" lean="D5/S3/ConceptDynamics/Experiment/MultipleTestingFalsePositive.at_least_one_false_positive"}
+设 $\mu$ 为概率测度，$k \in \mathbb{N}$，$0 \le \alpha \le 1$，$F_1, \dots, F_k$ 为可测事件（$F_i$ 表示第 $i$ 个检验给出假阳性），且对每个 $i$ 有 $\mu(F_i) = \alpha$。则：
+
+1. 若 $F_1, \dots, F_k$ 相互独立，则
+   - $\mu\big(\bigcap_i F_i^{c}\big) = (1 - \alpha)^k$，且 $\mu\big(\bigcup_i F_i\big) = 1 - (1 - \alpha)^k$；
+   - 对一切 $m \le n$，有 $1 - (1 - \alpha)^m \le 1 - (1 - \alpha)^n$；
+   - 若 $k \ge 2$ 且 $0 < \alpha < 1$，则 $\alpha < \mu\big(\bigcup_i F_i\big)$。
+2. 无论是否独立，都有 $\mu\big(\bigcup_i F_i\big) \le k\alpha$。
+:::
+
+::: {.proof}
+第 1 项：事件族独立时其补事件族也独立，全部检验都不出错的概率是各项之积 $(1 - \alpha)^k$，取补即得并事件的概率；由 $0 \le 1 - \alpha \le 1$，$(1 - \alpha)^n$ 关于 $n$ 单调不增，得到单调性；当 $k \ge 2$ 且 $0 < \alpha < 1$ 时 $(1 - \alpha)^k < 1 - \alpha$，即 $1 - (1 - \alpha)^k > \alpha$。第 2 项是测度的次可加性（布尔不等式）。完整证明由 Lean 内核检查。
+:::
+
+取 $\alpha = 0.05$（`NUM`）：$k = 14$ 时 $1 - 0.95^{14} \approx 0.512$，也就是说，独立地做 14 个其实毫无差异的检验，至少一个“显著”的概率已经超过一半。第 2 项是邦费罗尼校正（Bonferroni correction）的依据：若每个检验的假阳性率都定为 $\alpha / k$，至少一次假阳性的概率就不超过 $\alpha$，而且不需要独立性假设。对迪昂—蒯因问题而言，这意味着关键实验的判决力不仅取决于实验套件能否切开观察等价核，还取决于为了挑出那一次“成功”尝试了多少次；可重复性危机中所说的“分叉小径花园”（格尔曼与洛肯 Andrew Gelman & Eric Loken, 2013）正是这一定理在科研实践中的表现。
+
 ## 5.1.3 珀尔因果阶梯与跨世界反事实的深层非充分决定性
 
 当非充分决定论从经验观测协议延伸到因果推理时，皮埃尔·迪昂关于“实验读出无法单凭自身锁定深层结构”的洞见在朱迪亚·珀尔（Judea Pearl）的因果阶梯上得到了最严格的印证。在确定性布尔结构因果模型中，存在三个逐层精细的等价核：

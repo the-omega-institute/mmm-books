@@ -1,0 +1,36 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Lo Shu": "Low Shoo", "gcd": "G C D", "Yijing": "Yee-jing"},
+  "music": {"bpm": 76, "progression": "d-minor"},
+  "scenes": [
+    {"id": "open", "name": "LO SHU", "lead": 1.8, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["The Lo Shu places the numbers one to nine in a three by three square.", "洛书把 1 到 9 排进三乘三的方格。"],
+      ["Every row, every column and both diagonals add up to fifteen.", "每行、每列和两条对角线，和都是 15。"]
+    ]},
+    {"id": "pairs", "name": "CENTRE", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.6, 0.5, 0.0, 0.2], "lines": [
+      ["Five sits in the centre, and any two cells opposite each other sum to ten.", "5 居中央，过中心相对的两格之和总是 10。"],
+      ["Subtract five from every cell, and each value faces its own negative across the centre.", "每格减去 5，过中心相对的两格恰好互为相反数。"],
+      ["Calling one the north and nine the south is a cultural reading of the square, not mathematics.", "坎一在北、离九在南这类方位卦名，是对方阵的文化诠释，不是数学。"]
+    ]},
+    {"id": "latin", "name": "TWO DIGITS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.8, 0.4, 0.4], "lines": [
+      ["Subtract one, and write each number in base three: a high digit and a low digit.", "每个数减 1，写成三进制：一个高位、一个低位。"],
+      ["Both digit squares are Latin squares, and in each of them every row, column and diagonal adds up to three.", "两个数位方阵都是拉丁方，而且每行、每列、每条对角线之和都是 3。"],
+      ["So every line adds up to three times three, plus three, plus three: fifteen.", "所以每条线之和 = 3 × 3 + 3 + 3 = 15。"]
+    ], "cues": [{"line": 2, "at": 3.6, "kind": "chime"}]},
+    {"id": "torus", "name": "WRAP", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.9, 0.5, 0.5], "lines": [
+      ["Glue opposite edges, and the square becomes a torus with twelve lines of three.", "把对边粘起来，方格变成环面，三点一线共有 12 条。"],
+      ["The four wrapped diagonals are not magic: they add up to six, twenty-four, twelve and eighteen.", "四条绕回的斜线不是幻线：和分别是 6、24、12、18。"],
+      ["Check all nine factorial orderings of one to nine: exactly eight are magic, the Lo Shu turned and flipped.", "穷举 1 到 9 的全部 9! = 362880 种排法：恰有 8 个幻方，都是洛书的旋转与翻转。"]
+    ], "cues": [{"line": 2, "at": 5.0, "kind": "stamp"}]},
+    {"id": "descent", "name": "GCD DESCENT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.6, 0.5], "lines": [
+      ["Now take a pattern on the plane that repeats every ten steps across and every twelve steps up.", "再看一幅平面图案：横向每 10 步重复，纵向每 12 步重复。"],
+      ["If swapping the two axes maps it to itself, up to recolouring, period ten moves onto the vertical axis and period twelve onto the horizontal.", "若换轴后图案不变（可换色），周期 10 就搬到纵向，周期 12 搬到横向。"],
+      ["Twelve minus ten is two, so both directions now repeat every two steps.", "12 − 10 = 2，于是两个方向都每 2 步重复。"],
+      ["Lean proves this in general: the pattern lives on a square torus whose side is the gcd of the two periods.", "Lean 证明了一般情形：图案其实落在边长为两周期之 gcd 的正方形环面上。"]
+    ], "cues": [{"line": 3, "at": 1.0, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Yin-Yang Involution, the Yijing Hypercube, Sexagenary Residues, and Fate versus Agency. Chapter five.", "《阴阳对合、周易超立方、干支余数与知命立命》· 第五章"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

@@ -105,6 +105,22 @@ Clause (3) is proved in `PublicPredictionDiagonal.lean` by constructive case ana
 
 :::
 
+Clause (3) is only a one-state Boolean instance. The reflexive-prediction obstruction does not depend on the size of the state space or on Boolean values; what decides the matter is whether the predicted agent's response to a public prediction has a fixed point. The next theorem states the general version, together with the converse positive condition and a criterion for quotient blindness.
+
+::: {.theorem #thm-oph-ch03-s01-reflexive-prediction-and-twist-blindness title="General Diagonal Obstruction to Reflexive Prediction, Correct Prediction at Fixed Points, and Quotient-Blind Twists" lean="D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.no_correct_public_predictor D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.exists_correct_public_predictor_of_fixed_point D5/S0/Diagonal/Naturality/QuotientTwistBlindness.quotient_twist_blindness"}
+
+1. **Strategic response precludes a universal predictor (`strategic_response_precludes_universal_predictor`)**: Let $\tau : Y \to Y$ have no fixed point, and let a response operator $\operatorname{response} : (X \to Y) \to X \to Y$ satisfy: for every predictor $p : X \to Y$ there is some state $x$ with $\operatorname{response}(p, x) = \tau(p(x))$. Then there is no predictor $p$ with $\operatorname{response}(p, x) = p(x)$ for all states $x$.
+2. **Diagonal obstruction to public prediction (`no_correct_public_predictor`)**: Let the state type $S$ be nonempty, let the response $r : V \to V$ have no fixed point, and define the actual action as $\operatorname{actual}(p, r, s) := r(p(s))$. Then no public predictor $p : S \to V$ satisfies $p(s) = \operatorname{actual}(p, r, s)$ at every state.
+3. **Correct prediction at a fixed point (`exists_correct_public_predictor_of_fixed_point`)**: Conversely, if the response $r$ has a fixed point $v$ ($r(v) = v$), then some public predictor (for instance the constant $p \equiv v$) satisfies $p(s) = \operatorname{actual}(p, r, s)$ at every state.
+4. **A quotient-blind twist leaves the diagonal readout unchanged (`quotient_twist_blindness`)**: Let $q : Y \to Z$ and a twist $\tau : Y \to Y$ satisfy $q \circ \tau = q$. Then for every catalog $E : A \to A \to Y$, the twisted diagonal $a \mapsto \tau(E(a, a))$ and the untwisted diagonal $a \mapsto E(a, a)$ have the same readout under $q$.
+:::
+
+::: {.proof}
+Clause 1: if a predictor $p$ were correct everywhere, the state $x$ supplied by the strategic hypothesis would give $p(x) = \operatorname{response}(p, x) = \tau(p(x))$, contradicting fixed-point freedom of $\tau$. Clause 2 is the special case $\operatorname{response}(p, s) := r(p(s))$ of clause 1, with nonemptiness supplying a state to substitute. In clause 3 the constant predictor $p \equiv v$ satisfies $\operatorname{actual}(p, r, s) = r(v) = v = p(s)$. Clause 4 is a pointwise computation: $q(\tau(E(a, a))) = q(E(a, a))$. The full proof is checked by the Lean kernel.
+:::
+
+Clauses 2 and 3 together form an exact dichotomy: whether a public prediction can fulfil itself depends only on whether the response has a fixed point, not on the size of the state space. Clause 4 makes diagonal escape observer-relative: if the observer's readout $q$ cannot see the difference made by the twist $\tau$, then at the level of $q$ the escaping diagonal witness looks exactly like the captured diagonal; for diagonal escape to become visible, the readout must be able to register the twist.
+
 ---
 
 ## 3.1.4 Worked Hand Audit of Boolean Endomap Escape and Partition Topology Refinement
@@ -147,7 +163,7 @@ We summarize the structural correspondence between our formal theorems and East-
 | **Fichte's Self-Positing & Synthetic Check** | Injective readout $\operatorname{id}_{\operatorname{Bool}}$ vs. evaluator $\operatorname{Bool} \to (\operatorname{Bool} \to \operatorname{Bool})$ | `state_faithfulness_not_self_description_closure` | Lossless state faithfulness never implies same-level self-description closure |
 | **Nishida Kitarō's *Jikaku* & Locus (*Basho*)** | Bijective pullback $\operatorname{observablePullback}(R)$ vs. catalog $\operatorname{catalog}$ | `lossless_observation_strict_reflexive_gap`, `observable_diagonal_escape` | The "seen image" mirrors states bijectively, yet the "seeing diagonal witness" overflows every objectified row |
 | **Latent Representation & Topological Ascent** | Surjective decoder catalog $D : A \to (L \to Y)$ and latent diagonal $d$ | `complete_diagonal_topological_settlement` | The diagonal witness exposes a nonempty separation deficit and strictly refines the partition topology |
-| **Reflexive Prediction & Public Contestation** | Flip response $\operatorname{actual}$ on the singleton carrier $\operatorname{OneState}$ | `bool_not_no_correct_public_predictor` | Under an adversarial flip twist, no public predictor achieves reflexive fixed-point closure |
+| **Reflexive Prediction & Public Contestation** | Actual action $\operatorname{actual}(p, r, s) = r(p(s))$ under public prediction $p$ and response $r$ | `bool_not_no_correct_public_predictor`, `no_correct_public_predictor`, `exists_correct_public_predictor_of_fixed_point` | When the response has no fixed point, no public predictor is correct everywhere; when it has one, a constant prediction fulfils itself |
 
 ::: {.remark #rem-oph-ch03-s01-lawvere-fichte-nishida-self-awareness title="Formal Unification of Fichtean Self-Positing, Nishida Kitarō's Self-Awareness (Jikaku), and Finite-Language Incompleteness"}
 

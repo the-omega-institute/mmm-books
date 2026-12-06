@@ -1,0 +1,31 @@
+{
+  "title": "Sixty Pairs, Three Residues",
+  "title_zh": "六十甲子的余数",
+  "summary": "Ten stems and twelve branches give 120 pairs, but the day-by-day step reaches only the 60 with matching parity; a ten-day week shifts the branch by −2 mod 12, so the cycle closes after 10 · 12 / gcd(12, 10) = 60 days. The residues mod 3, 4 and 5 name each day uniquely, a lost residue loses days, and a fourth channel mod 7 survives any single erasure, as the Lean theorems of chapter 4 state.",
+  "summary_zh": "十天干配十二地支共 120 对，逐日步进却只走到奇偶相同的 60 对；一旬让地支模 12 退 2 位，于是周期是 10 · 12 / gcd(12, 10) = 60。模 3、4、5 的余数唯一确定每一天，丢一个余数就会混淆，加一条模 7 通道则任丢一条都能还原，正如第四章的 Lean 定理所述。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:22",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · stem-branch grid, branch ring, residue dials",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S1/Dynamics/PeriodicOrbits/SkewZModOrder.skew_minimalPeriod_zmod",
+    "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective",
+    "D5/S3/ConceptDynamics/ResidueCoding/RetainedResidueRecoveryCriterion.retained_residue_recovery_iff_product_capacity",
+    "D5/S3/ConceptDynamics/ResidueCoding/ArbitraryCoordinateErasureCriterion.arbitrary_coordinate_erasure_criterion"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-xuanxue_sexagenary-residues_720p_narrated.mp4",
+    "cover": "omega-xuanxue_sexagenary-residues_cover.jpg"
+  }
+}

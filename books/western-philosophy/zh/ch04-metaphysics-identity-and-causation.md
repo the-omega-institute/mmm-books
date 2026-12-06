@@ -32,6 +32,21 @@ $$
 
 一旦允许 $y = x$ 且 $z = x$，由相等关系的对称性与传递性将立即推出 $y = z$ 的矛盾。因此，帕菲特主张“在分裂中重要的不是数值同一性，而是心理连续性与关联性（Relation R）”，这在形式上对应于放弃单值相等而改用多值关系或商类追踪。
 
+同一论证也击中了洛克（John Locke）《人类理解论》（第二版，1694，第二卷第二十七章）的记忆标准：“能把意识回溯到多远，人格就延伸到多远”。伯纳德·威廉姆斯（Bernard Williams, 1956）的复制论证指出，记忆继承在逻辑上允许两个后继者同等地继承同一前驱的记忆，因而不能拿来定义同一性。这一论证的数学骨架只需要关系的“右唯一性”：
+
+::: {#thm-wphil-ch04-branching-memory-not-identity .theorem lean="D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_memory_is_not_equality D5/S3/ConceptDynamics/Identity/MemoryInheritanceNotIdentity.branching_not_right_unique" title="可分支的记忆继承关系不是数值同一定理"}
+设 $M$ 为类型 $\mathrm{Person}$ 上的任意二元关系（$M(a, b)$ 读作“$b$ 继承 $a$ 的记忆”）。称 $M$ **允许分支**，若存在 $x, y, z$ 使 $M(x, y)$、$M(x, z)$ 且 $y \neq z$。若 $M$ 允许分支，则：
+
+1. **记忆继承与数值同一不重合**（`branching_memory_is_not_equality`）：$\neg\big(\forall a, b,\ M(a, b) \leftrightarrow a = b\big)$；
+2. **记忆继承不是右唯一的**（`branching_not_right_unique`）：并非对一切 $a, b, c$ 都有 $M(a, b) \land M(a, c) \implies b = c$。
+:::
+
+::: {.proof}
+第 2 项把右唯一性施于分支见证，得到 $y = z$，与 $y \neq z$ 矛盾。第 1 项：若 $M$ 与相等重合，则 $M(a, b)$ 与 $M(a, c)$ 分别给出 $a = b$ 与 $a = c$，从而 $b = c$，即 $M$ 右唯一，与第 2 项矛盾。完整证明由 Lean 内核检查。
+:::
+
+定理 [@thm-wphil-ch04-branching-memory-not-identity] 只否定“记忆继承就是同一”，并不否定记忆继承可以作为同一性的证据，也不否定帕菲特所说的心理连续性才是“重要的东西”；后两点属于哲学诠释（`MODEL`），而不是这条定理的结论。
+
 同理，在物理主义与特殊科学（心理学、生物学、社会学）的层际还原争论中（普特南 Hilary Putnam 与福多 Jerry Fodor 的多重可实现性论证），若高层状态空间 $S_j$ 向低层读出空间 $S_i$ 的投影 $p : S_j \to S_i$ 不是单射，则 $p$ 绝不存在左逆恢复映射 $r : S_i \to S_j$（$r \circ p = \mathrm{id}_{S_j}$）。更进一步，在任何包含两个相异规范值 $n_1 \neq n_2$ 的规范空间 $\mathrm{Norm}$ 上，必定存在两个各自在 $p$-纤维上逐点恒定（fiber-constant）却彼此相异的规范赋值 $q_1 \neq q_2$。
 
 ## 4.2 蒯因操作本体论、依值纤维属性束与局部层粘合阻断
@@ -87,6 +102,10 @@ $$
 
 - 一方面，**观察核严格弱于干预核**（`observation_kernel_strictness_witness`）证明了存在两个结构因果模型 $M, N$，它们在事实观察机制下给出完全相同的分布（$\mathrm{Obs}(M) = \mathrm{Obs}(N)$），但在施加主动干预后立即分离（$\mathrm{Int}(M) \neq \mathrm{Int}(N)$）；
 - 另一方面，一旦给定具有父节点优先拓扑序（topological order）的有限结构因果模型，任何外生状态与外科干预赋值都唯一决定整个系统的因果求值轨迹（`parent_ordered_structure_evaluation_semantics`）。
+
+::: {.film src="seeing-doing-imagining"}
+动画：两个个体、一个开关、四张布尔结果表：模型 A（结果恒为假）与模型 B（结果照抄开关）在事实处方 $X = \mathrm{false}$ 下观察相同，干预后分离；模型 C（$Y = u$）与模型 D（开关打开即翻转个体值）在每种干预下都给出一假一真，却在个体 $u = \mathrm{false}$ 的反事实上分离；穷举全部 $16$ 个布尔模型，反事实、干预、观察三层分别得到 $16$、$9$、$3$ 个等价类（[@thm-wphil-ch04-pearl-lewis-causal-hierarchy-and-interventions]）。
+:::
 
 20 世纪下半叶，分析形而上学与人工智能因果推理完成了决定性的合流。大卫·刘易斯在《因果性》（*Causation*, 1973）中用可能世界间的反事实依赖（“若原因 $C$ 未发生，则结果 $E$ 也不会发生”）定义因果；朱迪亚·珀尔在《因果性》（*Causality*, 2000）中将因果推理严格划分为三层阶梯（Causal Hierarchy / Ladder of Causation）：第一层是**观察（Seeing / $\mathrm{Obs}$）**，第二层是**干预（Doing / $\mathrm{Int}$）**，第三层是**反事实想象（Imagining / $\mathrm{CF}$）**；詹姆斯·伍德沃德则在《让事情发生》（*Making Things Happen*, 2003）中提出操纵主义因果论，指出因果解释的本质在于明确系统在理想外科干预序列下的不变量与响应商空间。
 
@@ -158,7 +177,7 @@ $$
 ::: {#rem-wphil-ch04-leibniz-quine-hume-lewis-pearl-literature .remark title="经典文献定位与形式化证据边界"}
 本章将莱布尼茨《形而上学谈》（1686）、休谟《人类理解研究》（1748）、康德《纯粹理性批判》（1781/1787）、蒯因《从逻辑的观点看》（1953）、帕菲特《理与人》（1984）、刘易斯《因果性》（1973）、珀尔《因果性》（2000）与伍德沃德《让事情发生》（2003）中的核心论题锚定为 Lean 4 内核定理。在证据边界上须注意三点：
 
-- 第一，`concept_identity_equivalence`、`concept_identity_strictly_coarser_than_equality` 与 `strict_identity_branch_impossible` 具有**空公理闭包（`axioms = []`）**，是纯构造性类型论真理；
+- 第一，`concept_identity_equivalence`、`concept_identity_strictly_coarser_than_equality` 与 `strict_identity_branch_impossible` 刻画的是给定读出下的概念同一关系，并不替读者选定哪一个读出才是人格或实体的真正同一标准；它们的公理依赖以书末账本为准，账本未记录者标为“公理依赖未知”（见[附录 A](appendix-a.md)）；
 - 第二，父序结构求值定理中的拓扑序证书 `TopologicalOrder` 是显式数学前提，它印证了康德“因果秩序赋予客观状态唯一确定性”的内部结构机制，但并不声称从纯经验归纳中自动导出先验范畴；
 - 第三，珀尔三层阶梯分离定理针对显式构造的有限确定性布尔结构因果模型族，其存在性反例足以在逻辑上证伪“观察决定干预”与“干预边缘决定个体反事实”的普适还原论，并为[第五章](ch05-philosophy-of-science-and-experiment.md)探讨科学实验的可识别性与统计充分性奠定了基础。
 :::

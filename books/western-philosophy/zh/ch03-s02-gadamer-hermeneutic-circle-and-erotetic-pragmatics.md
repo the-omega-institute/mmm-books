@@ -141,7 +141,7 @@
 ::: {.remark #rem-wp-ch03-s02-schleiermacher-gadamer-hintikka-boundaries title="从施莱尔马赫与伽达默尔到贝尔纳普—辛提卡问答逻辑的形式桥梁"}
 本节的九条定理将大陆诠释学与分析语用学这两支长期各自发展的哲学传统焊接在同一个类型论内核之上：
 
-- **诠释学循环的去神秘化**：在施莱尔马赫、海德格尔与伽达默尔那里，“部分与整体的诠释学循环”常被视为一种无法用形式逻辑刻画的本源存在论结构。定理 [@thm-wp-ch03-s02-hermeneutic-fixed-points-and-horizon-fusion] 证明，诠释循环的收敛性、前理解视域参数对不动点的多值选择，以及内部融贯性与外部现实性之间的张力（actuality gap），全部可以在精确的不动点动力学中得到无公理（`axioms = []`）的构造性刻画。
+- **诠释学循环的去神秘化**：在施莱尔马赫、海德格尔与伽达默尔那里，“部分与整体的诠释学循环”常被视为一种无法用形式逻辑刻画的本源存在论结构。定理 [@thm-wp-ch03-s02-hermeneutic-fixed-points-and-horizon-fusion] 证明，诠释循环的收敛性、前理解视域参数对不动点的多值选择，以及内部融贯性与外部现实性之间的张力（actuality gap），全部可以在精确的不动点动力学中得到刻画。
 - **问答逻辑作为诠释学的代数骨架**：柯林武德在《自传》（1939）与伽达默尔在《真理与方法》（1960）中提出“只有重构文本所回答的问题才能理解文本”，而定理 [@thm-wp-ch03-s02-erotetic-duality-and-semantic-novelty]（`effective_refinement_iff_question_inclusion` 与 `strict_effective_refinement_iff_new_question`）证明了这一命题在数学上是一个**严格的对偶定理**：概念视域的精化关系与可回答布尔问题集的包含关系互为充要条件。
 - **上同调视角下的文本融贯性**：定理 [@thm-wp-ch03-s02-narrative-coherence-coboundary-and-joint-communication]（`global_frame_iff_transition_coboundary`）将“局部段落解读能否拼合为全书统一立意”归结为群值转换系数的 $1$-上边缘判据，从而把文学与哲学诠释中的“反讽悖论环”直接纳入了与[第 4.1 节](ch04-s01-leibniz-indiscernibility-and-mereological-gluing.md)形而上学层论粘合完全同构的代数拓扑框架之中。
 :::

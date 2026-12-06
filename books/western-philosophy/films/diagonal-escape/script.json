@@ -1,0 +1,38 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {"Lean": "Leen", "Lawvere": "Law-veer"},
+  "music": {"bpm": 80, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "DIAGONAL", "lead": 1.8, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["Cantor, Russell, Gödel and Tarski all ran into the same trap: a list that tries to describe itself.", "康托尔、罗素、哥德尔与塔斯基都撞上了同一个陷阱：一份试图描述自身的目录。"],
+      ["In 1969, Lawvere showed that all four share one pattern, and we can check it on a two-by-two table.", "1969 年，拉维尔指出四者共享同一个模式；它可以在一张 2×2 的表上逐格核对。"]
+    ]},
+    {"id": "catalog", "name": "THE CATALOG", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.6, 0.6, 0.0, 0.2], "lines": [
+      ["Take two addresses, zero and one. Each address names a row: a function from addresses to true or false.", "取两个地址 a₀ 与 a₁。每个地址命名一行：一个从地址到真假值的函数。"],
+      ["In this catalog, row zero reads true, false, and row one reads true, true.", "在这份目录里，第 a₀ 行是 (T, F)，第 a₁ 行是 (T, T)。"]
+    ]},
+    {"id": "twist", "name": "THE TWIST", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Now read down the diagonal, and flip every entry with negation.", "现在沿对角线读取，再用否定把每一格翻转。"],
+      ["The new row d reads false, false. It differs from row zero in column zero, and from row one in column one.", "新行 d = (F, F)：它在 a₀ 列上不同于第 a₀ 行，在 a₁ 列上不同于第 a₁ 行。"],
+      ["So d is missing from the catalog.", "所以 d 不在这份目录之中。"]
+    ], "cues": [{"line": 2, "at": 0.6, "kind": "stamp"}]},
+    {"id": "every", "name": "EVERY LISTING", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.9, 0.6, 0.5], "lines": [
+      ["This is no accident of one table. Try all sixteen two-by-two catalogs: every twisted diagonal escapes.", "这不是一张表的巧合：试遍全部 16 张 2×2 目录，每条扭转对角线都逃逸了。"],
+      ["Lean proves the general law. When the twist has no fixed point, the diagonal escapes every listing, of any size.", "Lean 证明了一般定律：只要扭转没有不动点，对角线就逃逸任何目录，无论其大小。"]
+    ], "cues": [{"line": 1, "at": 0.4, "kind": "chime"}]},
+    {"id": "landing", "name": "LANDING", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.6, 0.3, 0.3], "lines": [
+      ["Why does the fixed point matter? If a row ever landed on the twisted diagonal, its diagonal entry would be a fixed point of the twist.", "不动点为何要紧？若某行落在扭转对角线上，它的对角元就是扭转的不动点。"],
+      ["With the identity as the twist, a catalog with one row reading true captures its own diagonal.", "扭转取恒等映射时，只有一行“真”的目录捕获了自己的对角线。"],
+      ["Negation fixes no value at all, so under negation nothing can land.", "而否定不固定任何值，所以在否定之下无处着陆。"]
+    ]},
+    {"id": "maps", "name": "FOUR MAPS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.5, 0.4], "lines": [
+      ["The same trap blocks self-description. Over two truth values there are exactly four maps from Bool to Bool.", "同一个陷阱也拦住了自我描述：两个真值上恰有四个 Bool 到 Bool 的映射。"],
+      ["An evaluator built on Bool names at most two of them, and its flipped diagonal always picks one it missed.", "Bool 上的求值器至多命名其中两个，翻转后的对角线总落在被漏掉的那一个上。"],
+      ["So a readout of Bool can be perfectly faithful, and Bool still cannot encode all of its own maps.", "所以对 Bool 的读出可以完全忠实，Bool 却依然无法编码它自己的全部映射。"]
+    ], "cues": [{"line": 2, "at": 1.2, "kind": "stamp"}]},
+    {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["Formalized Western Philosophy, chapter one: logic and foundations.", "《形式化西方哲学》· 第一章 逻辑与基础"]
+    ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
+  ]
+}

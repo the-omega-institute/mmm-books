@@ -60,16 +60,32 @@
 
 定理 [@thm-xuan-ch04-s01-cyclic-step-orders-and-torsion-rigidity]（第 (2) 款）揭示了一个深刻的历法哲学与数学事实：为什么古典历法必须将“上元积年”（无挠线性累计年数 $\mathbb{Z}$）与“六十甲子纪年”（有限挠群 $\operatorname{ZMod}\,60$）明确区分？因为单向商同态 $\mathbb{Z} \twoheadrightarrow \operatorname{ZMod}\,60$ 是满射，但反方向的任何保持加法的同态 $\operatorname{ZMod}\,60 \to_+ \mathbb{Z}$ 都因 `zmod_hom_to_torsion_free_eq_zero` 而强制坍缩为零！换言之，仅凭模 $60$ 的循环干支读数，不可能线性同态地反推出绝对历史纪年，除非额外给定所在的“元／纪／蔀／旬”商坐标。
 
-接下来，我们进一步考察模 $n$ 平面 $\operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ 上二元状态步进的周期回归定律。
+天干与地支各自的周期已由生成元阶锁定。把两者并排同步推进，即在乘积空间上作用 $g_{10} \times g_{12}$，回归问题就变成计数问题：走 $t$ 步后有多少个干支对回到原位？下面的定理说明，乘积映射的 $t$ 步不动点数等于两个因子各自 $t$ 步不动点数之积。
+
+::: {.theorem #thm-xuan-ch04-s01-product-fixed-point-count lean="D5/S1/Dynamics/PeriodicOrbits/ProductClosure.fixed_count_prodMap" title="乘积动力系统不动点计数的乘法律"}
+设 $X, Y$ 为有限类型，$f : X \to X$、$g : Y \to Y$，并记 $\operatorname{fixedCount}(h, n) := \#\{z \mid h^{[n]}(z) = z\}$。则对一切 $n \in \mathbb{N}$，
+
+$$
+\operatorname{fixedCount}\bigl(\operatorname{Prod.map}(f, g),\, n\bigr) = \operatorname{fixedCount}(f, n) \cdot \operatorname{fixedCount}(g, n).
+$$
+:::
+
+::: {.proof}
+乘积映射的 $n$ 次迭代按分量作用，故 $(x, y)$ 被 $\operatorname{Prod.map}(f, g)^{[n]}$ 固定，当且仅当 $x$ 被 $f^{[n]}$ 固定且 $y$ 被 $g^{[n]}$ 固定。这给出乘积映射 $n$ 步不动点集与两个因子 $n$ 步不动点集之积之间的显式双射，两边计数即得乘法律。完整证明由 Lean 内核检查。
+:::
+
+把定理用于 $f = g_{10}$、$g = g_{12}$（各自加 $1$）：$g_{10}^{[t]}$ 在 $\mathbb{Z}/10\mathbb{Z}$ 上的不动点数在 $10 \mid t$ 时为 $10$、否则为 $0$，地支同理。于是同步步进的 $t$ 步不动点数为 $120$（当 $60 \mid t$）或 $0$（其余情形），全部 $120$ 个干支对同时以 $60$ 为最小回归周期（`手工推导`）。
+
+接下来，我们进一步考察模 $n$ 平面 $\operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ 上斐波那契二元状态步进的周期回归定律。它不是干支步进本身，而是“整体周期由单个初态的回归时间决定”这一原理的另一个已形式化实例。
 
 ::: {.theorem #thm-xuan-ch04-s01-periodic-return-and-companion-order lean="D5/S3/Arith/PisanoMatrixBridge.period_iff_return D5/S3/Arith/PisanoMatrixBridge.pisanoPeriod_eq_matrix_order" title="模算术序列全局周期与二元状态初态回归等价律及伴随矩阵群阶定理"}
-在模算术周期动力学模块 `PisanoMatrixBridge` 中，设模数 $n \in \mathbb{N}$，二元状态步进映射为 $\operatorname{step} : \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n \to \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$，以下两条定理成立：
+在模算术周期动力学模块 `PisanoMatrixBridge` 中，设模数 $n \in \mathbb{N}$，二元状态步进映射为斐波那契步进 $\operatorname{step} : \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n \to \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$，$\operatorname{step}(a, b) = (b,\, a + b)$，以下两条定理成立：
 
-1. **全局平移周期性与初态二元回归等价定理（`period_iff_return`）**：对任意自然数模数 $n$ 与步数 $k \in \mathbb{N}$，模 $n$ 递推序列在所有时刻 $m \in \mathbb{N}$ 上满足全局 $k$-周期同余 $\operatorname{fib}(m + k) \bmod n = \operatorname{fib}(m) \bmod n$，当且仅当步数 $k$ 是初态序对 $(0, 1) \in \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ 在状态步进映射 $\operatorname{step}$ 下的周期回归点：
+1. **全局平移周期性与初态二元回归等价定理（`period_iff_return`）**：对任意自然数模数 $n$ 与步数 $k \in \mathbb{N}$，斐波那契数列模 $n$ 在所有时刻 $m \in \mathbb{N}$ 上满足全局 $k$-周期同余 $\operatorname{fib}(m + k) \bmod n = \operatorname{fib}(m) \bmod n$，当且仅当步数 $k$ 是初态序对 $(0, 1) \in \operatorname{ZMod}\,n \times \operatorname{ZMod}\,n$ 在状态步进映射 $\operatorname{step}$ 下的周期回归点：
    $$
    \bigl(\forall m \in \mathbb{N},\; \operatorname{fib}(m + k) \bmod n = \operatorname{fib}(m) \bmod n\bigr) \;\Longleftrightarrow\; \operatorname{Function.IsPeriodicPt}\bigl(\operatorname{step},\, k,\, (0, 1)\bigr).
    $$
-2. **最小模周期与二维伴随矩阵乘法群阶恒等式（`pisanoPeriod_eq_matrix_order`）**：对任意模数 $n > 1$，序列模 $n$ 的最小正周期 $\operatorname{pisanoPeriod}(n)$ 精确等于二维伴随生成矩阵 $Q = \begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix} \in \operatorname{Matrix}(\operatorname{Fin}\,2, \operatorname{Fin}\,2, \operatorname{ZMod}\,n)$ 的乘法阶：
+2. **最小模周期与二维伴随矩阵乘法群阶恒等式（`pisanoPeriod_eq_matrix_order`）**：对任意模数 $n > 1$，斐波那契数列模 $n$ 的最小正周期（皮萨诺周期） $\operatorname{pisanoPeriod}(n)$ 精确等于二维伴随生成矩阵 $Q = \begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix} \in \operatorname{Matrix}(\operatorname{Fin}\,2, \operatorname{Fin}\,2, \operatorname{ZMod}\,n)$ 的乘法阶：
    $$
    \forall n > 1, \qquad \operatorname{pisanoPeriod}(n) = \operatorname{orderOf}\!\begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix}.
    $$
@@ -79,7 +95,7 @@
 第 (1) 款在 `period_iff_return` 中：首先由引理 `iterate_fib` 证明二元步进映射的第 $k$ 次迭代满足 $\operatorname{step}^{[k]}(0, 1) = (\operatorname{fib}(k) \bmod n,\, \operatorname{fib}(k+1) \bmod n)$。正向若对一切 $m$ 有 $\operatorname{fib}(m+k) \equiv \operatorname{fib}(m) \pmod n$，分别取 $m=0$ 与 $m=1$ 即得 $\operatorname{step}^{[k]}(0,1) = (0,1)$；反向若 $\operatorname{step}^{[k]}(0,1) = (0,1)$，则对任意 $m$ 有 $\operatorname{step}^{[m+k]}(0,1) = \operatorname{step}^{[m]}(\operatorname{step}^{[k]}(0,1)) = \operatorname{step}^{[m]}(0,1)$，比较第一分量即得 $\operatorname{fib}(m+k) \equiv \operatorname{fib}(m) \pmod n$。第 (2) 款在 `pisanoPeriod_eq_matrix_order` 中：通过单射环同态 `goldenMatrixHom` 将连续状态对嵌入 $2\times 2$ 矩阵环，证明初态回归 $\operatorname{step}^{[k]}(0,1) = (0,1)$ 等价于矩阵幂回归 $Q^k = I_2$（`hstep_matrix`），再由整除反对称性 `Nat.dvd_antisymm` 证得最小正回归期 $\operatorname{minimalPeriod}$ 精确等于矩阵乘法阶 $\operatorname{orderOf}(Q)$。完整证明由 Lean 内核检查。
 :::
 
-定理 [@thm-xuan-ch04-s01-periodic-return-and-companion-order] 与主章的斜积最小周期定理（[@thm-xuan-ch04-skew-period-and-chinese-remainder]，第 (1) 款，`skew_minimalPeriod_zmod`）相互印证：无论是干支斜积空间 $\mathbb{Z}/10\mathbb{Z} \times \mathbb{Z}/12\mathbb{Z}$ 上的平移步进 $T(s, b) = (s+1, b+1)$，还是模 $n$ 二维状态空间上的伴随矩阵步进，**整个无限时间轨道的全局周期性完全等价于单个基准初态序对的回归步数**。
+定理 [@thm-xuan-ch04-s01-periodic-return-and-companion-order] 与主章的斜积最小周期定理（[@thm-xuan-ch04-skew-period-and-chinese-remainder]，第 (1) 款，`skew_minimalPeriod_zmod`）相互印证：无论是干支斜积空间 $\mathbb{Z}/10\mathbb{Z} \times \mathbb{Z}/12\mathbb{Z}$ 上的平移步进 $T(s, b) = (s+1, b+1)$，还是模 $n$ 二维状态空间上的斐波那契伴随矩阵步进，**整个无限时间轨道的全局周期性完全等价于单个基准初态序对的回归步数**。两者分别由不同的定理给出，把它们并列为同一原理属结构类比（`MODEL`）。
 
 ---
 
@@ -97,7 +113,7 @@
    \end{cases}
    \;\Longleftrightarrow\; \operatorname{lcm}(10, 12) \mid t.
    $$
-   因为 $10 = 2 \times 5$，$12 = 2^2 \times 3$，故 $\gcd(10, 12) = 2$，最小正周期为 $\operatorname{lcm}(10, 12) = \frac{10 \times 12}{2} = 60$。用主章斜积周期公式（`skew_minimalPeriod_zmod`）复核：基底周期 $p = 10$，纤维模数 $q = 12$，一旬内的纤维总增量为 $S = 10 \times 1 = 10 \pmod{12}$，故联合最小周期同样为 $p \cdot \frac{q}{\gcd(q, S)} = 10 \times \frac{12}{\gcd(12, 10)} = 10 \times 6 = 60$。
+   因为 $10 = 2 \times 5$，$12 = 2^2 \times 3$，故 $\gcd(10, 12) = 2$，最小正周期为 $\operatorname{lcm}(10, 12) = \frac{10 \times 12}{2} = 60$。用主章斜积周期公式（`skew_minimalPeriod_zmod`）复核：基底周期 $p = 10$，纤维模数 $q = 12$，一旬内的纤维总增量为 $S = 10 \times 1 = 10 \pmod{12}$，故联合最小周期同样为 $p \cdot \frac{q}{\gcd(q, S)} = 10 \times \frac{12}{\gcd(12, 10)} = 10 \times 6 = 60$。再用 [@thm-xuan-ch04-s01-product-fixed-point-count] 计数复核：$t = 30$ 时天干因子的不动点数为 $10$、地支因子为 $0$，乘积为 $0$；$t = 60$ 时两者为 $10$ 与 $12$，乘积为 $120$，即全部干支对同时回归。
 
 2. **$120$ 个理论序对的 $60 + 60$ 奇偶陪集分解验证**：
    在全乘积群 $G_{120} = (\mathbb{Z}/10\mathbb{Z}) \times (\mathbb{Z}/12\mathbb{Z})$ 中，按天干奇偶（$s \bmod 2 \in \{0:\text{阳干}, 1:\text{阴干}\}$）与地支奇偶（$b \bmod 2 \in \{0:\text{阳支}, 1:\text{阴支}\}$）将 $120$ 个序对划分为四个 $5 \times 6 = 30$ 元区块：

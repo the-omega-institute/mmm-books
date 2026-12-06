@@ -87,6 +87,21 @@ To make the resolution boundary of observational equivalence kernels concrete, t
 
 Even when a symbolic chart expands to hundreds of thousands of four-pillar equivalence classes, whenever the underlying world state space $X$ exceeds $|\mathrm{Im}(D)|$, every equivalence fiber of $\ker(D)$ groups together distinct real-world histories that share the exact same chart—proving mathematically why no target $C$ that varies among individuals born in the same two-hour stem-branch window can ever factor through the chart readout $D$ alone.
 
+This verdict can be turned into a lower bound on errors of judgment. Suppose two real states lie in the same chart fiber, one fortunate and one unfortunate. However refined a method is, if it looks only at the chart it must give both states the same verdict, so it is wrong on at least one of them; and this bound cannot be improved, since a constant verdict is wrong on exactly one.
+
+::: {.theorem #thm-xuan-ch06-s01-mixed-fiber-decision-error title="Impossibility of Zero Error on a Mixed Evidence Fiber and Tightness of the Error Bound" lean="D5/S3/ConceptDynamics/Decision/MixedFiberZeroErrorImpossible.mixed_fiber_zero_error_impossible D5/S3/ConceptDynamics/Decision/MixedFiberZeroErrorImpossible.mixed_fiber_error_bound_is_tight"}
+Let $\mathrm{evidence} : \mathrm{State} \to \mathrm{Evidence}$ be an evidence readout and $\mathrm{label} : \mathrm{State} \to \mathrm{Bool}$ the true label. If states $x, y$ satisfy $\mathrm{evidence}(x) = \mathrm{evidence}(y)$, $\mathrm{label}(x) = \mathrm{true}$, and $\mathrm{label}(y) = \mathrm{false}$, then:
+
+1. **Zero error is impossible (`mixed_fiber_zero_error_impossible`)**: for every deterministic decision rule $\mathrm{decide} : \mathrm{Evidence} \to \mathrm{Bool}$ that depends only on the evidence, $\mathrm{decide}(\mathrm{evidence}(x)) \neq \mathrm{label}(x)$ or $\mathrm{decide}(\mathrm{evidence}(y)) \neq \mathrm{label}(y)$.
+2. **The error bound is tight (`mixed_fiber_error_bound_is_tight`)**: writing $\mathrm{pairErrorCount}(\mathrm{decide}; x, y)$ for the number of errors of the rule at $x$ and at $y$, every rule satisfies $1 \le \mathrm{pairErrorCount}(\mathrm{decide}; x, y)$, and some rule attains $\mathrm{pairErrorCount}(\mathrm{decide}; x, y) = 1$.
+:::
+
+::: {.proof}
+Because the evidence is the same, the rule returns one Boolean value at both points, $\mathrm{decide}(\mathrm{evidence}(x)) = \mathrm{decide}(\mathrm{evidence}(y))$. If it is correct at $x$, that value is $\mathrm{true}$ and disagrees with $\mathrm{false}$ at $y$; otherwise it is already wrong at $x$. Tightness is witnessed by a constant rule: always answering $\mathrm{true}$ is correct at $x$ and wrong at $y$, exactly one error. The full proof is checked by the Lean kernel.
+:::
+
+Applied to the table above: as soon as one four-pillar fiber contains both a person who prospers and one who struggles, every fortune verdict computed from the four pillars alone is wrong about at least one of them. This is not a shortfall of the practitioner's skill but the information ceiling of the chart interface itself.
+
 ---
 
 ## 6.1.3 Interpretive Bottlenecks under Finite Resources: Bounded Knowledge and Semantic-Resource Separation

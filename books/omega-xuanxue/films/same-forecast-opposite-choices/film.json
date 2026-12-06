@@ -1,0 +1,30 @@
+{
+  "title": "Same Forecast, Opposite Choices",
+  "title_zh": "同占异断",
+  "summary": "One forecast, weights 2 : 1 for a good and a hard year, and two loss tables: the first person's expected losses are 3 for holding back and 5 for expanding, the second's are 9 and 2, so the same forecast gives opposite unique best choices. A safe rule that sees only signs exists exactly when every sign leaves an action safe in all the states behind it, and a judgement escapes moral luck exactly when equal conduct always gets equal value, as the Lean theorems cited in chapter 6 state. Mapping this onto Mencius is an interpretation, not a theorem.",
+  "summary_zh": "同一份预测（丰年、荒年权重 2 : 1），两张损失表：甲的期望损失是守 3、进 5，乙是守 9、进 2，于是同一预测给出相反的唯一最优选择。只看征兆的安全策略存在，当且仅当每个征兆背后的状态都有公共安全行动；评价摆脱道德运气，当且仅当相同操行总得到相同评价，正如第六章引用的 Lean 定理所述。把它对应到孟子“求在我者”是诠释，不是定理。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "2:10",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · loss tables, observation fibres, control-luck ledger",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/Decision/ArbitraryPredictionOppositeOptima.arbitrary_prediction_opposite_unique_optima",
+    "D5/S3/ConceptDynamics/Agency/DeterministicSafePolicyExistence.deterministic_safe_policy_exists_iff",
+    "D5/S3/ConceptDynamics/MoralLuck/MoralLuckDescent.moral_luck_descent_iff"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-xuanxue_same-forecast-opposite-choices_720p_narrated.mp4",
+    "cover": "omega-xuanxue_same-forecast-opposite-choices_cover.jpg"
+  }
+}

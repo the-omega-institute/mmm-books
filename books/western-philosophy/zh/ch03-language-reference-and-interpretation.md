@@ -45,9 +45,9 @@
 
 3. **命名翻译链的复合定理**（`translation_composition`）：若从源命名系统经中间系统到目标系统的两段翻译 $T_1(\varepsilon_1, \mu_1)$ 与 $T_2(\varepsilon_2, \mu_2)$ 满足语义可复合性（$\mathrm{SemanticallyComposable}$），则存在复合翻译 $T(\varepsilon_1 + \varepsilon_2, \mu_2 \circ \mu_1)$，其转换映射与等距嵌入分别为两段映射的复合，语义误差相加且资源模函数顺序复合。
 4. **局部语义容差的非群性定理**（`tolerance_non_group`）：对任意幺半群偏作用与非负阈值 $\varepsilon \ge 0$，恒等变换 $1$ 必属于 $\mathrm{toleranceSet}(\mathrm{act}, \mathrm{meaning}, \varepsilon, s)$；但在三元排列群 $S_3 = \mathrm{Equiv.Perm}(\mathrm{Fin}\, 3)$ 作用于三元词序句子 $\mathrm{abc} = [0, 1, 2]$ 的具体模型中，存在两个在基句 $\mathrm{abc}$ 处均具零语义误差（$\varepsilon = 0$）的对换 $p_1, p_2$，其复合 $p_2 \cdot p_1$ 却逃逸出零容差集；对一般复合步，三角不等式仅给出上界 $\mathrm{dist}(\mathrm{meaning}(s_2), \mathrm{meaning}(s)) \le \mathrm{dist}(\mathrm{meaning}(s_2), \mathrm{meaning}(s_1)) + \varepsilon$。
-5. **概念等价与阶段稳定达成相对解释不动点**（`conceptual_equivalence_and_stability_reach_fixed_point`，无公理 `[]`）：若概念序列在相邻阶段 $n$ 与 $n+1$ 满足概念等价且在语境 $\mathrm{context}$ 下解释意义相等，则该序列在阶段 $n$ 构成相对解释不动点。
-6. **诠释视域参数分岔选择相异不动点**（`context_parameters_can_select_distinct_fixed_points`，无公理 `[]`）：存在保持文本（$\mathrm{text}$）与解释规则（$\mathrm{interpretationRule}$）完全相同、仅改变读者准入、背景预设与评价目标的两个诠释语境 $\mathrm{baselineContext}$ 与 $\mathrm{alternateContext}$，它们各自选出截然不同的二元不动点意义 $( \mathrm{false}, \mathrm{false}, \mathrm{false} ) \neq ( \mathrm{true}, \mathrm{true}, \mathrm{true} )$。
-7. **客观解释声称的不变共同因子判据**（`objective_claim_requires_invariant_common_factor`，无公理 `[]`）：若某项解释声称对因子投影 $\mathrm{factor} : \mathrm{Meaning} \to \mathrm{Factor}$ 具有跨语境客观性（$\mathrm{ObjectiveInterpretationClaim}$），则必然存在唯一共同因子 $c \in \mathrm{Factor}$，使得一切语境下的一切不动点意义在投影后均恒等于 $c$。
+5. **概念等价与阶段稳定达成相对解释不动点**（`conceptual_equivalence_and_stability_reach_fixed_point`）：若概念序列在相邻阶段 $n$ 与 $n+1$ 满足概念等价且在语境 $\mathrm{context}$ 下解释意义相等，则该序列在阶段 $n$ 构成相对解释不动点。
+6. **诠释视域参数分岔选择相异不动点**（`context_parameters_can_select_distinct_fixed_points`）：存在保持文本（$\mathrm{text}$）与解释规则（$\mathrm{interpretationRule}$）完全相同、仅改变读者准入、背景预设与评价目标的两个诠释语境 $\mathrm{baselineContext}$ 与 $\mathrm{alternateContext}$，它们各自选出截然不同的二元不动点意义 $( \mathrm{false}, \mathrm{false}, \mathrm{false} ) \neq ( \mathrm{true}, \mathrm{true}, \mathrm{true} )$。
+7. **客观解释声称的不变共同因子判据**（`objective_claim_requires_invariant_common_factor`）：若某项解释声称对因子投影 $\mathrm{factor} : \mathrm{Meaning} \to \mathrm{Factor}$ 具有跨语境客观性（$\mathrm{ObjectiveInterpretationClaim}$），则必然存在唯一共同因子 $c \in \mathrm{Factor}$，使得一切语境下的一切不动点意义在投影后均恒等于 $c$。
 8. **解释更新算子的不动点重数谱与现实性鸿沟**（`fixed_point_multiplicity_and_actuality_gap`）：在幂集状态空间上，自更新算子可分别呈现**零个不动点**（如补集翻转 $s \mapsto s^c$）、**唯一不动点**（如常值空集映射 $s \mapsto \emptyset$）、**多个不动点**（如与 $\{\mathrm{false}\}$ 取交）以及**全空间皆不动点**（如恒等并空集）；更关键的是，存在非空现实性集合 $\mathrm{actual}$，使得更新算子虽拥有唯一不动点，该唯一不动点却严格落在现实集之外（$\mathrm{state} \notin \mathrm{actual}$）。
 :::
 
@@ -56,6 +56,12 @@
 :::
 
 定理第 1 项以极简的组合数学挑明了弗雷格《论涵义与指称》的形式起点：纯外延的指称图谱 $b \mapsto (f(a) = b)$ 无法区分指向同一对象的两个不同专名（因 $f(a_1) = f(a_2)$ 迫使两行完全重合），因此“晨星”与“暮星”的认知差异必然居住在指派函数 $f$ 的外延图谱之外。而第 6、7、8 项则为伽达默尔与戴维森的争论提供了清晰的数学裁决：同一文本与同一规则在不同视域参数下完全可以收敛到不同的诠释不动点（第 6 项），且仅靠解释内部的自洽收敛（唯一不动点）绝不能自动保证符合现实真值（第 8 项的“现实性鸿沟”），这就是为何戴维森必须引入锚定共同世界真值的“宽容原则”。
+
+::: {.film src="morning-star-tolerance-drift"}
+动画：命名映射把暮星与晨星都送到第二颗行星，图谱中两行完全相同；行与列同时分离恰当 $f$ 单射且无名对象至多一个，三名到三物的 $27$ 个映射中恰有 $6$ 个通过，两名到四物的 $16$ 个映射无一通过；在三词句子上，两次各自在 $\mathrm{abc}$ 处零误差的对换复合后落到 $\mathrm{cab}$，意义由 $0$ 跳到 $1$（[@thm-wphil-ch03-naming-translation-and-hermeneutic-fixed-points]、[@ex-wphil-ch03-quine-tolerance-and-grice-four-profiles]）。
+:::
+
+片中的三词排列正是下文算例一的 $S_3$ 模型；片中另在 $\mathrm{abc}$ 处的全部 $25$ 对被容许的重排上逐一复算，其中恰有 $4$ 对的复合逃出零容差集，并对至多三个名字到至多四个对象的全部 $145$ 个映射核对了第 1 项判据的两侧。
 
 ## 三、 定义逃逸、盲核阻碍、格赖斯语用学与问答逻辑定理
 
@@ -75,11 +81,11 @@
 
    $$\nu.\mathrm{mass}(\mathrm{captured}(A \cup B)) + \nu.\mathrm{mass}(\mathrm{captured}(A \cap B)) \le \nu.\mathrm{mass}(\mathrm{captured}(A)) + \nu.\mathrm{mass}(\mathrm{captured}(B)).$$
 
-4. **格赖斯质量准则（诚实性）与数量准则（信息充分性）的正交独立定理**（`truthfulness_sufficiency_independence`，无公理 `[]`）：
+4. **格赖斯质量准则（诚实性）与数量准则（信息充分性）的正交独立定理**（`truthfulness_sufficiency_independence`）：
    - **联合传递律**：若说话者诚实发送报告（$\mathrm{sentReport} = \mathrm{trueReport}$）且真实报告对目标充分（$\mathrm{target} = \mathrm{decode} \circ \mathrm{trueReport}$），则听者可从所收报告无损恢复目标（$\mathrm{target} = \mathrm{decode} \circ \mathrm{sentReport}$）；
    - **四象限完全独立见证**：在布尔状态空间 $\mathrm{Bool}$ 上，存在四个具体报告剖析，分别实现“诚实但不充分”“充分但不诚实”“既诚实又充分”与“既不诚实也不充分”全部四种组合。
 5. **信息提炼收缩候选回答集（反单调律）**（`answer_set_antitone_in_information`）：对固定问句目标 $T : \mathrm{World} \to \mathrm{Answer}$，当存活可能世界集因新信息从 $S$ 收缩提炼为 $S' \subseteq S$ 时，候选回答集单调缩小：$\mathrm{Ans}(T, S') \subseteq \mathrm{Ans}(T, S)$。
-6. **读出提炼扩大可回答问题域（单调律）**（`answerable_target_monotone`，无公理 `[]`）：若精细观察 $q_D : X \to D$ 提炼粗糙观察 $q_C : X \to C$（$\mathrm{Refines}(q_C, q_D)$），则一切能由 $q_C$ 确定回答的目标问题均可由 $q_D$ 确定回答：$\mathrm{AnswerableTargets}(q_C) \subseteq \mathrm{AnswerableTargets}(q_D)$。
+6. **读出提炼扩大可回答问题域（单调律）**（`answerable_target_monotone`）：若精细观察 $q_D : X \to D$ 提炼粗糙观察 $q_C : X \to C$（$\mathrm{Refines}(q_C, q_D)$），则一切能由 $q_C$ 确定回答的目标问题均可由 $q_D$ 确定回答：$\mathrm{AnswerableTargets}(q_C) \subseteq \mathrm{AnswerableTargets}(q_D)$。
 :::
 
 ::: proof

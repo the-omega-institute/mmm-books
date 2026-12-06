@@ -12,6 +12,10 @@
 
 本章将九宫洛书的正交拉丁方分解、矩形环面最大公约数下降定理（`rectangular_torus_gcd_descent`）、$B_2$ 型考克斯特超立方体对埃莱克幻字逆命题的反驳（`ElekMagicWordConverseRefutation.result`），以及黄金加法三值进位亏量定理（`deficit_three_valued`）与长除法前缀—余数不变量（`long_division_invariant`）融为一炉，揭示古典九宫象数与现代组合代数之间的严格对应。
 
+::: {.film src="luoshu-torus"}
+讲解视频：洛书每条线和为 15，是因为减 1 后拆成两个三进制拉丁方；粘成环面后四条绕回的斜线和为 6、24、12、18，穷举 $9!$ 种排法恰得洛书的 8 种旋转与翻转；再看横向周期 10、纵向周期 12 的图案如何在换轴对称下降到 $\gcd(10, 12) = 2$（[@thm-xuan-ch05-torus-gcd-descent-and-coxeter-magic]）。九宫方位与卦名只是文化诠释，不是数学。
+:::
+
 在本章接下来的两个专题分节中，我们将进一步展开这套二维组合与跨尺度进位体系：在 [5.1 戴九履一左三右七：洛书三阶幻方、三阶仿射平面与二面体群对称](ch05-s01-luoshu-affine-plane-ag23-and-dihedral-symmetries.md) 中，我们从秩 $3$ 拟阵的三元势空间求值双射与零和共线判据（[@thm-xuan-ch05-s01-ternary-point-potential-and-zero-sum-line]）出发，证明三元仿射共线族的循环纤维提升定理与九宫仿射平面 $\operatorname{AG}(2,3)$ 的整系数提升阻碍循环因子分解（[@thm-xuan-ch05-s01-lifted-omission-family-and-lifting-obstruction]），并建立九宫四正曼哈顿邻接与四维王步邻接的 $45^\circ$ 仿射旋转对偶及路径强积等价定理（[@thm-xuan-ch05-s01-lattice-square-king-rotation-and-strong-product]）；在 [5.2 九宫飞星环面步进、矩形环面铺砖最大公约数下降与进位亏量三值定理](ch05-s02-torus-tiling-gcd-descent-and-three-valued-carry-deficit.md) 中，我们将九宫飞星轨迹推广至矩形环面最大公约数下降、二维环面六行公共核模覆盖纤维与格点返回递推（[@thm-xuan-ch05-s02-torus-gcd-descent-and-modular-fibers]），进而证明黄金进位亏量的三值封闭性、整值带号进位计数同一性与双面桥接恒等式（[@thm-xuan-ch05-s02-three-valued-integer-carry-deficit-and-bridge]），以及带号进位荷的黄金相位三分法判据与固定模数不可判定性定理（[@thm-xuan-ch05-s02-carry-phase-classifier-and-modulus-indeterminacy]）。
 
 ---
@@ -35,8 +39,8 @@ $$
    $$
    \mathbf{L}_{\text{洛书}} - \mathbf{J}_3 = \begin{pmatrix} 3 & 8 & 1 \\ 2 & 4 & 6 \\ 7 & 0 & 5 \end{pmatrix} = 3\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 2 \\ 2 & 0 & 1 \end{pmatrix} + \begin{pmatrix} 0 & 2 & 1 \\ 2 & 1 & 0 \\ 1 & 0 & 2 \end{pmatrix} = 3\mathbf{A} + \mathbf{B}.
    $$
-   在中心坐标 $(i,j) \in \mathbb{F}_3^2$ 下，高位阵与低位阵恰好是 $\mathbb{F}_3^2$ 上的两个正交仿射线性泛函：$A_{i,j} \equiv i - j + 1 \pmod 3$，$B_{i,j} \equiv i + j + 1 \pmod 3$。由于行列式 $\det\begin{pmatrix}1 & -1 \\ 1 & 1\end{pmatrix} = 2 \equiv -1 \neq 0 \pmod 3$，映射 $(i,j) \mapsto (A_{i,j}, B_{i,j})$ 是 $\mathbb{F}_3^2 \to \mathbb{F}_3^2$ 的仿射双射，故 $\mathbf{A}$ 与 $\mathbf{B}$ 构成一对**正交三阶拉丁方（Graeco-Latin Square）**，每行、每列、每条主对角线均恰好遍历 $\{0,1,2\}$ 各一次（和为 $0+1+2=3$），从而保证洛书八线之和恒为 $3\times 3 + 3 + 3\times 1 = 15$！同时，由第四章的**中国剩余定理双射**（`chinese_remainder_bijective`），模 $15 = 3 \times 5$ 的环同构 $\mathrm{ZMod}(15) \cong \mathrm{ZMod}(3) \times \mathrm{ZMod}(5)$ 将洛书九数唯一编码为九个互异的二元剩余坐标，且每一条幻线之和 $15 \mapsto (0,0)$ 在模 $3$ 与模 $5$ 双通道上同时归零。
-3. **从仿射平面 $\mathbb{F}_3^2$ 到正方形二面体群 $D_4$ 的对称破缺**：虽然有限仿射平面 $\mathbb{F}_3^2$ 总共有 $12$ 条仿射直线（$3$ 行、$3$ 列、$2$ 条主对角线以及 $4$ 条折返环绕的泛对角线），但在整数加法（不模 $3$）下，那 $4$ 条环绕泛对角线的三数之和并不等于 $15$（分别等于 $24$ 或 $6$）。因此，保持洛书 $8$ 条幻线之和恒为 $15$ 的网格对称变换，不能包含任意的 $\mathbb{F}_3^2$ 环面平移，而必须固定中宫 $(0,0)$ 并保持两条主对角线集合 $\{i=j\} \cup \{i=-j\}$ 不变——这恰好将对称群精确收缩为正方形的 **$8$ 阶二面体群 $D_4$**（$4$ 个旋转与 $4$ 个反射），给出三阶正规幻方全部 $8$ 种刚体等价形态！
+   在中心坐标 $(i,j) \in \mathbb{F}_3^2$ 下（$i$ 为行偏移，上行 $i = -1$；$j$ 为列偏移，左列 $j = -1$），高位阵与低位阵恰好是 $\mathbb{F}_3^2$ 上的两个正交仿射线性泛函：$A_{i,j} \equiv 1 - i + j \pmod 3$，$B_{i,j} \equiv 1 - i - j \pmod 3$。由于行列式 $\det\begin{pmatrix}-1 & 1 \\ -1 & -1\end{pmatrix} = 2 \equiv -1 \neq 0 \pmod 3$，映射 $(i,j) \mapsto (A_{i,j}, B_{i,j})$ 是 $\mathbb{F}_3^2 \to \mathbb{F}_3^2$ 的仿射双射，故 $\mathbf{A}$ 与 $\mathbf{B}$ 构成一对**正交三阶拉丁方（Graeco-Latin Square）**：每行、每列均恰好遍历 $\{0,1,2\}$ 各一次（和为 $0+1+2=3$）；在两条主对角线上，一个阵遍历 $\{0,1,2\}$，另一个阵取常值 $1$（主对角线上 $A \equiv 1$，反对角线上 $B \equiv 1$），三元和同样为 $3$。从而洛书八线之和恒为 $3\times 3 + 3 + 3\times 1 = 15$（`NUM`）！同时，由第四章的**中国剩余定理双射**（`chinese_remainder_bijective`），模 $15 = 3 \times 5$ 的环同构 $\mathrm{ZMod}(15) \cong \mathrm{ZMod}(3) \times \mathrm{ZMod}(5)$ 将洛书九数唯一编码为九个互异的二元剩余坐标，且每一条幻线之和 $15 \mapsto (0,0)$ 在模 $3$ 与模 $5$ 双通道上同时归零。
+3. **从仿射平面 $\mathbb{F}_3^2$ 到正方形二面体群 $D_4$ 的对称破缺**：虽然有限仿射平面 $\mathbb{F}_3^2$ 总共有 $12$ 条仿射直线（$3$ 行、$3$ 列、$2$ 条主对角线以及 $4$ 条折返环绕的泛对角线），但在整数加法（不模 $3$）下，那 $4$ 条环绕泛对角线的三数之和并不等于 $15$（分别为 $24$、$6$、$18$、$12$）。因此，保持洛书 $8$ 条幻线之和恒为 $15$ 的网格对称变换，不能包含任意的 $\mathbb{F}_3^2$ 环面平移，而必须固定中宫 $(0,0)$ 并保持两条主对角线集合 $\{i=j\} \cup \{i=-j\}$ 不变——这恰好将对称群精确收缩为正方形的 **$8$ 阶二面体群 $D_4$**（$4$ 个旋转与 $4$ 个反射），给出洛书的 $8$ 种刚体等价形态。三阶正规幻方在 $D_4$ 作用下唯一，即全部三阶正规幻方恰是这 $8$ 种，属文献结果，未在本书形式化。
 
 我们将洛书九宫的方位、后天八卦配属、中心化坐标 $(i,j)$、三进制正交拉丁坐标 $(A_{i,j}, B_{i,j}) \in \mathbb{F}_3^2$ 以及模 $15$ 中国剩余坐标 $(x \bmod 3, x \bmod 5)$ 汇总如下：
 
@@ -66,7 +70,7 @@ $$
 ::: {#def-xuan-ch05-loshu-affine-plane-and-torus-tiling .definition title="九宫洛书仿射拉丁方分解、矩形环面换轴对称与考克斯特幻字区间"}
 （**MODEL**）在二维周期网格与有限反射群组合学中，定义以下三项核心结构：
 
-1. **三阶洛书幻方的 $\mathbb{F}_3^2$ 正交拉丁分解**：在中心化坐标 $i, j \in \{-1, 0, +1\} \cong \mathbb{F}_3$ 下，定义三阶洛书矩阵 $L_{i,j} := 3 A_{i,j} + B_{i,j} + 1$，其中高位拉丁方 $A_{i,j} = (i - j + 1) \bmod 3$ 与低位拉丁方 $B_{i,j} = (i + j + 1) \bmod 3$ 为 $\mathbb{F}_3^2$ 上的正交线性拉丁方，其保八线幻和（$S = 15$）的网格对称群为 $8$ 阶二面体群 $D_4$。
+1. **三阶洛书幻方的 $\mathbb{F}_3^2$ 正交拉丁分解**：在中心化坐标 $i, j \in \{-1, 0, +1\} \cong \mathbb{F}_3$ 下，定义三阶洛书矩阵 $L_{i,j} := 3 A_{i,j} + B_{i,j} + 1$，其中（$i$ 为行偏移、上行取 $-1$，$j$ 为列偏移、左列取 $-1$）高位拉丁方 $A_{i,j} = (1 - i + j) \bmod 3$ 与低位拉丁方 $B_{i,j} = (1 - i - j) \bmod 3$ 为 $\mathbb{F}_3^2$ 上的正交线性拉丁方，其保八线幻和（$S = 15$）的网格对称群为 $8$ 阶二面体群 $D_4$。
 2. **矩形环面平面提升（`PlaneLift`）与换轴右作用（`RightAction`）**：对正整数 $n, m > 0$ 与环面着色 $f : \mathrm{ZMod}(n) \to \mathrm{ZMod}(m) \to T$，其整数平面提升定义为 $F(x,y) = f(x \bmod n, y \bmod m)$，周期格为 $\mathrm{Period}(F) := \{p \in \mathbb{Z}^2 : \forall z,\, F(z + p) = F(z)\}$。换轴线性作用 $\mathrm{linear}(a) : \mathbb{Z}^2 \to \mathbb{Z}^2$（$a \in \{\mathrm{r}, \mathrm{r3}, \mathrm{rf}, \mathrm{r3f}\}$）将 $(x,y)$ 映射为 $(\pm y, \pm x)$。
 3. **考克斯特布鲁哈特超立方体区间与幻字（`MagicFor`）**：在考克斯特系统 $\mathrm{cs}$ 中，若区间 $[u, w] = \{x : \mathrm{BruhatLE}(\mathrm{cs}, u, x) \wedge \mathrm{BruhatLE}(\mathrm{cs}, x, w)\}$ 与布尔子集格同构，则称其满足 $\mathrm{IsHypercube}(\mathrm{cs}, u, w)$；若存在 $w$ 的约化字 $Q$，其子字保留掩码映射在 $[u, w]$ 上诱导出保序双射，则称 $Q$ 为该区间的幻字 $\mathrm{MagicFor}(\mathrm{cs}, u, w, Q)$。
 :::
@@ -101,8 +105,8 @@ $$
    $$
    每推进一位（$n \to n+1$），上一拍的余数 $r_n$ 被放大 $b$ 倍，随即由欧几里得带余除法精确拆分为新商位 $d_{n+1} = \lfloor b r_n / q \rfloor$ 与新余数 $r_{n+1} = (b r_n) \bmod q$，毫厘不爽地守恒于总尺度 $b^n p$。
 
-::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant" title="黄金加法三值进位亏量定律与长除法前缀—余数精确守恒定理"}
-在离散进位亏量与有理数循环展开模块中，以下两项算术不变量定理成立：
+::: {#thm-xuan-ch05-three-valued-carry-deficit-and-division .theorem lean="D5/S1/Deficit/DeficitThreeValued.deficit_three_valued D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.remainder_periodic_iff D5/S3/Arith/RepeatingDecimal/RepeatingDecimalPeriodOrder.digit_periodic_iff" title="黄金加法三值进位亏量定律、长除法前缀—余数精确守恒与循环节精确周期定理"}
+在离散进位亏量与有理数循环展开模块中，以下三项算术定理成立：
 
 1. **黄金进位亏量的三值封闭定律（`deficit_three_valued`）**：对任意两个自然数 $v_1, v_2 \in \mathbb{N}$，其归一化黄金加法进位亏量函数 $\mathrm{deficit}(v_1, v_2) \in \mathbb{Z}$ 恒取值于三元集 $\{-1, 0, 1\}$：
    $$
@@ -112,10 +116,18 @@ $$
    $$
    q \cdot \mathrm{longDivisionPrefix}(b, p, q, n) + \mathrm{remainder}(b, p, q, n) = b^n \cdot p.
    $$
+3. **余数流与数字流的精确周期（`remainder_periodic_iff`、`digit_periodic_iff`）**：对任意 $b, p, q, k \in \mathbb{N}$，若 $p < q$，记 $m = q / \gcd(p, q)$，$\operatorname{ord}_m(b)$ 为 $b$ 在 $\mathbb{Z}/m\mathbb{Z}$ 中的乘法阶（$b$ 模 $m$ 不可逆时为 $0$），则
+   $$
+   \bigl(\forall n,\ \mathrm{remainder}(b, p, q, n + k) = \mathrm{remainder}(b, p, q, n)\bigr) \iff \operatorname{ord}_m(b) \mid k;
+   $$
+   若再有 $b > 0$，则对第 $n$ 位商数字 $\mathrm{digit}(b, p, q, n) = \lfloor b \cdot \mathrm{remainder}(b, p, q, n) / q \rfloor$ 同样有
+   $$
+   \bigl(\forall n,\ \mathrm{digit}(b, p, q, n + k) = \mathrm{digit}(b, p, q, n)\bigr) \iff \operatorname{ord}_m(b) \mid k.
+   $$
 :::
 
 ::: proof
-第 1 项通过将自然数对 $(v_1, v_2)$ 在黄金基 $\beta$ 下的加法归约过程建模为有限状态进位转换器：每一次局部进位消除都将单位 $\beta$-权保持不变，而低位边界在截断归约时吸收的残余权重被严格夹逼在开区间 $(-\beta^2, \beta^2)$ 对应的整数格点内，经分情况归纳验证其归一化亏量必属于 $\{-1, 0, 1\}$。第 2 项对步数 $n \in \mathbb{N}$ 作数学归纳：$n = 0$ 时，$\mathrm{longDivisionPrefix}(b,p,q,0) = 0$ 且 $\mathrm{remainder}(b,p,q,0) = p$，等式化为 $q \cdot 0 + p = 1 \cdot p$；设第 $n$ 步成立 $q P_n + r_n = b^n p$，则第 $n+1$ 步由递归定义 $P_{n+1} = b P_n + (b r_n) / q$ 与 $r_{n+1} = (b r_n) \bmod q$，利用自然数带余除法恒等式 $q \cdot ((b r_n)/q) + (b r_n) \bmod q = b r_n$，立得 $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$。完整证明由 Lean 内核检查。
+第 1 项通过将自然数对 $(v_1, v_2)$ 在黄金基 $\beta$ 下的加法归约过程建模为有限状态进位转换器：每一次局部进位消除都将单位 $\beta$-权保持不变，而低位边界在截断归约时吸收的残余权重被严格夹逼在开区间 $(-\beta^2, \beta^2)$ 对应的整数格点内，经分情况归纳验证其归一化亏量必属于 $\{-1, 0, 1\}$。第 2 项对步数 $n \in \mathbb{N}$ 作数学归纳：$n = 0$ 时，$\mathrm{longDivisionPrefix}(b,p,q,0) = 0$ 且 $\mathrm{remainder}(b,p,q,0) = p$，等式化为 $q \cdot 0 + p = 1 \cdot p$；设第 $n$ 步成立 $q P_n + r_n = b^n p$，则第 $n+1$ 步由递归定义 $P_{n+1} = b P_n + (b r_n) / q$ 与 $r_{n+1} = (b r_n) \bmod q$，利用自然数带余除法恒等式 $q \cdot ((b r_n)/q) + (b r_n) \bmod q = b r_n$，立得 $q P_{n+1} + r_{n+1} = b(q P_n + r_n) = b^{n+1} p$。第 3 项中，从第 $k$ 位起的长除法正是以 $r_k$ 为被除数重新做的长除法，故 $k$ 是余数流的周期当且仅当 $r_k = r_0 = p$；由第 2 项，$r_k \equiv b^k p \pmod q$，两侧约去 $\gcd(p, q)$ 即得 $b^k \equiv 1 \pmod m$，亦即 $\operatorname{ord}_m(b) \mid k$（余数都小于 $q$，只用于把同余还原为相等）。余数流的周期自然是数字流的周期；反向在 $b > 1$ 时用到数字流的有限单射性：当 $m \le b^j$ 时，生成同样前 $j$ 位数字的两个约化余数必定相等，于是数字流的周期也是余数流的周期；$b = 1$ 时两条流都是常值，$\operatorname{ord}_m(1) = 1$。完整证明由 Lean 内核检查。
 :::
 
 ---
@@ -142,12 +154,12 @@ $$
      9 + 7 + 8 = 3 \times (2 + 2 + 2) + (2 + 0 + 1) + 3 = 18 + 3 + 3 = 24 \neq 15,
      $$
      而另一条平行泛对角线 $(1,0) \to (2,1) \to (0,2)$（对应数字 $3, 1, 2$）在 $\mathbf{A}$ 中全落在 $(0,0,0)$ 上，其和为 $3 + 1 + 2 = 6 \neq 15$。同理，反对角方向的环绕泛对角线 $9 + 3 + 6 = 18 \neq 15$、$7 + 1 + 4 = 12 \neq 15$。正因为这 $4$ 条环绕泛对角线在普通整数加法下不等于 $15$，任何破坏中宫不动点 $(5)$ 的环面平移都会破坏主对角线幻和，从而将洛书的保幻线对称群严格锁定在正方形二面体群 $D_4$（共 $8$ 个变换）之内。
-3. **长除法前缀—余数守恒律在洛书周期除数 $q = 15$ 与九宫数 $q = 9$ 下的手算验证**：
+3. **长除法前缀—余数守恒律在除数 $q = 7$（兑七宫）下的手算验证**：
    由 [@thm-xuan-ch05-three-valued-carry-deficit-and-division] 第 2 项，取十进制基数 $b = 10$，被除数 $p = 1$，除数 $q = 7$（洛书兑七宫，与 $10$ 互素）：
    - $n = 1$：$\mathrm{Prefix}_1 = \lfloor 10/7 \rfloor = 1$，$r_1 = 3$（震三宫），$7 \times 1 + 3 = 10 = 10^1 \times 1$；
    - $n = 2$：$\mathrm{Prefix}_2 = \lfloor 100/7 \rfloor = 14$，$r_2 = 2$（坤二宫），$7 \times 14 + 2 = 100 = 10^2 \times 1$；
    - $n = 3$：$\mathrm{Prefix}_3 = \lfloor 1000/7 \rfloor = 142$，$r_3 = 6$（乾六宫），$7 \times 142 + 6 = 1000 = 10^3 \times 1$；
-   - $n = 6$：$\mathrm{Prefix}_6 = 142{,}857$，$r_6 = 1$（回归坎一宫），$7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$，余数序列 $(1, 3, 2, 6, 4, 5)$ 在洛书宫位间形成周期为 $6$ 的精确循环。
+   - $n = 6$：$\mathrm{Prefix}_6 = 142{,}857$，$r_6 = 1$（回归坎一宫），$7 \times 142857 + 1 = 1{,}000{,}000 = 10^6 \times 1$，余数序列 $(1, 3, 2, 6, 4, 5)$ 在洛书宫位间循环。由第 3 项，$\gcd(1, 7) = 1$，$m = 7$，而 $10^1, \dots, 10^6 \equiv 3, 2, 6, 4, 5, 1 \pmod 7$，故 $\operatorname{ord}_7(10) = 6$：余数流的周期恰为 $6$ 的倍数，$6$ 是最小正周期；数字流 $1, 4, 2, 8, 5, 7, \dots$ 亦然。
 :::
 
 ::: {#rem-xuan-ch05-hetu-loshu-and-combinatorial-design .remark title="文献考据：明堂九室、杨辉“纵横图”与欧拉正交拉丁方设计"}

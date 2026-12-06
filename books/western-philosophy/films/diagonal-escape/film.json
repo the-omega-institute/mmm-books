@@ -1,0 +1,31 @@
+{
+  "title": "Diagonal Escape: From Cantor to Lawvere",
+  "title_zh": "对角线逃逸：从康托尔到拉维尔",
+  "summary": "Cantor, Russell, Gödel and Tarski share one diagonal pattern. On a 2 × 2 Boolean table the flipped diagonal escapes every row; Lean proves that a fixed-point-free twist escapes every listing, that a landing row forces a fixed point, and that Bool cannot encode all four of its own maps.",
+  "summary_zh": "康托尔、罗素、哥德尔与塔斯基共享同一个对角线模式。在 2×2 布尔表上，翻转后的对角线逃逸每一行；Lean 证明了无不动点的扭转逃逸任何目录、着陆的行必给出不动点，以及 Bool 无法编码它自己的全部四个映射。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-05",
+  "duration": "1:52",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a 2 × 2 Boolean listing, its flipped diagonal, sixteen listings, four Boolean maps",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S0/Diagonal/Lawvere/QualitativeEscape.escaped_of_fixedPointFree",
+    "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed",
+    "D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint",
+    "D5/S3/ConceptDynamics/Representation/DiagonalEscapeNeedsTypeExtension.state_faithfulness_not_self_description_closure"
+  ],
+  "outputs": {
+    "narrated_720p": "western-philosophy_diagonal-escape_720p_narrated.mp4",
+    "cover": "western-philosophy_diagonal-escape_cover.jpg"
+  }
+}
