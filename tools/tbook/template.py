@@ -77,6 +77,8 @@ MIGRATIONS_DIR = "tools/migrations"
 CHANGELOG = "docs/CHANGELOG.md"
 SELF_FILES = (TEMPLATE_TOML, MANIFEST_NAME)  # never listed in the manifest itself
 LAYER_DIR = "template.d"
+LAYER_CONFIG_SUFFIX = ".toml"
+LAYER_MANIFEST_SUFFIX = ".manifest.json"
 LAYER_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 LAYER_PREFIXES = ("docs/layer-", "skills/layer-", ".github/workflows/layer-")
 
@@ -285,14 +287,15 @@ class TemplateConfig:
     owned: list[str] = field(default_factory=list)
     exclude: list[str] = field(default_factory=list)
     layer: str | None = None
+    draft_pr_workflows: list[str] = field(default_factory=list)
 
     @property
     def config_path(self) -> str:
-        return f"{LAYER_DIR}/{self.layer}.toml" if self.layer else TEMPLATE_TOML
+        return layer_metadata_paths(self.layer)[0] if self.layer else TEMPLATE_TOML
 
     @property
     def manifest_path(self) -> str:
-        return f"{LAYER_DIR}/{self.layer}.manifest.json" if self.layer else MANIFEST_NAME
+        return layer_metadata_paths(self.layer)[1] if self.layer else MANIFEST_NAME
 
     @property
     def migrations_dir(self) -> str:
@@ -314,11 +317,11 @@ class TemplateConfig:
             raise TemplateError(f"{where}: [template].version is required")
         if not man.get("paths"):
             raise TemplateError(f"{where}: [managed].paths is required")
-        for key in ("paths", "owned", "exclude"):
+        for key in ("paths", "owned", "exclude", "draft_pr_workflows"):
             value = man.get(key, [])
             if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
                 raise TemplateError(f"{where}: [managed].{key} must be a list of strings")
-        return cls(
+        cfg = cls(
             name=str(tpl.get("name", "")),
             repo=str(tpl.get("repo", "") or DEFAULT_REPO),
             version=str(tpl["version"]),
@@ -326,12 +329,17 @@ class TemplateConfig:
             managed=list(man.get("paths", [])),
             owned=list(man.get("owned", [])),
             exclude=list(man.get("exclude", [])),
+            draft_pr_workflows=list(man.get("draft_pr_workflows", [])),
         )
+        for workflow in cfg.draft_pr_workflows:
+            if not re.fullmatch(r"\.github/workflows/[A-Za-z0-9._-]+\.ya?ml", workflow) or not cfg.manages(workflow):
+                raise TemplateError(f"{where}: draft_pr_workflows requires a managed workflow: {workflow}")
+        return cfg
 
     @classmethod
     def load(cls, root: Path, layer: str | None = None) -> "TemplateConfig":
         validate_layer_name(layer)
-        path = root / (f"{LAYER_DIR}/{layer}.toml" if layer else TEMPLATE_TOML)
+        path = root / (layer_metadata_paths(layer)[0] if layer else TEMPLATE_TOML)
         if not path.is_file():
             if layer:
                 raise TemplateError(f"{path}: layer is not installed (use ./tbook template install {layer} --source <source>)")
@@ -367,8 +375,27 @@ def validate_layer_name(name: str | None) -> None:
         raise TemplateError(f"invalid layer name {name!r}; use lowercase words, digits and hyphens (upstream is reserved)")
 
 
+def layer_metadata_paths(layer: str) -> tuple[str, str]:
+    prefix = f"{LAYER_DIR}/{layer}"
+    return prefix + LAYER_CONFIG_SUFFIX, prefix + LAYER_MANIFEST_SUFFIX
+
+
+def layer_metadata_name(path: str) -> str | None:
+    directory, _, filename = path.rpartition("/")
+    if directory == LAYER_DIR:
+        for suffix in (LAYER_CONFIG_SUFFIX, LAYER_MANIFEST_SUFFIX):
+            if filename.endswith(suffix):
+                name = filename.removesuffix(suffix)
+                try:
+                    validate_layer_name(name)
+                except TemplateError:
+                    return None
+                return name
+    return None
+
+
 def layer_configs(root: Path) -> list[TemplateConfig]:
-    return [TemplateConfig.load(root, p.stem) for p in sorted((root / LAYER_DIR).glob("*.toml"))]
+    return [TemplateConfig.load(root, p.stem) for p in sorted((root / LAYER_DIR).glob("*" + LAYER_CONFIG_SUFFIX))]
 
 
 def _overlap(a: str, b: str) -> bool:
@@ -561,12 +588,54 @@ def candidate_files(root: Path, cfg: TemplateConfig) -> list[str]:
     return sorted({p for p in names if os.path.lexists(root / p)})
 
 
+def _windows_index_modes(root: Path) -> dict[str, str] | None:
+    """Windows cannot recover tracked executable/symlink modes from lstat.
+
+    Keep bytes from the worktree and modes from Git's actual stage-zero index.
+    POSIX checkouts still use their real worktree mode, including mode changes.
+    An unreadable/conflicted index is never treated as a regular-file fallback.
+    """
+    if sys.platform != "win32":
+        return None
+    if not _is_repo_root(root):
+        if os.path.lexists(root / ".git"):
+            raise TemplateError("cannot identify Windows index modes for a checkout with a .git marker")
+        return None  # A source archive has no Git index to preserve.
+    raw = _git(root, "ls-files", "--stage", "-z", check=True).stdout
+    if raw and not raw.endswith(b"\0"):
+        raise TemplateError("unterminated Windows Git index entries")
+    modes = {}
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        try:
+            header, name = record.split(b"\t", 1)
+            mode, oid, stage = header.decode("ascii").split()
+            name = name.decode("utf-8", "surrogateescape")
+        except (ValueError, UnicodeError) as exc:
+            raise TemplateError("cannot identify Windows Git index modes") from exc
+        if (stage != "0" or mode not in (MODE_FILE, MODE_EXEC, MODE_LINK) or not name or
+                name in modes or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", oid)):
+            raise TemplateError(f"conflicted or unsupported Windows Git index entry: {name!r}")
+        modes[name] = mode
+    return modes
+
+
 def managed_files(root: Path, cfg: TemplateConfig) -> dict[str, Entry]:
     out: dict[str, Entry] = {}
+    index_modes = _windows_index_modes(root)
     for p in candidate_files(root, cfg):
         if not cfg.manages(p):
             continue
         entry = file_entry(root / p)
+        if index_modes is not None:
+            mode = index_modes.get(p)
+            if mode is not None:
+                if entry is None or entry.mode == MODE_OTHER or (entry.mode == MODE_LINK and mode != MODE_LINK):
+                    raise TemplateError(f"working-tree type differs from Windows Git index: {p}")
+                entry = Entry(entry.sha256, mode)
+            elif entry is not None and entry.mode == MODE_EXEC:
+                entry = Entry(entry.sha256, MODE_FILE)
         if entry is None or entry.mode == MODE_OTHER:  # gitlinks / directories are not files
             continue
         out[p] = entry
@@ -629,10 +698,13 @@ def cmd_manifest(root: Path, *, check: bool = False, layer: str | None = None, o
     if check:
         if unreadable:
             diff = [f"  {unreadable}"]
+        elif old is None:
+            diff = [f"  {cfg.manifest_path} does not exist"]
         else:
-            diff = manifest_diff(old, new) if old is None or old.to_json() != new.to_json() else []
+            diff = manifest_diff(old, new) if old.to_json() != new.to_json() else []
         if diff:
-            out(f"{cfg.manifest_path} is out of date; run ./tbook template manifest and commit it:")
+            command = f"./tbook template manifest --layer {layer}" if layer else "./tbook template manifest"
+            out(f"{cfg.manifest_path} is out of date; run {command} and commit it:")
             for line in diff[:200]:
                 out(line)
             if len(diff) > 200:
@@ -648,8 +720,8 @@ def cmd_manifest(root: Path, *, check: bool = False, layer: str | None = None, o
               "unless that is what you want.", file=sys.stderr)
     text = new.to_json()
     path = root / cfg.manifest_path
-    if not path.exists() or path.read_text(encoding="utf-8") != text:
-        path.write_text(text, encoding="utf-8")
+    if not path.exists() or path.read_bytes() != text.encode("utf-8"):
+        path.write_bytes(text.encode("utf-8"))
         out(f"wrote {cfg.manifest_path} ({len(new.files)} files, version {new.version})")
     else:
         out(f"{cfg.manifest_path} is up to date ({len(new.files)} files, version {new.version})")
@@ -864,6 +936,143 @@ class Action:
     reason: str = ""  # i18n key for conflicts / kept files
     forced: bool = False  # a conflict resolved by --force
     upstream: Entry | None = None
+    content: bytes | None = None  # Selected regular workflow contents, including conflict proposals.
+
+
+WORKFLOW_OPTIONS = {
+    "pages": ".github/workflows/pages.yml",
+    "ci_schedule": ".github/workflows/ci.yml",
+    "lean_verify": ".github/workflows/lean-verify.yml",
+    "trureturing_bump": ".github/workflows/trureturing-bump.yml",
+    "release_preview": ".github/workflows/release.yml",
+    "template_sync": ".github/workflows/template-sync.yml",
+}
+REPOSITORY = r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+"
+WORKFLOW_GATE = re.compile(
+    rb"startsWith\(format\('\{0\}/', github\.repository\), '((?:[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/)?)'\)"
+)
+
+
+DRAFT_CONTROL = b"!(false && github.event.pull_request.draft)"
+DRAFT_DEFERRED = b"!(true && github.event.pull_request.draft)"
+PR_EVENT = b"\n  pull_request:\n"
+READY_EVENTS = b"    types: [opened, synchronize, reopened, ready_for_review]  # tbook: draft PRs\n"
+
+
+# The root owns these two PR groups. Other registered layers may have no workflow concurrency.
+BOOKS_PR_GROUPS = {
+    ".github/workflows/ci.yml": b"    ci-${{ github.workflow }}-",
+    ".github/workflows/file-checks.yml": b"  group: book-file-checks-${{ github.event_name }}-",
+}
+DRAFT_GROUP = b"${{ github.event.pull_request.draft && format('deferred-{0}-', github.run_id) || '' }}"
+DRAFT_NAME = b"${{ github.event.pull_request.draft && 'Deferred ' || '' }}"
+IMPLICIT_CHECK_NAME = b"    name: " + DRAFT_NAME + b"check  # tbook: implicit job name\n"
+CHECK_JOB = re.compile(rb"(?m)^  check:\n(?:^(?:    [^\n]*|)\n)*")
+
+
+def draft_identity(data: bytes, path: str, defer: bool) -> bytes:
+    """Isolate ignored runs before Actions schedules jobs or resolves their check names."""
+    group = BOOKS_PR_GROUPS.get(path)
+    if group:
+        data = data.replace(group + DRAFT_GROUP, group)
+        if defer:
+            if data.count(group) != 1:
+                raise TemplateError(f"{path}: missing or ambiguous registered PR concurrency group")
+            data = data.replace(group, group + DRAFT_GROUP)
+
+    def check_name(match: re.Match[bytes]) -> bytes:
+        job = match[0].replace(IMPLICIT_CHECK_NAME, b"").replace(b"    name: " + DRAFT_NAME, b"    name: ")
+        if not defer:
+            return job
+        # Books CI follows its plan's guard. Layer checks declare their own guard.
+        if not group and DRAFT_CONTROL not in job:
+            return job
+        name = re.search(rb"(?m)^    name: (.+)$", job)
+        if name:
+            if name[1] not in (b"Check", b"check"):
+                return job
+            return job[:name.start(1)] + DRAFT_NAME + job[name.start(1):]
+        return job.replace(b"  check:\n", b"  check:\n" + IMPLICIT_CHECK_NAME, 1)
+
+    return CHECK_JOB.sub(check_name, data)
+
+
+def render_workflow(data: bytes, path: str, host: bytes, *, draft_control: bool, defer: bool) -> bytes:
+    gate = WORKFLOW_GATE.search(data)
+    if gate:
+        if WORKFLOW_GATE.search(data, gate.end()):
+            raise TemplateError(f"{path}: ambiguous automatic workflow host")
+        data = data[:gate.start(1)] + host + data[gate.end(1):]
+    elif host:
+        raise TemplateError(f"{path}: this release cannot select an automatic workflow host")
+    if not draft_control:
+        return data
+    data = data.replace(PR_EVENT + READY_EVENTS, PR_EVENT).replace(DRAFT_DEFERRED, DRAFT_CONTROL)
+    data = draft_identity(data, path, defer)
+    if not defer:
+        return data
+    # The declaring workflow owns its guards and the default pull_request subscription.
+    if data.count(PR_EVENT) != 1 or DRAFT_CONTROL not in data:
+        raise TemplateError(f"{path}: missing default PR subscription or draft job guard")
+    event_block = re.split(rb"(?m)^(?:  \S|\S)", data.split(PR_EVENT, 1)[1], maxsplit=1)[0]
+    if re.search(rb"(?m)^    types:", event_block):
+        raise TemplateError(f"{path}: draft PR deferral requires default PR activity types")
+    return data.replace(PR_EVENT, PR_EVENT + READY_EVENTS).replace(DRAFT_CONTROL, DRAFT_DEFERRED)
+
+
+def select_workflow_hosts(root: Path, base: Manifest | None, up: Upstream, actions: list[Action]) -> None:
+    """Project registered workflow options while keeping the release manifest as the merge base."""
+    declaration = {}
+    site = root / "site.toml"
+    if site.is_file():
+        try:
+            declaration = tomllib.loads(site.read_text(encoding="utf-8")).get("template", {})
+        except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
+            raise TemplateError(f"site.toml: {exc}") from exc
+    if not isinstance(declaration, dict):
+        raise TemplateError("site.toml [template]: expected a table")
+    options = declaration.get("workflows", {})
+    if not isinstance(options, dict) or options.keys() - WORKFLOW_OPTIONS.keys():
+        raise TemplateError("site.toml [template.workflows]: expected keys " + ", ".join(WORKFLOW_OPTIONS))
+    defer = declaration.get("defer_draft_pr_checks", False)
+    if not isinstance(defer, bool):
+        raise TemplateError("site.toml [template].defer_draft_pr_checks must be true or false")
+    selected: dict[str, bytes] = {}
+    for key, repository in options.items():
+        if not isinstance(repository, str) or not re.fullmatch(REPOSITORY, repository):
+            raise TemplateError(f"site.toml [template.workflows].{key}: expected GitHub owner/repository")
+        selected[WORKFLOW_OPTIONS[key]] = (repository + "/").encode("ascii")
+
+    paths = set(up.cfg.draft_pr_workflows)
+    if not up.cfg.layer:
+        paths.update(WORKFLOW_OPTIONS.values())
+    for action in actions:
+        if action.path not in paths or action.kind in (SKIP, REMOVE, RELEASE):
+            continue
+        entry = action.upstream
+        if entry is None or entry.mode != MODE_FILE:
+            continue
+        draft = action.path in up.cfg.draft_pr_workflows
+        host = selected.get(action.path, b"")
+        upstream = (up.dir / action.path).read_bytes()
+        action.content = render_workflow(upstream, action.path, host, draft_control=draft, defer=defer)
+        dest = root / action.path
+        if action.kind == ADD or not _inside(root, dest) or dest.is_symlink() or not dest.is_file():
+            continue
+        local = dest.read_bytes()
+        canonical = render_workflow(local, action.path, b"", draft_control=draft, defer=False)
+        baseline = base.files.get(action.path) if base else None
+        installed_mode = file_entry(dest).mode
+        if installed_mode != entry.mode:
+            continue
+        normalized = Entry(hashlib.sha256(canonical).hexdigest(), installed_mode)
+        if canonical == upstream or normalized == baseline:
+            action.kind = SAME if local == action.content else UPDATE
+        elif action.kind == KEEP:
+            scoped_local = render_workflow(local, action.path, host, draft_control=draft, defer=defer)
+            if scoped_local != local:
+                action.kind = UPDATE
+                action.content = scoped_local
 
 
 def _safe_relpath(p: str) -> bool:
@@ -984,7 +1193,7 @@ def _remove(path: Path) -> None:
         path.unlink()
 
 
-def _copy_entry(src: Path, dst: Path, entry: Entry, mask: int) -> None:
+def _copy_entry(src: Path, dst: Path, entry: Entry, mask: int, content: bytes | None = None) -> None:
     """Copy a file or symlink from the fetched template, with its mode, replacing ``dst`` atomically."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     if entry.mode == MODE_LINK:
@@ -997,7 +1206,10 @@ def _copy_entry(src: Path, dst: Path, entry: Entry, mask: int) -> None:
     fd, tmp_name = tempfile.mkstemp(prefix=dst.name + ".", suffix=".tbook-tmp", dir=dst.parent)
     try:
         with os.fdopen(fd, "wb") as out, src.open("rb") as inp:
-            shutil.copyfileobj(inp, out)
+            if content is None:
+                shutil.copyfileobj(inp, out)
+            else:
+                out.write(content)
         os.chmod(tmp_name, (0o777 if entry.mode == MODE_EXEC else 0o666) & ~mask)
         if dst.is_dir() and not dst.is_symlink():
             raise TemplateError(f"{dst}: a directory is in the way")
@@ -1031,7 +1243,7 @@ def apply_plan(root: Path, up: Upstream, actions: list[Action]) -> list[str]:
             if a.kind in (ADD, UPDATE, REMOVE, CONFLICT) and not _inside(root, dst):
                 raise TemplateError(f"{a.path}: path leaves the repository through a symlink")
             if a.kind in (ADD, UPDATE):
-                _copy_entry(up.dir / a.path, dst, a.upstream, mask)
+                _copy_entry(up.dir / a.path, dst, a.upstream, mask, a.content)
                 if a.forced:
                     _remove(dst.with_name(dst.name + CONFLICT_SUFFIX))
             elif a.kind == REMOVE:
@@ -1040,7 +1252,7 @@ def apply_plan(root: Path, up: Upstream, actions: list[Action]) -> list[str]:
                     _remove(dst.with_name(dst.name + CONFLICT_SUFFIX))
                 _prune_dirs(root, dst.parent)
             elif a.kind == CONFLICT and a.upstream is not None and a.reason != "conflict_dir":
-                _copy_entry(up.dir / a.path, dst.with_name(dst.name + CONFLICT_SUFFIX), a.upstream, mask)
+                _copy_entry(up.dir / a.path, dst.with_name(dst.name + CONFLICT_SUFFIX), a.upstream, mask, a.content)
         except (OSError, TemplateError) as exc:
             errors.append(f"{a.path}: {exc}")
     return errors
@@ -1379,6 +1591,7 @@ def update(root: Path, *, to: str | None = None, source: str | None = None, dry_
             warnings.append(f"{len(never_had)} file(s) listed in {MANIFEST_NAME} were never in this repository "
                             "(not in its git history): installed as new files, not kept as deleted locally")
         actions = plan_update(root, local_cfg, base, up, force=force, never_had=never_had)
+        select_workflow_hosts(root, base, up, actions)
         res = UpdateResult(old_version=old_v, new_version=new_v, actions=actions, upstream=up,
                            warnings=warnings, dry_run=dry_run)
         changelog_file = up.dir / up.cfg.changelog_path
