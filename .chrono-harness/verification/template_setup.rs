@@ -3,18 +3,22 @@ use vstd::prelude::*;
 verus! {
 
 enum Bootstrap {
+    ActionFixed,
     TemporaryFixed,
     InstalledFixed,
     InstalledDynamic,
 }
 
-fn bootstrap(disabled: bool, selected: bool) -> (source: Bootstrap)
+fn bootstrap(action: bool, disabled: bool, selected: bool) -> (source: Bootstrap)
     ensures
-        (source is TemporaryFixed) == disabled,
-        (source is InstalledFixed) == (!disabled && !selected),
-        (source is InstalledDynamic) == (!disabled && selected),
+        (source is ActionFixed) == action,
+        (source is TemporaryFixed) == (!action && disabled),
+        (source is InstalledFixed) == (!action && !disabled && !selected),
+        (source is InstalledDynamic) == (!action && !disabled && selected),
 {
-    if disabled {
+    if action {
+        Bootstrap::ActionFixed
+    } else if disabled {
         Bootstrap::TemporaryFixed
     } else if selected {
         Bootstrap::InstalledDynamic
@@ -27,6 +31,24 @@ fn selection_index(linux: bool) -> (index: u8)
     ensures index == if linux { 1u8 } else { 2u8 },
 {
     if linux { 1 } else { 2 }
+}
+
+enum Kernel { Linux, Darwin, Other }
+enum Architecture { X86_64, Arm64, Other }
+enum ToolProfile { LinuxX86, MacArm, Unsupported }
+
+fn tool_profile(kernel: Kernel, architecture: Architecture) -> (profile: ToolProfile)
+    ensures
+        (profile is LinuxX86) == (kernel is Linux && architecture is X86_64),
+        (profile is MacArm) == (kernel is Darwin && architecture is Arm64),
+        (profile is Unsupported) == (!(kernel is Linux && architecture is X86_64)
+            && !(kernel is Darwin && architecture is Arm64)),
+{
+    match (kernel, architecture) {
+        (Kernel::Linux, Architecture::X86_64) => ToolProfile::LinuxX86,
+        (Kernel::Darwin, Architecture::Arm64) => ToolProfile::MacArm,
+        _ => ToolProfile::Unsupported,
+    }
 }
 
 enum Next {
@@ -96,13 +118,15 @@ fn host_check_expectations() {
 }
 
 fn boundary_expectations() {
-    let disabled_with_selection = bootstrap(true, true);
+    let action = bootstrap(true, false, true);
+    assert(action is ActionFixed);
+    let disabled_with_selection = bootstrap(false, true, true);
     assert(disabled_with_selection is TemporaryFixed);
-    let disabled_without_selection = bootstrap(true, false);
+    let disabled_without_selection = bootstrap(false, true, false);
     assert(disabled_without_selection is TemporaryFixed);
-    let installed_pinned = bootstrap(false, false);
+    let installed_pinned = bootstrap(false, false, false);
     assert(installed_pinned is InstalledFixed);
-    let installed_selected = bootstrap(false, true);
+    let installed_selected = bootstrap(false, false, true);
     assert(installed_selected is InstalledDynamic);
     let linux = selection_index(true);
     let macos = selection_index(false);
@@ -133,10 +157,23 @@ scratch=$(mktemp -d /tmp/chrono-template.XXXXXXXX)
 trap 'rm -rf -- "$scratch"' EXIT
 trap 'exit 1' HUP INT TERM
 disabled=$(mise settings get disable_tools)
-case "$disabled" in
+case "$#:$disabled" in
 "##);
+    match bootstrap(true, false, false) {
+        Bootstrap::ActionFixed => print!(r##"    3:*)
+        executable=$2
+        mise config get --file "$3" "$key" > "$scratch/pin"
+        ;;
+    1:*) ;;
+    *) echo 'expected a platform and optional Action executable and recipe' >&2; exit 2 ;;
+esac
+if [ "$#" -eq 1 ]; then
+case "$disabled" in
+"##),
+        _ => unreachable!(),
+    }
     for disabled in [true, false] {
-        match bootstrap(disabled, false) {
+        match bootstrap(false, disabled, false) {
             Bootstrap::TemporaryFixed => print!(r##"    *'"http:chrono-host-bootstrap"'*|*'"chrono-host-bootstrap"'*)
         cp .config/mise/conf.d/chrono-harness.toml "$scratch/mise.toml"
         mise config get --file "$scratch/mise.toml" "$key" > "$scratch/pin"
@@ -150,9 +187,11 @@ case "$disabled" in
         executable=$(mise which chrono-host-bootstrap)
         ;;
 "##),
+            Bootstrap::ActionFixed => unreachable!(),
         }
     }
     print!(r##"esac
+fi
 
 if command -v sha256sum >/dev/null 2>&1; then
     digest_record=$(sha256sum < "$executable")
@@ -189,7 +228,7 @@ fn emit_mise() {
 template_bootstrap_checksum = """
 "##);
     for selected in [true, false] {
-        match bootstrap(false, selected) {
+        match bootstrap(false, false, selected) {
             Bootstrap::InstalledDynamic => {
                 println!("{{%- if vars.selected_chrono_host_bootstrap is defined and vars.selected_chrono_host_bootstrap -%}}");
                 println!("  {{%- set selection = read_toml(path=vars.chrono_selection) -%}}");
@@ -207,14 +246,40 @@ template_bootstrap_checksum = """
 {{%- endif -%}}
 """
 "##),
-            Bootstrap::TemporaryFixed => unreachable!(),
+            Bootstrap::TemporaryFixed | Bootstrap::ActionFixed => unreachable!(),
         }
     }
     print!(r##"
 [tasks.harness-setup]
 description = "Install selected tools and prepare this checkout"
-run = ["sh .chrono-harness/install-tools.sh", "sh .chrono-harness/setup.sh {{{{ os() }}}}-{{{{ arch() }}}}"]
+run = ["sh .chrono-harness/install-tools.sh", "sh .chrono-harness/setup.sh {{{{ os() }}}}-{{{{ arch() }}}}", "sh .chrono-harness/ci/bootstrap.sh --installed"]
 "##);
+}
+
+// The CI bootstrap is also sourced directly in the hosted workflow. Compare its
+// native dispatch and profile lookup with the supported kernel/architecture pairs.
+#[verifier::external]
+fn check_ci_platforms() {
+    const SELECTOR: &str = r#"case "$(uname -s)-$(uname -m)" in"#;
+    const LOOKUP: &str = r#"config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harness/config.json)"#;
+    let script = include_str!("../ci/bootstrap.sh");
+    let (_, selector) = script.split_once(SELECTOR).expect("CI bootstrap platform dispatch");
+    let (branches, following) = selector.split_once("\nesac\n").expect("complete platform dispatch");
+    let mut expected = String::new();
+    for (pattern, kernel, architecture) in [
+        ("Linux-x86_64", Kernel::Linux, Architecture::X86_64),
+        ("Darwin-arm64", Kernel::Darwin, Architecture::Arm64),
+        ("*", Kernel::Other, Architecture::Other),
+    ] {
+        let action = match tool_profile(kernel, architecture) {
+            ToolProfile::LinuxX86 => "platform=linux-x86_64",
+            ToolProfile::MacArm => "platform=macos-aarch64",
+            ToolProfile::Unsupported => "echo 'Unsupported installation platform.' >&2; exit 1",
+        };
+        expected.push_str(&format!("\n    {pattern}) {action} ;;"));
+    }
+    assert_eq!(branches, expected, "CI bootstrap platform selection differs");
+    assert_eq!(following.lines().next(), Some(LOOKUP), "CI bootstrap platform profile lookup differs");
 }
 
 #[verifier::external]
@@ -249,7 +314,6 @@ if [ "$requests" = '[]' ]; then
     }
     print!(r##"fi
 
-mise which chrono-pr >/dev/null
 binding=$(jq -cs '
     if length == 1 and (.[0] | type == "object")
     then .[0] | [.repository, .base]
@@ -266,8 +330,26 @@ if [ "$binding" != "$expected" ]; then
     }
     println!("fi");
     match host_check(true, true, true, true) {
-        HostCheck::ReadReminders => println!("mise exec -- chrono-pr pr-reminders"),
+        HostCheck::ReadReminders => println!(r##""${{3:?missing verified chrono-pr executable}}" pr-reminders"##),
         _ => unreachable!(),
+    }
+}
+
+#[verifier::external]
+fn compare_projections(stage: &std::path::Path) {
+    check_ci_platforms();
+    let projections: [(&str, &[u8]); 3] = [
+        ("setup.sh", include_bytes!("../setup.sh")),
+        ("template-bootstrap.toml", include_bytes!("../../.config/mise/conf.d/template-bootstrap.toml")),
+        ("check-template-host.sh", include_bytes!("../check-template-host.sh")),
+    ];
+    for (name, checked_in) in projections {
+        let expected = std::fs::read(stage.join(name)).expect("read generated projection");
+        if expected != checked_in {
+            let offset = expected.iter().zip(checked_in).take_while(|(a, b)| a == b).count();
+            eprintln!("{name} differs from its generated projection at byte {offset}");
+            std::process::exit(1);
+        }
     }
 }
 
@@ -276,6 +358,10 @@ fn main() {
     boundary_expectations();
     host_check_expectations();
     match std::env::args().nth(1).as_deref() {
+        Some("--compare") => {
+            let path = std::env::args_os().nth(2).expect("projection directory");
+            compare_projections(std::path::Path::new(&path));
+        }
         Some("--mise") => emit_mise(),
         Some("--host-check") => emit_host_check(),
         _ => emit_setup(),

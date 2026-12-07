@@ -276,6 +276,7 @@ class Site:
     repo: str
     base_url: str
     languages: list[str]
+    default_language: str
     title: Localized
     tagline: Localized
     trureturing_repo: str
@@ -288,6 +289,7 @@ class Site:
     film_release_only: bool = False
     trureturing_mode: str = "frozen-state"
     trureturing_source_root: str = ""
+    nyx_assistant: bool = False
 
     @property
     def build_release_pdfs(self) -> bool:
@@ -296,10 +298,6 @@ class Site:
     @property
     def build_release_epubs(self) -> bool:
         return not self.epub_release_only or os.environ.get("TBOOK_BUILD_RELEASE") == "1"
-
-    @property
-    def default_language(self) -> str:
-        return self.languages[0]
 
     def hidden_by(self, slug: str) -> str:
         """The first ``[books].hide`` pattern that hides the book ``slug``, or '' when it is visible."""
@@ -364,6 +362,9 @@ def load_site() -> Site:
             raise ConfigError(f"site.toml: invalid language code {lang!r}")
     if duplicates(languages):
         raise ConfigError(f"site.toml: languages lists {duplicates(languages)[0]!r} twice")
+    default_language = site.get("default_language", "en" if "en" in languages else languages[0])
+    if default_language not in languages:
+        raise ConfigError(f"site.toml: site.default_language must be one of {languages}, got {default_language!r}")
     books = raw.get("books", {})
     if not isinstance(books, dict):
         raise ConfigError("site.toml: books must be a table ([books])")
@@ -376,11 +377,15 @@ def load_site() -> Site:
     film_release_only = site.get("film_release_only", False)
     if not isinstance(film_release_only, bool):
         raise ConfigError("site.toml: site.film_release_only must be a boolean")
+    nyx_assistant = site.get("nyx_assistant", False)
+    if not isinstance(nyx_assistant, bool):
+        raise ConfigError("site.toml: site.nyx_assistant must be a boolean")
     return Site(
         root=paths.ROOT,
         repo=repo,
         base_url=base_url,
         languages=languages,
+        default_language=default_language,
         title=localized(site.get("title"), "site.title") or {"*": "Books"},
         tagline=localized(site.get("tagline"), "site.tagline"),
         trureturing_repo=tru.get("repo", "the-omega-institute/trureturing"),
@@ -391,6 +396,7 @@ def load_site() -> Site:
         pdf_release_only=pdf_release_only,
         epub_release_only=epub_release_only,
         film_release_only=film_release_only,
+        nyx_assistant=nyx_assistant,
         trureturing_mode=mode,
         trureturing_source_root=source_root,
     )
