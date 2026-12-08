@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9edc8c95a8ca61c47febf9807c2cb4b1da6ba202",
-  "pinned_at": "2026-12-05T19:02:02Z",
+  "commit": "0df1cb3a6635a0965c8f659a18e9ed68d84e67a8",
+  "pinned_at": "2026-12-08T06:49:32Z",
   "declarations": {
     "D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable": {
       "module": "D5/S0/Computability/ClosureUndecidable",
@@ -245,7 +245,12 @@
       "kind": "theorem",
       "statement_id": "sha256:65be18ff970d1515bc36bb21c3a1ccf3d20e9ab632605fad77806ffaeeef482c",
       "line": 291,
-      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)"
+      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Deficit/DeficitThreeValued.deficit_three_valued": {
       "module": "D5/S1/Deficit/DeficitThreeValued",
