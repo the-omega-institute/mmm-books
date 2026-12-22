@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9edc8c95a8ca61c47febf9807c2cb4b1da6ba202",
-  "pinned_at": "2026-12-05T19:02:02Z",
+  "commit": "37c195e0b4b9b7a7f87805071bb3fc87a92f1074",
+  "pinned_at": "2026-12-22T06:48:27Z",
   "declarations": {
     "D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable": {
       "module": "D5/S0/Computability/ClosureUndecidable",
@@ -19,7 +19,12 @@
       "kind": "theorem",
       "statement_id": "sha256:44b08179423f586806940d8d533a016a959e7fb4da1b2ef82649afac5bb3302a",
       "line": 22,
-      "signature": "theorem code_fixed_point {F : Code → Code} (hF : Computable F) : ∃ e : Code, eval e = eval (F e)"
+      "signature": "theorem code_fixed_point {F : Code → Code} (hF : Computable F) : ∃ e : Code, eval e = eval (F e)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Computability/Diagonalization/BooleanStreamDiagonal.boolean_stream_diagonal_exceeds_every_history": {
       "module": "D5/S0/Computability/Diagonalization/BooleanStreamDiagonal",
@@ -65,7 +70,8 @@
       "kind": "theorem",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 28,
-      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀"
+      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀",
+      "axioms": []
     },
     "D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor": {
       "module": "D5/S0/Diagonal/Feedback/StrategicResponseObstruction",
@@ -82,7 +88,8 @@
       "kind": "theorem",
       "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
       "line": 24,
-      "signature": "theorem escaped_of_fixedPointFree (f : Y → Y) (hf : ∀ y, f y ≠ y) (g : A → A → Y) : IsEscaped f g"
+      "signature": "theorem escaped_of_fixedPointFree (f : Y → Y) (hf : ∀ y, f y ≠ y) (g : A → A → Y) : IsEscaped f g",
+      "axioms": []
     },
     "D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint": {
       "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
@@ -90,7 +97,8 @@
       "kind": "theorem",
       "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
       "line": 31,
-      "signature": "theorem exists_captured_listing_of_fixedPoint : ∃ (f : Bool → Bool) (g : Unit → Unit → Bool), ¬ IsEscaped f g"
+      "signature": "theorem exists_captured_listing_of_fixedPoint : ∃ (f : Bool → Bool) (g : Unit → Unit → Bool), ¬ IsEscaped f g",
+      "axioms": []
     },
     "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint.consequenceClosure_isLeast_fixedPoint_above": {
       "module": "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint",
@@ -245,7 +253,12 @@
       "kind": "theorem",
       "statement_id": "sha256:65be18ff970d1515bc36bb21c3a1ccf3d20e9ab632605fad77806ffaeeef482c",
       "line": 291,
-      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)"
+      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Deficit/DeficitThreeValued.deficit_three_valued": {
       "module": "D5/S1/Deficit/DeficitThreeValued",
@@ -293,7 +306,12 @@
       "kind": "theorem",
       "statement_id": "sha256:046a0b8984ed57e930343d57f66270c94f40b1aef0ff725c6f0be7a03082bda4",
       "line": 15,
-      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))"
+      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/Coding/ErrorErasureUniqueDecoding.error_erasure_unique_decoding": {
       "module": "D5/S3/Arith/Coding/ErrorErasureUniqueDecoding",
@@ -431,7 +449,10 @@
       "kind": "theorem",
       "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 39,
-      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p"
+      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Hypercube.hypercube_edge_count": {
       "module": "D5/S3/Combinatorics/Graph/Hypercube",
@@ -2691,7 +2712,12 @@
       "kind": "theorem",
       "statement_id": "sha256:54fbe84e633a6079f45ef103bf95a7e5fc6d8971612eefcde6b1ec5950155c7b",
       "line": 73,
-      "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target"
+      "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishability.action_expansion_shrinks_indistinguishability": {
       "module": "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishability",
@@ -3246,7 +3272,12 @@
       "kind": "theorem",
       "statement_id": "sha256:ccc9572bd218e8cdd478ed57c079d4c8012e632e59a0aa2a7ac7533e4f9bf20b",
       "line": 36,
-      "signature": "theorem circle_double_cover_history_lift : let square : Circle → Circle"
+      "signature": "theorem circle_double_cover_history_lift : let square : Circle → Circle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/Topology/ConnectedDiscreteNamingDiscontinuity.connected_discrete_naming_discontinuity": {
       "module": "D5/S3/ConceptDynamics/Topology/ConnectedDiscreteNamingDiscontinuity",
