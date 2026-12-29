@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9edc8c95a8ca61c47febf9807c2cb4b1da6ba202",
-  "pinned_at": "2026-12-05T19:02:02Z",
+  "commit": "ec2cf72c2e3b62878e7c7ae4af47deb53d0502ef",
+  "pinned_at": "2026-12-29T06:49:16Z",
   "declarations": {
     "D5/S0/Computability/ClosureUndecidable.closure_reading_unreachable": {
       "module": "D5/S0/Computability/ClosureUndecidable",
@@ -19,7 +19,12 @@
       "kind": "theorem",
       "statement_id": "sha256:44b08179423f586806940d8d533a016a959e7fb4da1b2ef82649afac5bb3302a",
       "line": 22,
-      "signature": "theorem code_fixed_point {F : Code → Code} (hF : Computable F) : ∃ e : Code, eval e = eval (F e)"
+      "signature": "theorem code_fixed_point {F : Code → Code} (hF : Computable F) : ∃ e : Code, eval e = eval (F e)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Computability/Diagonalization/BooleanStreamDiagonal.boolean_stream_diagonal_exceeds_every_history": {
       "module": "D5/S0/Computability/Diagonalization/BooleanStreamDiagonal",
@@ -65,7 +70,8 @@
       "kind": "theorem",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 28,
-      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀"
+      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀",
+      "axioms": []
     },
     "D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor": {
       "module": "D5/S0/Diagonal/Feedback/StrategicResponseObstruction",
@@ -82,7 +88,8 @@
       "kind": "theorem",
       "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
       "line": 24,
-      "signature": "theorem escaped_of_fixedPointFree (f : Y → Y) (hf : ∀ y, f y ≠ y) (g : A → A → Y) : IsEscaped f g"
+      "signature": "theorem escaped_of_fixedPointFree (f : Y → Y) (hf : ∀ y, f y ≠ y) (g : A → A → Y) : IsEscaped f g",
+      "axioms": []
     },
     "D5/S0/Diagonal/Lawvere/QualitativeEscape.exists_captured_listing_of_fixedPoint": {
       "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
@@ -90,7 +97,8 @@
       "kind": "theorem",
       "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
       "line": 31,
-      "signature": "theorem exists_captured_listing_of_fixedPoint : ∃ (f : Bool → Bool) (g : Unit → Unit → Bool), ¬ IsEscaped f g"
+      "signature": "theorem exists_captured_listing_of_fixedPoint : ∃ (f : Bool → Bool) (g : Unit → Unit → Bool), ¬ IsEscaped f g",
+      "axioms": []
     },
     "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint.consequenceClosure_isLeast_fixedPoint_above": {
       "module": "D5/S0/Diagonal/Lawvere/TheoryIsConsequenceFixedPoint",
@@ -245,7 +253,12 @@
       "kind": "theorem",
       "statement_id": "sha256:65be18ff970d1515bc36bb21c3a1ccf3d20e9ab632605fad77806ffaeeef482c",
       "line": 291,
-      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)"
+      "signature": "theorem deficit_integer (v₁ v₂ : ℕ) : deficit v₁ v₂ = deficitContraction v₁ v₂ ∧ (∃ z : ℤ, deficit v₁ v₂ = (z : ℝ)) ∧ deficit v₁ v₂ = (carrySignedCount (toRaw (Z v₁) + toRaw (Z v₂)) : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Deficit/DeficitThreeValued.deficit_three_valued": {
       "module": "D5/S1/Deficit/DeficitThreeValued",
@@ -293,7 +306,12 @@
       "kind": "theorem",
       "statement_id": "sha256:046a0b8984ed57e930343d57f66270c94f40b1aef0ff725c6f0be7a03082bda4",
       "line": 15,
-      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))"
+      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/Coding/ErrorErasureUniqueDecoding.error_erasure_unique_decoding": {
       "module": "D5/S3/Arith/Coding/ErrorErasureUniqueDecoding",
@@ -431,7 +449,10 @@
       "kind": "theorem",
       "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 39,
-      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p"
+      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Hypercube.hypercube_edge_count": {
       "module": "D5/S3/Combinatorics/Graph/Hypercube",
@@ -1002,7 +1023,12 @@
       "kind": "theorem",
       "statement_id": "sha256:85c331b4c10db305346a102641ce62515386c16c7be2a5617f9623b37e3cc62d",
       "line": 34,
-      "signature": "theorem concept_fiber_decomposition {X B : Type _} (q_C : Concept X B) : Nonempty (X ≃ Σ b : B, ConceptFiber q_C b)"
+      "signature": "theorem concept_fiber_decomposition {X B : Type _} (q_C : Concept X B) : Nonempty (X ≃ Σ b : B, ConceptFiber q_C b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/ConceptJoinUniversal.concept_join_universal": {
       "module": "D5/S3/ConceptDynamics/ConceptJoinUniversal",
@@ -1371,7 +1397,12 @@
       "kind": "theorem",
       "statement_id": "sha256:ae6abf019d365160f5e1509600b94a2adc5b67136407ba1b0d7a175c17ae913c",
       "line": 73,
-      "signature": "theorem lookup_copy_zero_loss_and_nonanticipating_failure {Z Answer : Type u} [Fintype Z] [DecidableEq Z] (comparison : CopyComparison Z Answer) (commitment : CopyCommitment Z) (usesCopy : IncorporatesTableCopy commitment) : retrospectiveLoss comparison (tableCopy comparison) = 0 ∧ (∀ z, ¬ NonAnticipating commitment z) ∧ ¬ (retrospectiveLoss comparison (tableCopy comparison) = 0 → ∀ prospectiveGain : (Z → Answer) → Nat, PositiveProspectiveGain prospectiveGain (tableCopy comparison))"
+      "signature": "theorem lookup_copy_zero_loss_and_nonanticipating_failure {Z Answer : Type u} [Fintype Z] [DecidableEq Z] (comparison : CopyComparison Z Answer) (commitment : CopyCommitment Z) (usesCopy : IncorporatesTableCopy commitment) : retrospectiveLoss comparison (tableCopy comparison) = 0 ∧ (∀ z, ¬ NonAnticipating commitment z) ∧ ¬ (retrospectiveLoss comparison (tableCopy comparison) = 0 → ∀ prospectiveGain : (Z → Answer) → Nat, PositiveProspectiveGain prospectiveGain (tableCopy comparison))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/DefinitionEscapeLaws/ScientificGainGeneralizationReversal.scientific_gain_generalization_sign_reversal": {
       "module": "D5/S3/ConceptDynamics/DefinitionEscapeLaws/ScientificGainGeneralizationReversal",
@@ -2094,7 +2125,8 @@
       "kind": "theorem",
       "statement_id": "sha256:96404644a157ae0e6767f94a5b4471a9f36f34faecf47647b6527ba909ce0240",
       "line": 62,
-      "signature": "theorem conceptual_equivalence_and_stability_reach_fixed_point {Text ReaderAdmission Background EvaluationGoal Rule Concept Meaning : Type*} (conceptuallyEquivalent : Concept -> Concept -> Prop) (interpret : InterpretationContext Text ReaderAdmission Background EvaluationGoal Rule -> Concept -> Meaning) (concepts : Nat -> Concept) (context : InterpretationContext Text ReaderAdmission Background EvaluationGoal Rule) (n : Nat) (hConcept : conceptuallyEquivalent (concepts (n + 1)) (concepts n)) (hStable : interpret context (concepts (n + 1)) = interpret context (concepts n)) : IsRelativeInterpret"
+      "signature": "theorem conceptual_equivalence_and_stability_reach_fixed_point {Text ReaderAdmission Background EvaluationGoal Rule Concept Meaning : Type*} (conceptuallyEquivalent : Concept -> Concept -> Prop) (interpret : InterpretationContext Text ReaderAdmission Background EvaluationGoal Rule -> Concept -> Meaning) (concepts : Nat -> Concept) (context : InterpretationContext Text ReaderAdmission Background EvaluationGoal Rule) (n : Nat) (hConcept : conceptuallyEquivalent (concepts (n + 1)) (concepts n)) (hStable : interpret context (concepts (n + 1)) = interpret context (concepts n)) : IsRelativeInterpret",
+      "axioms": []
     },
     "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points": {
       "module": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint",
@@ -2102,7 +2134,8 @@
       "kind": "theorem",
       "statement_id": "sha256:96404644a157ae0e6767f94a5b4471a9f36f34faecf47647b6527ba909ce0240",
       "line": 108,
-      "signature": "theorem context_parameters_can_select_distinct_fixed_points : baselineContext.text = alternateContext.text ∧ baselineContext.interpretationRule = alternateContext.interpretationRule ∧ baselineContext.readerAdmission ≠ alternateContext.readerAdmission ∧ baselineContext.background ≠ alternateContext.background ∧ baselineContext.evaluationGoal ≠ alternateContext.evaluationGoal ∧ IsBinaryFixedMeaning baselineContext (false, false, false) ∧ IsBinaryFixedMeaning alternateContext (true, true, true) ∧ (false, false, false) ≠ (true, true, true)"
+      "signature": "theorem context_parameters_can_select_distinct_fixed_points : baselineContext.text = alternateContext.text ∧ baselineContext.interpretationRule = alternateContext.interpretationRule ∧ baselineContext.readerAdmission ≠ alternateContext.readerAdmission ∧ baselineContext.background ≠ alternateContext.background ∧ baselineContext.evaluationGoal ≠ alternateContext.evaluationGoal ∧ IsBinaryFixedMeaning baselineContext (false, false, false) ∧ IsBinaryFixedMeaning alternateContext (true, true, true) ∧ (false, false, false) ≠ (true, true, true)",
+      "axioms": []
     },
     "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor": {
       "module": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint",
@@ -2110,7 +2143,8 @@
       "kind": "theorem",
       "statement_id": "sha256:96404644a157ae0e6767f94a5b4471a9f36f34faecf47647b6527ba909ce0240",
       "line": 133,
-      "signature": "theorem objective_claim_requires_invariant_common_factor {Context Meaning Factor : Type*} (isFixedMeaning : Context -> Meaning -> Prop) (factor : Meaning -> Factor) (claim : ObjectiveInterpretationClaim isFixedMeaning factor) : ∃ commonFactor, ∀ context meaning, isFixedMeaning context meaning -> factor meaning = commonFactor"
+      "signature": "theorem objective_claim_requires_invariant_common_factor {Context Meaning Factor : Type*} (isFixedMeaning : Context -> Meaning -> Prop) (factor : Meaning -> Factor) (claim : ObjectiveInterpretationClaim isFixedMeaning factor) : ∃ commonFactor, ∀ context meaning, isFixedMeaning context meaning -> factor meaning = commonFactor",
+      "axioms": []
     },
     "D5/S3/ConceptDynamics/InterventionLaws/ExperimentalQuotientCharacterization.experimental_quotient_characterization": {
       "module": "D5/S3/ConceptDynamics/InterventionLaws/ExperimentalQuotientCharacterization",
@@ -2611,7 +2645,12 @@
       "kind": "theorem",
       "statement_id": "sha256:b2dce622e28cc3d577134dcf48e071bba88a752c8938fc22ce39d0a4f4db8f38",
       "line": 94,
-      "signature": "theorem complete_diagonal_topological_settlement {Address Coordinate Output : Type*} [Nonempty Address] (twist : Output → Output) (latent : Concept Address Coordinate) (decoderCatalog : Address → Coordinate → Output) (fixedPointFree : ∀ output, twist output ≠ output) (complete : Function.Surjective decoderCatalog) : (¬Refines (relativeSemanticDiagonal twist latent decoderCatalog) latent) ∧ (¬ @Continuous Address Output (partitionTopology latent) ⊥ (relativeSemanticDiagonal twist latent decoderCatalog)) ∧ (separationDeficit latent (relativeSemanticDiagonal twist latent decoderCatalog)).Nonempty"
+      "signature": "theorem complete_diagonal_topological_settlement {Address Coordinate Output : Type*} [Nonempty Address] (twist : Output → Output) (latent : Concept Address Coordinate) (decoderCatalog : Address → Coordinate → Output) (fixedPointFree : ∀ output, twist output ≠ output) (complete : Function.Surjective decoderCatalog) : (¬Refines (relativeSemanticDiagonal twist latent decoderCatalog) latent) ∧ (¬ @Continuous Address Output (partitionTopology latent) ⊥ (relativeSemanticDiagonal twist latent decoderCatalog)) ∧ (separationDeficit latent (relativeSemanticDiagonal twist latent decoderCatalog)).Nonempty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent.descended_fixedPointFree_iff": {
       "module": "D5/S3/ConceptDynamics/ObservationTopology/InvolutionDescent",
@@ -2659,7 +2698,12 @@
       "kind": "theorem",
       "statement_id": "sha256:8dfabfe9835ba29a6bf90b392eee5c5fc9a0c1258b931a73be90285abc196678",
       "line": 18,
-      "signature": "theorem partition_inseparable_iff_kernel {X B : Type*} (readout : Concept X B) (x y : X) : @Inseparable X (partitionTopology readout) x y <-> readout x = readout y"
+      "signature": "theorem partition_inseparable_iff_kernel {X B : Type*} (readout : Concept X B) (x y : X) : @Inseparable X (partitionTopology readout) x y <-> readout x = readout y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/ObservationTopology/RedundantCoordinateTopology.coordinate_inadequate_iff_strict_join_refinement": {
       "module": "D5/S3/ConceptDynamics/ObservationTopology/RedundantCoordinateTopology",
@@ -2691,7 +2735,12 @@
       "kind": "theorem",
       "statement_id": "sha256:54fbe84e633a6079f45ef103bf95a7e5fc6d8971612eefcde6b1ec5950155c7b",
       "line": 73,
-      "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target"
+      "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishability.action_expansion_shrinks_indistinguishability": {
       "module": "D5/S3/ConceptDynamics/OperationalOntology/ActionExpansionIndistinguishability",
@@ -3078,7 +3127,12 @@
       "kind": "theorem",
       "statement_id": "sha256:b00b35b9fad01258b563836e879dfb6cd8370b8d8d4f8c83cfafb011a2cc3a56",
       "line": 37,
-      "signature": "theorem target_recovery_criterion {X ProcessState Target : Type*} [Nonempty X] (process : Concept X ProcessState) (target : Concept X Target) : ((∃ recover : ProcessState → Target, target = recover ∘ process) ↔ ∀ ⦃x y : X⦄, process x = process y → target x = target y) ∧ ((∀ ⦃x y : X⦄, process x = process y → target x = target y) ↔ defectRelation process target = ∅) ∧ (defectRelation process target = ∅ ↔ ∃ recover : ProcessState → Target, target = recover ∘ process) ∧ ((¬∃ recover : ProcessState → Target, target = recover ∘ process) ↔ (defectRelation process target).Nonempty)"
+      "signature": "theorem target_recovery_criterion {X ProcessState Target : Type*} [Nonempty X] (process : Concept X ProcessState) (target : Concept X Target) : ((∃ recover : ProcessState → Target, target = recover ∘ process) ↔ ∀ ⦃x y : X⦄, process x = process y → target x = target y) ∧ ((∀ ⦃x y : X⦄, process x = process y → target x = target y) ↔ defectRelation process target = ∅) ∧ (defectRelation process target = ∅ ↔ ∃ recover : ProcessState → Target, target = recover ∘ process) ∧ ((¬∃ recover : ProcessState → Target, target = recover ∘ process) ↔ (defectRelation process target).Nonempty)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion.exact_rollback_iff_joint_record_injective": {
       "module": "D5/S3/ConceptDynamics/Reversibility/ExactRollbackInjectivityCriterion",
@@ -3246,7 +3300,12 @@
       "kind": "theorem",
       "statement_id": "sha256:ccc9572bd218e8cdd478ed57c079d4c8012e632e59a0aa2a7ac7533e4f9bf20b",
       "line": 36,
-      "signature": "theorem circle_double_cover_history_lift : let square : Circle → Circle"
+      "signature": "theorem circle_double_cover_history_lift : let square : Circle → Circle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/Topology/ConnectedDiscreteNamingDiscontinuity.connected_discrete_naming_discontinuity": {
       "module": "D5/S3/ConceptDynamics/Topology/ConnectedDiscreteNamingDiscontinuity",
