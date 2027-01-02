@@ -11,7 +11,25 @@ From this foundational tension between reference and mode of presentation, twent
 
 ## 1. Formal Definitions of Naming Graphs, Hermeneutic Contexts, Definition Escape, and Erotetic Profiles
 
-We first formalize the six mathematical structures governing reference, interpretation, conceptual revision, and question-answering (`MODEL`).
+Frege asks how two names can pick out the same planet. Turn the question around. If two people put their fingers on the same dot on a map, have they agreed where to meet?
+
+**Primary text (Literature result, not formalized in this book).** In Part I, [Chapter III](https://www.gutenberg.org/files/3207/3207-h/3207-h.htm#link2HCH0003) of *Leviathan* (1651), Thomas Hobbes calls the succession of one thought after another *Mentall Discourse*, distinguishing it from a train of words. Thoughts may wander or follow a purpose. Hobbes credits both humans and animals with the ability to imagine an outcome and work back to the means of bringing it about.
+
+[Chapter IV](https://www.gutenberg.org/files/3207/3207-h/3207-h.htm#link2H_4_0018) distinguishes two uses of names. Names serve as *Markes* when I use them to record the steps of an argument so that I can recall an inference that might otherwise slip my mind. When we use words in common, their connections and order let us convey our thoughts to one another. In this use they serve as *Signes*. In [Chapter V](https://www.gutenberg.org/files/3207/3207-h/3207-h.htm#link2H_4_0029), Hobbes defines reason as reckoning, by addition and subtraction, the consequences of agreed general names. This definition is narrower than his account of a train of thought in Chapter III. It gives us no warrant to conclude that thought requires language.
+
+::: {#ex-wphil-ch03-ferry-map .example title="Two Travelers and a Map of the Ferry Crossings"}
+**Teaching model (`MODEL`).** There are just two ferry crossings on this stretch of river. A puts a black dot beside the crossing on the left of the map to remember where she crossed. On her return, she can find the spot again because she remembers that upstream is to the left on her map. B knows both crossings on the river and understands that the dot marks the one A used. But the map B receives has been cropped to remove all indications of direction. Apart from the dot, it shows a straight stretch of river with two symmetrically placed ferry symbols.
+
+**Hand calculation (`NUM`).** Reading from left to right, B can write down 2 possible matches. One pairs left with upstream and right with downstream. The other pairs left with downstream and right with upstream. Both readings leave the dot on the left of the page, yet they send B to different places. If A repeats "the one with the dot," both matches still fit. If she says "upstream is to the left on the map," only 1 match survives. The dot picks out the upstream crossing. A rightward arrow does the same work if the travelers agree that arrows point with the current.
+:::
+
+Compare the [delayed pulse in *Observers, Self-Reference, and Comparative Philosophy*, §5.1](https://github.com/the-omega-institute/mmm-books/blob/789286597b95e8a3d1d9bc8aafb035cb45d0e49d/books/omega-philosophy/en/ch05-s01-locke-husserl-memory-chains-and-retention-windows.md?plain=1#L89-L117). Two states both yield zero on the first two observations and diverge on the third. Here, B can look at the dot any number of times. What rules out one reading is the relation between left and right on the page and the direction of flow on the river.
+
+::: {#prob-wphil-ch03-common-reference .problem title="From a Private Mark to Common Reference"}
+If B reaches the right crossing by chance, how can A tell whether they interpret the dot in the same way? Suppose they switch to a map with a different orientation. What relations must they be able to check together to discover that they mean different crossings and correct the mistake?
+:::
+
+Once we have listed the names and the objects, we can ask which assignment fits the clues available to both speakers. The six structures below (`MODEL`) start with a given assignment of referents and go on to examine the background to interpretation and the questions a report enables a hearer to answer.
 
 ::: {#def-wphil-ch03-naming-interpretation-and-escape .definition title="Naming Graphs, Semantic Tolerance, Hermeneutic Fixed Points, Blind Residuals, and Erotetic Reporting"}
 1. **Naming graph profiles and the least omitted natural number (`firstHole`)**: For a name type $A$, an object type $B$, and a reference assignment $f : A \to B$, the graph of $f$ induces the name-side row profile $a \mapsto (b \mapsto f(a) = b)$ and the object-side column profile $b \mapsto (a \mapsto f(a) = b)$. For a finite set of natural numbers $S \in \mathrm{Finset}\, \mathbb{N}$, its **first hole** $\mathrm{firstHole}(S) \in \mathbb{N}$ is the least natural number not belonging to $S$, providing an explicit arithmetic witness for the Russellian definite description $(\iota n \in \mathbb{N})(n \notin S \land \forall m < n,\, m \in S)$.
